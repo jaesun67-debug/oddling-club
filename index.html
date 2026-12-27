@@ -715,6 +715,299 @@
       .card-body{ padding: 10px 10px 12px; }
     }
 
+    /* ---------------- Tabs — 3 tabs fit on mobile ---------------- */
+    .tabs{ max-width:100%; }
+    @media (max-width: 480px){
+      .tabs{ overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+      .tabs::-webkit-scrollbar{ display:none; }
+      .tab{ padding: 0 10px; font-size:12px; gap:5px; height:36px; }
+      .tab svg{ width:13px; height:13px; }
+      .tab .tab-trophy, .tab .tab-pin{ font-size:14px; }
+    }
+
+    /* ---------------- Visit Your Spot (MVP order form — local only, no payment) ---------------- */
+    .vp{ max-width: 980px; margin: 0 auto; }
+    .vp-head{ display:grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (min-width: 860px){
+      .vp-head{ grid-template-columns: minmax(0,1fr) 320px; align-items:center; gap: 26px; }
+    }
+    .vp-head .eyebrow{ margin-bottom: 10px; }
+    .vp-title{
+      font-family: var(--font-display); font-weight:600; font-size: clamp(26px, 5.2vw, 42px);
+      line-height:1.08; letter-spacing:-.01em; margin: 0 0 10px; color:#fbf5e7; text-wrap: balance;
+    }
+    .vp-title em{ font-style:italic; font-weight:500; color: var(--gold-bright); }
+    .vp-sub{ margin: 0 0 12px; max-width: 56ch; font-size: 13.5px; line-height:1.62; color:#aebbaa; word-break: keep-all; }
+    .vp-sample{
+      margin:0; border-radius: 18px; overflow:hidden; background:#0e1812;
+      border:1px solid rgba(245,238,223,.14); box-shadow: 0 16px 36px -20px rgba(0,0,0,.8);
+    }
+    .vp-sample img{ display:block; width:100%; height:auto; aspect-ratio: 360 / 250; object-fit:cover; }
+    .vp-sample figcaption{ padding: 9px 12px 10px; font-size: 11px; line-height:1.5; color:#9fac9e; }
+    .vp-sample figcaption strong{ color:#e9e1cf; font-weight:700; }
+
+    .vp-step{
+      padding: 16px 14px 17px; margin-bottom: 12px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(22,36,28,.78), rgba(16,26,20,.78));
+      border:1px solid var(--line);
+    }
+    @media (min-width: 640px){ .vp-step{ padding: 20px 20px 22px; margin-bottom: 14px; } }
+    .vp-step-head{ display:flex; align-items:center; gap:9px; margin-bottom: 4px; flex-wrap:wrap; }
+    .vp-num{
+      flex-shrink:0; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+      font-size:12px; font-weight:800; color:#231607;
+      background: linear-gradient(180deg, #f8cd85, #e9a24d);
+    }
+    .vp-step-head h3{ margin:0; font-size:16.5px; font-weight:700; letter-spacing:.01em; color:#f8f2e4; }
+    .vp-req{
+      margin-left:auto; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:#8f9d90; border:1px solid var(--line); border-radius:999px; padding: 2px 8px; white-space:nowrap;
+    }
+    .vp-req.is-ok{ color:#a6cf9f; border-color: rgba(166,207,159,.45); background: rgba(166,207,159,.10); }
+    .vp-count{
+      margin-left:auto; display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px;
+      font-size:11.5px; font-weight:700; color:#ffd6da; background: rgba(255,122,138,.12);
+      border:1px solid rgba(255,122,138,.36); font-variant-numeric: tabular-nums; white-space:nowrap;
+    }
+    .vp-count.is-full{ background: rgba(255,122,138,.26); border-color: rgba(255,122,138,.8); color:#fff; }
+    .vp-note{ margin: 0 0 8px; font-size:12px; line-height:1.55; color:#93a294; word-break: keep-all; }
+    .vp-note b{ color:#d9e0d3; }
+
+    /* 1) spot buttons */
+    .vp-spots{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-top: 10px; }
+    @media (min-width: 640px){ .vp-spots{ grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; } }
+    .vp-spot{
+      position:relative; display:flex; align-items:center; gap:9px; min-height:54px; padding: 9px 12px; border-radius:16px;
+      border:1.5px solid rgba(245,238,223,.14); background: rgba(245,238,223,.045); color:#ece5d5;
+      font: inherit; font-size:13px; font-weight:600; text-align:left; cursor:pointer; line-height:1.25;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vp-spot-emoji{ font-size:20px; line-height:1; flex-shrink:0; }
+    .vp-spot:hover{ background: rgba(245,238,223,.09); border-color: rgba(245,238,223,.26); }
+    .vp-spot:active{ transform: scale(.98); }
+    .vp-spot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-spot.is-selected{
+      border-color: rgba(240,178,90,.85); color:#fff6e6;
+      background: linear-gradient(180deg, rgba(240,178,90,.26), rgba(240,178,90,.10));
+      box-shadow: 0 0 0 2px rgba(240,178,90,.22), 0 8px 20px -12px rgba(240,178,90,.6);
+    }
+    .vp-spot.is-selected::after{
+      content:"✓"; margin-left:auto; font-size:12px; font-weight:800; color:#231607;
+      width:19px; height:19px; border-radius:50%; display:grid; place-items:center; flex-shrink:0;
+      background: linear-gradient(180deg, #f8cd85, #e9a24d);
+    }
+    @media (max-width: 480px){
+      .vp-spot{ padding: 8px 9px; gap:6px; font-size:12.5px; }
+      .vp-spot-emoji{ font-size:18px; }
+      .vp-spot.is-selected::after{ width:17px; height:17px; font-size:11px; }
+    }
+
+    /* 2) Oddling picker */
+    .vp-picks{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 6px; }
+    @media (min-width: 640px){ .vp-picks{ grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; } }
+    @media (min-width: 960px){ .vp-picks{ grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .vp-pick{
+      --accent:#f0b25a;
+      position:relative; display:flex; flex-direction:column; padding:0; overflow:hidden;
+      border-radius:14px; border:1.5px solid rgba(245,238,223,.12); background:#101a14;
+      color:inherit; font:inherit; text-align:left; cursor:pointer;
+      transition: transform .18s ease, border-color .2s ease, box-shadow .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vp-pick-media{ position:relative; display:block; aspect-ratio: 4 / 5; overflow:hidden; background:#0c140f; }
+    .vp-pick-media img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .4s ease; }
+    .vp-pick-check{
+      position:absolute; top:6px; right:6px; width:22px; height:22px; border-radius:50%;
+      display:grid; place-items:center; color:#231607; background: rgba(8,14,10,.55);
+      border:1.5px solid rgba(245,238,223,.55); transition: background .2s ease, border-color .2s ease;
+    }
+    .vp-pick-check svg{ width:13px; height:13px; opacity:0; }
+    .vp-pick-meta{ padding: 6px 7px 7px; display:flex; flex-direction:column; gap:1px; min-width:0; }
+    .vp-pick-name{ font-size:11px; font-weight:700; letter-spacing:.03em; color:#f3ecdc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vp-pick-kr{ font-size:10px; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vp-pick:hover{ border-color: rgba(245,238,223,.3); }
+    .vp-pick:active{ transform: scale(.97); }
+    .vp-pick:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-pick.is-selected{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), 0 10px 24px -14px var(--accent);
+    }
+    .vp-pick.is-selected .vp-pick-check{ background: var(--accent); border-color: var(--accent); }
+    .vp-pick.is-selected .vp-pick-check svg{ opacity:1; }
+    .vp-pick.is-selected .vp-pick-media img{ transform: scale(1.05); }
+    .vp-pick.shake{ animation: shake .36s cubic-bezier(.36,.07,.19,.97); }
+
+    /* 3) photo upload (local preview only) */
+    .vp-photo-grid{ display:grid; grid-template-columns: 124px minmax(0,1fr); gap: 12px; margin-top: 10px; align-items:start; }
+    @media (min-width: 640px){ .vp-photo-grid{ grid-template-columns: 190px minmax(0,1fr); gap: 22px; } }
+    .vp-frame{
+      position:relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow:hidden;
+      background: radial-gradient(90% 80% at 50% 30%, rgba(240,178,90,.10), transparent 70%), #0c140f;
+      border: 1.5px dashed rgba(245,238,223,.24);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .vp-frame.has-photo{ border-style:solid; border-color: rgba(240,178,90,.55); }
+    .vp-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .vp-frame img[hidden], .vp-frame-empty[hidden], .vp-remove[hidden]{ display:none !important; }
+    .vp-frame-empty{ padding: 8px; text-align:center; color:#8e9c8f; display:flex; flex-direction:column; align-items:center; gap:5px; }
+    .vp-frame-empty svg{ width:26px; height:26px; color: var(--gold); opacity:.85; }
+    .vp-frame-empty strong{ font-size: 11px; font-weight:700; color:#d9e0d3; letter-spacing:.04em; }
+    .vp-frame-empty span{ font-size: 10px; line-height:1.4; }
+    .vp-frame-tag{
+      position:absolute; left:6px; right:6px; bottom:6px; z-index:2;
+      padding: 4px 7px; border-radius:8px; font-size:9.5px; font-weight:600; color:#f5eedf;
+      background: rgba(8,14,10,.78); border:1px solid rgba(245,238,223,.2);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .vp-photo-side{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+    .vp-upload-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding: 0 16px;
+      border-radius:999px; cursor:pointer; font-size:13px; font-weight:700;
+      color:#231607; background: linear-gradient(180deg, #f8cd85, #e9a24d);
+      box-shadow: 0 10px 24px -10px rgba(233,162,77,.55), inset 0 1px 0 rgba(255,255,255,.42);
+      transition: transform .15s ease, filter .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vp-upload-btn:hover{ filter: brightness(1.05); }
+    .vp-upload-btn:active{ transform: scale(.98); }
+    .vp-upload-btn svg{ width:16px; height:16px; }
+    .vp-upload-btn:focus-within{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-remove{
+      border:1px solid rgba(245,238,223,.2); background: rgba(245,238,223,.06); color:#d7dfd1;
+      border-radius:999px; height:32px; padding:0 12px; font-size:11.5px; font-weight:600; cursor:pointer;
+    }
+    .vp-remove:hover{ background: rgba(245,238,223,.12); }
+    .vp-privacy{
+      margin: 2px 0 0; padding: 8px 10px; border-radius:12px; font-size:11.5px; line-height:1.5;
+      color:#cfe0c6; background: rgba(134,183,127,.10); border:1px solid rgba(134,183,127,.30); word-break: keep-all;
+    }
+    .vp-privacy b{ color:#e6f2de; }
+    .vp-guide{ margin: 4px 0 0; padding: 0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .vp-guide li{ display:flex; align-items:flex-start; gap:7px; font-size:11.5px; line-height:1.45; color:#a9b6a8; text-align:left; }
+    .vp-guide li b{ color:#e4dccb; font-weight:600; }
+    .vp-guide .vp-g-icon{
+      flex-shrink:0; width:17px; height:17px; margin-top:1px; border-radius:50%; display:grid; place-items:center;
+      font-size:10px; font-weight:800; color:#231607; background: var(--gold);
+    }
+
+    /* 4) pricing tiers */
+    .vp-tiers{ display:grid; grid-template-columns:1fr; gap:8px; margin-top: 10px; }
+    @media (min-width: 720px){ .vp-tiers{ grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; } }
+    .vp-tier{
+      position:relative; display:flex; flex-direction:column; gap:5px; width:100%; text-align:left;
+      padding: 13px 14px 14px; border-radius: 16px; cursor:pointer; font: inherit; color: var(--cream);
+      background: rgba(245,238,223,.04); border:1.5px solid rgba(245,238,223,.13);
+      transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vp-tier:hover{ border-color: rgba(245,238,223,.28); background: rgba(245,238,223,.07); }
+    .vp-tier:active{ transform: scale(.99); }
+    .vp-tier:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-tier-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .vp-tier-tick{
+      flex-shrink:0; width:20px; height:20px; border-radius:50%; display:grid; place-items:center;
+      border:1.5px solid rgba(245,238,223,.35); color:#231607; transition: background .2s ease, border-color .2s ease;
+    }
+    .vp-tier-tick svg{ width:12px; height:12px; opacity:0; }
+    .vp-tier.is-selected .vp-tier-tick{ background: linear-gradient(180deg, #f8cd85, #e9a24d); border-color: transparent; }
+    .vp-tier.is-selected .vp-tier-tick svg{ opacity:1; }
+    .vp-tier-name{ font-size:14.5px; font-weight:700; letter-spacing:.01em; color:#f8f2e4; }
+    .vp-tier-price{ margin-left:auto; font-family: var(--font-display); font-size:22px; font-weight:600; color: var(--gold-bright); line-height:1; font-variant-numeric: tabular-nums; }
+    .vp-tier-badge{
+      display:inline-flex; align-items:center; height:18px; padding:0 7px; border-radius:999px;
+      font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+      color:#231607; background: linear-gradient(180deg, #f8cd85, #e9a24d); white-space:nowrap;
+    }
+    .vp-tier-desc{ font-size:11.5px; line-height:1.5; color:#9fada0; word-break: keep-all; }
+    .vp-tier.is-selected{
+      border-color: rgba(240,178,90,.9);
+      background: linear-gradient(180deg, rgba(240,178,90,.20), rgba(240,178,90,.06));
+      box-shadow: 0 0 0 2px rgba(240,178,90,.20), 0 12px 26px -16px rgba(240,178,90,.6);
+    }
+    .vp-fine{ margin: 10px 0 0; font-size: 11.5px; color:#93a294; text-align:center; }
+
+    /* 5) 3-layer guarantee */
+    .vp-guarantee{
+      padding: 16px 14px 16px; margin-bottom: 12px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(134,183,127,.13), rgba(16,26,20,.78));
+      border:1px solid rgba(134,183,127,.34);
+    }
+    @media (min-width: 640px){ .vp-guarantee{ padding: 20px 20px; } }
+    .vp-guarantee h3{ display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:15.5px; font-weight:700; color:#eaf3e3; }
+    .vp-g-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    @media (min-width: 760px){ .vp-g-list{ grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; } }
+    .vp-g-list li{ display:flex; align-items:flex-start; gap:9px; padding: 11px 12px; border-radius: 14px; background: rgba(10,18,13,.45); border:1px solid rgba(245,238,223,.09); }
+    .vp-g-num{ flex-shrink:0; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:800; color:#0f1a13; background:#a6cf9f; }
+    .vp-g-list strong{ display:block; font-size:12.5px; font-weight:700; color:#f3ecdc; }
+    .vp-g-desc{ display:block; margin-top:2px; font-size:11px; line-height:1.5; color:#a7b5a6; word-break: keep-all; }
+    .vp-g-full{ margin: 10px 0 0; font-size: 10.5px; line-height:1.55; color:#889789; }
+
+    /* 6) CTA + early access */
+    .vp-cta{
+      padding: 18px 14px 18px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(22,36,28,.9), rgba(16,26,20,.9));
+      border:1px solid rgba(240,178,90,.32); box-shadow: 0 18px 44px -26px rgba(240,178,90,.5);
+    }
+    @media (min-width: 640px){ .vp-cta{ padding: 22px 22px 22px; } }
+    .vp-summary-btn{ width:100%; }
+    @media (min-width: 640px){ .vp-summary-btn{ width:auto; min-width: 280px; } }
+    .vp-live{ margin: 10px 0 0; font-size: 11.5px; color:#9fada0; text-align:center; line-height:1.55; }
+    .vp-live b{ color:#e6dfcf; font-weight:600; }
+    .vp-early{ margin-top: 16px; padding-top: 16px; border-top:1px solid var(--line); }
+    .vp-early h3{ margin:0 0 5px; font-size:14.5px; font-weight:700; color:#f8f2e4; }
+    .vp-early p{ margin:0 0 10px; font-size:11.5px; line-height:1.55; color:#93a294; word-break: keep-all; }
+    .vp-early-form{ display:flex; flex-wrap:wrap; gap:8px; }
+    .vp-early-form input[type=email]{
+      flex:1 1 200px; min-width:0; height:46px; padding: 0 14px; border-radius:999px;
+      background: rgba(8,14,10,.6); border:1px solid rgba(245,238,223,.22); color: var(--cream);
+      font: inherit; font-size:14px; outline:none; transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .vp-early-form input[type=email]::placeholder{ color:#7f8d80; }
+    .vp-early-form input[type=email]:focus{ border-color: rgba(240,178,90,.7); box-shadow: 0 0 0 3px rgba(240,178,90,.18); }
+    .vp-early-form input[aria-invalid="true"]{ border-color: rgba(255,122,138,.8); box-shadow: 0 0 0 3px rgba(255,122,138,.16); }
+    .vp-early-form .btn-ghost{ height:46px; padding: 0 18px; font-size:13.5px; flex-shrink:0; }
+    .vp-msg{ margin: 9px 0 0; font-size:11.5px; line-height:1.5; color:#9fada0; min-height: 1em; }
+    .vp-msg.is-ok{ color:#b9d9b1; }
+    .vp-msg.is-error{ color:#ff9ba6; }
+    .vp-mini-legal{ margin: 14px 0 0; font-size:10.5px; color:#7f8d80; text-align:center; line-height:1.5; }
+
+    /* Visit order-summary modal (reuses .modal shell) */
+    .modal-panel.vp-modal-panel{
+      width: min(560px, 100%); max-width: 560px; max-height: 90dvh; height: auto;
+      display:block; grid-template-columns: 1fr; overflow-y:auto;
+    }
+    @media (min-width: 760px){
+      .modal-panel.vp-modal-panel{ width: min(560px, 92vw); height:auto; max-height: 88dvh; border-radius: 26px; }
+    }
+    .vp-modal-body{ padding: 24px 18px calc(22px + env(safe-area-inset-bottom)); }
+    @media (min-width: 760px){ .vp-modal-body{ padding: 30px 30px 28px; } }
+    .vp-modal-title{ margin: 0 0 8px; padding-right: 42px; font-family: var(--font-display); font-weight:600; font-size: clamp(26px, 5vw, 34px); line-height:1.08; color:#fbf5e7; }
+    .vp-modal-note{
+      margin: 0 0 14px; padding: 8px 11px; border-radius: 12px; font-size: 11.5px; line-height:1.5;
+      color:#f7d9a8; background: rgba(240,178,90,.10); border:1px dashed rgba(240,178,90,.5); word-break: keep-all;
+    }
+    .vp-sum{ margin: 0 0 14px; display:flex; flex-direction:column; }
+    .vp-sum > div{
+      display:flex; align-items:baseline; justify-content:space-between; gap: 14px;
+      padding: 9px 2px; border-bottom:1px solid var(--line);
+    }
+    .vp-sum dt{ flex-shrink:0; font-size:11.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#8f9d90; }
+    .vp-sum dd{ margin:0; text-align:right; font-size:13.5px; font-weight:600; color:#f3ecdc; line-height:1.45; word-break: keep-all; }
+    .vp-sum dd small{ display:block; font-size:11px; font-weight:400; color:#93a294; margin-top:2px; }
+    .vp-sum .vp-sum-total{ border-bottom:none; padding-top: 12px; }
+    .vp-sum .vp-sum-total dt{ font-size:12px; color:#d9e0d3; }
+    .vp-sum .vp-sum-total dd{ font-family: var(--font-display); font-size: 30px; font-weight:600; color: var(--gold-bright); line-height:1; }
+    .vp-sum-guard{ list-style:none; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; display:grid; gap:5px;
+      background: rgba(134,183,127,.10); border:1px solid rgba(134,183,127,.28); }
+    .vp-sum-guard li{ font-size:11.5px; line-height:1.45; color:#bdd0b8; display:flex; gap:7px; }
+    .vp-sum-guard li b{ color:#e6f2de; }
+    .vp-sum-hint{ margin: 0 0 12px; font-size:11.5px; line-height:1.5; color:#ffb3bc; word-break: keep-all; }
+    .vp-modal-actions{ display:flex; flex-direction:column; gap:8px; margin-top: 6px; }
+    @media (min-width: 520px){ .vp-modal-actions{ flex-direction:row; } .vp-modal-actions > *{ flex:1; } }
+    .vp-modal-actions .btn-gold, .vp-modal-actions .btn-ghost{ height:46px; font-size:13.5px; }
+
     @media (prefers-reduced-motion: reduce){
       html{ scroll-behavior:auto; }
       *, *::before, *::after{
@@ -778,6 +1071,9 @@
     <symbol id="i-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="m9 5 7 7-7 7"/>
     </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.2"/>
+    </symbol>
   </svg>
 
   <!-- ============ Top bar ============ -->
@@ -823,6 +1119,10 @@
             <svg aria-hidden="true"><use href="#i-play"/></svg>
             @OddlingClub on YouTube
           </a>
+          <button class="btn-ghost" id="hero-visit" type="button" aria-label="Visit Your Spot — send a photo of your spot and an Oddling visits you">
+            <span aria-hidden="true">📍</span>
+            Visit Your Spot
+          </button>
         </div>
         <ul class="hero-meta" aria-label="Collection facts">
           <li>12 Oddlings</li>
@@ -839,7 +1139,7 @@
           <div>
             <p class="eyebrow">The Deck</p>
             <h2 id="deck-title">Oddling 12</h2>
-            <p class="deck-sub">방문할 때마다 12마리 카드가 새로 섞여요 · 카드를 눌러 도감 열기</p>
+            <p class="deck-sub" id="deck-sub">방문할 때마다 12마리 카드가 새로 섞여요 · 카드를 눌러 도감 열기</p>
           </div>
           <div class="stats" aria-label="Saved on this device (demo)">
             <div class="stat" title="Your picks — max 3 (saved on this device)">
@@ -865,6 +1165,9 @@
             </button>
             <button class="tab" id="tab-rankings" type="button" role="tab" aria-selected="false" aria-controls="panel-rankings" tabindex="-1">
               <span class="tab-trophy" aria-hidden="true">🏆</span> Rankings
+            </button>
+            <button class="tab" id="tab-visit" type="button" role="tab" aria-selected="false" aria-controls="panel-visit" tabindex="-1">
+              <span class="tab-pin" aria-hidden="true">📍</span> Visit Your Spot
             </button>
           </div>
           <span class="view-hint" id="view-hint">12장 카드 · 방문할 때마다 랜덤 셔플</span>
@@ -1070,6 +1373,154 @@
           <div class="rank-list" id="rank-list" aria-live="polite"></div>
           <p class="rank-foot">1–3위 <strong>ALIVE · Next Film</strong> 다음 영상화 후보 · 4–9위 <strong>SAFE</strong> 시즌 1 유지 · 10–12위 <strong>AT RISK</strong> 시즌 2 교체 후보<br>실제 순위 집계(서버)는 런칭 시 연결됩니다.</p>
         </div><!-- /panel-rankings -->
+
+        <!-- 📍 Visit Your Spot — MVP order form preview. 100% local: no payment, no upload, no network. -->
+        <div class="panel" id="panel-visit" role="tabpanel" aria-labelledby="tab-visit" hidden>
+          <div class="vp">
+            <header class="vp-head">
+              <div class="vp-head-copy">
+                <p class="eyebrow">Visit Your Spot · MVP Preview</p>
+                <h2 class="vp-title">Send a photo of your spot — <em>an Oddling visits you.</em></h2>
+                <p class="vp-sub">사진 한 장만 보내 주세요 — Oddling이 거기로 놀러 갑니다. Pick where they&rsquo;ll visit, choose up to 3 Oddlings, and check your spot photo.</p>
+                <span class="demo-badge">MVP Preview — Checkout Opening Soon</span>
+              </div>
+              <figure class="vp-sample">
+                <img src="assets/visit_sample.jpg" width="360" height="250" loading="lazy" decoding="async" alt="Sample result — Oddling #001 Ember and #002 Nimbo resting together on a real balcony bench">
+                <figcaption><strong>Sample result</strong> — #001 Ember &amp; #002 Nimbo on a real balcony bench · output is a 9:16 clip</figcaption>
+              </figure>
+            </header>
+
+            <!-- 1) Choose Your Spot -->
+            <section class="vp-step" aria-labelledby="vp-h1">
+              <div class="vp-step-head">
+                <span class="vp-num" aria-hidden="true">1</span>
+                <h3 id="vp-h1">Choose Your Spot</h3>
+                <span class="vp-req" id="visit-spot-req">Required</span>
+              </div>
+              <p class="vp-note">Where should your Oddling sit? Pick the one that matches your photo.</p>
+              <div class="vp-spots" role="group" aria-label="Choose your spot">
+                <button class="vp-spot" type="button" data-spot="balcony" aria-pressed="false"><span class="vp-spot-emoji" aria-hidden="true">🪴</span><span>Balcony / Pot</span></button>
+                <button class="vp-spot" type="button" data-spot="window" aria-pressed="false"><span class="vp-spot-emoji" aria-hidden="true">🪟</span><span>Window</span></button>
+                <button class="vp-spot" type="button" data-spot="desk" aria-pressed="false"><span class="vp-spot-emoji" aria-hidden="true">🪑</span><span>Desk / Table</span></button>
+                <button class="vp-spot" type="button" data-spot="bedside" aria-pressed="false"><span class="vp-spot-emoji" aria-hidden="true">🛏️</span><span>Bedside</span></button>
+              </div>
+            </section>
+
+            <!-- 2) Pick Oddlings (MAX 3) -->
+            <section class="vp-step" aria-labelledby="vp-h2">
+              <div class="vp-step-head">
+                <span class="vp-num" aria-hidden="true">2</span>
+                <h3 id="vp-h2">Pick Oddlings</h3>
+                <span class="vp-count" id="visit-count" aria-live="polite">0 / 3</span>
+              </div>
+              <p class="vp-note">Recommended <b>1–2</b> Oddlings per clip · <b>MAX 3</b> — 4 or more breaks the Oddlings&rsquo; faces.</p>
+              <div class="vp-picks" id="visit-picks" role="group" aria-label="Pick up to 3 Oddlings"></div>
+            </section>
+
+            <!-- 3) Upload Your Spot Photo (local preview only) -->
+            <section class="vp-step" aria-labelledby="vp-h3">
+              <div class="vp-step-head">
+                <span class="vp-num" aria-hidden="true">3</span>
+                <h3 id="vp-h3">Upload Your Spot Photo</h3>
+                <span class="vp-req">Local only</span>
+              </div>
+              <div class="vp-photo-grid">
+                <div class="vp-frame" id="visit-frame">
+                  <img id="visit-photo-img" alt="Your spot photo — 9:16 local preview" hidden>
+                  <div class="vp-frame-empty" id="visit-frame-empty">
+                    <svg aria-hidden="true"><use href="#i-camera"/></svg>
+                    <strong>9:16 preview</strong>
+                    <span>Your photo appears here</span>
+                  </div>
+                  <span class="vp-frame-tag" id="visit-photo-name" hidden></span>
+                </div>
+                <div class="vp-photo-side">
+                  <label class="vp-upload-btn" for="visit-photo-input">
+                    <svg aria-hidden="true"><use href="#i-camera"/></svg>
+                    <span id="visit-upload-label">Choose Photo</span>
+                    <input class="sr-only" id="visit-photo-input" type="file" accept="image/*">
+                  </label>
+                  <button class="vp-remove" id="visit-photo-remove" type="button" hidden>Remove photo</button>
+                  <p class="vp-privacy"><b>Preview only</b> — photo stays on your device until checkout launches.</p>
+                  <ol class="vp-guide" aria-label="Spot photo tips">
+                    <li><span class="vp-g-icon" aria-hidden="true">1</span><span><b>Shoot vertical (9:16)</b>, bright &amp; steady</span></li>
+                    <li><span class="vp-g-icon" aria-hidden="true">2</span><span>Leave a small open spot (desk, windowsill, pillow, bench)</span></li>
+                    <li><span class="vp-g-icon" aria-hidden="true">3</span><span>Skip close-up faces, logos &amp; private info</span></li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4) Pricing Cards -->
+            <section class="vp-step" aria-labelledby="vp-h4">
+              <div class="vp-step-head">
+                <span class="vp-num" aria-hidden="true">4</span>
+                <h3 id="vp-h4">Choose a Visit Pack</h3>
+              </div>
+              <div class="vp-tiers" role="radiogroup" aria-label="Visit pack">
+                <button class="vp-tier is-selected" type="button" role="radio" aria-checked="true" data-tier="single">
+                  <span class="vp-tier-top">
+                    <span class="vp-tier-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    <span class="vp-tier-name">Single Visit</span>
+                    <span class="vp-tier-price">$2.99</span>
+                  </span>
+                  <span class="vp-tier-desc">1× 5s HD-feel cozy clip + preview photo OK before video</span>
+                </button>
+                <button class="vp-tier" type="button" role="radio" aria-checked="false" data-tier="pack3">
+                  <span class="vp-tier-top">
+                    <span class="vp-tier-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    <span class="vp-tier-name">3-Pack Visits</span>
+                    <span class="vp-tier-badge">Best value</span>
+                    <span class="vp-tier-price">$6.99</span>
+                  </span>
+                  <span class="vp-tier-desc">Best value · 3 spots or 3 Oddlings</span>
+                </button>
+                <button class="vp-tier" type="button" role="radio" aria-checked="false" data-tier="relay">
+                  <span class="vp-tier-top">
+                    <span class="vp-tier-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                    <span class="vp-tier-name">Relay Pack</span>
+                    <span class="vp-tier-price">$3.99</span>
+                  </span>
+                  <span class="vp-tier-desc">Your spot → friend&rsquo;s spot with prop carry-over</span>
+                </button>
+              </div>
+              <p class="vp-fine">Clear defect? 1 free remake. Taste reroll? $0.99.</p>
+            </section>
+
+            <!-- 5) 3-Layer Guarantee -->
+            <section class="vp-guarantee" aria-labelledby="vp-hg">
+              <h3 id="vp-hg"><span aria-hidden="true">🛡️</span> 3-Layer Guarantee</h3>
+              <ol class="vp-g-list">
+                <li><span class="vp-g-num" aria-hidden="true">1</span><div><strong>Photo Preview OK first</strong><span class="vp-g-desc">No video is spent until you approve the composite still.</span></div></li>
+                <li><span class="vp-g-num" aria-hidden="true">2</span><div><strong>1 Free Remake</strong><span class="vp-g-desc">For clear AI defects — missing or distorted character, extra fingers.</span></div></li>
+                <li><span class="vp-g-num" aria-hidden="true">3</span><div><strong>$0.99 Taste Reroll</strong><span class="vp-g-desc">If you just want a different pose or mood.</span></div></li>
+              </ol>
+              <p class="vp-g-full">Preview photo approved before video generation. AI results may vary slightly — 1 free remake for clear defects (missing/distorted character); $0.99 per taste reroll.</p>
+            </section>
+
+            <!-- 6) CTA + Early Access (local only) -->
+            <section class="vp-cta" aria-labelledby="vp-hc">
+              <h3 id="vp-hc" class="sr-only">Order preview</h3>
+              <button class="btn-gold vp-summary-btn" id="visit-summary-btn" type="button" aria-haspopup="dialog" aria-controls="visit-modal">
+                <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                Preview Order Summary
+              </button>
+              <p class="vp-live" id="visit-live" aria-live="polite">No selections yet — pick a spot and up to 3 Oddlings.</p>
+
+              <div class="vp-early" id="visit-early">
+                <h3>Checkout Opening Soon — Join Early Access</h3>
+                <p>Leave your email and we&rsquo;ll tell you when checkout opens. Saved on this device only — nothing is sent over the network.</p>
+                <form class="vp-early-form" id="visit-early-form" novalidate>
+                  <label class="sr-only" for="visit-email">Email address for early access</label>
+                  <input type="email" id="visit-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+                  <button class="btn-ghost" type="submit">Join Early Access</button>
+                </form>
+                <p class="vp-msg" id="visit-early-msg" role="status" aria-live="polite"></p>
+              </div>
+              <p class="vp-mini-legal">MVP preview · no payment is connected yet · Personal use only · © RIO STUDIO</p>
+            </section>
+          </div>
+        </div><!-- /panel-visit -->
       </div>
     </section>
 
@@ -1193,6 +1644,42 @@
         </div>
 
         <p class="m-legal">Individual wallpaper preview shows the watermark. Personal use only · No commercial use, resale, or redistribution · © RIO STUDIO</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Visit order summary modal (MVP preview — no payment) ============ -->
+  <div class="modal" id="visit-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-visit></div>
+    <section class="modal-panel vp-modal-panel" role="dialog" aria-modal="true" aria-labelledby="visit-modal-title" tabindex="-1">
+      <button class="m-close" id="visit-modal-close" type="button" data-close-visit aria-label="Close order summary">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="vp-modal-body">
+        <p class="m-eyebrow">Order Summary · Preview</p>
+        <h2 class="vp-modal-title" id="visit-modal-title">Your Visit Preview</h2>
+        <p class="vp-modal-note">MVP preview — checkout is not connected yet. Nothing is charged and nothing is sent.</p>
+
+        <dl class="vp-sum">
+          <div><dt>Spot</dt><dd id="vs-spot">Not selected yet</dd></div>
+          <div><dt>Oddlings</dt><dd id="vs-oddlings">Not selected yet</dd></div>
+          <div><dt>Your photo</dt><dd id="vs-photo">No photo attached yet</dd></div>
+          <div><dt>Pack</dt><dd id="vs-tier">Single Visit — $2.99</dd></div>
+          <div class="vp-sum-total"><dt>Total (preview)</dt><dd id="vs-price">$2.99</dd></div>
+        </dl>
+
+        <ul class="vp-sum-guard" aria-label="3-layer guarantee">
+          <li><span aria-hidden="true">①</span><span><b>Photo Preview OK first</b> — no video is spent until you approve the composite still.</span></li>
+          <li><span aria-hidden="true">②</span><span><b>1 Free Remake</b> for clear AI defects.</span></li>
+          <li><span aria-hidden="true">③</span><span><b>$0.99 Taste Reroll</b> if you just want a different pose or mood.</span></li>
+        </ul>
+
+        <p class="vp-sum-hint" id="vs-hint" hidden></p>
+
+        <div class="vp-modal-actions">
+          <button class="btn-gold" id="vs-early-btn" type="button">Join Early Access ↓</button>
+          <button class="btn-ghost" id="vs-close-btn" type="button" data-close-visit>Close</button>
+        </div>
       </div>
     </section>
   </div>
@@ -1364,10 +1851,15 @@
     const picksCountEl  = $('#picks-count');
     const tabShuffle    = $('#tab-shuffle');
     const tabRankings   = $('#tab-rankings');
+    const tabVisit      = $('#tab-visit');
     const panelShuffle  = $('#panel-shuffle');
     const panelRankings = $('#panel-rankings');
+    const panelVisit    = $('#panel-visit');
     const rankList      = $('#rank-list');
     const viewHint      = $('#view-hint');
+    const deckSubEl     = $('#deck-sub');
+    const DECK_SUB_DEFAULT = '방문할 때마다 12마리 카드가 새로 섞여요 · 카드를 눌러 도감 열기';
+    const DECK_SUB_VISIT   = '사진 한 장만 보내 주세요 — Oddling이 거기로 놀러 갑니다 · MVP 미리보기 (결제·업로드 없음)';
 
     let order = [];          // current shuffled order of ids
     let curId = null;        // id open in the modal
@@ -1449,32 +1941,44 @@
       $('#deck').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
     });
 
-    /* ---------------- View tabs: Shuffle View / 🏆 Rankings ---------------- */
+    /* ---------------- View tabs: Shuffle View / 🏆 Rankings / 📍 Visit Your Spot ---------------- */
     const VIEW_HINTS = {
       shuffle:  '12장 카드 · 방문할 때마다 랜덤 셔플',
-      rankings: '데모 순위 — 이 기기의 픽·다운로드만 반영'
+      rankings: '데모 순위 — 이 기기의 픽·다운로드만 반영',
+      visit:    '📍 Visit Your Spot — MVP 주문 폼 미리보기 · 결제·업로드 없음'
     };
+    const TABS = [
+      { id:'shuffle',  btn:tabShuffle,  panel:panelShuffle  },
+      { id:'rankings', btn:tabRankings, panel:panelRankings },
+      { id:'visit',    btn:tabVisit,    panel:panelVisit    }
+    ];
     function setTab(view) {
-      const isShuffle = view === 'shuffle';
-      tabShuffle.setAttribute('aria-selected', String(isShuffle));
-      tabShuffle.tabIndex = isShuffle ? 0 : -1;
-      tabRankings.setAttribute('aria-selected', String(!isShuffle));
-      tabRankings.tabIndex = isShuffle ? -1 : 0;
-      panelShuffle.hidden = !isShuffle;
-      panelRankings.hidden = isShuffle;
-      viewHint.textContent = VIEW_HINTS[isShuffle ? 'shuffle' : 'rankings'];
-      if (!isShuffle) updateRankings();         // live: refresh with latest picks/downloads
+      const cur = TABS.find(t => t.id === view) || TABS[0];
+      TABS.forEach(t => {
+        const sel = t === cur;
+        t.btn.setAttribute('aria-selected', String(sel));
+        t.btn.tabIndex = sel ? 0 : -1;
+        t.panel.hidden = !sel;
+      });
+      viewHint.textContent = VIEW_HINTS[cur.id];
+      if (deckSubEl) deckSubEl.textContent = cur.id === 'visit' ? DECK_SUB_VISIT : DECK_SUB_DEFAULT;
+      if (cur.id === 'rankings') updateRankings();   // live: refresh with latest picks/downloads
     }
-    tabShuffle.addEventListener('click', () => setTab('shuffle'));
-    tabRankings.addEventListener('click', () => setTab('rankings'));
-    [tabShuffle, tabRankings].forEach(tab => {
-      tab.addEventListener('keydown', e => {
+    TABS.forEach(t => t.btn.addEventListener('click', () => setTab(t.id)));
+    TABS.forEach((t, i) => {
+      t.btn.addEventListener('keydown', e => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         e.preventDefault();
-        const next = (e.currentTarget === tabShuffle) ? tabRankings : tabShuffle;
-        setTab(next === tabShuffle ? 'shuffle' : 'rankings');
-        next.focus();
+        const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length];
+        setTab(next.id);
+        next.btn.focus();
       });
+    });
+    // hero CTA → open the Visit Your Spot tab
+    const heroVisitBtn = $('#hero-visit');
+    if (heroVisitBtn) heroVisitBtn.addEventListener('click', () => {
+      setTab('visit');
+      $('#deck').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
     });
     // top bar "My Picks: X / 3" → jump to the Rankings board
     topPicksEl.addEventListener('click', () => {
@@ -1770,6 +2274,312 @@
       refreshUI();
       toast(o.name + ' added to your picks ❤ (' + pickCount() + ' / ' + MAX_PICKS + ')');
     });
+
+    /* =====================================================================
+       📍 VISIT YOUR SPOT — MVP order form (100% local · 0 network · no payment)
+       · Spot + Oddling picks + photo preview (blob URL) live in memory only.
+       · Early-access email is validated and saved to localStorage only.
+       · [SLOT] Replace openVisitSummary / early-access handler with a checkout
+         API + email signup when the payment stack goes live.
+       ===================================================================== */
+    const VISIT_SPOTS = {
+      balcony: { emoji:'🪴', label:'Balcony / Pot' },
+      window:  { emoji:'🪟', label:'Window' },
+      desk:    { emoji:'🪑', label:'Desk / Table' },
+      bedside: { emoji:'🛏️', label:'Bedside' }
+    };
+    const VISIT_TIERS = {
+      single: { name:'Single Visit',  price:'$2.99' },
+      pack3:  { name:'3-Pack Visits', price:'$6.99' },
+      relay:  { name:'Relay Pack',    price:'$3.99' }
+    };
+    const VISIT_MAX = 3;
+    const VISIT_EARLY_KEY = 'oddling12_visit_early_v1';
+    const visit = { spot:null, oddlings:[], tier:'single', photo:null };
+
+    const visitPicksEl    = $('#visit-picks');
+    const visitCountEl    = $('#visit-count');
+    const visitSpotReq    = $('#visit-spot-req');
+    const visitFrame      = $('#visit-frame');
+    const visitPhotoImg   = $('#visit-photo-img');
+    const visitFrameEmpty = $('#visit-frame-empty');
+    const visitPhotoName  = $('#visit-photo-name');
+    const visitPhotoInput = $('#visit-photo-input');
+    const visitPhotoRem   = $('#visit-photo-remove');
+    const visitUploadLab  = $('#visit-upload-label');
+    const visitLive       = $('#visit-live');
+    const visitSummaryBtn = $('#visit-summary-btn');
+    const visitModal      = $('#visit-modal');
+    const visitModalPanel = $('.vp-modal-panel', visitModal);
+    const visitEarlyForm  = $('#visit-early-form');
+    const visitEmail      = $('#visit-email');
+    const visitEarlyMsg   = $('#visit-early-msg');
+
+    // build 12 Oddling pick buttons from the existing card thumbnails
+    ODDLINGS.forEach(o => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vp-pick';
+      b.dataset.id = o.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', '#' + o.id + ' ' + o.name + ' (' + o.kr + ') — toggle Oddling');
+      b.style.setProperty('--accent', o.accent);
+      b.innerHTML =
+        '<span class="vp-pick-media">' +
+          '<img src="assets/cards/' + o.id + '.jpg" alt="" width="300" height="375" loading="lazy" decoding="async">' +
+          '<span class="vp-pick-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>' +
+        '</span>' +
+        '<span class="vp-pick-meta">' +
+          '<span class="vp-pick-name">#' + o.id + ' ' + o.name + '</span>' +
+          '<span class="vp-pick-kr">' + o.kr + '</span>' +
+        '</span>';
+      visitPicksEl.appendChild(b);
+    });
+
+    function visitOddlingLabel(ids) {
+      return ids.map(id => '#' + id + ' ' + (byId[id] ? byId[id].name : '')).join(', ');
+    }
+
+    function updateVisitUI() {
+      // 1) spot buttons
+      $$('.vp-spot', panelVisit).forEach(btn => {
+        const on = btn.dataset.spot === visit.spot;
+        btn.classList.toggle('is-selected', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      if (visitSpotReq) {
+        visitSpotReq.textContent = visit.spot ? '✓ Chosen' : 'Required';
+        visitSpotReq.classList.toggle('is-ok', !!visit.spot);
+      }
+      // 2) Oddling picks
+      const count = visit.oddlings.length;
+      $$('.vp-pick', visitPicksEl).forEach(b => {
+        const on = visit.oddlings.indexOf(b.dataset.id) >= 0;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      visitCountEl.textContent = count + ' / ' + VISIT_MAX;
+      visitCountEl.classList.toggle('is-full', count >= VISIT_MAX);
+      // 3) photo preview (blob URL stays in this browser tab only)
+      const hasPhoto = !!(visit.photo && visit.photo.url);
+      visitFrame.classList.toggle('has-photo', hasPhoto);
+      visitPhotoImg.hidden = !hasPhoto;
+      visitFrameEmpty.hidden = hasPhoto;
+      visitPhotoRem.hidden = !hasPhoto;
+      visitUploadLab.textContent = hasPhoto ? 'Change Photo' : 'Choose Photo';
+      if (hasPhoto) {
+        visitPhotoImg.src = visit.photo.url;
+        visitPhotoName.hidden = false;
+        visitPhotoName.textContent = '🔒 ' + visit.photo.name + ' · on your device only';
+      } else {
+        visitPhotoImg.removeAttribute('src');
+        visitPhotoName.hidden = true;
+        visitPhotoName.textContent = '';
+      }
+      // 4) tier cards
+      $$('.vp-tier', panelVisit).forEach(b => {
+        const on = b.dataset.tier === visit.tier;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-checked', String(on));
+      });
+      // live mini summary
+      const t = VISIT_TIERS[visit.tier];
+      const bits = [];
+      if (visit.spot) bits.push(VISIT_SPOTS[visit.spot].emoji + ' ' + VISIT_SPOTS[visit.spot].label);
+      if (count) bits.push(visitOddlingLabel(visit.oddlings));
+      bits.push(t.name + ' — ' + t.price);
+      visitLive.textContent = (visit.spot || count)
+        ? 'Current preview: ' + bits.join(' · ')
+        : 'No selections yet — pick a spot and up to 3 Oddlings.';
+    }
+
+    // 1) spot buttons — single select, tap again to clear
+    $$('.vp-spot', panelVisit).forEach(btn => {
+      btn.addEventListener('click', () => {
+        visit.spot = (visit.spot === btn.dataset.spot) ? null : btn.dataset.spot;
+        updateVisitUI();
+      });
+    });
+
+    // 2) Oddling picks — MAX 3, a 4th tap is blocked with toast + shake
+    visitPicksEl.addEventListener('click', e => {
+      const b = e.target.closest('.vp-pick');
+      if (!b) return;
+      const id = b.dataset.id;
+      const i = visit.oddlings.indexOf(id);
+      if (i >= 0) {
+        visit.oddlings.splice(i, 1);
+        recordEvent('visit_unpick', id);
+      } else if (visit.oddlings.length >= VISIT_MAX) {
+        toast('You can pick up to 3 Oddlings — remove one to swap.');
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        return;
+      } else {
+        visit.oddlings.push(id);
+        recordEvent('visit_pick', id);
+      }
+      updateVisitUI();
+    });
+
+    // 3) photo — local preview only (object URL in this tab; never uploaded)
+    visitPhotoInput.addEventListener('change', () => {
+      const f = visitPhotoInput.files && visitPhotoInput.files[0];
+      if (!f) return;
+      if (!/^image\//.test(f.type)) {
+        toast('Please choose an image file (JPG, PNG, WEBP…).');
+        visitPhotoInput.value = '';
+        return;
+      }
+      if (f.size > 25 * 1024 * 1024) {
+        toast('That photo is over 25 MB — please pick a smaller one.');
+        visitPhotoInput.value = '';
+        return;
+      }
+      if (visit.photo && visit.photo.url) URL.revokeObjectURL(visit.photo.url);
+      visit.photo = { url: URL.createObjectURL(f), name: f.name };
+      updateVisitUI();
+      toast('Photo preview loaded — it stays on your device.');
+      recordEvent('visit_photo_preview', 'local');
+    });
+    visitPhotoRem.addEventListener('click', () => {
+      if (visit.photo && visit.photo.url) URL.revokeObjectURL(visit.photo.url);
+      visit.photo = null;
+      visitPhotoInput.value = '';
+      updateVisitUI();
+      toast('Photo removed.');
+    });
+
+    // 4) pricing tiers — single select
+    $$('.vp-tier', panelVisit).forEach(btn => {
+      btn.addEventListener('click', () => {
+        visit.tier = btn.dataset.tier;
+        updateVisitUI();
+      });
+      btn.addEventListener('keydown', e => {
+        if (!/^Arrow/.test(e.key)) return;
+        e.preventDefault();
+        const all = $$('.vp-tier', panelVisit);
+        const i = all.indexOf(btn);
+        const next = all[(i + (/Down|Right/.test(e.key) ? 1 : -1) + all.length) % all.length];
+        visit.tier = next.dataset.tier;
+        updateVisitUI();
+        next.focus();
+      });
+    });
+
+    /* ---------------- Order summary modal (preview only) ---------------- */
+    let visitCloseTimer = null;
+    let visitLastFocus = null;
+
+    function fillVisitSummary() {
+      const spot = visit.spot ? VISIT_SPOTS[visit.spot] : null;
+      $('#vs-spot').textContent = spot ? (spot.emoji + ' ' + spot.label) : 'Not selected yet';
+      $('#vs-oddlings').textContent = visit.oddlings.length
+        ? visitOddlingLabel(visit.oddlings) + ' (' + visit.oddlings.length + ' / ' + VISIT_MAX + ')'
+        : 'Not selected yet — pick up to 3';
+      $('#vs-photo').textContent = visit.photo
+        ? visit.photo.name + ' — local preview only'
+        : 'No photo attached yet (optional in this preview)';
+      const t = VISIT_TIERS[visit.tier];
+      $('#vs-tier').textContent = t.name + ' — ' + t.price;
+      $('#vs-price').textContent = t.price;
+
+      const missing = [];
+      if (!visit.spot) missing.push('a spot');
+      if (!visit.oddlings.length) missing.push('at least 1 Oddling');
+      if (!visit.photo) missing.push('your spot photo');
+      const hint = $('#vs-hint');
+      if (missing.length) {
+        hint.hidden = false;
+        hint.textContent = 'Before checkout opens, still add: ' + missing.join(', ') + '.';
+      } else {
+        hint.hidden = true;
+        hint.textContent = '';
+      }
+    }
+
+    function openVisitSummary() {
+      clearTimeout(visitCloseTimer);
+      visitLastFocus = document.activeElement;
+      fillVisitSummary();
+      visitModal.hidden = false;
+      visitModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        visitModal.classList.add('is-open');
+        const c = $('#vs-close-btn');
+        if (c) c.focus({ preventScroll: true });
+      });
+      recordEvent('visit_summary_preview', visit.tier);
+    }
+    function closeVisitSummary() {
+      if (visitModal.hidden) return;
+      visitModal.classList.remove('is-open');
+      visitModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      visitCloseTimer = setTimeout(() => { visitModal.hidden = true; }, 240);
+      if (visitLastFocus && visitLastFocus.isConnected && visitLastFocus.focus) {
+        visitLastFocus.focus({ preventScroll: true });
+      }
+    }
+
+    visitSummaryBtn.addEventListener('click', openVisitSummary);
+    visitModal.addEventListener('click', e => {
+      if (e.target.closest('[data-close-visit]')) closeVisitSummary();
+    });
+    $('#vs-early-btn').addEventListener('click', () => {
+      closeVisitSummary();
+      setTimeout(() => {
+        const box = $('#visit-early');
+        if (box) box.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        visitEmail.focus({ preventScroll: true });
+      }, 260);
+    });
+    document.addEventListener('keydown', e => {
+      if (visitModal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeVisitSummary(); }
+      else if (e.key === 'Tab') {
+        const f = $$('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])', visitModalPanel)
+          .filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* ---------------- Early access email — localStorage only, 0 network ---------------- */
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function setEarlyMsg(text, ok) {
+      visitEarlyMsg.textContent = text;
+      visitEarlyMsg.className = 'vp-msg' + (ok === true ? ' is-ok' : (ok === false ? ' is-error' : ''));
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(VISIT_EARLY_KEY) || 'null');
+      if (saved && saved.email) {
+        visitEmail.value = saved.email;
+        setEarlyMsg('Saved on this device: ' + saved.email + ' — nothing was sent to a server.', true);
+      }
+    } catch (err) { /* storage blocked → session-only */ }
+    visitEarlyForm.addEventListener('submit', e => {
+      e.preventDefault();                       // never leaves the page (no network call)
+      const v = visitEmail.value.trim();
+      if (!EMAIL_RE.test(v)) {
+        visitEmail.setAttribute('aria-invalid', 'true');
+        setEarlyMsg('Please enter a valid email address, e.g. you@example.com.', false);
+        visitEmail.focus();
+        return;
+      }
+      visitEmail.removeAttribute('aria-invalid');
+      let stored = false;
+      try { localStorage.setItem(VISIT_EARLY_KEY, JSON.stringify({ email: v, ts: Date.now() })); stored = true; }
+      catch (err) { /* storage blocked → still show OK, session only */ }
+      setEarlyMsg('You\u2019re on the list' + (stored ? ' — saved on this device only' : ' (this session only)') + '. Nothing was sent to a server; we\u2019ll email you when checkout opens.', true);
+      toast('Early access saved on this device · nothing sent');
+      recordEvent('visit_early_interest', 'local');
+    });
+
+    updateVisitUI();
 
     // Keyboard: Esc closes · ← → browse the shuffled deck · Tab stays in the dialog
     document.addEventListener('keydown', e => {

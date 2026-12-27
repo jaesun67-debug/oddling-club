@@ -11,6 +11,7 @@ oddling12_gallery_site/
 └── assets/
     ├── icon.jpg               # 512×512 브랜드 아이콘 (ODDLING_CLUB_ICON_1x1.png 리사이즈)
     ├── hero.jpg               # 1200×675 헤더 배경 (ODDLING_CLUB_BANNER_16x9.png 리사이즈)
+    ├── visit_sample.jpg       # 360×250 Visit Your Spot 샘플 결과 컷 (블러 처리한 베란다 벤치에서 잘라 상단 배경 추가 블러)
     ├── cards/001~012.jpg      # 4:5 (600×750) 웹 최적화 카드 썸네일 · 각 80~113KB
     └── wallpapers/001~012.jpg # 9:16 (1080×1920) 고화질 배경화면 · 각 326~428KB
                                #   하단에 "© RIO STUDIO · Personal Use Only" 워터마크 각인
@@ -44,13 +45,22 @@ oddling12_gallery_site/
 - **② Stickers / Emoji Pack** — `Coming Soon` 슬롯(비활성).
 - **③ Print Your Size (Poster / Frame / Sticker)** — POD 연결 자리(마플샵 · Printful · Redbubble 연동 예정 안내) + 관심 클릭 로컬 집계.
 - **④ Vote to Keep ❤** — **1인당 최대 3마리(MAX 3 PICKS)**. 상단 바 `My Picks: X / 3` 항상 표시. 3마리를 고른 뒤 4번째를 누르면 토스트 `You can pick up to 3 Oddlings! Uncheck one to swap.`가 뜨고 선택되지 않습니다.
-- **탭 전환** — `Shuffle View` / `🏆 Rankings`. Rankings는 `#1~#12` 순위 보드로 `1~3위 ALIVE · Next Film`, `4~9위 SAFE`, `10~12위 AT RISK` 구역 배지가 붙습니다. 상단에 `Demo Preview — Live scores open on launch` 배지를 표시합니다.
+- **탭 전환** — `Shuffle View` / `🏆 Rankings` / `📍 Visit Your Spot`. Rankings는 `#1~#12` 순위 보드로 `1~3위 ALIVE · Next Film`, `4~9위 SAFE`, `10~12위 AT RISK` 구역 배지가 붙습니다. 상단에 `Demo Preview — Live scores open on launch` 배지를 표시합니다.
+- **📍 Visit Your Spot (MVP 주문 폼 미리보기 · 100% 로컬)** — `Send a photo of your spot — an Oddling visits you.`
+  1. **Choose Your Spot** — `🪴 Balcony / Pot` · `🪟 Window` · `🪑 Desk / Table` · `🛏️ Bedside` (단일 선택, 다시 누르면 해제)
+  2. **Pick Oddlings** — 기존 카드 썸네일 12마리 중 **최대 3마리(MAX 3)**. 4번째는 토스트와 흔들림으로 차단
+  3. **Upload Your Spot Photo** — `input type=file`을 `URL.createObjectURL`로 **이 브라우저 탭 안에서만** 9:16 프레임에 미리보기. 서버 업로드 없음 · 3줄 촬영 가이드 포함
+  4. **Choose a Visit Pack** — Single Visit `$2.99` / 3-Pack Visits `$6.99` (Best value) / Relay Pack `$3.99` · 하단 `Clear defect? 1 free remake. Taste reroll? $0.99.`
+  5. **3-Layer Guarantee** — ① Photo Preview OK first ② 1 Free Remake ③ $0.99 Taste Reroll
+  6. **Preview Order Summary** 모달 — 고른 상황·캐릭터·사진·티어·가격 요약. 결제 연동 없음(안내 문구 표시)
+  7. **Checkout Opening Soon — Join Early Access** — 이메일 형식만 로컬 검증 후 `localStorage`(`oddling12_visit_early_v1`)에만 저장. 외부 전송 0건
 - **법적 보호 문구** — 하단 고정 바에 한·영 두 줄 항상 표시.
 - **YouTube** — 상단(및 히어로·푸터)에 `@OddlingClub` 링크 → `https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow`
 
 ### 데모 수치 범위 (중요)
 
 - 픽·다운로드·관심·순위는 **이 기기의 `localStorage`(`oddling12_demo_v1`)만** 사용합니다. 서버 집계 없음.
+- Visit Your Spot의 선택 상태(상황·캐릭터·티어·사진 미리보기)는 **메모리(탭)에만** 존재하고, 얼리액세스 이메일만 `localStorage`(`oddling12_visit_early_v1`)에 저장합니다. 결제·업로드·네트워크 전송은 0건입니다.
 - 순위 데모 점수 = `❤ Pick × 3 + ⬇ Download × 1` (동점이면 도감 번호 순). **가짜 투표 수치는 표시하지 않습니다.**
 - 켜 둔 뒤 실제 서버 집계로 바꿀 자리는 `index.html` 안의 `[SLOT]` 주석과 `recordEvent()` 함수입니다.
 
