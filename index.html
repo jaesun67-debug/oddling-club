@@ -837,6 +837,27 @@
     .vp-pick.is-selected .vp-pick-check svg{ opacity:1; }
     .vp-pick.is-selected .vp-pick-media img{ transform: scale(1.05); }
     .vp-pick.shake{ animation: shake .36s cubic-bezier(.36,.07,.19,.97); }
+    /* 2b) Pose chips — 5 simple one-word poses for the selected Oddling (default 😄 Happy) */
+    .vp-pose-block{ margin-top: 12px; padding: 10px 12px 11px; border-radius: 16px; background: rgba(8,14,10,.45); border:1px solid rgba(245,238,223,.12); }
+    .vp-pose-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom: 7px; }
+    .vp-pose-title{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#e6dfcf; }
+    .vp-pose-target{ font-size:10.5px; font-weight:700; color: var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+    .vp-poses{ display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:5px; }
+    .vp-pose{
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-height:48px; padding:4px 2px;
+      border-radius:14px; border:1.5px solid rgba(245,238,223,.14); background: rgba(245,238,223,.05);
+      color:#c8d2c4; font:inherit; font-size:10.5px; font-weight:700; line-height:1.15; cursor:pointer; white-space:nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .vp-pose span{ font-size:14px; line-height:1; }
+    .vp-pose:hover{ background: rgba(245,238,223,.1); }
+    .vp-pose:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-pose.is-selected{
+      color:#231607; background: linear-gradient(180deg, #f8cd85, #e9a24d); border-color: transparent;
+      box-shadow: 0 6px 16px -8px rgba(233,162,77,.75), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .vp-pose:disabled{ opacity:.4; cursor:not-allowed; }
 
     /* 3) photo upload (local preview only) + placement editor */
     .vp-photo-grid{ display:grid; grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 10px; align-items:start; justify-items:stretch; }
@@ -859,6 +880,7 @@
     .vp-frame.has-photo{ border-style:solid; border-color: rgba(240,178,90,.55); }
     .vp-frame[data-mode="photo"].has-photo{ cursor: grab; }
     .vp-frame.is-dragging{ cursor: grabbing; }
+    .vp-frame.is-pinching{ cursor: zoom-in; }
     .vp-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
     .vp-frame img[hidden], .vp-frame-empty[hidden], .vp-remove[hidden]{ display:none !important; }
 
@@ -936,7 +958,12 @@
     .vp-slider-row input[type=range]::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:#f0b25a; border:2px solid #231607; }
     .vp-slider-row input[type=range]:disabled{ opacity:.38; cursor:not-allowed; }
     .vp-slider-row input[type=range]:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
-    .vp-reset-row{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+    .vp-reset-row{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+    .vp-reset-row .vp-mini-btn{ padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vp-flip-btn[aria-pressed="true"]{
+      color:#231607; background: linear-gradient(180deg, #f8cd85, #e9a24d); border-color: transparent;
+      box-shadow: 0 6px 16px -8px rgba(233,162,77,.75), inset 0 1px 0 rgba(255,255,255,.4);
+    }
     .vp-mini-btn{
       min-height:38px; padding:0 10px; border-radius:999px; border:1px solid rgba(245,238,223,.22);
       background: rgba(245,238,223,.06); color:#dfe6da; font: inherit; font-size:12px; font-weight:700; cursor:pointer;
@@ -1514,6 +1541,21 @@
               </div>
               <p class="vp-note">Recommended <b>1–2</b> Oddlings per clip · <b>MAX 3</b> — 4 or more breaks the Oddlings&rsquo; faces.</p>
               <div class="vp-picks" id="visit-picks" role="group" aria-label="Pick up to 3 Oddlings"></div>
+
+              <!-- 2b) Pose — 5 simple one-word poses for the selected Oddling (recorded for the composite prompt) -->
+              <div class="vp-pose-block" id="visit-pose-block">
+                <div class="vp-pose-head">
+                  <span class="vp-pose-title" id="visit-pose-title">Pose</span>
+                  <span class="vp-pose-target" id="visit-pose-target">Pick an Oddling first</span>
+                </div>
+                <div class="vp-poses" id="visit-poses" role="radiogroup" aria-labelledby="visit-pose-title">
+                  <button class="vp-pose" type="button" role="radio" aria-checked="false" data-pose="sleepy" disabled><span aria-hidden="true">😴</span>Sleepy</button>
+                  <button class="vp-pose" type="button" role="radio" aria-checked="false" data-pose="curious" disabled><span aria-hidden="true">👀</span>Curious</button>
+                  <button class="vp-pose" type="button" role="radio" aria-checked="false" data-pose="happy" disabled><span aria-hidden="true">😄</span>Happy</button>
+                  <button class="vp-pose" type="button" role="radio" aria-checked="false" data-pose="peeking" disabled><span aria-hidden="true">🫣</span>Peeking</button>
+                  <button class="vp-pose" type="button" role="radio" aria-checked="false" data-pose="magic" disabled><span aria-hidden="true">✨</span>Magic</button>
+                </div>
+              </div>
             </section>
 
             <!-- 3) Upload Your Spot Photo (local preview only) -->
@@ -1523,10 +1565,10 @@
                 <h3 id="vp-h3">Upload Your Spot Photo</h3>
                 <span class="vp-req">Local only</span>
               </div>
-              <p class="vp-note"><b>Frame it, then place them.</b> Drag the photo to reframe · switch to <b>Move Oddling</b> and drop each character where you want it (bench, windowsill, pillow).</p>
+              <p class="vp-note"><b>Frame it, then place them.</b> Pinch with 2 fingers to zoom · drag with 1 finger to move. Switch to <b>Move Oddling</b> and drop each character where you want it (bench, windowsill, pillow).</p>
               <div class="vp-photo-grid">
                 <div class="vp-frame-col">
-                  <div class="vp-frame" id="visit-frame" data-mode="photo" aria-label="9:16 spot photo preview — drag to reframe">
+                  <div class="vp-frame" id="visit-frame" data-mode="photo" aria-label="9:16 spot photo preview — drag to reframe, pinch with 2 fingers to zoom">
                     <img id="visit-photo-img" alt="Your spot photo — 9:16 local preview" draggable="false" hidden>
                     <div class="vp-frame-empty" id="visit-frame-empty">
                       <svg aria-hidden="true"><use href="#i-camera"/></svg>
@@ -1556,7 +1598,13 @@
                     <input id="visit-oddling-size" type="range" min="40" max="160" step="5" value="100" disabled>
                     <output for="visit-oddling-size" id="visit-oddling-size-val">100%</output>
                   </div>
+                  <div class="vp-slider-row">
+                    <label for="visit-oddling-tilt">Tilt</label>
+                    <input id="visit-oddling-tilt" type="range" min="-30" max="30" step="1" value="0" disabled>
+                    <output for="visit-oddling-tilt" id="visit-oddling-tilt-val">0°</output>
+                  </div>
                   <div class="vp-reset-row">
+                    <button class="vp-mini-btn vp-flip-btn" id="visit-oddling-flip" type="button" aria-pressed="false" disabled>↔ Flip</button>
                     <button class="vp-mini-btn" id="visit-photo-reset" type="button" disabled>Reset Photo</button>
                     <button class="vp-mini-btn" id="visit-oddling-reset" type="button" disabled>Reset Position</button>
                   </div>
@@ -2437,6 +2485,18 @@
     };
     const VISIT_PHOTO_ZOOM = { min:1, max:2.2 };
     const VISIT_ODDLING_SIZE = { min:0.4, max:1.6 };
+    const VISIT_POSES = [
+      { id:'sleepy',  label:'Sleepy',  emoji:'😴' },
+      { id:'curious', label:'Curious', emoji:'👀' },
+      { id:'happy',   label:'Happy',   emoji:'😄' },
+      { id:'peeking', label:'Peeking', emoji:'🫣' },
+      { id:'magic',   label:'Magic',   emoji:'✨' }
+    ];
+    const VISIT_POSE_DEFAULT = 'happy';   // 😄 Happy
+    function visitPoseLabel(id) {
+      const p = VISIT_POSES.find(p => p.id === id);
+      return (p || VISIT_POSES.find(p => p.id === VISIT_POSE_DEFAULT)).label;
+    }
     const VISIT_CHIP_BASE = 0.30;      // badge diameter at 100% = 30% of the frame width
     const VISIT_DEFAULT_PLACEMENTS = [ { x:0.50, y:0.62 }, { x:0.27, y:0.42 }, { x:0.73, y:0.42 } ];
 
@@ -2469,6 +2529,12 @@
     const visitSizeVal    = $('#visit-oddling-size-val');
     const visitSizeLab    = $('#visit-oddling-size-lab');
     const visitOddlingReset = $('#visit-oddling-reset');
+    const visitOddlingFlip = $('#visit-oddling-flip');
+    const visitTiltSlider  = $('#visit-oddling-tilt');
+    const visitTiltVal     = $('#visit-oddling-tilt-val');
+    const visitPosesEl     = $('#visit-poses');
+    const visitPoseTarget  = $('#visit-pose-target');
+    const visitPoseBtns    = $$('.vp-pose', visitPosesEl);
 
     // build 12 Oddling pick buttons from the existing card thumbnails
     ODDLINGS.forEach(o => {
@@ -2630,12 +2696,52 @@
       });
     });
 
+    // 4b) Pose chips — single select for the selected Oddling (default 😄 Happy)
+    visitPosesEl.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('.vp-pose') : null;
+      if (!b || b.disabled) return;
+      const id = visit.edit.selected;
+      if (!id || !visit.edit.placement[id]) return;
+      visit.edit.placement[id].pose = b.dataset.pose;
+      renderVisitOverlays();
+      renderVisitEditor();
+    });
+    visitPosesEl.addEventListener('keydown', e => {
+      if (!/^Arrow/.test(e.key)) return;
+      const btn = e.target.closest ? e.target.closest('.vp-pose') : null;
+      if (!btn) return;
+      e.preventDefault();
+      const i = visitPoseBtns.indexOf(btn);
+      const next = visitPoseBtns[(i + (/Right|Down/.test(e.key) ? 1 : -1) + visitPoseBtns.length) % visitPoseBtns.length];
+      if (next.disabled) return;
+      const id = visit.edit.selected;
+      if (!id || !visit.edit.placement[id]) return;
+      visit.edit.placement[id].pose = next.dataset.pose;
+      renderVisitOverlays();
+      renderVisitEditor();
+      next.focus();
+    });
+
     /* ---------------- Placement editor: photo pan/zoom + Oddling drag/size (0 network) ---------------- */
     let visitDrag = null;
+    const activePointers = new Map();   // pointerId → { x, y } · every pointer (finger/mouse/pen) currently down inside the 9:16 frame
+    let visitPinch = null;              // { ids:[a,b], startDist, kind:'photo'|'chip', id, start } · two-finger pinch in progress
+    const VISIT_PINCH_MIN_DIST = 10;    // px between the two fingers before a pinch is recognised
 
     function signedPct(v) {
       const n = Math.round(v * 100);
       return (n >= 0 ? '+' : '-') + Math.abs(n) + '%';
+    }
+
+    function signedDeg(n) {
+      const v = Math.round(+n || 0);
+      return (v > 0 ? '+' : '') + v + '°';
+    }
+
+    // Badge character transform: ↔ flip → scaleX(-1) · Tilt → rotate(Ndeg) (thumbnail only · label stays upright)
+    function visitChipThumbTransform(pl) {
+      const deg = Math.round(+pl.tilt || 0);
+      return (deg ? 'rotate(' + deg + 'deg)' : '') + (pl.flip ? (deg ? ' ' : '') + 'scaleX(-1)' : '');
     }
 
     function ensureVisitPlacement() {
@@ -2644,7 +2750,11 @@
         if (ids.indexOf(id) < 0) delete visit.edit.placement[id];
       });
       ids.forEach(id => {
-        if (!visit.edit.placement[id]) visit.edit.placement[id] = defaultPlacementFor(id, ids);
+        const pl = visit.edit.placement[id];
+        if (!pl) { visit.edit.placement[id] = defaultPlacementFor(id, ids); return; }
+        if (typeof pl.flip !== 'boolean') pl.flip = false;
+        if (typeof pl.tilt !== 'number' || !isFinite(pl.tilt)) pl.tilt = 0;
+        if (!VISIT_POSES.some(p => p.id === pl.pose)) pl.pose = VISIT_POSE_DEFAULT;
       });
       if (visit.edit.selected && ids.indexOf(visit.edit.selected) < 0) visit.edit.selected = null;
     }
@@ -2653,10 +2763,10 @@
     function defaultPlacementFor(id, ids) {
       const used = ids.filter(o => o !== id).map(o => visit.edit.placement[o]).filter(Boolean);
       const free = VISIT_DEFAULT_PLACEMENTS.find(d => !used.some(u => Math.abs(u.x - d.x) < 0.03 && Math.abs(u.y - d.y) < 0.03));
-      if (free) return { x: free.x, y: free.y, size: 1 };
+      if (free) return { x: free.x, y: free.y, size: 1, flip: false, tilt: 0, pose: VISIT_POSE_DEFAULT };
       const idx = Math.max(0, ids.indexOf(id));
       const d = VISIT_DEFAULT_PLACEMENTS[idx % VISIT_DEFAULT_PLACEMENTS.length];
-      return { x: d.x, y: d.y, size: 1 };
+      return { x: d.x, y: d.y, size: 1, flip: false, tilt: 0, pose: VISIT_POSE_DEFAULT };
     }
 
     function visitFrameSize() {
@@ -2695,8 +2805,10 @@
       if (!pl) return;
       pl.size = Math.min(VISIT_ODDLING_SIZE.max, Math.max(VISIT_ODDLING_SIZE.min, pl.size));
       const { w: fw, h: fh } = visitFrameSize();
-      const halfX = VISIT_CHIP_BASE * 0.5 * pl.size;                 // fraction of frame width
-      const halfY = fh ? halfX * (fw / fh) : halfX;                  // square badge → taller fraction on the 9:16 frame
+      const rad = (Math.round(+pl.tilt || 0) * Math.PI) / 180;
+      const rot = Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad));   // tilted square → wider bounding box
+      const halfX = VISIT_CHIP_BASE * 0.5 * pl.size * rot;            // fraction of frame width
+      const halfY = fh ? halfX * (fw / fh) : halfX;                    // square badge → taller fraction on the 9:16 frame
       pl.x = Math.min(1 - halfX, Math.max(halfX, pl.x));
       pl.y = Math.min(1 - halfY, Math.max(halfY, pl.y));
     }
@@ -2737,9 +2849,11 @@
         el.style.left = (pl.x * 100).toFixed(2) + '%';
         el.style.top  = (pl.y * 100).toFixed(2) + '%';
         el.style.setProperty('--sz', pl.size.toFixed(3));
+        const thumb = $('.vp-chip-thumb', el);
+        if (thumb) thumb.style.transform = visitChipThumbTransform(pl);
         el.classList.toggle('is-selected', sel);
         el.setAttribute('aria-pressed', String(sel));
-        el.setAttribute('aria-label', '#' + id + ' ' + o.name + ' — placed at (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · size ' + Math.round(pl.size * 100) + '%. Drag to move.');
+        el.setAttribute('aria-label', '#' + id + ' ' + o.name + ' — placed at (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · size ' + Math.round(pl.size * 100) + '% · pose ' + visitPoseLabel(pl.pose) + (pl.flip ? ' · flipped' : '') + (Math.round(+pl.tilt || 0) ? ' · tilt ' + signedDeg(pl.tilt) : '') + '. Drag to move.');
       });
     }
 
@@ -2762,12 +2876,12 @@
 
       if (ed.mode === 'photo') {
         visitEditorHint.innerHTML = hasPhoto
-          ? 'Drag the photo to reframe · use <b>Photo Zoom</b> to get closer.'
+          ? 'Pinch with 2 fingers to zoom · drag with 1 finger to move · or use <b>Photo Zoom</b>.'
           : 'Add a photo with <b>Choose Photo</b> — then drag to reframe.';
       } else if (!visit.oddlings.length) {
         visitEditorHint.innerHTML = 'Pick up to 3 Oddlings in step 2 — they appear on the frame.';
       } else if (selId) {
-        visitEditorHint.innerHTML = 'Drag <b>#' + selId + ' ' + (byId[selId] ? byId[selId].name : '') + '</b> to place it · tap another badge to select.';
+        visitEditorHint.innerHTML = 'Drag <b>#' + selId + ' ' + (byId[selId] ? byId[selId].name : '') + '</b> to place it · pinch with 2 fingers to resize · tap another badge to select.';
       } else {
         visitEditorHint.innerHTML = 'Tap a badge to select · drag it to place it.';
       }
@@ -2784,6 +2898,30 @@
       visitSizeSlider.value = String(selPl ? Math.round(selPl.size * 100) : 100);
       visitSizeVal.textContent = (selPl ? Math.round(selPl.size * 100) : 100) + '%';
       visitOddlingReset.disabled = !visit.oddlings.length;
+
+      // Oddling Tilt (-30°~+30°) + ↔ Flip — applies to the selected badge
+      const selTilt = selPl ? Math.round(+selPl.tilt || 0) : 0;
+      visitTiltSlider.disabled = !selId;
+      visitTiltSlider.value = String(selTilt);
+      visitTiltVal.textContent = signedDeg(selTilt);
+      visitOddlingFlip.disabled = !selId;
+      visitOddlingFlip.setAttribute('aria-pressed', String(!!(selPl && selPl.flip)));
+      visitOddlingFlip.setAttribute('aria-label', selId
+        ? 'Flip #' + selId + ' ' + (byId[selId] ? byId[selId].name : '') + ' left–right (currently ' + (selPl && selPl.flip ? 'flipped' : 'normal') + ')'
+        : 'Flip selected Oddling left–right');
+
+      // Pose chips (5) — one-word pose for the selected badge (default 😄 Happy)
+      const selPoseId = selPl ? selPl.pose : VISIT_POSE_DEFAULT;
+      visitPoseTarget.textContent = selId
+        ? '#' + selId + ' ' + (byId[selId] ? byId[selId].name : '') + ' · ' + visitPoseLabel(selPoseId)
+        : 'Pick an Oddling first';
+      visitPoseBtns.forEach(b => {
+        const on = !!selId && b.dataset.pose === selPoseId;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-checked', String(on));
+        b.disabled = !selId;
+        b.tabIndex = on ? 0 : -1;
+      });
 
       const p = ed.photo;
       visitReadout.innerHTML = hasPhoto
@@ -2811,33 +2949,136 @@
       });
     });
 
-    // Pointer drag (mouse + touch + pen) inside the 9:16 frame
+    // Pointer drag (mouse + touch + pen) inside the 9:16 frame · + two-finger pinch-to-zoom
     visitFrame.addEventListener('dragstart', e => e.preventDefault());
+
+    function visitPointerDist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    // What would a two-finger pinch drive right now? Photo Zoom in Move Photo · Oddling Size (selected badge) in Move Oddling
+    function visitPinchTarget() {
+      const ed = visit.edit;
+      if (ed.mode === 'photo') {
+        if (visit.photo && visit.photo.url) return { kind:'photo', id:null, start: ed.photo.zoom };
+        return null;
+      }
+      if (ed.mode === 'oddling') {
+        const id = ed.selected;
+        if (id && ed.placement[id]) return { kind:'chip', id, start: ed.placement[id].size };
+      }
+      return null;
+    }
+
+    // Real-time pinch: distance ratio (currDist / startDist) scales the anchored value, keeps slider + readout in sync, re-clamps
+    function applyVisitPinch() {
+      if (!visitPinch) return;
+      const pa = activePointers.get(visitPinch.ids[0]);
+      const pb = activePointers.get(visitPinch.ids[1]);
+      if (!pa || !pb) return;
+      const ratio = visitPointerDist(pa, pb) / visitPinch.startDist;
+      if (visitPinch.kind === 'photo') {
+        const p = visit.edit.photo;
+        p.zoom = Math.min(VISIT_PHOTO_ZOOM.max, Math.max(VISIT_PHOTO_ZOOM.min, visitPinch.start * ratio));
+        clampVisitPhoto();               // re-clamp pan limits for the new zoom (no empty edges)
+        applyVisitPhotoTransform();
+        renderVisitEditor();             // syncs the Photo Zoom slider, % readout and frame readout
+      } else {
+        const pl = visit.edit.placement[visitPinch.id];
+        if (!pl) return;
+        pl.size = Math.min(VISIT_ODDLING_SIZE.max, Math.max(VISIT_ODDLING_SIZE.min, visitPinch.start * ratio));
+        clampVisitChip(visitPinch.id);   // keep the badge inside the frame at the new size
+        renderVisitOverlays();
+        renderVisitEditor();             // syncs the Oddling Size slider + % readout
+      }
+    }
+
+    function startVisitPinch() {
+      if (visitPinch || activePointers.size < 2) return false;
+      const target = visitPinchTarget();
+      if (!target) return false;
+      const ids = Array.from(activePointers.keys()).slice(0, 2);
+      const dist = visitPointerDist(activePointers.get(ids[0]), activePointers.get(ids[1]));
+      if (dist < VISIT_PINCH_MIN_DIST) return false;
+      // Two fingers take over from the single-finger drag — anchor on the current values so nothing jumps
+      visitDrag = null;
+      visitPinch = { ids, startDist: dist, kind: target.kind, id: target.id, start: target.start };
+      ids.forEach(pid => { try { visitFrame.setPointerCapture(pid); } catch (err) {} });
+      visitFrame.classList.add('is-dragging', 'is-pinching');
+      return true;
+    }
+
+    // Lift one finger of a pinch → hand the remaining finger back to normal single-finger drag (anchored at the current value → no jump)
+    function endVisitPinch(pid) {
+      if (!visitPinch) return false;
+      if (pid !== undefined && visitPinch.ids.indexOf(pid) < 0) return false;
+      const ids = visitPinch.ids.slice();
+      visitPinch = null;
+      visitFrame.classList.remove('is-pinching');
+      if (pid !== undefined) {
+        try { if (visitFrame.hasPointerCapture && visitFrame.hasPointerCapture(pid)) visitFrame.releasePointerCapture(pid); } catch (err) {}
+      }
+      if (activePointers.size >= 2) { startVisitPinch(); return true; }   // 3 fingers → fresh pinch on the remaining pair
+      const remainId = ids.find(id => id !== pid && activePointers.has(id));
+      if (remainId !== undefined) {
+        const remain = activePointers.get(remainId);
+        const ed = visit.edit;
+        const target = visitPinchTarget();
+        if (target && target.kind === 'photo') {
+          visitDrag = { kind:'photo', pid:remainId, sx:remain.x, sy:remain.y, ox:ed.photo.x, oy:ed.photo.y };
+        } else if (target && target.kind === 'chip') {
+          const pl = ed.placement[target.id];
+          visitDrag = { kind:'chip', id:target.id, pid:remainId, sx:remain.x, sy:remain.y, ox:pl.x, oy:pl.y };
+        }
+        if (visitDrag) {
+          try { visitFrame.setPointerCapture(remainId); } catch (err) {}
+          visitFrame.classList.add('is-dragging');
+          return true;
+        }
+      }
+      visitFrame.classList.remove('is-dragging');
+      return true;
+    }
+
     visitFrame.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const ed = visit.edit;
       const chip = e.target && e.target.closest ? e.target.closest('.vp-chip') : null;
-      if (ed.mode === 'oddling') {
-        if (!chip || visitDrag) return;
-        e.preventDefault();
-        const id = chip.dataset.id;
-        ed.selected = id;
-        const pl = ed.placement[id];
-        visitDrag = { kind:'chip', id, pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:pl.x, oy:pl.y };
-        try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
-        visitFrame.classList.add('is-dragging');
-        renderVisitOverlays();
-        renderVisitEditor();
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (!visitPinch && !visitDrag) {
+        // First finger — single-finger drag (original behaviour)
+        if (ed.mode === 'oddling') {
+          if (chip) {
+            e.preventDefault();
+            const id = chip.dataset.id;
+            ed.selected = id;
+            const pl = ed.placement[id];
+            visitDrag = { kind:'chip', id, pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:pl.x, oy:pl.y };
+            try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
+            visitFrame.classList.add('is-dragging');
+            renderVisitOverlays();
+            renderVisitEditor();
+          }
+        } else if (visit.photo && visit.photo.url) {
+          // photo mode — dragging the empty area / photo reframes the background
+          e.preventDefault();
+          visitDrag = { kind:'photo', pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:ed.photo.x, oy:ed.photo.y };
+          try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
+          visitFrame.classList.add('is-dragging');
+        }
+      }
+
+      // Second finger down inside the frame → pinch-to-zoom takes over from the single-finger drag
+      if (activePointers.size >= 2 && !visitPinch && startVisitPinch()) e.preventDefault();
+    });
+
+    visitFrame.addEventListener('pointermove', e => {
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (visitPinch) {
+        if (visitPinch.ids.indexOf(e.pointerId) >= 0) { e.preventDefault(); applyVisitPinch(); }
         return;
       }
-      // photo mode — dragging the empty area / photo reframes the background
-      if (!(visit.photo && visit.photo.url) || visitDrag) return;
-      e.preventDefault();
-      visitDrag = { kind:'photo', pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:ed.photo.x, oy:ed.photo.y };
-      try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
-      visitFrame.classList.add('is-dragging');
-    });
-    visitFrame.addEventListener('pointermove', e => {
       if (!visitDrag || e.pointerId !== visitDrag.pid) return;
       e.preventDefault();
       const r = visitFrame.getBoundingClientRect();
@@ -2859,16 +3100,20 @@
         renderVisitEditor();
       }
     });
-    function endVisitDrag(e) {
-      if (!visitDrag || (e && e.pointerId !== undefined && e.pointerId !== visitDrag.pid)) return;
+
+    function visitReleasePointer(e) {
+      const pid = e.pointerId;
+      activePointers.delete(pid);
+      if (visitPinch && visitPinch.ids.indexOf(pid) >= 0) { endVisitPinch(pid); return; }
+      if (!visitDrag || pid !== visitDrag.pid) return;
       const d = visitDrag;
       visitDrag = null;
       visitFrame.classList.remove('is-dragging');
       try { if (visitFrame.hasPointerCapture && visitFrame.hasPointerCapture(d.pid)) visitFrame.releasePointerCapture(d.pid); } catch (err) {}
     }
-    visitFrame.addEventListener('pointerup', endVisitDrag);
-    visitFrame.addEventListener('pointercancel', endVisitDrag);
-    visitFrame.addEventListener('lostpointercapture', endVisitDrag);
+    visitFrame.addEventListener('pointerup', visitReleasePointer);
+    visitFrame.addEventListener('pointercancel', visitReleasePointer);
+    visitFrame.addEventListener('lostpointercapture', visitReleasePointer);
 
     // Keyboard placement: Tab to a badge · Enter/Space selects · arrow keys nudge (Shift = 5%)
     visitOverlays.addEventListener('keydown', e => {
@@ -2906,6 +3151,22 @@
       const v = Math.min(160, Math.max(40, +visitSizeSlider.value || 100));
       visit.edit.placement[id].size = v / 100;
       clampVisitChip(id);
+      renderVisitOverlays();
+      renderVisitEditor();
+    });
+    visitTiltSlider.addEventListener('input', () => {
+      const id = visit.edit.selected;
+      if (!id || !visit.edit.placement[id]) return;
+      const v = Math.min(30, Math.max(-30, Math.round(+visitTiltSlider.value || 0)));
+      visit.edit.placement[id].tilt = v;
+      clampVisitChip(id);
+      renderVisitOverlays();
+      renderVisitEditor();
+    });
+    visitOddlingFlip.addEventListener('click', () => {
+      const id = visit.edit.selected;
+      if (!id || !visit.edit.placement[id]) return;
+      visit.edit.placement[id].flip = !visit.edit.placement[id].flip;
       renderVisitOverlays();
       renderVisitEditor();
     });
@@ -2961,9 +3222,11 @@
     function visitPlacementText() {
       if (!visit.oddlings.length) return 'Not placed yet — pick Oddlings in step 2';
       return visit.oddlings.map(id => {
-        const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1 };
+        const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1, flip:false, tilt:0, pose:VISIT_POSE_DEFAULT };
         return '#' + id + ' ' + (byId[id] ? byId[id].name : '') +
-          ' @ (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · ' + Math.round(pl.size * 100) + '%';
+          ' @ (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · ' + Math.round(pl.size * 100) + '%' +
+          ' · ' + visitPoseLabel(pl.pose) +
+          (pl.flip ? ' · flipped' : '') + (Math.round(+pl.tilt || 0) ? ' · tilt ' + signedDeg(pl.tilt) : '');
       }).join('\n');
     }
     // [SLOT] hand this structured object (coords in % of the 9:16 frame) to the NB3 composite job
@@ -2983,18 +3246,20 @@
           }
         },
         placement: visit.oddlings.map(id => {
-          const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1 };
+          const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1, flip:false, tilt:0, pose:VISIT_POSE_DEFAULT };
           return {
             id, name: byId[id] ? byId[id].name : '',
             xPct: Math.round(pl.x * 100), yPct: Math.round(pl.y * 100), sizePct: Math.round(pl.size * 100),
-            x: +pl.x.toFixed(4), y: +pl.y.toFixed(4), size: +pl.size.toFixed(3)
+            x: +pl.x.toFixed(4), y: +pl.y.toFixed(4), size: +pl.size.toFixed(3),
+            flip: !!pl.flip, tilt: Math.round(+pl.tilt || 0),
+            pose: pl.pose || VISIT_POSE_DEFAULT, poseLabel: visitPoseLabel(pl.pose)
           };
         }),
         editMode: visit.edit.mode,
         selected: visit.edit.selected
       };
     }
-    window.OddlingVisitEdit = { getState: getVisitPromptState, state: visit.edit };
+    window.OddlingVisitEdit = { getState: getVisitPromptState, state: visit.edit, activePointers };
 
     /* ---------------- Order summary modal (preview only) ---------------- */
     let visitCloseTimer = null;
