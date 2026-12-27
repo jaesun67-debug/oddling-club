@@ -838,18 +838,114 @@
     .vp-pick.is-selected .vp-pick-media img{ transform: scale(1.05); }
     .vp-pick.shake{ animation: shake .36s cubic-bezier(.36,.07,.19,.97); }
 
-    /* 3) photo upload (local preview only) */
-    .vp-photo-grid{ display:grid; grid-template-columns: 124px minmax(0,1fr); gap: 12px; margin-top: 10px; align-items:start; }
-    @media (min-width: 640px){ .vp-photo-grid{ grid-template-columns: 190px minmax(0,1fr); gap: 22px; } }
+    /* 3) photo upload (local preview only) + placement editor */
+    .vp-photo-grid{ display:grid; grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 10px; align-items:start; justify-items:stretch; }
+    @media (min-width: 640px){
+      .vp-photo-grid{
+        grid-template-columns: 236px minmax(0,1fr); gap: 14px 22px; align-items:start;
+        grid-template-areas: "frame side" "editor editor";
+      }
+    }
+    .vp-frame-col{ width:100%; max-width: 220px; margin: 0 auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+    @media (min-width: 640px){ .vp-frame-col{ grid-area: frame; max-width:none; margin:0; } }
     .vp-frame{
-      position:relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow:hidden;
+      position:relative; width:100%; aspect-ratio: 9 / 16; border-radius: 16px; overflow:hidden;
       background: radial-gradient(90% 80% at 50% 30%, rgba(240,178,90,.10), transparent 70%), #0c140f;
       border: 1.5px dashed rgba(245,238,223,.24);
       display:flex; align-items:center; justify-content:center;
+      touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .vp-frame.has-photo{ border-style:solid; border-color: rgba(240,178,90,.55); }
-    .vp-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .vp-frame[data-mode="photo"].has-photo{ cursor: grab; }
+    .vp-frame.is-dragging{ cursor: grabbing; }
+    .vp-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
     .vp-frame img[hidden], .vp-frame-empty[hidden], .vp-remove[hidden]{ display:none !important; }
+
+    /* 3a) Oddling overlay badges (draggable placement markers on the 9:16 frame) */
+    .vp-overlays{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+    .vp-chip{
+      --sz: 1; --accent: #f0b25a;
+      position:absolute; width: calc(30% * var(--sz)); aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      padding:0; margin:0; border-radius:50%; border: 2px solid rgba(245,238,223,.85);
+      background: rgba(8,14,10,.35); cursor: grab; touch-action: none;
+      -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+      box-shadow: 0 6px 16px -6px rgba(0,0,0,.78);
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .vp-chip-thumb{ position:absolute; inset:0; border-radius:50%; overflow:hidden; display:block; }
+    .vp-chip-thumb img{ width:100%; height:100%; object-fit:cover; display:block; opacity:.88; pointer-events:none; transform:none !important; }
+    .vp-chip-label{
+      position:absolute; left:50%; top: 100%; transform: translate(-50%, 4px);
+      padding: 2px 6px; border-radius: 999px; white-space: nowrap; pointer-events:none;
+      font-size: 9px; font-weight: 800; letter-spacing:.04em; line-height:1.3;
+      color:#fff6e6; background: rgba(8,14,10,.74); border:1px solid rgba(245,238,223,.3);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    }
+    .vp-frame[data-mode="photo"] .vp-chip{ cursor: default; filter: saturate(.85); }
+    .vp-frame[data-mode="photo"] .vp-chip-thumb img{ opacity:.62; }
+    .vp-frame[data-mode="oddling"] .vp-chip{ pointer-events: auto; }
+    .vp-frame[data-mode="oddling"] .vp-chip:active{ cursor: grabbing; }
+    .vp-chip:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+    .vp-chip.is-selected{ border-color: var(--accent); z-index: 2; box-shadow: 0 0 0 3px var(--accent), 0 8px 20px -6px rgba(0,0,0,.85); }
+    .vp-chip.is-selected .vp-chip-thumb img{ opacity:1; }
+    .vp-chip.is-selected .vp-chip-label{ border-color: var(--accent); color:#fff; }
+    .vp-frame-readout{ margin:0; text-align:center; font-size:10.5px; line-height:1.4; color:#9fada0; font-variant-numeric: tabular-nums; }
+    .vp-frame-readout b{ color:#e6dfcf; font-weight:700; }
+
+    /* 3b) editor controls under the photo: mode toggle · sliders · resets */
+    .vp-editor{
+      padding: 10px 12px 12px; border-radius: 16px;
+      background: rgba(8,14,10,.45); border:1px solid rgba(245,238,223,.12);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    @media (min-width: 640px){ .vp-editor{ grid-area: editor; margin-top: 2px; padding: 12px 14px 13px; gap:10px; } }
+    .vp-mode-row{
+      display:grid; grid-template-columns: 1fr 1fr; gap:4px; padding:3px; border-radius:999px;
+      background: rgba(245,238,223,.06); border:1px solid rgba(245,238,223,.12);
+    }
+    .vp-mode{
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:0 8px;
+      border-radius:999px; border:1px solid transparent; background:transparent; color:#c8d2c4;
+      font: inherit; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .vp-mode:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-mode span{ font-size:14px; line-height:1; }
+    .vp-mode.is-active{
+      color:#231607; background: linear-gradient(180deg, #f8cd85, #e9a24d);
+      box-shadow: 0 6px 16px -8px rgba(233,162,77,.75), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .vp-editor-hint{ margin:0; font-size:11px; line-height:1.45; color:#9fada0; word-break: keep-all; min-height: 1.45em; }
+    .vp-editor-hint b{ color:#e6dfcf; font-weight:700; }
+    .vp-slider-row{ display:grid; grid-template-columns: 106px minmax(0,1fr) 40px; align-items:center; gap:8px; }
+    .vp-slider-row label{ font-size:10px; font-weight:700; letter-spacing:.02em; color:#d9e0d3; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vp-slider-row output{ font-size:11.5px; font-weight:700; color: var(--gold-bright); text-align:right; font-variant-numeric: tabular-nums; }
+    .vp-slider-row input[type=range]{
+      -webkit-appearance: none; appearance: none; width:100%; height: 34px; margin:0; background: transparent; cursor:pointer;
+    }
+    .vp-slider-row input[type=range]::-webkit-slider-runnable-track{ height:6px; border-radius:999px; background: rgba(245,238,223,.18); }
+    .vp-slider-row input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none; width:24px; height:24px; margin-top:-9px; border-radius:50%;
+      background: linear-gradient(180deg,#f8cd85,#e9a24d); border:2px solid #231607;
+      box-shadow: 0 3px 8px -2px rgba(0,0,0,.65);
+    }
+    .vp-slider-row input[type=range]::-moz-range-track{ height:6px; border-radius:999px; background: rgba(245,238,223,.18); }
+    .vp-slider-row input[type=range]::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:#f0b25a; border:2px solid #231607; }
+    .vp-slider-row input[type=range]:disabled{ opacity:.38; cursor:not-allowed; }
+    .vp-slider-row input[type=range]:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+    .vp-reset-row{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+    .vp-mini-btn{
+      min-height:38px; padding:0 10px; border-radius:999px; border:1px solid rgba(245,238,223,.22);
+      background: rgba(245,238,223,.06); color:#dfe6da; font: inherit; font-size:12px; font-weight:700; cursor:pointer;
+      -webkit-tap-highlight-color: transparent; transition: background .18s ease, transform .12s ease;
+    }
+    .vp-mini-btn:hover{ background: rgba(245,238,223,.12); }
+    .vp-mini-btn:active{ transform: scale(.98); }
+    .vp-mini-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .vp-mini-btn:disabled{ opacity:.4; cursor:not-allowed; }
     .vp-frame-empty{ padding: 8px; text-align:center; color:#8e9c8f; display:flex; flex-direction:column; align-items:center; gap:5px; }
     .vp-frame-empty svg{ width:26px; height:26px; color: var(--gold); opacity:.85; }
     .vp-frame-empty strong{ font-size: 11px; font-weight:700; color:#d9e0d3; letter-spacing:.04em; }
@@ -862,6 +958,7 @@
       -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     }
     .vp-photo-side{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+    @media (min-width: 640px){ .vp-photo-side{ grid-area: side; } }
     .vp-upload-btn{
       display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding: 0 16px;
       border-radius:999px; cursor:pointer; font-size:13px; font-weight:700;
@@ -996,6 +1093,8 @@
     .vp-sum dt{ flex-shrink:0; font-size:11.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#8f9d90; }
     .vp-sum dd{ margin:0; text-align:right; font-size:13.5px; font-weight:600; color:#f3ecdc; line-height:1.45; word-break: keep-all; }
     .vp-sum dd small{ display:block; font-size:11px; font-weight:400; color:#93a294; margin-top:2px; }
+    .vp-sum dd#vs-placement{ white-space: pre-line; font-variant-numeric: tabular-nums; }
+    .vp-sum dd#vs-crop{ font-variant-numeric: tabular-nums; }
     .vp-sum .vp-sum-total{ border-bottom:none; padding-top: 12px; }
     .vp-sum .vp-sum-total dt{ font-size:12px; color:#d9e0d3; }
     .vp-sum .vp-sum-total dd{ font-family: var(--font-display); font-size: 30px; font-weight:600; color: var(--gold-bright); line-height:1; }
@@ -1424,16 +1523,45 @@
                 <h3 id="vp-h3">Upload Your Spot Photo</h3>
                 <span class="vp-req">Local only</span>
               </div>
+              <p class="vp-note"><b>Frame it, then place them.</b> Drag the photo to reframe · switch to <b>Move Oddling</b> and drop each character where you want it (bench, windowsill, pillow).</p>
               <div class="vp-photo-grid">
-                <div class="vp-frame" id="visit-frame">
-                  <img id="visit-photo-img" alt="Your spot photo — 9:16 local preview" hidden>
-                  <div class="vp-frame-empty" id="visit-frame-empty">
-                    <svg aria-hidden="true"><use href="#i-camera"/></svg>
-                    <strong>9:16 preview</strong>
-                    <span>Your photo appears here</span>
+                <div class="vp-frame-col">
+                  <div class="vp-frame" id="visit-frame" data-mode="photo" aria-label="9:16 spot photo preview — drag to reframe">
+                    <img id="visit-photo-img" alt="Your spot photo — 9:16 local preview" draggable="false" hidden>
+                    <div class="vp-frame-empty" id="visit-frame-empty">
+                      <svg aria-hidden="true"><use href="#i-camera"/></svg>
+                      <strong>9:16 preview</strong>
+                      <span>Your photo appears here</span>
+                    </div>
+                    <div class="vp-overlays" id="visit-overlays"></div>
+                    <span class="vp-frame-tag" id="visit-photo-name" hidden></span>
                   </div>
-                  <span class="vp-frame-tag" id="visit-photo-name" hidden></span>
+                  <p class="vp-frame-readout" id="visit-frame-readout" aria-live="polite">Photo 100% · x +0% · y +0%</p>
                 </div>
+
+                <!-- placement editor — 100% local: photo pan/zoom + Oddling drag/size (sits right under the frame on phones) -->
+                <div class="vp-editor" id="visit-editor" role="group" aria-label="Photo and Oddling placement editor">
+                  <div class="vp-mode-row" role="radiogroup" aria-label="Drag mode">
+                    <button class="vp-mode is-active" id="visit-mode-photo" type="button" role="radio" aria-checked="true" data-mode="photo"><span aria-hidden="true">🖼️</span>Move Photo</button>
+                    <button class="vp-mode" id="visit-mode-oddling" type="button" role="radio" aria-checked="false" data-mode="oddling" tabindex="-1"><span aria-hidden="true">🧸</span>Move Oddling</button>
+                  </div>
+                  <p class="vp-editor-hint" id="visit-editor-hint">Drag inside the frame to reframe your photo.</p>
+                  <div class="vp-slider-row">
+                    <label for="visit-photo-zoom">Photo Zoom</label>
+                    <input id="visit-photo-zoom" type="range" min="100" max="220" step="5" value="100" disabled>
+                    <output for="visit-photo-zoom" id="visit-photo-zoom-val">100%</output>
+                  </div>
+                  <div class="vp-slider-row">
+                    <label for="visit-oddling-size" id="visit-oddling-size-lab">Oddling Size</label>
+                    <input id="visit-oddling-size" type="range" min="40" max="160" step="5" value="100" disabled>
+                    <output for="visit-oddling-size" id="visit-oddling-size-val">100%</output>
+                  </div>
+                  <div class="vp-reset-row">
+                    <button class="vp-mini-btn" id="visit-photo-reset" type="button" disabled>Reset Photo</button>
+                    <button class="vp-mini-btn" id="visit-oddling-reset" type="button" disabled>Reset Position</button>
+                  </div>
+                </div>
+
                 <div class="vp-photo-side">
                   <label class="vp-upload-btn" for="visit-photo-input">
                     <svg aria-hidden="true"><use href="#i-camera"/></svg>
@@ -1664,6 +1792,8 @@
           <div><dt>Spot</dt><dd id="vs-spot">Not selected yet</dd></div>
           <div><dt>Oddlings</dt><dd id="vs-oddlings">Not selected yet</dd></div>
           <div><dt>Your photo</dt><dd id="vs-photo">No photo attached yet</dd></div>
+          <div><dt>Photo crop/zoom</dt><dd id="vs-crop">100% (x:+0%, y:+0%)</dd></div>
+          <div><dt>Placement</dt><dd id="vs-placement">Not placed yet — pick Oddlings in step 2</dd></div>
           <div><dt>Pack</dt><dd id="vs-tier">Single Visit — $2.99</dd></div>
           <div class="vp-sum-total"><dt>Total (preview)</dt><dd id="vs-price">$2.99</dd></div>
         </dl>
@@ -2295,7 +2425,20 @@
     };
     const VISIT_MAX = 3;
     const VISIT_EARLY_KEY = 'oddling12_visit_early_v1';
-    const visit = { spot:null, oddlings:[], tier:'single', photo:null };
+    const visit = {
+      spot:null, oddlings:[], tier:'single', photo:null,
+      /* placement editor state (in-memory only · 0 network) */
+      edit: {
+        mode: 'photo',                 // 'photo' → drag pans the photo · 'oddling' → drag moves a character badge
+        photo: { zoom:1, x:0, y:0 },   // zoom 1–2.2 · x/y = pan offset as a fraction of the 9:16 frame width/height
+        selected: null,                // tapped/selected Oddling id (drives the Oddling Size slider)
+        placement: {}                  // id → { x, y, size } · x,y 0..1 = badge center in the frame · size 0.4–1.6
+      }
+    };
+    const VISIT_PHOTO_ZOOM = { min:1, max:2.2 };
+    const VISIT_ODDLING_SIZE = { min:0.4, max:1.6 };
+    const VISIT_CHIP_BASE = 0.30;      // badge diameter at 100% = 30% of the frame width
+    const VISIT_DEFAULT_PLACEMENTS = [ { x:0.50, y:0.62 }, { x:0.27, y:0.42 }, { x:0.73, y:0.42 } ];
 
     const visitPicksEl    = $('#visit-picks');
     const visitCountEl    = $('#visit-count');
@@ -2314,6 +2457,18 @@
     const visitEarlyForm  = $('#visit-early-form');
     const visitEmail      = $('#visit-email');
     const visitEarlyMsg   = $('#visit-early-msg');
+    const visitOverlays   = $('#visit-overlays');
+    const visitReadout    = $('#visit-frame-readout');
+    const visitEditor     = $('#visit-editor');
+    const visitModeBtns   = $$('.vp-mode', visitEditor);
+    const visitEditorHint = $('#visit-editor-hint');
+    const visitPhotoZoom  = $('#visit-photo-zoom');
+    const visitPhotoZoomVal = $('#visit-photo-zoom-val');
+    const visitPhotoReset = $('#visit-photo-reset');
+    const visitSizeSlider = $('#visit-oddling-size');
+    const visitSizeVal    = $('#visit-oddling-size-val');
+    const visitSizeLab    = $('#visit-oddling-size-lab');
+    const visitOddlingReset = $('#visit-oddling-reset');
 
     // build 12 Oddling pick buttons from the existing card thumbnails
     ODDLINGS.forEach(o => {
@@ -2391,6 +2546,8 @@
       visitLive.textContent = (visit.spot || count)
         ? 'Current preview: ' + bits.join(' · ')
         : 'No selections yet — pick a spot and up to 3 Oddlings.';
+      renderVisitOverlays();
+      renderVisitEditor();
     }
 
     // 1) spot buttons — single select, tap again to clear
@@ -2416,8 +2573,11 @@
         return;
       } else {
         visit.oddlings.push(id);
+        visit.edit.selected = id;      // new pick becomes the active badge
+        visit.edit.mode = 'oddling';   // and switch to placement mode so it can be dropped right away
         recordEvent('visit_pick', id);
       }
+      if (visit.edit.selected && visit.oddlings.indexOf(visit.edit.selected) < 0) visit.edit.selected = null;
       updateVisitUI();
     });
 
@@ -2437,6 +2597,8 @@
       }
       if (visit.photo && visit.photo.url) URL.revokeObjectURL(visit.photo.url);
       visit.photo = { url: URL.createObjectURL(f), name: f.name };
+      visit.edit.photo = { zoom:1, x:0, y:0 };            // new photo → start from a clean 100% framing
+      if (!visit.oddlings.length) visit.edit.mode = 'photo';
       updateVisitUI();
       toast('Photo preview loaded — it stays on your device.');
       recordEvent('visit_photo_preview', 'local');
@@ -2444,6 +2606,7 @@
     visitPhotoRem.addEventListener('click', () => {
       if (visit.photo && visit.photo.url) URL.revokeObjectURL(visit.photo.url);
       visit.photo = null;
+      visit.edit.photo = { zoom:1, x:0, y:0 };
       visitPhotoInput.value = '';
       updateVisitUI();
       toast('Photo removed.');
@@ -2467,6 +2630,372 @@
       });
     });
 
+    /* ---------------- Placement editor: photo pan/zoom + Oddling drag/size (0 network) ---------------- */
+    let visitDrag = null;
+
+    function signedPct(v) {
+      const n = Math.round(v * 100);
+      return (n >= 0 ? '+' : '-') + Math.abs(n) + '%';
+    }
+
+    function ensureVisitPlacement() {
+      const ids = visit.oddlings;
+      Object.keys(visit.edit.placement).forEach(id => {
+        if (ids.indexOf(id) < 0) delete visit.edit.placement[id];
+      });
+      ids.forEach(id => {
+        if (!visit.edit.placement[id]) visit.edit.placement[id] = defaultPlacementFor(id, ids);
+      });
+      if (visit.edit.selected && ids.indexOf(visit.edit.selected) < 0) visit.edit.selected = null;
+    }
+
+    // First default spot that no other selected Oddling is using yet (so badges never stack on each other)
+    function defaultPlacementFor(id, ids) {
+      const used = ids.filter(o => o !== id).map(o => visit.edit.placement[o]).filter(Boolean);
+      const free = VISIT_DEFAULT_PLACEMENTS.find(d => !used.some(u => Math.abs(u.x - d.x) < 0.03 && Math.abs(u.y - d.y) < 0.03));
+      if (free) return { x: free.x, y: free.y, size: 1 };
+      const idx = Math.max(0, ids.indexOf(id));
+      const d = VISIT_DEFAULT_PLACEMENTS[idx % VISIT_DEFAULT_PLACEMENTS.length];
+      return { x: d.x, y: d.y, size: 1 };
+    }
+
+    function visitFrameSize() {
+      return { w: visitFrame.clientWidth || 0, h: visitFrame.clientHeight || 0 };
+    }
+
+    // How far the cover-fitted photo can actually pan (as a fraction of the frame) at the current zoom
+    function visitPhotoLimits() {
+      const { w: fw, h: fh } = visitFrameSize();
+      const z = visit.edit.photo.zoom;
+      if (!fw || !fh) return { ox:0, oy:0 };
+      let bw = fw, bh = fh;
+      const nw = visitPhotoImg.naturalWidth, nh = visitPhotoImg.naturalHeight;
+      if (visit.photo && visit.photo.url && nw && nh) {
+        const a = nw / nh;
+        if (a > fw / fh) { bh = fh; bw = fh * a; } else { bw = fw; bh = fw / a; }
+      }
+      return {
+        ox: Math.max(0, (bw * z - fw) / 2) / fw,
+        oy: Math.max(0, (bh * z - fh) / 2) / fh
+      };
+    }
+
+    function clampVisitPhoto() {
+      const p = visit.edit.photo;
+      p.zoom = Math.min(VISIT_PHOTO_ZOOM.max, Math.max(VISIT_PHOTO_ZOOM.min, p.zoom));
+      const lim = visitPhotoLimits();
+      p.x = Math.min(lim.ox, Math.max(-lim.ox, p.x));
+      p.y = Math.min(lim.oy, Math.max(-lim.oy, p.y));
+      if (Math.abs(p.x) < 0.0005) p.x = 0;
+      if (Math.abs(p.y) < 0.0005) p.y = 0;
+    }
+
+    function clampVisitChip(id) {
+      const pl = visit.edit.placement[id];
+      if (!pl) return;
+      pl.size = Math.min(VISIT_ODDLING_SIZE.max, Math.max(VISIT_ODDLING_SIZE.min, pl.size));
+      const { w: fw, h: fh } = visitFrameSize();
+      const halfX = VISIT_CHIP_BASE * 0.5 * pl.size;                 // fraction of frame width
+      const halfY = fh ? halfX * (fw / fh) : halfX;                  // square badge → taller fraction on the 9:16 frame
+      pl.x = Math.min(1 - halfX, Math.max(halfX, pl.x));
+      pl.y = Math.min(1 - halfY, Math.max(halfY, pl.y));
+    }
+
+    function applyVisitPhotoTransform() {
+      const p = visit.edit.photo;
+      const { w: fw, h: fh } = visitFrameSize();
+      const hasPhoto = !!(visit.photo && visit.photo.url);
+      if (hasPhoto && fw && fh) {
+        visitPhotoImg.style.transform =
+          'translate(' + (p.x * fw).toFixed(2) + 'px,' + (p.y * fh).toFixed(2) + 'px) scale(' + p.zoom.toFixed(3) + ')';
+      } else {
+        visitPhotoImg.style.transform = '';
+      }
+    }
+
+    function renderVisitOverlays() {
+      ensureVisitPlacement();
+      const ids = visit.oddlings;
+      $$('.vp-chip', visitOverlays).forEach(el => { if (ids.indexOf(el.dataset.id) < 0) el.remove(); });
+      ids.forEach(id => {
+        const o = byId[id];
+        if (!o) return;
+        let el = $('.vp-chip[data-id="' + id + '"]', visitOverlays);
+        if (!el) {
+          el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'vp-chip';
+          el.dataset.id = id;
+          el.style.setProperty('--accent', o.accent);
+          el.innerHTML =
+            '<span class="vp-chip-thumb"><img src="assets/cards/' + id + '.jpg" alt="" width="160" height="200" draggable="false"></span>' +
+            '<span class="vp-chip-label">#' + id + ' ' + o.name + '</span>';
+          visitOverlays.appendChild(el);
+        }
+        const pl = visit.edit.placement[id];
+        const sel = visit.edit.selected === id;
+        el.style.left = (pl.x * 100).toFixed(2) + '%';
+        el.style.top  = (pl.y * 100).toFixed(2) + '%';
+        el.style.setProperty('--sz', pl.size.toFixed(3));
+        el.classList.toggle('is-selected', sel);
+        el.setAttribute('aria-pressed', String(sel));
+        el.setAttribute('aria-label', '#' + id + ' ' + o.name + ' — placed at (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · size ' + Math.round(pl.size * 100) + '%. Drag to move.');
+      });
+    }
+
+    function renderVisitEditor() {
+      ensureVisitPlacement();
+      const ed = visit.edit;
+      const hasPhoto = !!(visit.photo && visit.photo.url);
+      const selId = ed.selected;
+      const selPl = selId ? ed.placement[selId] : null;
+
+      visitFrame.dataset.mode = ed.mode;
+      visitFrame.classList.toggle('has-photo', hasPhoto);
+
+      visitModeBtns.forEach(b => {
+        const on = b.dataset.mode === ed.mode;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+
+      if (ed.mode === 'photo') {
+        visitEditorHint.innerHTML = hasPhoto
+          ? 'Drag the photo to reframe · use <b>Photo Zoom</b> to get closer.'
+          : 'Add a photo with <b>Choose Photo</b> — then drag to reframe.';
+      } else if (!visit.oddlings.length) {
+        visitEditorHint.innerHTML = 'Pick up to 3 Oddlings in step 2 — they appear on the frame.';
+      } else if (selId) {
+        visitEditorHint.innerHTML = 'Drag <b>#' + selId + ' ' + (byId[selId] ? byId[selId].name : '') + '</b> to place it · tap another badge to select.';
+      } else {
+        visitEditorHint.innerHTML = 'Tap a badge to select · drag it to place it.';
+      }
+
+      // photo zoom slider (100%–220%)
+      visitPhotoZoom.disabled = !hasPhoto;
+      visitPhotoZoom.value = String(Math.round(ed.photo.zoom * 100));
+      visitPhotoZoomVal.textContent = Math.round(ed.photo.zoom * 100) + '%';
+      visitPhotoReset.disabled = !hasPhoto || (ed.photo.zoom === 1 && ed.photo.x === 0 && ed.photo.y === 0);
+
+      // Oddling Size slider (40%–160%) — applies to the selected badge
+      visitSizeSlider.disabled = !selId;
+      visitSizeLab.textContent = selId ? 'Size · #' + selId + ' ' + (byId[selId] ? byId[selId].name : '') : 'Oddling Size';
+      visitSizeSlider.value = String(selPl ? Math.round(selPl.size * 100) : 100);
+      visitSizeVal.textContent = (selPl ? Math.round(selPl.size * 100) : 100) + '%';
+      visitOddlingReset.disabled = !visit.oddlings.length;
+
+      const p = ed.photo;
+      visitReadout.innerHTML = hasPhoto
+        ? 'Photo <b>' + Math.round(p.zoom * 100) + '%</b> · x ' + signedPct(p.x) + ' · y ' + signedPct(p.y)
+        : 'Photo not added yet · 100% · x +0% · y +0%';
+    }
+
+    function setVisitMode(mode) {
+      if (visit.edit.mode === mode) return;
+      visit.edit.mode = mode;
+      if (mode === 'oddling' && !visit.edit.selected && visit.oddlings.length) {
+        visit.edit.selected = visit.oddlings[visit.oddlings.length - 1];
+      }
+      renderVisitOverlays();
+      renderVisitEditor();
+    }
+    visitModeBtns.forEach((b, i) => {
+      b.addEventListener('click', () => setVisitMode(b.dataset.mode));
+      b.addEventListener('keydown', e => {
+        if (!/^Arrow/.test(e.key)) return;
+        e.preventDefault();
+        const next = visitModeBtns[(i + (/Right|Down/.test(e.key) ? 1 : -1) + visitModeBtns.length) % visitModeBtns.length];
+        setVisitMode(next.dataset.mode);
+        next.focus();
+      });
+    });
+
+    // Pointer drag (mouse + touch + pen) inside the 9:16 frame
+    visitFrame.addEventListener('dragstart', e => e.preventDefault());
+    visitFrame.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const ed = visit.edit;
+      const chip = e.target && e.target.closest ? e.target.closest('.vp-chip') : null;
+      if (ed.mode === 'oddling') {
+        if (!chip || visitDrag) return;
+        e.preventDefault();
+        const id = chip.dataset.id;
+        ed.selected = id;
+        const pl = ed.placement[id];
+        visitDrag = { kind:'chip', id, pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:pl.x, oy:pl.y };
+        try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
+        visitFrame.classList.add('is-dragging');
+        renderVisitOverlays();
+        renderVisitEditor();
+        return;
+      }
+      // photo mode — dragging the empty area / photo reframes the background
+      if (!(visit.photo && visit.photo.url) || visitDrag) return;
+      e.preventDefault();
+      visitDrag = { kind:'photo', pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:ed.photo.x, oy:ed.photo.y };
+      try { visitFrame.setPointerCapture(e.pointerId); } catch (err) {}
+      visitFrame.classList.add('is-dragging');
+    });
+    visitFrame.addEventListener('pointermove', e => {
+      if (!visitDrag || e.pointerId !== visitDrag.pid) return;
+      e.preventDefault();
+      const r = visitFrame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if (visitDrag.kind === 'photo') {
+        const p = visit.edit.photo;
+        p.x = visitDrag.ox + (e.clientX - visitDrag.sx) / r.width;
+        p.y = visitDrag.oy + (e.clientY - visitDrag.sy) / r.height;
+        clampVisitPhoto();
+        applyVisitPhotoTransform();
+        renderVisitEditor();
+      } else {
+        const pl = visit.edit.placement[visitDrag.id];
+        if (!pl) return;
+        pl.x = visitDrag.ox + (e.clientX - visitDrag.sx) / r.width;
+        pl.y = visitDrag.oy + (e.clientY - visitDrag.sy) / r.height;
+        clampVisitChip(visitDrag.id);
+        renderVisitOverlays();
+        renderVisitEditor();
+      }
+    });
+    function endVisitDrag(e) {
+      if (!visitDrag || (e && e.pointerId !== undefined && e.pointerId !== visitDrag.pid)) return;
+      const d = visitDrag;
+      visitDrag = null;
+      visitFrame.classList.remove('is-dragging');
+      try { if (visitFrame.hasPointerCapture && visitFrame.hasPointerCapture(d.pid)) visitFrame.releasePointerCapture(d.pid); } catch (err) {}
+    }
+    visitFrame.addEventListener('pointerup', endVisitDrag);
+    visitFrame.addEventListener('pointercancel', endVisitDrag);
+    visitFrame.addEventListener('lostpointercapture', endVisitDrag);
+
+    // Keyboard placement: Tab to a badge · Enter/Space selects · arrow keys nudge (Shift = 5%)
+    visitOverlays.addEventListener('keydown', e => {
+      const chip = e.target && e.target.closest ? e.target.closest('.vp-chip') : null;
+      if (!chip) return;
+      const id = chip.dataset.id;
+      const pl = visit.edit.placement[id];
+      if (!pl) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        visit.edit.selected = id; visit.edit.mode = 'oddling';
+        renderVisitOverlays(); renderVisitEditor(); return;
+      }
+      const stepAmt = e.shiftKey ? 0.05 : 0.02;
+      const map = { ArrowLeft:[-stepAmt,0], ArrowRight:[stepAmt,0], ArrowUp:[0,-stepAmt], ArrowDown:[0,stepAmt] };
+      const d = map[e.key];
+      if (!d) return;
+      e.preventDefault();
+      visit.edit.selected = id; visit.edit.mode = 'oddling';
+      pl.x += d[0]; pl.y += d[1];
+      clampVisitChip(id);
+      renderVisitOverlays(); renderVisitEditor();
+    });
+
+    visitPhotoZoom.addEventListener('input', () => {
+      const v = Math.min(220, Math.max(100, +visitPhotoZoom.value || 100));
+      visit.edit.photo.zoom = v / 100;
+      clampVisitPhoto();
+      applyVisitPhotoTransform();
+      renderVisitEditor();
+    });
+    visitSizeSlider.addEventListener('input', () => {
+      const id = visit.edit.selected;
+      if (!id || !visit.edit.placement[id]) return;
+      const v = Math.min(160, Math.max(40, +visitSizeSlider.value || 100));
+      visit.edit.placement[id].size = v / 100;
+      clampVisitChip(id);
+      renderVisitOverlays();
+      renderVisitEditor();
+    });
+    visitPhotoReset.addEventListener('click', () => {
+      visit.edit.photo = { zoom:1, x:0, y:0 };
+      applyVisitPhotoTransform();
+      renderVisitEditor();
+      toast('Photo framing reset — 100% (x:+0%, y:+0%).');
+    });
+    visitOddlingReset.addEventListener('click', () => {
+      const ids = visit.oddlings.slice();
+      ids.forEach(id => { delete visit.edit.placement[id]; });
+      ids.forEach(id => { visit.edit.placement[id] = defaultPlacementFor(id, ids); });
+      renderVisitOverlays();
+      renderVisitEditor();
+      toast('Oddling positions reset — back to their default spots.');
+    });
+
+    // Re-measure once the photo's real aspect ratio is known (limits depend on naturalWidth/naturalHeight)
+    visitPhotoImg.addEventListener('load', () => {
+      clampVisitPhoto();
+      applyVisitPhotoTransform();
+      renderVisitEditor();
+    });
+    window.addEventListener('resize', () => {
+      if (panelVisit.hidden) return;
+      clampVisitPhoto();
+      applyVisitPhotoTransform();
+      visit.oddlings.forEach(clampVisitChip);
+      renderVisitOverlays();
+      renderVisitEditor();
+    });
+    // The frame has no width while the tab is hidden → re-apply transforms when Visit becomes visible
+    if (window.MutationObserver) {
+      new MutationObserver(() => {
+        if (panelVisit.hidden) return;
+        requestAnimationFrame(() => {
+          clampVisitPhoto();
+          applyVisitPhotoTransform();
+          visit.oddlings.forEach(clampVisitChip);
+          renderVisitOverlays();
+          renderVisitEditor();
+        });
+      }).observe(panelVisit, { attributes: true, attributeFilter: ['hidden'] });
+    }
+
+    /* ---------------- Structured state for the next step (Cloudflare + NB3 composite prompt) ---------------- */
+    function visitPhotoCropText() {
+      const p = visit.edit.photo;
+      const base = Math.round(p.zoom * 100) + '% (x:' + signedPct(p.x) + ', y:' + signedPct(p.y) + ')';
+      return visit.photo ? base : 'No photo yet — default ' + base;
+    }
+    function visitPlacementText() {
+      if (!visit.oddlings.length) return 'Not placed yet — pick Oddlings in step 2';
+      return visit.oddlings.map(id => {
+        const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1 };
+        return '#' + id + ' ' + (byId[id] ? byId[id].name : '') +
+          ' @ (' + Math.round(pl.x * 100) + '%, ' + Math.round(pl.y * 100) + '%) · ' + Math.round(pl.size * 100) + '%';
+      }).join('\n');
+    }
+    // [SLOT] hand this structured object (coords in % of the 9:16 frame) to the NB3 composite job
+    function getVisitPromptState() {
+      const p = visit.edit.photo;
+      return {
+        version: 1,
+        spot: visit.spot,
+        oddlings: visit.oddlings.slice(),
+        tier: visit.tier,
+        photo: {
+          attached: !!(visit.photo && visit.photo.url),
+          name: visit.photo ? visit.photo.name : null,
+          cropZoom: {
+            zoomPct: Math.round(p.zoom * 100), xPct: Math.round(p.x * 100), yPct: Math.round(p.y * 100),
+            zoom: +p.zoom.toFixed(3), x: +p.x.toFixed(4), y: +p.y.toFixed(4)
+          }
+        },
+        placement: visit.oddlings.map(id => {
+          const pl = visit.edit.placement[id] || { x:.5, y:.5, size:1 };
+          return {
+            id, name: byId[id] ? byId[id].name : '',
+            xPct: Math.round(pl.x * 100), yPct: Math.round(pl.y * 100), sizePct: Math.round(pl.size * 100),
+            x: +pl.x.toFixed(4), y: +pl.y.toFixed(4), size: +pl.size.toFixed(3)
+          };
+        }),
+        editMode: visit.edit.mode,
+        selected: visit.edit.selected
+      };
+    }
+    window.OddlingVisitEdit = { getState: getVisitPromptState, state: visit.edit };
+
     /* ---------------- Order summary modal (preview only) ---------------- */
     let visitCloseTimer = null;
     let visitLastFocus = null;
@@ -2480,6 +3009,9 @@
       $('#vs-photo').textContent = visit.photo
         ? visit.photo.name + ' — local preview only'
         : 'No photo attached yet (optional in this preview)';
+      $('#vs-crop').textContent = visitPhotoCropText();
+      $('#vs-placement').textContent = visitPlacementText();
+      visitModal.dataset.state = JSON.stringify(getVisitPromptState());
       const t = VISIT_TIERS[visit.tier];
       $('#vs-tier').textContent = t.name + ' — ' + t.price;
       $('#vs-price').textContent = t.price;
