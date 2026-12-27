@@ -1,0 +1,62 @@
+# Oddling Club — Season 1 · Oddling 12 (Shuffled Gallery Prototype)
+
+GitHub Pages에 그대로 올릴 수 있는 **정적** 인터랙티브 갤러리 프로토타입입니다. (빌드 도구·서버·결제 없음 · 0원)
+
+## 폴더 구성
+
+```
+oddling12_gallery_site/
+├── index.html                 # 단일 페이지 (HTML + CSS + JS 인라인)
+├── README.md                  # 이 문서
+└── assets/
+    ├── icon.jpg               # 512×512 브랜드 아이콘 (ODDLING_CLUB_ICON_1x1.png 리사이즈)
+    ├── hero.jpg               # 1200×675 헤더 배경 (ODDLING_CLUB_BANNER_16x9.png 리사이즈)
+    ├── cards/001~012.jpg      # 4:5 (600×750) 웹 최적화 카드 썸네일 · 각 80~113KB
+    └── wallpapers/001~012.jpg # 9:16 (1080×1920) 고화질 배경화면 · 각 326~428KB
+                               #   하단에 "© RIO STUDIO · Personal Use Only" 워터마크 각인
+```
+
+- 모든 이미지는 `downloads/…` 원본을 **읽기만 해서** 새로 생성한 사본입니다. 원본 파일은 수정하지 않았습니다.
+- 카드·배경화면 파일명은 도감 번호(`001`~`012`)와 1:1 대응합니다.
+
+## 로스터 (#001~#012)
+
+| 번호 | 이름 | 한글 | 원본 |
+|---|---|---|---|
+| #001 | EMBER | 엠버 | `downloads/ember_phone_wallpaper_0won/EMBER_LOCKSCREEN_BRIGHT_STONEMALLOW_9x16.png` |
+| #002 | NIMBO | 님보 | `downloads/ember_weird_friends_0won/03_RAINCLOUD_PANGOLIN.png` |
+| #003 | SEALO | 씰로 | `downloads/top3_mascots_0won/01_WAX_SEAL_SNAIL_M1.png` |
+| #004 | PINO | 피노 | `downloads/top3_mascots_0won/02_MUSICBOX_HEDGEHOG_C1.png` |
+| #005 | LUMO | 루모 | `downloads/top3_mascots_0won/03_AMBER_COTTON_BAT_M9.png` |
+| #006 | ORBI | 오비 | `downloads/ember_weird_friends_0won/01_GLASS_BELLY_MOTH.png` |
+| #007 | KINTO | 킨토 | `downloads/ember_weird_friends_0won/02_KINTSUGI_AXOLOTL.png` |
+| #008 | TORI | 토리 | `downloads/ember_weird_friends_0won/04_LANTERN_MOLE.png` |
+| #009 | HANJI | 한지 | `downloads/ember_weird_friends_0won/05_LANTERN_SHELL_TURTLE.png` |
+| #010 | TIKO | 티코 | `downloads/ember_weird_friends_0won/06_HOURGLASS_OWL.png` |
+| #011 | PONGO | 퐁고 | `downloads/ember_weird_friends_0won/07_BUBBLE_FISH_FERRET.png` |
+| #012 | UMBO | 움보 | `downloads/ember_weird_friends_0won/08_UMBRELLA_DUMBO.png` |
+
+## 동작 (전부 클라이언트 사이드 · 데모)
+
+- **랜덤 셔플** — 페이지를 열 때마다 Fisher–Yates로 12장 카드 순서를 완전히 섞고, 상단 `Shuffle` 버튼으로 다시 섞을 수 있습니다.
+- **도감 모달** — 카드 클릭 → 고화질 9:16 미리보기 · `#번호` · 영문/한글 이름 · 한 줄 결함/매력(영·한) · 이전/다음(키보드 ←/→, 모바일 스와이프).
+- **① Download Wallpaper (Free · 9:16)** — `assets/wallpapers/{id}.jpg` 다운로드, 이 기기 다운로드 횟수 `localStorage` 데모 카운터.
+- **② Stickers / Emoji Pack** — `Coming Soon` 슬롯(비활성).
+- **③ Print Your Size (Poster / Frame / Sticker)** — POD 연결 자리(마플샵 · Printful · Redbubble 연동 예정 안내) + 관심 클릭 로컬 집계.
+- **④ Vote to Keep ❤** — **1인당 최대 3마리(MAX 3 PICKS)**. 상단 바 `My Picks: X / 3` 항상 표시. 3마리를 고른 뒤 4번째를 누르면 토스트 `You can pick up to 3 Oddlings! Uncheck one to swap.`가 뜨고 선택되지 않습니다.
+- **탭 전환** — `Shuffle View` / `🏆 Rankings`. Rankings는 `#1~#12` 순위 보드로 `1~3위 ALIVE · Next Film`, `4~9위 SAFE`, `10~12위 AT RISK` 구역 배지가 붙습니다. 상단에 `Demo Preview — Live scores open on launch` 배지를 표시합니다.
+- **법적 보호 문구** — 하단 고정 바에 한·영 두 줄 항상 표시.
+- **YouTube** — 상단(및 히어로·푸터)에 `@OddlingClub` 링크 → `https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow`
+
+### 데모 수치 범위 (중요)
+
+- 픽·다운로드·관심·순위는 **이 기기의 `localStorage`(`oddling12_demo_v1`)만** 사용합니다. 서버 집계 없음.
+- 순위 데모 점수 = `❤ Pick × 3 + ⬇ Download × 1` (동점이면 도감 번호 순). **가짜 투표 수치는 표시하지 않습니다.**
+- 켜 둔 뒤 실제 서버 집계로 바꿀 자리는 `index.html` 안의 `[SLOT]` 주석과 `recordEvent()` 함수입니다.
+
+## GitHub Pages 배포 (승인 후)
+
+1. `work/oddling12_gallery_site/` 폴더 내용을 저장소(예: `oddling-club` 또는 `docs/`)에 복사해 push.
+2. 저장소 Settings → Pages → Branch `main` / `/ (root)` (또는 `/docs`) 선택.
+3. `index.html`이 루트에 있으므로 별도 빌드 없이 바로 열립니다.
+4. 상대 경로(`assets/...`)만 사용하므로 하위 경로 배포(`/oddling12/`)에서도 동작합니다.
