@@ -1503,6 +1503,8 @@
     }
     buildPoseChips();
     updateLangPill();
+    // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
+    if (prevLang !== lang) setStatus('');
     if (persist !== false) saveLang(lang);
     dirty = true;
   }
