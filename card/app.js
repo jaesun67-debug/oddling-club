@@ -93,7 +93,7 @@
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
-      linkCopied: '✅ 링크 복사됨!',
+      linkCopied: '✓ 링크 복사됨! 카톡·문자에 붙여넣기',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
       shareFileBlocked: '이 화면에선 파일 직접 공유가 막혀 있어요. 우측 ⋮ → 다른 브라우저(크롬)로 열거나, 저장된 사진·영상을 갤러리에서 카톡으로 보내 주세요!',
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
@@ -169,7 +169,7 @@
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
-      linkCopied: '✅ Link copied!',
+      linkCopied: '✓ Link copied! Paste it into KakaoTalk or a text',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
       shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery to KakaoTalk!',
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
@@ -245,7 +245,7 @@
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
-      linkCopied: '✅ ¡Enlace copiado!',
+      linkCopied: '✓ ¡Enlace copiado! Pégalo en KakaoTalk o en un mensaje',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
       shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería a KakaoTalk.',
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
@@ -321,7 +321,7 @@
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
-      linkCopied: '✅ リンクをコピーしました！',
+      linkCopied: '✓ リンクをコピーしました！カカオトーク・メッセージに貼り付けてね',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
       shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからカカオトークで送ってください！',
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
@@ -397,7 +397,7 @@
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
-      linkCopied: '✅ 链接已复制！',
+      linkCopied: '✓ 链接已复制！粘贴到 KakaoTalk 或短信里',
       shareFail: '链接复制失败，请长按地址手动复制。',
       shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 KakaoTalk！',
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
@@ -3320,7 +3320,7 @@
     } catch (e) { shareFileFailed(e); }
   }
 
-  // 상단 📤 공유 버튼 — 페이지 링크를 OS 공유 시트(navigator.share)로 보내거나, 미지원·데스크톱에서는 클립보드에 복사 + 2초간 '✓ 복사됨'
+  // 상단 📤 공유 버튼 — 모바일은 OS 공유 시트(navigator.share), PC·미지원은 클립보드에 복사 + 2초간 '✓ 복사됨' + 상태줄 '✓ 링크 복사됨! 카톡·문자에 붙여넣기'
   let topShareCopied = false;
   let topShareTimer = 0;
   function topShareUrl() { return location.href.split('#')[0]; }
@@ -3338,12 +3338,24 @@
     clearTimeout(topShareTimer);
     topShareTimer = setTimeout(function () { topShareCopied = false; renderTopShareBtn(); }, 2000);
   }
+  /* 모바일(터치·모바일 UA)에서만 OS 공유 시트(navigator.share)를 띄운다 — PC는 바로 링크 복사 */
+  function isMobileShareDevice() {
+    const ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|TikTok/i.test(ua)) return true;
+    try {
+      if (navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    } catch (e) { /* 무시 */ }
+    return false;
+  }
   function copyTopShareUrl() {
-    copyText(topShareUrl()).then(flashTopShareCopied, function () { setStatus(t('shareFail'), true); });
+    copyText(topShareUrl()).then(function () {
+      flashTopShareCopied();
+      setStatus(t('linkCopied'));
+    }, function () { setStatus(t('shareFail'), true); });
   }
   function onTopShareClick() {
     const payload = { title: t('topShareTitle'), text: t('topShareText'), url: topShareUrl() };
-    if (navigator.share) {
+    if (isMobileShareDevice() && navigator.share) {
       try {
         navigator.share(payload).catch(function (err) {
           if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
