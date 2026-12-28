@@ -17,58 +17,293 @@
   const FONT_DISPLAY = '"Do Hyeon","Jua","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   const FONT_TEXT = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
 
+  // ============================================================
+  // 0-A. 다국어 (한국어 기본 · English · Español · 日本語 · 中文)
+  //   · 고른 언어만 localStorage 'oddling_lang' 에 저장한다. (사진 데이터 저장은 절대 금지)
+  // ============================================================
+  const LANG_KEY = 'oddling_lang';
+  const LANGS = ['ko', 'en', 'es', 'ja', 'zh'];
+  const LANG_CODE = { ko: 'KO', en: 'EN', es: 'ES', ja: 'JA', zh: 'ZH' };
+  const LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', ja: '日本語', zh: '中文' };
+  const I18N = {
+    ko: {
+      docTitle: '《Visit Your Story》 축하 카드 — 사진 · 영상 출력',
+      metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(PNG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
+      langAria: '언어 선택',
+      badge: '🧪 미리보기',
+      privacy: '🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.',
+      photoBtn: '📷 사진 올리기',
+      namePh: '이름', nameAria: '이름 (선택)',
+      msgPh: '메시지 (선택)', msgAria: '메시지 (선택)',
+      nameDefault: '뽀야',
+      sampleTag: '예시 사진',
+      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요.',
+      stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
+      mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
+      poseStripAria: '동작 포즈',
+      auto: '✨ 자동', charLabel: '캐릭터', charSmaller: '캐릭터 작게', charBigger: '캐릭터 크게',
+      flip: '↔️ 뒤집기', bgAria: '배경',
+      bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
+      theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲',
+      themeMsg_cheer: '{voc}, 힘내! 내가 응원할게!',
+      themeMsg_birthday: '{voc}, 생일 축하해!',
+      themeMsg_praise: '{voc}, 정말 잘했어!',
+      pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
+      name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
+      phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
+      errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
+      pngDone: '✅ 사진 저장 완료 — {file} ({mb} MB · 1920×1440 PNG)',
+      vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
+      vidFinishing: '🎬 영상 마무리 중… 100%',
+      errVid: '영상을 만들지 못했어요. 다시 한 번 눌러 주세요.',
+      vidSavedProgress: '✅ 저장 완료 · {file} ({mb} MB)',
+      vidDone: '✅ 영상 저장 완료 — {file} ({dur}초 · 12fps · {ext})',
+      vidUnsupported: '이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.',
+      errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
+      errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
+      errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
+      errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
+      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬',
+      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!',
+    },
+    en: {
+      docTitle: 'Visit Your Story — Celebration Card · Photo & Video',
+      metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (PNG) or a short video (12fps). Your photo stays on this device.',
+      langAria: 'Language',
+      badge: '🧪 Preview',
+      privacy: '🔒 Your photo is never uploaded — it stays on this device.',
+      photoBtn: '📷 Add Photo',
+      namePh: 'Name', nameAria: 'Name (optional)',
+      msgPh: 'Message (opt.)', msgAria: 'Message (optional)',
+      nameDefault: 'Boya',
+      sampleTag: 'Sample photo',
+      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize.',
+      stageSecAria: 'Card preview', panelAria: 'Make your card',
+      mascotStripAria: 'Choose a character — swipe sideways',
+      poseStripAria: 'Pose',
+      auto: '✨ Auto', charLabel: 'Character', charSmaller: 'Smaller character', charBigger: 'Bigger character',
+      flip: '↔️ Flip', bgAria: 'Background',
+      bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
+      theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest',
+      themeMsg_cheer: '{voc}, cheer up! I believe in you!',
+      themeMsg_birthday: 'Happy birthday, {voc}!',
+      themeMsg_praise: 'Great job, {voc}!',
+      pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
+      name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
+      errPng: 'Couldn\'t make the photo. Please try again.',
+      pngDone: '✅ Photo saved — {file} ({mb} MB · 1920×1440 PNG)',
+      vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
+      vidFinishing: '🎬 Finishing video… 100%',
+      errVid: 'Couldn\'t make the video. Please try again.',
+      vidSavedProgress: '✅ Saved · {file} ({mb} MB)',
+      vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
+      vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
+      errRecStart: 'Couldn\'t start recording: {e}',
+      errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
+      errPhotoSize: 'Please choose a photo under 25 MB.',
+      errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
+      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt',
+      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!',
+    },
+    es: {
+      docTitle: 'Visit Your Story — Tarjeta de felicitación · Foto y video',
+      metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (PNG) o video (12fps). Tu foto se queda en este dispositivo.',
+      langAria: 'Idioma',
+      badge: '🧪 Vista previa',
+      privacy: '🔒 Tu foto no se sube — solo se crea en este dispositivo.',
+      photoBtn: '📷 Subir foto',
+      namePh: 'Nombre', nameAria: 'Nombre (opcional)',
+      msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)',
+      nameDefault: 'Boya',
+      sampleTag: 'Foto de ejemplo',
+      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño.',
+      stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
+      mascotStripAria: 'Elige un personaje — desliza hacia los lados',
+      poseStripAria: 'Pose',
+      auto: '✨ Auto', charLabel: 'Personaje', charSmaller: 'Personaje más pequeño', charBigger: 'Personaje más grande',
+      flip: '↔️ Girar', bgAria: 'Fondo',
+      bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
+      theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico',
+      themeMsg_cheer: '¡Ánimo, {voc}! ¡Creo en ti!',
+      themeMsg_birthday: '¡Feliz cumpleaños, {voc}!',
+      themeMsg_praise: '¡Lo hiciste genial, {voc}!',
+      pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
+      name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
+      errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
+      pngDone: '✅ Foto guardada — {file} ({mb} MB · 1920×1440 PNG)',
+      vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
+      vidFinishing: '🎬 Terminando el video… 100%',
+      errVid: 'No se pudo crear el video. Inténtalo de nuevo.',
+      vidSavedProgress: '✅ Guardado · {file} ({mb} MB)',
+      vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
+      vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
+      errRecStart: 'No se pudo empezar a grabar: {e}',
+      errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
+      errPhotoSize: 'Usa una foto de menos de 25 MB.',
+      errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
+      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado',
+      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!',
+    },
+    ja: {
+      docTitle: '《Visit Your Story》お祝いカード — 写真・動画を保存',
+      metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（PNG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
+      langAria: '言語',
+      badge: '🧪 プレビュー',
+      privacy: '🔒 写真は送信されません — この端末で完結します。',
+      photoBtn: '📷 写真を追加',
+      namePh: '名前', nameAria: '名前（任意）',
+      msgPh: 'メッセージ', msgAria: 'メッセージ（任意）',
+      nameDefault: 'ポヤ',
+      sampleTag: 'サンプル写真',
+      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。',
+      stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
+      mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
+      poseStripAria: 'ポーズ',
+      auto: '✨ おまかせ', charLabel: 'キャラ', charSmaller: 'キャラを小さく', charBigger: 'キャラを大きく',
+      flip: '↔️ 反転', bgAria: '背景',
+      bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
+      theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森',
+      themeMsg_cheer: '{voc}、がんばって！応援してるよ！',
+      themeMsg_birthday: '{voc}、お誕生日おめでとう！',
+      themeMsg_praise: '{voc}、すごいね！',
+      pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
+      name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
+      phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
+      errPng: '写真を作れませんでした。もう一度お試しください。',
+      pngDone: '✅ 写真を保存しました — {file} ({mb} MB・1920×1440 PNG)',
+      vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
+      vidFinishing: '🎬 動画を仕上げ中… 100%',
+      errVid: '動画を作れませんでした。もう一度お試しください。',
+      vidSavedProgress: '✅ 保存完了 · {file} ({mb} MB)',
+      vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
+      vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
+      errRecStart: '録画を開始できませんでした: {e}',
+      errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
+      errPhotoSize: '25MB以下の写真を選んでください。',
+      errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
+      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ',
+      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！',
+    },
+    zh: {
+      docTitle: '《Visit Your Story》祝福卡片 — 照片·视频导出',
+      metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（PNG）或视频（12fps）。照片只在你的设备上处理。',
+      langAria: '语言',
+      badge: '🧪 预览',
+      privacy: '🔒 照片不会上传 — 只在你的设备上制作。',
+      photoBtn: '📷 上传照片',
+      namePh: '名字', nameAria: '名字（选填）',
+      msgPh: '留言（选填）', msgAria: '留言（选填）',
+      nameDefault: '波雅',
+      sampleTag: '示例照片',
+      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。',
+      stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
+      mascotStripAria: '选择角色 — 横向滑动',
+      poseStripAria: '动作姿势',
+      auto: '✨ 自动', charLabel: '角色', charSmaller: '缩小角色', charBigger: '放大角色',
+      flip: '↔️ 翻转', bgAria: '背景',
+      bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
+      theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林',
+      themeMsg_cheer: '{voc}，加油！我看好你！',
+      themeMsg_birthday: '{voc}，生日快乐！',
+      themeMsg_praise: '{voc}，太棒了！',
+      pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
+      name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
+      errPng: '照片生成失败，请再试一次。',
+      pngDone: '✅ 照片已保存 — {file} ({mb} MB · 1920×1440 PNG)',
+      vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
+      vidFinishing: '🎬 视频收尾中… 100%',
+      errVid: '视频生成失败，请再试一次。',
+      vidSavedProgress: '✅ 已保存 · {file} ({mb} MB)',
+      vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
+      vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
+      errRecStart: '无法开始录制：{e}',
+      errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
+      errPhotoSize: '请选择 25MB 以下的照片。',
+      errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
+      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头',
+      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！',
+    },
+  };
+
+  let lang = 'ko';
+  function t(key) {
+    const cur = I18N[lang] || I18N.ko;
+    return cur[key] !== undefined ? cur[key] : (I18N.ko[key] !== undefined ? I18N.ko[key] : key);
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function labelOf(p) { return t('pl_' + p.labelKey); }
+  function sayOf(p) { return t('ps_' + p.sayKey); }
+  function themeName(key) { return t('theme_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
+  function themeMsg(key) { return t('themeMsg_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
+  function loadSavedLang() {
+    try {
+      const v = window.localStorage.getItem(LANG_KEY);
+      return LANGS.indexOf(v) >= 0 ? v : 'ko';
+    } catch (e) { return 'ko'; }
+  }
+  function saveLang(v) {
+    try { window.localStorage.setItem(LANG_KEY, v); } catch (e) { /* 저장 불가 환경은 무시 */ }
+  }
+
   // 포즈 10종 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
   // 향후 캐릭터(님보·쉴로·루모)는 같은 형식의 키를 이 객체에 추가하면 된다.
+  // labelKey / sayKey → I18N[lang]['pl_'+labelKey] · I18N[lang]['ps_'+sayKey] (5개 국어)
   const POSES = {
     pino: [
-      { code: 'P23', label: '꽃받침', say: '꽃받침~', hold: 7, hop: 10, sway: 2.0, bbox: [27.5, 36.1, 411.3, 402.1] },
-      { code: 'P24', label: '브이', say: '브이!', hold: 6, hop: 8, sway: 2.4, bbox: [54.4, 26.3, 382.6, 410.7] },
-      { code: 'P25', label: '볼콕', say: '볼콕!', hold: 6, hop: 6, sway: 2.0, bbox: [35.4, 25.7, 403.9, 411.3] },
-      { code: 'P19', label: '박수', say: '짝짝짝!', hold: 6, hop: 13, sway: 2.0, bbox: [42.8, 30.6, 391.7, 413.1] },
-      { code: 'P15', label: '만세', say: '만세!', hold: 6, hop: 17, sway: 2.6, bbox: [95.3, 28.7, 345.9, 413.1] },
-      { code: 'P9', label: '점프', say: '점프!', hold: 6, hop: 32, sway: 3.2, bbox: [26.3, 43.4, 413.7, 394.2] },
-      { code: 'P21', label: '댄스', say: '신난다~', hold: 6, hop: 11, sway: 5.5, bbox: [38.5, 29.9, 403.3, 413.7] },
-      { code: 'P11', label: '웃음', say: 'ㅋㅋㅋ', hold: 6, hop: 12, sway: 2.4, bbox: [30.6, 28.7, 410.7, 414.9] },
-      { code: 'P6', label: '활짝', say: '최고야!', hold: 6, hop: 6, sway: 1.6, bbox: [34.8, 31.2, 406.4, 413.1] },
-      { code: 'P1', label: '서기', say: '안녕!', hold: 6, hop: 4, sway: 1.2, bbox: [33.0, 28.1, 406.4, 413.1] },
+      { code: 'P23', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 10, sway: 2.0, bbox: [27.5, 36.1, 411.3, 402.1] },
+      { code: 'P24', labelKey: 'v', sayKey: 'v', hold: 6, hop: 8, sway: 2.4, bbox: [54.4, 26.3, 382.6, 410.7] },
+      { code: 'P25', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [35.4, 25.7, 403.9, 411.3] },
+      { code: 'P19', labelKey: 'clap', sayKey: 'clap', hold: 6, hop: 13, sway: 2.0, bbox: [42.8, 30.6, 391.7, 413.1] },
+      { code: 'P15', labelKey: 'hooray', sayKey: 'hooray', hold: 6, hop: 17, sway: 2.6, bbox: [95.3, 28.7, 345.9, 413.1] },
+      { code: 'P9', labelKey: 'jump', sayKey: 'jump', hold: 6, hop: 32, sway: 3.2, bbox: [26.3, 43.4, 413.7, 394.2] },
+      { code: 'P21', labelKey: 'dance', sayKey: 'dance', hold: 6, hop: 11, sway: 5.5, bbox: [38.5, 29.9, 403.3, 413.7] },
+      { code: 'P11', labelKey: 'giggle', sayKey: 'giggle', hold: 6, hop: 12, sway: 2.4, bbox: [30.6, 28.7, 410.7, 414.9] },
+      { code: 'P6', labelKey: 'smile', sayKey: 'smile', hold: 6, hop: 6, sway: 1.6, bbox: [34.8, 31.2, 406.4, 413.1] },
+      { code: 'P1', labelKey: 'stand', sayKey: 'hi', hold: 6, hop: 4, sway: 1.2, bbox: [33.0, 28.1, 406.4, 413.1] },
     ],
     ember: [
-      { code: 'E23', label: '꽃받침', say: '꽃받침~', hold: 7, hop: 10, sway: 2.0, bbox: [67.2, 34.2, 371.6, 410.7] },
-      { code: 'E24', label: '브이', say: '브이!', hold: 6, hop: 8, sway: 2.4, bbox: [55.0, 30.6, 392.3, 414.9] },
-      { code: 'E25', label: '볼콕', say: '볼콕!', hold: 6, hop: 6, sway: 2.0, bbox: [38.5, 26.3, 394.8, 410.7] },
-      { code: 'E19', label: '박수', say: '짝짝짝!', hold: 6, hop: 13, sway: 2.0, bbox: [69.1, 29.9, 370.9, 413.7] },
-      { code: 'E15', label: '만세', say: '만세!', hold: 6, hop: 17, sway: 2.6, bbox: [106.9, 31.2, 328.2, 408.8] },
-      { code: 'E9', label: '점프', say: '점프!', hold: 6, hop: 32, sway: 3.2, bbox: [29.3, 67.8, 408.8, 366.1] },
-      { code: 'E21', label: '댄스', say: '신난다~', hold: 6, hop: 11, sway: 5.5, bbox: [73.3, 28.7, 367.3, 411.9] },
-      { code: 'E11', label: '웃음', say: 'ㅋㅋㅋ', hold: 6, hop: 12, sway: 2.4, bbox: [51.9, 28.7, 389.9, 410.7] },
-      { code: 'E6', label: '활짝', say: '최고야!', hold: 6, hop: 6, sway: 1.6, bbox: [58.1, 28.1, 384.4, 413.1] },
-      { code: 'E1', label: '서기', say: '안녕!', hold: 6, hop: 4, sway: 1.2, bbox: [46.4, 31.8, 390.5, 411.3] },
+      { code: 'E23', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 10, sway: 2.0, bbox: [67.2, 34.2, 371.6, 410.7] },
+      { code: 'E24', labelKey: 'v', sayKey: 'v', hold: 6, hop: 8, sway: 2.4, bbox: [55.0, 30.6, 392.3, 414.9] },
+      { code: 'E25', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [38.5, 26.3, 394.8, 410.7] },
+      { code: 'E19', labelKey: 'clap', sayKey: 'clap', hold: 6, hop: 13, sway: 2.0, bbox: [69.1, 29.9, 370.9, 413.7] },
+      { code: 'E15', labelKey: 'hooray', sayKey: 'hooray', hold: 6, hop: 17, sway: 2.6, bbox: [106.9, 31.2, 328.2, 408.8] },
+      { code: 'E9', labelKey: 'jump', sayKey: 'jump', hold: 6, hop: 32, sway: 3.2, bbox: [29.3, 67.8, 408.8, 366.1] },
+      { code: 'E21', labelKey: 'dance', sayKey: 'dance', hold: 6, hop: 11, sway: 5.5, bbox: [73.3, 28.7, 367.3, 411.9] },
+      { code: 'E11', labelKey: 'giggle', sayKey: 'giggle', hold: 6, hop: 12, sway: 2.4, bbox: [51.9, 28.7, 389.9, 410.7] },
+      { code: 'E6', labelKey: 'smile', sayKey: 'smile', hold: 6, hop: 6, sway: 1.6, bbox: [58.1, 28.1, 384.4, 413.1] },
+      { code: 'E1', labelKey: 'stand', sayKey: 'hi', hold: 6, hop: 4, sway: 1.2, bbox: [46.4, 31.8, 390.5, 411.3] },
     ],
     // 아래 3마리는 공식 시트에서 오려 낸 4시점 스프라이트 (build_char_assets.py · bbox는 _cutout_manifest.json 실측값)
     nimbo: [
-      { code: 'N1', label: '정면', say: '안녕!', hold: 9, hop: 5, sway: 1.6, bbox: [91, 32, 349, 432] },
-      { code: 'N2', label: '옆모습', say: '구름 따라~', hold: 8, hop: 7, sway: 2.2, bbox: [22, 32, 418, 432] },
-      { code: 'N3', label: '웅크림', say: '구름 한 조각~', hold: 8, hop: 4, sway: 1.4, bbox: [56, 32, 383, 432] },
-      { code: 'N4', label: '뒷모습', say: '토실토실', hold: 8, hop: 6, sway: 2.0, bbox: [97, 32, 343, 432] },
+      { code: 'N1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 5, sway: 1.6, bbox: [91, 32, 349, 432] },
+      { code: 'N2', labelKey: 'side', sayKey: 'cloud_follow', hold: 8, hop: 7, sway: 2.2, bbox: [22, 32, 418, 432] },
+      { code: 'N3', labelKey: 'curl', sayKey: 'cloud_piece', hold: 8, hop: 4, sway: 1.4, bbox: [56, 32, 383, 432] },
+      { code: 'N4', labelKey: 'back', sayKey: 'chubby', hold: 8, hop: 6, sway: 2.0, bbox: [97, 32, 343, 432] },
     ],
     sealo: [
-      { code: 'S1', label: '정면', say: '안녕!', hold: 9, hop: 4, sway: 1.4, bbox: [66, 32, 374, 430] },
-      { code: 'S2', label: '옆모습', say: '느릿느릿~', hold: 9, hop: 5, sway: 2.0, bbox: [12, 167, 427, 432] },
-      { code: 'S3', label: '비스듬', say: '반가워!', hold: 8, hop: 6, sway: 2.2, bbox: [12, 68, 428, 432] },
-      { code: 'S4', label: '뒷모습', say: '빙글빙글', hold: 8, hop: 4, sway: 1.8, bbox: [85, 32, 355, 432] },
+      { code: 'S1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 4, sway: 1.4, bbox: [66, 32, 374, 430] },
+      { code: 'S2', labelKey: 'side', sayKey: 'slow', hold: 9, hop: 5, sway: 2.0, bbox: [12, 167, 427, 432] },
+      { code: 'S3', labelKey: 'tilt', sayKey: 'hello', hold: 8, hop: 6, sway: 2.2, bbox: [12, 68, 428, 432] },
+      { code: 'S4', labelKey: 'back', sayKey: 'twirl', hold: 8, hop: 4, sway: 1.8, bbox: [85, 32, 355, 432] },
     ],
     lumo: [
-      { code: 'L1', label: '정면', say: '안녕!', hold: 9, hop: 6, sway: 1.6, bbox: [97, 33, 342, 432] },
-      { code: 'L2', label: '옆모습', say: '두근두근', hold: 8, hop: 7, sway: 2.2, bbox: [90, 35, 343, 432] },
-      { code: 'L3', label: '비스듬', say: '반짝반짝', hold: 8, hop: 8, sway: 2.4, bbox: [88, 32, 342, 432] },
-      { code: 'L4', label: '뒷모습', say: '폴짝!', hold: 7, hop: 16, sway: 2.0, bbox: [97, 34, 342, 431] },
+      { code: 'L1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 6, sway: 1.6, bbox: [97, 33, 342, 432] },
+      { code: 'L2', labelKey: 'side', sayKey: 'thump', hold: 8, hop: 7, sway: 2.2, bbox: [90, 35, 343, 432] },
+      { code: 'L3', labelKey: 'tilt', sayKey: 'sparkle', hold: 8, hop: 8, sway: 2.4, bbox: [88, 32, 342, 432] },
+      { code: 'L4', labelKey: 'back', sayKey: 'hop', hold: 7, hop: 16, sway: 2.0, bbox: [97, 34, 342, 431] },
     ],
   };
 
   // 배경 세계 3종 (기본: 버섯 궁전 = birthday) — 배경 점 3개로만 전환
+  // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
   const THEMES = {
     cheer: {
-      name: '무지개 마을', bg: 'assets/bg/bg_cheer.webp',
+      nameKey: 'cheer', bg: 'assets/bg/bg_cheer.webp',
       ribbon: '#FFE9A8', ribbonEdge: '#E3C264', ink: '#5B4636',
       tag: '#FFD9E2', tagInk: '#7A3A4B',
       tapes: ['#9FD6F2', '#FFC2D4'],
@@ -76,10 +311,9 @@
       shapes: ['star', 'tri', 'rect', 'circle'],
       poses: [3, 4, 5, 1, 0, 6, 2, 7],
       melody: 'cheer',
-      msg: '{voc}, 힘내! 내가 응원할게!',
     },
     birthday: {
-      name: '버섯 궁전', bg: 'assets/bg/bg_birthday.webp',
+      nameKey: 'birthday', bg: 'assets/bg/bg_birthday.webp',
       ribbon: '#FFD6E1', ribbonEdge: '#EBA6BA', ink: '#5B3A44',
       tag: '#FFE9A8', tagInk: '#6B4E12',
       tapes: ['#F7D46B', '#A9DCF2'],
@@ -87,10 +321,9 @@
       shapes: ['circle', 'ribbon', 'star', 'rect'],
       poses: [0, 3, 1, 5, 4, 6, 2, 7],
       melody: 'birthday',
-      msg: '{voc}, 생일 축하해!',
     },
     praise: {
-      name: '마법의 숲', bg: 'assets/bg/bg_praise.webp',
+      nameKey: 'praise', bg: 'assets/bg/bg_praise.webp',
       ribbon: '#FFF0B8', ribbonEdge: '#E2C166', ink: '#4F4A2A',
       tag: '#D9F0D0', tagInk: '#2F5A36',
       tapes: ['#F7C7D3', '#B9E0B4'],
@@ -98,7 +331,6 @@
       shapes: ['petal', 'star', 'circle', 'rect'],
       poses: [0, 1, 3, 4, 2, 5, 6, 7],
       melody: 'praise',
-      msg: '{voc}, 정말 잘했어!',
     },
   };
 
@@ -181,7 +413,7 @@
     ctx.closePath();
   }
 
-  // 한국어 호격 (사랑이 → 사랑이야, 제형 → 제형아)
+  // 한국어 호격 (뽀야 → 뽀야야, 제형 → 제형아) — 한국어에서만
   function vocative(name) {
     const n = (name || '').trim();
     if (!n) return '';
@@ -191,6 +423,15 @@
       return n + (jong === 0 ? '야' : '아');
     }
     return n;
+  }
+  // 언어별 이름 호칭: KO만 조사 야/아, 다른 언어는 이름 그대로
+  function vocName(n) { return lang === 'ko' ? vocative(n) : n; }
+  // 이름 + 메시지 자동 조합: KO '뽀야야, 메시지' · JA 'ポヤ、メッセージ' · ZH '波雅，留言' · 그 외 'Boya, message'
+  function joinNameMsg(n, m) {
+    if (lang === 'ko') return vocative(n) + ', ' + m;
+    if (lang === 'ja') return n + '、' + m;
+    if (lang === 'zh') return n + '，' + m;
+    return n + ', ' + m;
   }
 
   // ============================================================
@@ -215,9 +456,9 @@
   function ribbonText() {
     const n = state.name.trim(), m = state.message.trim();
     if (!n && !m) return '';
-    if (m && n) return m.indexOf(n) >= 0 ? m : vocative(n) + ', ' + m;
+    if (m && n) return m.indexOf(n) >= 0 ? m : joinNameMsg(n, m);
     if (m) return m;
-    return THEMES[state.theme].msg.replace('{voc}', vocative(n));
+    return themeMsg(state.theme).replace('{voc}', vocName(n));
   }
 
   // ============================================================
@@ -245,7 +486,7 @@
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
       });
     });
-    jobs.push(loadImage('assets/sample/sample_sarang.webp').then(function (im) { images.sample = im; }));
+    jobs.push(loadImage('assets/sample/sample_boya.webp').then(function (im) { images.sample = im; }));
     return Promise.all(jobs).then(function () {
       if (document.fonts && document.fonts.ready) return document.fonts.ready;
     });
@@ -283,6 +524,7 @@
   }
 
   // 종이 조각 콘페티 (뒤 레이어 19개 + 앞 레이어 7개)
+  // v2: 두 레이어 모두 배경(리본·사진 액자·캐릭터) 뒤로 보내 — 사람 얼굴·사진·캐릭터 위에 색종이가 올라오지 않는다.
   const confetti = (function () {
     const r = mulberry32(90210), arr = [];
     for (let i = 0; i < 26; i++) {
@@ -358,9 +600,15 @@
     const fs = Math.max(13, Math.round(s * 0.095));
     ctx.fillStyle = '#9A8468'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
-    ctx.fillText('사진 자리', 0, s * 0.15);
-    ctx.font = '600 ' + Math.round(fs * 0.58) + 'px ' + FONT_TEXT;
-    ctx.fillText('아래 [📷 사진]으로 넣어 주세요', 0, s * 0.15 + fs * 1.25);
+    ctx.fillText(t('phTitle'), 0, s * 0.15);
+    let subFs = Math.round(fs * 0.58);
+    let subText = t('phSub');
+    ctx.font = '600 ' + subFs + 'px ' + FONT_TEXT;
+    const subMax = s * 0.74;
+    while (subFs > 10 && ctx.measureText(subText).width > subMax) {
+      subFs -= 1; ctx.font = '600 ' + subFs + 'px ' + FONT_TEXT;
+    }
+    ctx.fillText(subText, 0, s * 0.15 + fs * 1.25);
     ctx.restore();
   }
 
@@ -592,7 +840,7 @@
 
   function drawBubble(ctx, tick, m) {
     if (!m) return;
-    const text = m.pose.say;
+    const text = sayOf(m.pose);
     ctx.save();
     const fs = 34;
     ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
@@ -619,7 +867,8 @@
     ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.stroke();
     ctx.fillStyle = '#5A4034'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
-    ctx.fillText(text, 0, -h / 2 + 3);
+    // v2 버그 수정: 말풍선 텍스트를 위쪽(-h/2+3)이 아니라 종이 조각 정중앙에 놓는다
+    ctx.fillText(text, 0, -0.5);
     ctx.restore();
   }
 
@@ -651,7 +900,9 @@
       ctx.restore();
     }
 
+    // v2 버그 수정: 콘페티는 모두 리본·사진 액자·캐릭터 뒤(배경 쪽)로 — 얼굴·사진을 가리지 않는다
     drawConfetti(ctx, tick, theme, false);
+    drawConfetti(ctx, tick, theme, true);
     drawRibbon(ctx, tick, theme);
 
     drawFrame(ctx, {
@@ -665,7 +916,6 @@
 
     const m = drawMascot(ctx, tick);
     drawBubble(ctx, tick, m);
-    drawConfetti(ctx, tick, theme, true);
 
     ctx.restore();
 
@@ -933,7 +1183,7 @@
     renderScene(x, c, curTick());
     c.toBlob(function (blob) {
       pngBusy = false;
-      if (!blob) { setStatus('사진을 만들지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+      if (!blob) { setStatus(t('errPng'), true); return; }
       const fileName = 'oddling_card_' + state.mascot + '.png';
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -943,7 +1193,7 @@
       pngInfo.lastSize = blob.size; pngInfo.lastType = blob.type;
       pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
       pngInfo.count++;
-      setStatus('✅ 사진 저장 완료 — ' + fileName + ' (' + (blob.size / 1048576).toFixed(1) + ' MB · ' + EXPORT_W + '×' + EXPORT_H + ' PNG)');
+      setStatus(fmt(t('pngDone'), { file: fileName, mb: (blob.size / 1048576).toFixed(1) }));
     }, 'image/png');
   }
 
@@ -975,10 +1225,10 @@
     videoInfo.progress = p;
     document.getElementById('progress-fill').style.width = (p * 100).toFixed(1) + '%';
     document.getElementById('progress-text').textContent =
-      '🎬 영상 만드는 중… ' + (videoInfo.elapsed / 1000).toFixed(1) + ' / ' + (VIDEO_MS / 1000).toFixed(1) + '초 (' + Math.round(p * 100) + '%)';
+      fmt(t('vidProgress'), { t: (videoInfo.elapsed / 1000).toFixed(1), dur: (VIDEO_MS / 1000).toFixed(1), p: Math.round(p * 100) });
     if (el >= VIDEO_MS) {
       clearInterval(videoInfo.timer); videoInfo.timer = null;
-      document.getElementById('progress-text').textContent = '🎬 영상 마무리 중… 100%';
+      document.getElementById('progress-text').textContent = t('vidFinishing');
       try { videoInfo.rec.stop(); } catch (e) { finishVideoStop(); }
     }
   }
@@ -994,7 +1244,7 @@
     const blob = new Blob(videoInfo.chunks, { type: videoInfo.mime || 'video/webm' });
     if (!blob.size) {
       document.getElementById('progress').hidden = true;
-      setStatus('영상을 만들지 못했어요. 다시 한 번 눌러 주세요.', true);
+      setStatus(t('errVid'), true);
       return;
     }
     const fileName = 'oddling_card_' + state.mascot + '.' + videoInfo.ext;
@@ -1009,8 +1259,8 @@
     videoInfo.lastFileName = fileName;
     videoInfo.lastDurationMs = Math.round(performance.now() - videoInfo.startAt);
     document.getElementById('progress-text').textContent =
-      '✅ 저장 완료 · ' + fileName + ' (' + (blob.size / 1048576).toFixed(2) + ' MB)';
-    setStatus('✅ 영상 저장 완료 — ' + fileName + ' (' + (VIDEO_MS / 1000) + '초 · 12fps · ' + videoInfo.ext.toUpperCase() + ')');
+      fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
+    setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: videoInfo.ext.toUpperCase() }));
     dirty = true;
   }
 
@@ -1018,13 +1268,13 @@
     if (videoInfo.active) return;
     const canvas = stage.canvas;
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-      setStatus('이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.', true);
+      setStatus(t('vidUnsupported'), true);
       return;
     }
     const mime = pickVideoMime();
     let stream;
     try { stream = canvas.captureStream(FPS); }
-    catch (e) { setStatus('영상 녹화를 시작하지 못했어요: ' + e.message, true); return; }
+    catch (e) { setStatus(fmt(t('errRecStart'), { e: e.message }), true); return; }
     const tracks = stream.getVideoTracks().slice(0, 1);
     const audio = startRecAudio();
     if (audio && audio.stream) audio.stream.getAudioTracks().forEach(function (t) { tracks.push(t); });
@@ -1036,7 +1286,7 @@
       rec = new MediaRecorder(ms, opts);
     } catch (e1) {
       try { rec = new MediaRecorder(ms); }
-      catch (e2) { stopRecAudio(); setStatus('영상 녹화를 시작하지 못했어요: ' + e2.message, true); return; }
+      catch (e2) { stopRecAudio(); setStatus(fmt(t('errRecStart'), { e: e2.message }), true); return; }
     }
     videoInfo.active = true;
     videoInfo.chunks = [];
@@ -1053,7 +1303,8 @@
     document.getElementById('btn-png').disabled = true;
     document.getElementById('progress').hidden = false;
     document.getElementById('progress-fill').style.width = '0%';
-    document.getElementById('progress-text').textContent = '🎬 영상 만드는 중… 0.0 / ' + (VIDEO_MS / 1000).toFixed(1) + '초 (0%)';
+    document.getElementById('progress-text').textContent =
+      fmt(t('vidProgress'), { t: '0.0', dur: (VIDEO_MS / 1000).toFixed(1), p: 0 });
     setStatus('');
 
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
@@ -1064,7 +1315,7 @@
       document.getElementById('btn-video').disabled = false;
       document.getElementById('btn-png').disabled = false;
       document.getElementById('progress').hidden = true;
-      setStatus('영상 녹화를 시작하지 못했어요: ' + e.message, true);
+      setStatus(fmt(t('errRecStart'), { e: e.message }), true);
       return;
     }
     videoInfo.timer = setInterval(tickProgress, 80);
@@ -1076,8 +1327,8 @@
   // ============================================================
   function setMascot(who) {
     if (!POSES[who]) return;
-    const prevLabels = POSES[state.mascot].map(function (p) { return p.label; }).join('|');
-    const nextLabels = POSES[who].map(function (p) { return p.label; }).join('|');
+    const prevLabels = POSES[state.mascot].map(function (p) { return p.labelKey; }).join('|');
+    const nextLabels = POSES[who].map(function (p) { return p.labelKey; }).join('|');
     state.mascot = who;
     if (prevLabels !== nextLabels) state.poseIdx = 0;   // 포즈 이름 세트가 다르면 첫 포즈로
     else state.poseIdx = clamp(state.poseIdx, 0, POSES[who].length - 1);
@@ -1121,8 +1372,8 @@
       b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', 'false');
       b.setAttribute('data-pose', String(i));
-      b.setAttribute('data-label', p.label);
-      b.textContent = p.label;
+      b.setAttribute('data-label', p.labelKey);
+      b.textContent = labelOf(p);
       b.addEventListener('click', function () { selectPose(i); });
       strip.appendChild(b);
     });
@@ -1185,14 +1436,14 @@
     photoInput.addEventListener('change', function () {
       const f = photoInput.files && photoInput.files[0];
       if (!f) return;
-      if (f.type && f.type.indexOf('image/') !== 0) { setStatus('사진 파일(JPG·PNG·WEBP)만 열 수 있어요.', true); photoInput.value = ''; return; }
-      if (f.size > 25 * 1024 * 1024) { setStatus('25MB 이하 사진을 넣어 주세요.', true); photoInput.value = ''; return; }
+      if (f.type && f.type.indexOf('image/') !== 0) { setStatus(t('errPhotoType'), true); photoInput.value = ''; return; }
+      if (f.size > 25 * 1024 * 1024) { setStatus(t('errPhotoSize'), true); photoInput.value = ''; return; }
       const url = URL.createObjectURL(f);
       const img = new Image();
       img.onload = function () { URL.revokeObjectURL(url); setPhoto(img, { name: f.name }); setStatus(''); };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        setStatus('이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.', true);
+        setStatus(t('errPhotoOpen'), true);
       };
       img.src = url;
       photoInput.value = '';
@@ -1212,6 +1463,84 @@
   }
 
   // ============================================================
+  // 9-A. 언어 전환 UI (🌐 KO ▾ pill + 5개 언어 메뉴)
+  //   · 고른 언어만 localStorage 'oddling_lang' 에 저장 (사진은 저장하지 않음)
+  // ============================================================
+  function updateLangPill() {
+    const code = document.getElementById('lang-code');
+    if (code) code.textContent = LANG_CODE[lang] || 'KO';
+    const btn = document.getElementById('lang-btn');
+    if (btn) btn.setAttribute('aria-label', t('langAria') + ' · ' + LANG_NAME[lang]);
+    document.querySelectorAll('.lang-opt').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+  }
+
+  function applyLang(next, persist) {
+    const prevLang = lang;
+    const nextLang = LANGS.indexOf(next) >= 0 ? next : 'ko';
+    const nameInput = document.getElementById('name-input');
+    const prevDefault = (I18N[prevLang] || I18N.ko).nameDefault;
+    const untouched = !!nameInput && (!nameInput.value.trim() || nameInput.value.trim() === prevDefault);
+    lang = nextLang;
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t('metaDesc'));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+    document.querySelectorAll('.mascot-chip').forEach(function (el) {
+      const nm = t('name_' + el.getAttribute('data-mascot'));
+      el.setAttribute('data-name', nm);
+      const lab = el.querySelector('.nm');
+      if (lab) lab.textContent = nm;
+    });
+    if (untouched && nameInput) {
+      nameInput.value = t('nameDefault');
+      state.name = nameInput.value.slice(0, 10);
+    }
+    buildPoseChips();
+    updateLangPill();
+    if (persist !== false) saveLang(lang);
+    dirty = true;
+  }
+
+  function openLangMenu(open) {
+    const menu = document.getElementById('lang-menu');
+    const btn = document.getElementById('lang-btn');
+    if (!menu || !btn) return;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function bindLangUI() {
+    const pick = document.getElementById('lang-pick');
+    const btn = document.getElementById('lang-btn');
+    const menu = document.getElementById('lang-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openLangMenu(menu.hidden);
+    });
+    menu.querySelectorAll('.lang-opt').forEach(function (opt) {
+      opt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        applyLang(opt.getAttribute('data-lang'), true);
+        openLangMenu(false);
+        btn.focus();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && pick && !pick.contains(e.target)) openLangMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { openLangMenu(false); btn.focus(); }
+    });
+  }
+
+  // ============================================================
   // 10. 시작
   // ============================================================
   function init() {
@@ -1219,12 +1548,20 @@
     stage.ctx = stage.canvas.getContext('2d');
     bindUI();
     bindStage();
+    bindLangUI();
+    // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
+    applyLang(loadSavedLang(), false);
+    // v2: 기본 예시 이름 = 뽀야 (index.html name-input 의 초기 value)
+    const nameInput = document.getElementById('name-input');
+    const msgInput = document.getElementById('msg-input');
+    if (nameInput) state.name = nameInput.value.trim().slice(0, 10);
+    if (msgInput) state.message = msgInput.value.trim().slice(0, 28);
     buildPoseChips();
     resizeStage();
     syncStripHint();
 
     preload().then(function () {
-      if (images.sample) setPhoto(images.sample, { sample: true, name: 'sample_sarang.webp' });
+      if (images.sample) setPhoto(images.sample, { sample: true, name: 'sample_boya.webp' });
       resizeStage();
       syncStripHint();
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
@@ -1245,9 +1582,16 @@
     get ready() { return window.__unifiedReady === true; },
     get fps() { return FPS; },
     get tick() { return curTick(); },
+    get lang() { return lang; },
     get pose() { return lastMascot ? lastMascot.pose.code : null; },
-    get poseLabel() { return lastMascot ? lastMascot.pose.label : null; },
-    get poseSay() { return lastMascot ? lastMascot.pose.say : null; },
+    get poseLabel() { return lastMascot ? labelOf(lastMascot.pose) : null; },
+    get poseSay() { return lastMascot ? sayOf(lastMascot.pose) : null; },
+    get dialogue() {
+      const out = [];
+      Object.keys(POSES).forEach(function (k) { POSES[k].forEach(function (p) { out.push({ who: k, code: p.code, say: sayOf(p) }); }); });
+      Object.keys(THEMES).forEach(function (tk) { out.push({ theme: tk, say: themeMsg(tk), name: themeName(tk) }); });
+      return out;
+    },
     get state() {
       const rt = ribbonText();
       return {

@@ -92,6 +92,41 @@
     .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
     .top-cta:active{ transform:scale(.97); }
 
+    /* ---------------- Language pill (🌐 KO ▾) ---------------- */
+    .top-right{ display:flex; align-items:center; gap:6px; flex:none; min-width:0; }
+    .lang-pick{ position:relative; flex:none; }
+    .lang-btn{
+      display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 9px;
+      border-radius:999px; border:1px solid var(--line-2); background:rgba(10,18,13,.6);
+      color:var(--cream); font:inherit; font-size:clamp(10.5px, 2.8vw, 12px); font-weight:700; line-height:1;
+      cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+      transition:border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .lang-btn:hover{ border-color:rgba(240,178,90,.7); }
+    .lang-btn:active{ transform:scale(.96); }
+    .lang-globe{ font-size:.95em; line-height:1; }
+    .lang-caret{ font-size:.8em; opacity:.7; }
+    .lang-menu{
+      position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px;
+      background:#131f17; border:1px solid var(--line-2); border-radius:14px; padding:4px;
+      box-shadow:0 18px 40px -12px rgba(0,0,0,.92); display:flex; flex-direction:column; gap:2px;
+    }
+    .lang-menu[hidden]{ display:none; }
+    .lang-opt{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      width:100%; padding:8px 10px; border:0; border-radius:10px; background:transparent;
+      color:var(--cream); font:inherit; font-size:13px; font-weight:600; text-align:left; cursor:pointer; white-space:nowrap;
+    }
+    .lang-opt:hover{ background:rgba(245,238,223,.08); }
+    .lang-opt[aria-checked="true"]{ background:rgba(240,178,90,.16); color:var(--gold-b); }
+    .lang-opt[aria-checked="true"]::after{ content:"✓"; font-size:11px; }
+    .lang-btn:focus-visible, .lang-opt:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    @media (max-width:600px){
+      /* 휴대폰: 상단 CTA는 📸 아이콘만 · 타이틀·🌐 언어 pill 공간 확보 (큰 CTA 버튼은 문구 그대로) */
+      .top-cta .cta-txt{ display:none; }
+      .top-cta{ padding:8px 10px; }
+    }
+
     /* ---------------- Featured video ---------------- */
     .hero{
       max-width:var(--maxw); margin:0 auto;
@@ -426,24 +461,38 @@
 
   <!-- ============ Header ============ -->
   <header class="top">
-    <a class="brand" href="#top" aria-label="이상한 나라의 친구들 — 맨 위로">
+    <a class="brand" href="#top" aria-label="이상한 나라의 친구들 — 맨 위로" data-i18n-aria="brandAria">
       <img src="assets/icon.jpg" width="30" height="30" alt="">
       <span class="brand-text">
-        <strong>이상한 나라의 친구들</strong>
+        <strong data-i18n="brandTitle">이상한 나라의 친구들</strong>
         <small>ODDLING CLUB</small>
       </span>
     </a>
-    <a class="top-cta" href="./card/"><span aria-hidden="true">📸</span> 캐릭터와 사진 찍기</a>
+    <div class="top-right">
+      <a class="top-cta" href="./card/" data-i18n-aria="ctaAria"><span aria-hidden="true">📸</span> <span class="cta-txt" data-i18n="cta">캐릭터와 사진 찍기</span></a>
+      <div class="lang-pick" id="lang-pick">
+        <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
+          <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="lang-menu" class="lang-menu" role="menu" hidden>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="true">한국어</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false">Español</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main>
-    <h1 class="sr-only">이상한 나라의 친구들 — Oddling Club</h1>
+    <h1 class="sr-only" data-i18n="h1">이상한 나라의 친구들 — Oddling Club</h1>
 
     <!-- ============ 1. Featured video (featured.json) ============ -->
-    <section class="hero" id="featured" aria-label="캐릭터 동영상">
-      <div class="stage" id="feat-stage" role="region" aria-label="캐릭터 동영상">
+    <section class="hero" id="featured" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
+      <div class="stage" id="feat-stage" role="region" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
         <button class="feat-play" id="feat-play" type="button" hidden>
-          <span><svg aria-hidden="true"><use href="#i-play"/></svg> 영상 재생</span>
+          <span><svg aria-hidden="true"><use href="#i-play"/></svg> <span data-i18n="play">영상 재생</span></span>
         </button>
         <button class="feat-sound" id="feat-sound" type="button" aria-pressed="false" aria-label="소리 켜기" hidden>
           <svg aria-hidden="true"><use id="feat-sound-ico" href="#i-sound-off"/></svg>
@@ -452,7 +501,7 @@
       </div>
 
       <!-- 1 · 2 · 3 · 4 · 5 — 영상 슬롯 버튼 (featured.json videos[]) -->
-      <div class="chips" id="chips" role="group" aria-label="캐릭터 동영상 고르기"></div>
+      <div class="chips" id="chips" role="group" aria-label="캐릭터 동영상 고르기" data-i18n-aria="chipsAria"></div>
 
       <div class="feat-meta">
         <p class="feat-badge" id="feat-badge"></p>
@@ -466,10 +515,10 @@
     <section class="dex" id="dex" aria-labelledby="dex-title">
       <div class="dex-head">
         <div class="dex-title">
-          <h2 id="dex-title">친구들 12</h2>
-          <span class="dex-en">ODDLING 12 · 도감</span>
+          <h2 id="dex-title" data-i18n="dexTitle">친구들 12</h2>
+          <span class="dex-en" data-i18n="dexEn">ODDLING 12 · 도감</span>
         </div>
-        <span class="dex-hint">카드를 눌러 자세히 보기</span>
+        <span class="dex-hint" data-i18n="dexHint">카드를 눌러 자세히 보기</span>
       </div>
 
       <div class="grid" id="grid">
@@ -632,15 +681,15 @@
     </section>
 
     <!-- ============ 3. Big CTA — one button ============ -->
-    <section class="cta-sec" aria-label="캐릭터와 사진 찍기">
-      <a class="cta-big" href="./card/"><span class="emo" aria-hidden="true">📸</span> 캐릭터와 사진 찍기</a>
+    <section class="cta-sec" aria-label="캐릭터와 사진 찍기" data-i18n-aria="ctaAria">
+      <a class="cta-big" href="./card/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
     </section>
   </main>
 
   <!-- ============ 4. Footer (one line) ============ -->
   <footer class="site-footer">
     <p class="f-line">
-      <span>고화질·맞춤 제작 문의: <a href="mailto:nadlemarket@gmail.com">nadlemarket@gmail.com</a></span>
+      <span><span data-i18n="footerInquiry">고화질·맞춤 제작 문의:</span> <a href="mailto:nadlemarket@gmail.com">nadlemarket@gmail.com</a></span>
       <span class="sep" aria-hidden="true">·</span>
       <span>© RIO STUDIO</span>
     </p>
@@ -650,15 +699,15 @@
   <div class="modal" id="modal" hidden aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-name" tabindex="-1">
-      <button class="m-close" id="m-close" type="button" data-close aria-label="닫기">
+      <button class="m-close" id="m-close" type="button" data-close aria-label="닫기" data-i18n-aria="close">
         <svg aria-hidden="true"><use href="#i-close"/></svg>
       </button>
       <div class="m-media">
         <img id="m-img" src="" alt="" width="1080" height="1920" decoding="async">
-        <button class="m-nav m-prev" id="m-prev" type="button" aria-label="이전 친구">
+        <button class="m-nav m-prev" id="m-prev" type="button" aria-label="이전 친구" data-i18n-aria="prev">
           <svg aria-hidden="true"><use href="#i-chev-left"/></svg>
         </button>
-        <button class="m-nav m-next" id="m-next" type="button" aria-label="다음 친구">
+        <button class="m-nav m-next" id="m-next" type="button" aria-label="다음 친구" data-i18n-aria="next">
           <svg aria-hidden="true"><use href="#i-chev-right"/></svg>
         </button>
         <span class="m-count" id="m-count" aria-hidden="true">1 / 12</span>
@@ -686,55 +735,271 @@
        1. CHARACTER DEX (001 ~ 012) — data for the detail modal
        ===================================================================== */
     const ODDLINGS = [
-      { id:'001', name:'EMBER', kr:'엠버', accent:'#f6a44b',
-        tagKr:'꺼지지 않는 꼬리 숯불 아기 삵',
-        tagEn:'A baby leopard cat whose tail ember never dies — it singes the blanket in its sleep.',
-        wallpaper:'assets/wallpapers/001.jpg' },
-      { id:'002', name:'NIMBO', kr:'님보', accent:'#58b7e8',
-        tagKr:'머리 위 2cm 미니 비구름 아기 천산갑',
-        tagEn:'A baby pangolin with a tiny 2 cm rain cloud overhead — it drizzles wherever it sulks.',
-        wallpaper:'assets/wallpapers/002.jpg' },
-      { id:'003', name:'SEALO', kr:'씰로', accent:'#ee5f4f',
-        tagKr:'감동하면 자기 발도 봉인하는 봉랍 달팽이',
-        tagEn:'A wax-seal snail that seals its own foot whenever it gets touched.',
-        wallpaper:'assets/wallpapers/003.jpg' },
-      { id:'004', name:'PINO', kr:'피노', accent:'#f2c94c',
-        tagKr:'부끄러우면 배 밑 태엽이 헛도는 오르골 고슴도치',
-        tagEn:'A music-box hedgehog whose belly key whirs uselessly whenever it blushes.',
-        wallpaper:'assets/wallpapers/004.jpg' },
-      { id:'005', name:'LUMO', kr:'루모', accent:'#f4dd9a',
-        tagKr:'날갯짓 정전기로 금빛 행성 고리 띄우는 호박솜 흰박쥐',
-        tagEn:'An amber-fluff white bat that spins a golden ring from the static of its wings.',
-        wallpaper:'assets/wallpapers/005.jpg' },
-      { id:'006', name:'ORBI', kr:'오비', accent:'#8fd8c4',
-        tagKr:'조금만 설레도 유리배 속 불빛이 번쩍여 숨바꼭질 꼴찌인 아기 나방',
-        tagEn:'A little moth whose glass belly flashes at the smallest flutter — hopeless at hide-and-seek.',
-        wallpaper:'assets/wallpapers/006.jpg' },
-      { id:'007', name:'KINTO', kr:'킨토', accent:'#8fc9ea',
-        tagKr:'툭하면 금이 가지만, 깨질 때마다 금으로 더 반짝이는 도자기 우파루파',
-        tagEn:'A porcelain axolotl that cracks at the slightest bump — and shines brighter with gold each time.',
-        wallpaper:'assets/wallpapers/007.jpg' },
-      { id:'008', name:'TORI', kr:'토리', accent:'#e8a64b',
-        tagKr:'길 밝혀 주려 등불 켜 놓고 정작 본인이 먼저 코 골며 자는 아기 두더지',
-        tagEn:'A baby mole who lights the lantern for the path, then falls asleep first, snoring.',
-        wallpaper:'assets/wallpapers/008.jpg' },
-      { id:'009', name:'HANJI', kr:'한지', accent:'#f2b58a',
-        tagKr:'마음은 제일 따뜻한데, 비 한 방울에 등딱지가 젖을까 봐 벌벌 떠는 아기 거북이',
-        tagEn:'The warmest heart in the forest — yet a single raindrop sends it trembling for its shell.',
-        wallpaper:'assets/wallpapers/009.jpg' },
-      { id:'010', name:'TIKO', kr:'티코', accent:'#bdb6d9',
-        tagKr:'가슴에 모래시계를 품고도 매번 거꾸로 뒤집어 매일 지각하는 올빼미',
-        tagEn:'An owl with an hourglass in its chest that flips it backwards every time — late without fail.',
-        wallpaper:'assets/wallpapers/010.jpg' },
-      { id:'011', name:'PONGO', kr:'퐁고', accent:'#6bd6e0',
-        tagKr:'머리 위 금붕어가 놀랄까 봐 재채기를 3년째 참아 볼이 빵빵한 아기 족제비',
-        tagEn:"A baby ferret holding in a sneeze for three years so its goldfish won't startle — cheeks at full puff.",
-        wallpaper:'assets/wallpapers/011.jpg' },
-      { id:'012', name:'UMBO', kr:'움보', accent:'#b592e3',
-        tagKr:'친구들 비는 다 막아 주면서, 정작 자기는 늘 흠뻑 젖는 우산 덤보 문어',
-        tagEn:'An umbrella dumbo octopus that keeps every friend dry — and ends up soaked itself, every time.',
-        wallpaper:'assets/wallpapers/012.jpg' }
+      { id:'001', name:'EMBER', accent:'#f6a44b', wallpaper:'assets/wallpapers/001.jpg',
+        loc: {
+          ko: { kr:'엠버', line:'꺼지지 않는 꼬리 숯불 아기 삵', long:'꺼지지 않는 꼬리 숯불 아기 삵' },
+          en: { kr:'', line:'A baby leopard cat with an ever-burning tail ember', long:'A baby leopard cat whose tail ember never dies — it singes the blanket in its sleep.' },
+          es: { kr:'', line:'Un gatito leopardo con una brasa en la cola que nunca se apaga', long:'Un gatito leopardo cuya brasa en la cola nunca se apaga: quema la manta mientras duerme.' },
+          ja: { kr:'エンバー', line:'しっぽの炭火が消えない子ヒョウネコ', long:'しっぽの炭火が決して消えない赤ちゃんヒョウネコ。寝ている間に毛布を焦がしちゃう。' },
+          zh: { kr:'恩柏', line:'尾巴炭火永不熄灭的小豹猫', long:'尾巴上的炭火永不熄灭的小豹猫，睡着了会把毯子烤焦。' }
+        } },
+      { id:'002', name:'NIMBO', accent:'#58b7e8', wallpaper:'assets/wallpapers/002.jpg',
+        loc: {
+          ko: { kr:'님보', line:'머리 위 2cm 미니 비구름 아기 천산갑', long:'머리 위 2cm 미니 비구름 아기 천산갑' },
+          en: { kr:'', line:'A baby pangolin with a tiny 2 cm rain cloud overhead', long:'A baby pangolin with a tiny 2 cm rain cloud overhead — it drizzles wherever it sulks.' },
+          es: { kr:'', line:'Un pangolín bebé con una nube de lluvia de 2 cm en la cabeza', long:'Un pangolín bebé con una mini nube de lluvia de 2 cm sobre la cabeza: llovizna donde sea que se enfurruñe.' },
+          ja: { kr:'ニンボ', line:'頭の上に2cmのミニ雨雲をのせた子センザンコウ', long:'頭の上に2cmのミニ雨雲をのせた赤ちゃんセンザンコウ。むくれるとどこでも小雨を降らせる。' },
+          zh: { kr:'宁博', line:'头顶2厘米迷你雨云的小穿山甲', long:'头顶飘着2厘米迷你雨云的小穿山甲，一闹别扭就走到哪儿下到哪儿。' }
+        } },
+      { id:'003', name:'SEALO', accent:'#ee5f4f', wallpaper:'assets/wallpapers/003.jpg',
+        loc: {
+          ko: { kr:'씰로', line:'감동하면 자기 발도 봉인하는 봉랍 달팽이', long:'감동하면 자기 발도 봉인하는 봉랍 달팽이' },
+          en: { kr:'', line:'A wax-seal snail that seals even its own foot when touched', long:'A wax-seal snail that seals its own foot whenever it gets touched.' },
+          es: { kr:'', line:'Un caracol de lacre que sella hasta su propio pie cuando se conmueve', long:'Un caracol de lacre que sella su propio pie cada vez que se conmueve.' },
+          ja: { kr:'シーロ', line:'感動すると自分の足まで封印する封蝋カタツムリ', long:'感動すると自分の足まで封蝋で封印してしまうカタツムリ。' },
+          zh: { kr:'希洛', line:'一感动连自己的脚都要封印的火漆蜗牛', long:'一感动就会把自己的脚也封印起来的火漆蜗牛。' }
+        } },
+      { id:'004', name:'PINO', accent:'#f2c94c', wallpaper:'assets/wallpapers/004.jpg',
+        loc: {
+          ko: { kr:'피노', line:'부끄러우면 배 밑 태엽이 헛도는 오르골 고슴도치', long:'부끄러우면 배 밑 태엽이 헛도는 오르골 고슴도치' },
+          en: { kr:'', line:'A music-box hedgehog whose belly key spins uselessly when shy', long:'A music-box hedgehog whose belly key whirs uselessly whenever it blushes.' },
+          es: { kr:'', line:'Un erizo de caja musical cuyo resorte gira en vano cuando se sonroja', long:'Un erizo de caja musical cuya cuerda en la barriga gira en vano cada vez que se sonroja.' },
+          ja: { kr:'ピノ', line:'照れるとおなかのネジが空回りするオルゴールのハリネズミ', long:'照れるとおなかの下のネジがむだに空回りしてしまうオルゴールのハリネズミ。' },
+          zh: { kr:'皮诺', line:'一害羞肚子下的发条就空转的八音盒刺猬', long:'一害羞肚子下面的发条就会空转的八音盒小刺猬。' }
+        } },
+      { id:'005', name:'LUMO', accent:'#f4dd9a', wallpaper:'assets/wallpapers/005.jpg',
+        loc: {
+          ko: { kr:'루모', line:'정전기로 금빛 고리를 띄우는 호박솜 흰박쥐', long:'날갯짓 정전기로 금빛 행성 고리 띄우는 호박솜 흰박쥐' },
+          en: { kr:'', line:'An amber-fluff white bat that spins a golden ring with static', long:'An amber-fluff white bat that spins a golden ring from the static of its wings.' },
+          es: { kr:'', line:'Un murciélago blanco de pelusa ámbar que hace girar un anillo dorado con electricidad estática', long:'Un murciélago blanco de pelusa ámbar que crea un anillo dorado con la electricidad estática de sus alas.' },
+          ja: { kr:'ルモ', line:'静電気で金色の輪を浮かべるこはく色の白コウモリ', long:'羽ばたきの静電気で金色の惑星の輪を浮かべる、こはく色のふわふわ白コウモリ。' },
+          zh: { kr:'露莫', line:'用静电浮起金色光环的琥珀绒小白蝠', long:'扇动翅膀的静电能浮起金色行星光环的琥珀绒小白蝠。' }
+        } },
+      { id:'006', name:'ORBI', accent:'#8fd8c4', wallpaper:'assets/wallpapers/006.jpg',
+        loc: {
+          ko: { kr:'오비', line:'설레면 유리배가 번쩍이는 아기 나방', long:'조금만 설레도 유리배 속 불빛이 번쩍여 숨바꼭질 꼴찌인 아기 나방' },
+          en: { kr:'', line:'A little moth whose glass belly flashes when excited', long:'A little moth whose glass belly flashes at the smallest flutter — hopeless at hide-and-seek.' },
+          es: { kr:'', line:'Una polillita cuya barriga de cristal destella cuando se emociona', long:'Una polillita cuya barriga de cristal destella ante el menor aleteo: la peor en el escondite.' },
+          ja: { kr:'オルビ', line:'ドキドキするとガラスのおなかが光る子ガ', long:'ちょっとでもときめくとガラスのおなかの光がピカッと光る、かくれんぼが一番下手な子ガ。' },
+          zh: { kr:'奥比', line:'一心动玻璃肚子就闪闪发亮的小飞蛾', long:'稍微一心动，玻璃肚子里的光就一闪一闪，捉迷藏总是垫底的小飞蛾。' }
+        } },
+      { id:'007', name:'KINTO', accent:'#8fc9ea', wallpaper:'assets/wallpapers/007.jpg',
+        loc: {
+          ko: { kr:'킨토', line:'깨질수록 금으로 더 반짝이는 도자기 우파루파', long:'툭하면 금이 가지만, 깨질 때마다 금으로 더 반짝이는 도자기 우파루파' },
+          en: { kr:'', line:'A porcelain axolotl that shines brighter with gold each crack', long:'A porcelain axolotl that cracks at the slightest bump — and shines brighter with gold each time.' },
+          es: { kr:'', line:'Un ajolote de porcelana que brilla más con oro con cada grieta', long:'Un ajolote de porcelana que se agrieta al menor golpe, pero brilla más con oro cada vez que se rompe.' },
+          ja: { kr:'キント', line:'割れるほど金で輝きを増す陶器のウーパールーパー', long:'ちょっとぶつかるとすぐヒビが入るけれど、割れるたびに金でよりキラキラ輝く陶器のウーパールーパー。' },
+          zh: { kr:'金托', line:'越裂越用金粉闪耀的陶瓷美西螈', long:'一碰就裂，可每裂一次就镶上金线、变得更闪亮的陶瓷美西螈。' }
+        } },
+      { id:'008', name:'TORI', accent:'#e8a64b', wallpaper:'assets/wallpapers/008.jpg',
+        loc: {
+          ko: { kr:'토리', line:'등불 켜 놓고 먼저 코 골며 자는 아기 두더지', long:'길 밝혀 주려 등불 켜 놓고 정작 본인이 먼저 코 골며 자는 아기 두더지' },
+          en: { kr:'', line:'A baby mole who lights the lantern, then snores asleep first', long:'A baby mole who lights the lantern for the path, then falls asleep first, snoring.' },
+          es: { kr:'', line:'Un topito que enciende el farol y se duerme primero roncando', long:'Un topito que enciende el farol para iluminar el camino y luego se duerme él primero, roncando.' },
+          ja: { kr:'トリ', line:'ランタンをつけておいて自分が先にいびきで寝る子モグラ', long:'道を照らそうとランタンをつけたのに、自分が一番にいびきをかいて寝てしまう子モグラ。' },
+          zh: { kr:'托里', line:'点好灯笼自己却先打呼睡着的小鼹鼠', long:'为了照亮道路点亮灯笼，结果自己先打起呼噜睡着的小鼹鼠。' }
+        } },
+      { id:'009', name:'HANJI', accent:'#f2b58a', wallpaper:'assets/wallpapers/009.jpg',
+        loc: {
+          ko: { kr:'한지', line:'비 한 방울에도 벌벌 떠는 아기 거북이', long:'마음은 제일 따뜻한데, 비 한 방울에 등딱지가 젖을까 봐 벌벌 떠는 아기 거북이' },
+          en: { kr:'', line:'A baby turtle who trembles at a single raindrop', long:'The warmest heart in the forest — yet a single raindrop sends it trembling for its shell.' },
+          es: { kr:'', line:'Una tortuguita que tiembla con una sola gota de lluvia', long:'El corazón más cálido del bosque, pero una sola gota de lluvia la hace temblar por su caparazón.' },
+          ja: { kr:'ハンジ', line:'雨のひとしずくで震えてしまう子ガメ', long:'心はいちばん温かいのに、ひとしずくの雨で甲羅がぬれるのではと震えてしまう子ガメ。' },
+          zh: { kr:'韩芝', line:'一滴雨就发抖的小乌龟', long:'心地最温暖，却怕一滴雨打湿龟壳而瑟瑟发抖的小乌龟。' }
+        } },
+      { id:'010', name:'TIKO', accent:'#bdb6d9', wallpaper:'assets/wallpapers/010.jpg',
+        loc: {
+          ko: { kr:'티코', line:'매번 뒤집어 매일 지각하는 모래시계 올빼미', long:'가슴에 모래시계를 품고도 매번 거꾸로 뒤집어 매일 지각하는 올빼미' },
+          en: { kr:'', line:'An hourglass owl who flips it backward and is late every day', long:'An owl with an hourglass in its chest that flips it backwards every time — late without fail.' },
+          es: { kr:'', line:'Un búho con reloj de arena que lo voltea al revés y llega tarde siempre', long:'Un búho con un reloj de arena en el pecho que cada vez lo pone al revés: tarde todos los días.' },
+          ja: { kr:'ティコ', line:'毎回ひっくり返して毎日遅刻する砂時計のフクロウ', long:'胸に砂時計を抱えているのに毎回逆さまにひっくり返して、毎日遅刻するフクロウ。' },
+          zh: { kr:'蒂科', line:'每次倒着翻、天天迟到的沙漏猫头鹰', long:'胸口装着沙漏，却每次都翻反，天天迟到的猫头鹰。' }
+        } },
+      { id:'011', name:'PONGO', accent:'#6bd6e0', wallpaper:'assets/wallpapers/011.jpg',
+        loc: {
+          ko: { kr:'퐁고', line:'재채기를 3년째 참는 볼빵빵 아기 족제비', long:'머리 위 금붕어가 놀랄까 봐 재채기를 3년째 참아 볼이 빵빵한 아기 족제비' },
+          en: { kr:'', line:'A puffy-cheeked baby ferret holding in a sneeze for 3 years', long:'A baby ferret holding in a sneeze for three years so its goldfish will not startle — cheeks at full puff.' },
+          es: { kr:'', line:'Una comadrejita de mejillas infladas que aguanta el estornudo desde hace 3 años', long:'Una comadrejita bebé que lleva tres años aguantando un estornudo para no asustar al pez dorado de su cabeza: mejillas infladísimas.' },
+          ja: { kr:'ポンゴ', line:'くしゃみを3年我慢してほっぺぱんぱんの子イタチ', long:'頭の上の金魚がびっくりしないように、3年もくしゃみを我慢してほっぺがぱんぱんな子イタチ。' },
+          zh: { kr:'蓬戈', line:'憋了三年喷嚏、脸颊鼓鼓的小黄鼠狼', long:'怕头顶的小金鱼受惊，憋了三年喷嚏、脸颊鼓得圆圆的小黄鼠狼。' }
+        } },
+      { id:'012', name:'UMBO', accent:'#b592e3', wallpaper:'assets/wallpapers/012.jpg',
+        loc: {
+          ko: { kr:'움보', line:'친구들 비는 막아 주고 정작 흠뻑 젖는 우산 문어', long:'친구들 비는 다 막아 주면서, 정작 자기는 늘 흠뻑 젖는 우산 덤보 문어' },
+          en: { kr:'', line:'An umbrella octopus who keeps friends dry but ends up soaked', long:'An umbrella dumbo octopus that keeps every friend dry — and ends up soaked itself, every time.' },
+          es: { kr:'', line:'Un pulpo paraguas que protege a sus amigos y acaba empapado', long:'Un pulpo dumbo paraguas que mantiene secos a todos sus amigos y termina siempre empapado.' },
+          ja: { kr:'ウムボ', line:'友だちの雨を防いで自分はびしょぬれの傘のタコ', long:'友だちの雨はみんな防いであげるのに、自分はいつもびしょびしょにぬれてしまう傘のダンボタコ。' },
+          zh: { kr:'翁博', line:'帮朋友挡雨、自己却淋得湿透的雨伞章鱼', long:'为所有朋友挡雨，自己却总是淋成落汤鸡的雨伞小飞象章鱼。' }
+        } }
     ];
+
+    /* =====================================================================
+       1-A. i18n (한국어 기본 · English · Español · 日本語 · 中文)
+       · 고른 언어만 localStorage 'oddling_lang' 에 저장 (홈·/card/ 공유)
+       ===================================================================== */
+    const LANG_KEY = 'oddling_lang';
+    const LANGS = ['ko', 'en', 'es', 'ja', 'zh'];
+    const LANG_CODE = { ko: 'KO', en: 'EN', es: 'ES', ja: 'JA', zh: 'ZH' };
+    const LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', ja: '日本語', zh: '中文' };
+    let lang = 'ko';
+
+    const I18N = {
+      ko: {
+        docTitle: '이상한 나라의 친구들 — Oddling Club',
+        metaDesc: '이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 12마리 친구들, 그리고 캐릭터와 사진 찍기.',
+        brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
+        cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동',
+        featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
+        chipsAria: '캐릭터 동영상 고르기',
+        dexTitle: '친구들 12', dexEn: 'ODDLING 12 · 도감', dexHint: '카드를 눌러 자세히 보기',
+        cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구',
+        footerInquiry: '고화질·맞춤 제작 문의:',
+        soonLabel: '곧 공개', soonSub: '새 영상이 준비 중이에요',
+        chipAriaSoon: '{n}번 — {name} 곧 공개', chipAriaLive: '{n}번 — {title}',
+        linkMore: 'More on @OddlingClub', linkWatch: 'Watch on @OddlingClub',
+        langAria: '언어 선택'
+      },
+      en: {
+        docTitle: 'Oddlings in Wonderland — Oddling Club',
+        metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 12 friends, and take a photo with a character.',
+        brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
+        cta: 'Take a Photo', ctaAria: 'Take a photo with a character',
+        featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
+        chipsAria: 'Choose a character video',
+        dexTitle: 'Friends 12', dexEn: 'ODDLING 12 · FIELD GUIDE', dexHint: 'Tap a card for details',
+        cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend',
+        footerInquiry: 'HD & custom requests:',
+        soonLabel: 'Coming soon', soonSub: 'A new video is on the way',
+        chipAriaSoon: '{n} — {name} coming soon', chipAriaLive: '{n} — {title}',
+        linkMore: 'More on @OddlingClub', linkWatch: 'Watch on @OddlingClub',
+        langAria: 'Language'
+      },
+      es: {
+        docTitle: 'Amigos del País de las Maravillas — Oddling Club',
+        metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 12 amigos y foto con tu personaje.',
+        brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
+        cta: 'Foto con personaje', ctaAria: 'Foto con personaje',
+        featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
+        chipsAria: 'Elige un video de personaje',
+        dexTitle: 'Amigos 12', dexEn: 'ODDLING 12 · GUÍA', dexHint: 'Toca una tarjeta para ver más',
+        cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo',
+        footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
+        soonLabel: 'Próximamente', soonSub: 'Un video nuevo está en camino',
+        chipAriaSoon: '{n} — {name} próximamente', chipAriaLive: '{n} — {title}',
+        linkMore: 'Más en @OddlingClub', linkWatch: 'Ver en @OddlingClub',
+        langAria: 'Idioma'
+      },
+      ja: {
+        docTitle: 'ふしぎな国の友だち — Oddling Club',
+        metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と12人の友だち、キャラクターと写真を撮ろう。',
+        brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
+        cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る',
+        featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
+        chipsAria: 'キャラクター動画を選ぶ',
+        dexTitle: '友だち 12', dexEn: 'ODDLING 12・ずかん', dexHint: 'カードをタップして詳しく見る',
+        cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち',
+        footerInquiry: '高画質・オーダーメイドのご相談：',
+        soonLabel: '近日公開', soonSub: '新しい動画を準備中です',
+        chipAriaSoon: '{n}番 — {name} 近日公開', chipAriaLive: '{n}番 — {title}',
+        linkMore: '@OddlingClub をもっと見る', linkWatch: '@OddlingClub で見る',
+        langAria: '言語'
+      },
+      zh: {
+        docTitle: '奇幻王国的小伙伴 — Oddling Club',
+        metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、12位朋友，还能和角色合影。',
+        brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
+        cta: '和角色合影', ctaAria: '和角色合影',
+        featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
+        chipsAria: '选择角色视频',
+        dexTitle: '12位朋友', dexEn: 'ODDLING 12 · 图鉴', dexHint: '点击卡片查看详情',
+        cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友',
+        footerInquiry: '高清·定制咨询：',
+        soonLabel: '即将上线', soonSub: '新视频正在准备中',
+        chipAriaSoon: '第 {n} 个 — {name} 即将上线', chipAriaLive: '第 {n} 个 — {title}',
+        linkMore: '更多内容 @OddlingClub', linkWatch: '在 @OddlingClub 观看',
+        langAria: '语言'
+      }
+    };
+
+    const VIDEO_I18N = {
+      1: {
+        ko: { title: "Oddling Club — Ember's Spark-Spark Dance", subtitle: '오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개' },
+        en: { title: "Oddling Club — Ember's Spark-Spark Dance", subtitle: 'Opening V3 + Paper-Cut Dance (23.6s) · New EMBER debut' },
+        es: { title: 'Oddling Club — El baile chispeante de Ember', subtitle: 'Apertura V3 + baile de papel recortado (23.6s) · ¡Nuevo EMBER!' },
+        ja: { title: 'Oddling Club — エンバーのキラキラダンス', subtitle: 'オープニング V3 + 紙切りダンス（23.6秒）・新 EMBER 初公開' },
+        zh: { title: 'Oddling Club — 恩柏的闪闪舞', subtitle: '开场 V3 + 剪纸舞（23.6秒）· 新 EMBER 首次亮相' }
+      },
+      2: {
+        ko: { title: '출근길 눈싸움 — Oddlings Caught on My Snowy Morning Commute!', subtitle: '5컷 17초 · 480p' },
+        en: { title: 'Snowball Fight on the Way to Work — Oddlings on My Snowy Commute!', subtitle: '5 cuts · 17s · 480p' },
+        es: { title: '¡Guerra de bolas de nieve de camino al trabajo!', subtitle: '5 cortes · 17s · 480p' },
+        ja: { title: '通勤路の雪合戦！', subtitle: '5カット・17秒・480p' },
+        zh: { title: '上班路上的打雪仗！', subtitle: '5 镜 · 17秒 · 480p' }
+      },
+      3: {
+        ko: { title: '비 맞은 숯불! — Rain on the Ember! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5초 · 480p' },
+        en: { title: 'Rain on the Ember! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5s · 480p' },
+        es: { title: '¡Lluvia sobre la brasa! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5s · 480p' },
+        ja: { title: '雨にうたれた炭火！(EMBER × NIMBO)', subtitle: 'Relay DUO・11.5秒・480p' },
+        zh: { title: '被雨淋湿的炭火！(EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5秒 · 480p' }
+      },
+      4: {
+        ko: { title: '딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6초 · 480p' },
+        en: { title: 'Sticky Kiss! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6s · 480p' },
+        es: { title: '¡Besito pegajoso! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6s · 480p' },
+        ja: { title: 'くっつきキッス！(PINO × SEALO)', subtitle: 'Relay DUO・9.6秒・480p' },
+        zh: { title: '粘在一起的亲亲！(PINO × SEALO)', subtitle: 'Relay DUO · 9.6秒 · 480p' }
+      },
+      5: {
+        ko: { title: '누가 찻주전자를 멈춰 줘! — Stop That Teapot! (V3)', subtitle: '2.5D 종이 디오라마 V3 · 41.8초 · 480p' },
+        en: { title: 'Stop That Teapot! (V3)', subtitle: '2.5D Paper Diorama V3 · 41.8s · 480p' },
+        es: { title: '¡Que alguien pare la tetera! (V3)', subtitle: 'Diorama de papel 2.5D V3 · 41.8s · 480p' },
+        ja: { title: 'あのティーポットを止めて！(V3)', subtitle: '2.5D ペーパーダイオラマ V3・41.8秒・480p' },
+        zh: { title: '快让茶壶停下来！(V3)', subtitle: '2.5D 纸艺立体场景 V3 · 41.8秒 · 480p' }
+      }
+    };
+
+    function t(key) {
+      const cur = I18N[lang] || I18N.ko;
+      return cur[key] !== undefined ? cur[key] : (I18N.ko[key] !== undefined ? I18N.ko[key] : key);
+    }
+    function fmt(str, vars) {
+      return String(str).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : m));
+    }
+    function readLang() {
+      try { const v = localStorage.getItem(LANG_KEY); return LANGS.indexOf(v) >= 0 ? v : 'ko'; } catch (e) { return 'ko'; }
+    }
+    function saveLang(v) { try { localStorage.setItem(LANG_KEY, v); } catch (e) { /* 무시 */ } }
+    function locOf(o) { return o.loc[lang] || o.loc.ko; }
+    function localizeSlot(v) {
+      const z = (VIDEO_I18N[v.slot] || {})[lang];
+      if (!z) return v;
+      const isWatch = /watch/i.test(v.linkLabel || '');
+      const ll = (lang === 'ko' || lang === 'en') ? v.linkLabel : (isWatch ? t('linkWatch') : t('linkMore'));
+      return Object.assign({}, v, { title: z.title || v.title, subtitle: z.subtitle || v.subtitle, linkLabel: ll });
+    }
+    function localizeGrid() {
+      $$('.card').forEach((card) => {
+        const o = ODDLINGS.find(x => x.id === card.dataset.id);
+        if (!o) return;
+        const L = locOf(o);
+        const kr = $('.card-kr', card);
+        if (kr) { kr.textContent = L.kr || ''; kr.hidden = !L.kr; }
+        const line = $('.card-line', card);
+        if (line) line.textContent = L.line;
+        const img = $('img', card);
+        if (img) img.alt = 'Oddling #' + o.id + ' ' + o.name + (L.kr ? ' ' + L.kr : '') + ' — ' + L.line;
+        const btn = $('.card-btn', card);
+        if (btn) btn.setAttribute('aria-label', fmt(t('cardAria'), { n: o.id, name: o.name + (L.kr ? ' ' + L.kr : '') }));
+      });
+    }
+    function updateLangPill() {
+      const code = $('#lang-code');
+      if (code) code.textContent = LANG_CODE[lang] || 'KO';
+      const btn = $('#lang-btn');
+      if (btn) btn.setAttribute('aria-label', t('langAria') + ' · ' + LANG_NAME[lang]);
+      $$('.lang-opt').forEach((el) => el.setAttribute('aria-checked', el.dataset.lang === lang ? 'true' : 'false'));
+    }
 
     const modal   = $('#modal');
     const panel   = $('.modal-panel', modal);
@@ -762,15 +1027,19 @@
     function renderModal(i) {
       cur = ((i % ODDLINGS.length) + ODDLINGS.length) % ODDLINGS.length;
       const o = ODDLINGS[cur];
-      if (mImg.getAttribute('src') !== o.wallpaper) {
-        mImg.src = o.wallpaper;
-        mImg.alt = 'Oddling #' + o.id + ' ' + o.name + ' ' + o.kr + ' — ' + o.tagKr;
-      }
+      const L = locOf(o);
+      const enL = o.loc.en || L;
+      mImg.alt = 'Oddling #' + o.id + ' ' + o.name + (L.kr ? ' ' + L.kr : '') + ' — ' + L.line;
+      if (mImg.getAttribute('src') !== o.wallpaper) mImg.src = o.wallpaper;
       mNum.textContent = '#' + o.id;
       mName.textContent = o.name;
-      mKr.textContent = o.kr;
-      mTagKr.textContent = o.tagKr;
-      mTagEn.textContent = o.tagEn;
+      mKr.textContent = L.kr || '';
+      mKr.hidden = !L.kr;
+      mTagKr.textContent = L.long;
+      // 보조 영문 설명: 한국어·스페인어·일본어·중국어에서는 영어 원문을 함께, 영어일 때는 숨김
+      const sub = (lang === 'en') ? '' : (enL && enL.long !== L.long ? enL.long : '');
+      mTagEn.textContent = sub;
+      mTagEn.hidden = !sub;
       mCount.textContent = (cur + 1) + ' / ' + ODDLINGS.length;
       panel.style.setProperty('--acc', o.accent);
       $$('.m-dot', mDots).forEach((d, k) => d.classList.toggle('on', k === cur));
@@ -889,10 +1158,11 @@
         num.className = 'chip-num';
         num.textContent = String(i + 1);
         b.appendChild(num);
+        const sl = localizeSlot(v);
         b.setAttribute('aria-label', v.status === 'soon'
-          ? (i + 1) + '번 — ' + (v.character || '친구') + ' 곧 공개'
-          : (i + 1) + '번 — ' + (v.title || '대표 영상'));
-        b.setAttribute('aria-pressed', 'false');
+          ? fmt(t('chipAriaSoon'), { n: i + 1, name: v.character || '?' })
+          : fmt(t('chipAriaLive'), { n: i + 1, title: sl.title || '?' }));
+        b.setAttribute('aria-pressed', i === curSlot ? 'true' : 'false');
         b.addEventListener('click', () => selectSlot(i));
         chipsEl.appendChild(b);
       });
@@ -900,9 +1170,9 @@
 
     function flashSound(on) {
       soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      soundBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+      soundBtn.setAttribute('aria-label', on ? t('soundOff') : t('soundOn'));
       soundIco.setAttribute('href', on ? '#i-sound-on' : '#i-sound-off');
-      soundTxt.textContent = on ? '소리 켜짐' : '소리 켜기';
+      soundTxt.textContent = on ? t('soundOnNow') : t('soundOn');
     }
 
     function clearMedia() {
@@ -950,10 +1220,11 @@
         '<div class="t-veil"></div>' +
         '<div class="t-in">' +
           '<img class="t-face" alt="">' +
-          '<span class="t-chip">곧 공개</span>' +
+          '<span class="t-chip"></span>' +
           '<strong class="t-name"></strong>' +
           '<span class="t-sub"></span>' +
         '</div>';
+      $('.t-chip', t).textContent = t('soonLabel');
       const setSrc = (el) => { if (img) el.src = img; else el.remove(); };
       setSrc($('.t-bg', t));
       setSrc($('.t-face', t));
@@ -963,14 +1234,14 @@
       const small = document.createElement('small');
       small.textContent = v.kr || '';
       nameEl.appendChild(small);
-      $('.t-sub', t).textContent = v.subtitle || '새 영상이 준비 중이에요';
+      $('.t-sub', t).textContent = v.subtitle || t('soonSub');
       return t;
     }
 
     function selectSlot(i) {
       if (!slots.length) return;
       const idx = ((i % slots.length) + slots.length) % slots.length;
-      const v = slots[idx];
+      const v = localizeSlot(slots[idx]);
       curSlot = idx;
 
       clearMedia();
@@ -1078,6 +1349,58 @@
       selectSlot(0);
     }
 
+    /* =====================================================================
+       3. LANGUAGE SWITCH (🌐 KO ▾) — 기본 한국어 · localStorage 'oddling_lang'
+       ===================================================================== */
+    function applyLang(next, persist) {
+      lang = LANGS.indexOf(next) >= 0 ? next : 'ko';
+      document.documentElement.lang = lang;
+      document.title = t('docTitle');
+      const md = $('meta[name="description"]');
+      if (md) md.setAttribute('content', t('metaDesc'));
+      $$('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+      $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))));
+      localizeGrid();
+      flashSound(soundOn);
+      if (curSlot >= 0 && slots.length) {
+        renderChips();
+        setMeta(localizeSlot(slots[curSlot]));
+        $$('.chip', chipsEl).forEach((c, k) => c.setAttribute('aria-pressed', k === curSlot ? 'true' : 'false'));
+      }
+      if (!modal.hidden) renderModal(cur);
+      updateLangPill();
+      if (persist !== false) saveLang(lang);
+    }
+
+    function openLangMenu(open) {
+      const menu = $('#lang-menu'), btn = $('#lang-btn');
+      if (!menu || !btn) return;
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function bindLangUI() {
+      const pick = $('#lang-pick'), btn = $('#lang-btn'), menu = $('#lang-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => { e.stopPropagation(); openLangMenu(menu.hidden); });
+      $$('.lang-opt', menu).forEach((opt) => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyLang(opt.dataset.lang, true);
+          openLangMenu(false);
+          btn.focus();
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && pick && !pick.contains(e.target)) openLangMenu(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) { openLangMenu(false); btn.focus(); }
+      });
+    }
+
+    bindLangUI();
+    applyLang(readLang(), false);
     initFeatured();
   })();
   </script>

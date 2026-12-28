@@ -16,37 +16,51 @@
       <img class="brand-mark" src="assets/poses/pino_p23.webp" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </div>
-    <span class="badge-demo">🧪 미리보기</span>
+    <div class="top-right">
+      <span class="badge-demo" data-i18n="badge">🧪 미리보기</span>
+      <div class="lang-pick" id="lang-pick">
+        <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
+          <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="lang-menu" class="lang-menu" role="menu" hidden>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="true">한국어</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false">Español</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="privacy-strip" role="note">🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.</div>
+<div class="privacy-strip" role="note" data-i18n="privacy">🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.</div>
 
 <main class="app">
 
   <!-- ============ 1. 큰 라이브 카드 캔버스 (4:3) ============ -->
-  <section class="stage-col" aria-label="축하 카드 미리보기">
+  <section class="stage-col" aria-label="축하 카드 미리보기" data-i18n-aria="stageSecAria">
     <div class="stage-wrap">
-      <canvas id="stage" width="960" height="720" aria-label="축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요."></canvas>
-      <span id="sample-tag" class="stage-tag">예시 사진</span>
+      <canvas id="stage" width="960" height="720" aria-label="축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요." data-i18n-aria="stageAria"></canvas>
+      <span id="sample-tag" class="stage-tag" data-i18n="sampleTag">예시 사진</span>
     </div>
   </section>
 
   <!-- ============ 2. 바로 밑 — 한 덩어리 조작판 ============ -->
-  <section class="panel" aria-label="카드 만들기">
+  <section class="panel" aria-label="카드 만들기" data-i18n-aria="panelAria">
 
     <!-- ① 캔버스 바로 아래 첫 줄 — 사진 올리기(가장 크게) · 이름 · 메시지 -->
     <div class="row row-input">
-      <label class="btn photo-btn" for="photo-input">📷 사진 올리기
+      <label class="btn photo-btn" for="photo-input"><span data-i18n="photoBtn">📷 사진 올리기</span>
         <input id="photo-input" type="file" accept="image/*" hidden>
       </label>
-      <input id="name-input" class="txt" type="text" maxlength="10" placeholder="이름" autocomplete="off" aria-label="이름 (선택)">
-      <input id="msg-input" class="txt" type="text" maxlength="28" placeholder="메시지 (선택)" autocomplete="off" aria-label="메시지 (선택)">
+      <input id="name-input" class="txt" type="text" maxlength="10" placeholder="이름" value="뽀야" autocomplete="off" aria-label="이름 (선택)" data-i18n-placeholder="namePh" data-i18n-aria="nameAria">
+      <input id="msg-input" class="txt" type="text" maxlength="28" placeholder="메시지 (선택)" autocomplete="off" aria-label="메시지 (선택)" data-i18n-placeholder="msgPh" data-i18n-aria="msgAria">
     </div>
 
     <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 5마리 · 같은 .mascot-chip 구조로 계속 추가 가능) -->
     <div id="mascot-wrap" class="mascot-wrap">
-      <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요">
+      <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
         <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="pino" data-name="피노">
           <span class="face face-pino"><img src="assets/poses/pino_p23.webp" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
@@ -72,27 +86,27 @@
     </div>
 
     <!-- ③ 동작 포즈 가로 1줄 (누르면 그 포즈로 고정 · ✨ 자동은 다시 움직임) -->
-    <div id="pose-strip" class="pose-strip" role="radiogroup" aria-label="동작 포즈">
-      <button id="pose-auto" class="pose-chip auto" type="button" role="radio" aria-checked="true" data-pose="auto">✨ 자동</button>
+    <div id="pose-strip" class="pose-strip" role="radiogroup" aria-label="동작 포즈" data-i18n-aria="poseStripAria">
+      <button id="pose-auto" class="pose-chip auto" type="button" role="radio" aria-checked="true" data-pose="auto" data-i18n="auto">✨ 자동</button>
     </div>
 
     <!-- ④ 캐릭터 조절 미니 줄 + 배경 점 3개 -->
     <div class="row row-adjust">
-      <span class="adjust-label">캐릭터</span>
-      <button id="char-minus" class="mini" type="button" aria-label="캐릭터 작게">－</button>
-      <button id="char-plus" class="mini" type="button" aria-label="캐릭터 크게">＋</button>
-      <button id="char-flip" class="mini flip" type="button" aria-pressed="false">↔️ 뒤집기</button>
-      <div class="bg-dots" role="radiogroup" aria-label="배경">
-        <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을"></button>
-        <button class="bg-dot" type="button" role="radio" aria-checked="true" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전"></button>
-        <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲"></button>
+      <span class="adjust-label" data-i18n="charLabel">캐릭터</span>
+      <button id="char-minus" class="mini" type="button" aria-label="캐릭터 작게" data-i18n-aria="charSmaller">－</button>
+      <button id="char-plus" class="mini" type="button" aria-label="캐릭터 크게" data-i18n-aria="charBigger">＋</button>
+      <button id="char-flip" class="mini flip" type="button" aria-pressed="false" data-i18n="flip">↔️ 뒤집기</button>
+      <div class="bg-dots" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
+        <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을" data-i18n-title="theme_cheer" data-i18n-aria="bgCheerAria"></button>
+        <button class="bg-dot" type="button" role="radio" aria-checked="true" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria"></button>
+        <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲" data-i18n-title="theme_praise" data-i18n-aria="bgPraiseAria"></button>
       </div>
     </div>
 
     <!-- ⑤ 출력 버튼 딱 2개 -->
     <div class="row outputs">
-      <button id="btn-png" class="export png" type="button">📷 사진 출력</button>
-      <button id="btn-video" class="export video" type="button">🎬 영상 출력</button>
+      <button id="btn-png" class="export png" type="button" data-i18n="pngBtn">📷 사진 출력</button>
+      <button id="btn-video" class="export video" type="button" data-i18n="vidBtn">🎬 영상 출력</button>
     </div>
 
     <!-- 영상 녹화 진행률 -->
