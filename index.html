@@ -245,18 +245,9 @@
       background:linear-gradient(180deg, var(--gold-b), var(--gold-d)); color:#231607;
     }
 
-    .feat-meta{ margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:4px; max-width:620px; }
-    .feat-meta p{ margin:0; }
-    .feat-badge{
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:10.5px; font-weight:700; letter-spacing:.16em; color:var(--gold-b);
-    }
-    .feat-badge::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); }
-    .feat-badge[hidden]{ display:none; }
-    .feat-title{ font-size:clamp(15.5px, 2.2vw, 19px); font-weight:700; letter-spacing:-.01em; line-height:1.35; }
-    .feat-title[hidden], .feat-sub[hidden]{ display:none; }
-    .feat-sub{ font-size:clamp(12px, 1.6vw, 13.5px); color:var(--muted); line-height:1.55; word-break:keep-all; }
-    .feat-links{ margin-top:2px; }
+    /* 영상 아래에는 유튜브 링크 1줄만 (라벨·제목·부제 제거) */
+    .feat-meta{ margin-top:14px; margin-bottom:2px; display:flex; flex-direction:column; align-items:center; max-width:620px; }
+    .feat-links{ margin-top:0; }
     .feat-links:empty{ display:none; }
     .feat-link{ font-size:12.5px; font-weight:600; color:var(--gold-b); text-decoration:none; opacity:.92; }
     .feat-link:hover{ text-decoration:underline; }
@@ -545,9 +536,6 @@
       <div class="chips" id="chips" role="group" aria-label="캐릭터 동영상 고르기" data-i18n-aria="chipsAria"></div>
 
       <div class="feat-meta">
-        <p class="feat-badge" id="feat-badge"></p>
-        <p class="feat-title" id="feat-title"></p>
-        <p class="feat-sub" id="feat-sub"></p>
         <div class="feat-links" id="feat-links"></div>
       </div>
     </section>
@@ -1192,9 +1180,6 @@
 
     const stage    = $('#feat-stage');
     const chipsEl  = $('#chips');
-    const badgeEl  = $('#feat-badge');
-    const titleEl  = $('#feat-title');
-    const subEl    = $('#feat-sub');
     const linksEl  = $('#feat-links');
     const soundBtn = $('#feat-sound');
     const soundTxt = $('#feat-sound-txt');
@@ -1274,12 +1259,6 @@
     }
 
     function setMeta(v) {
-      badgeEl.textContent = v.badge || '';
-      badgeEl.hidden = !v.badge;
-      titleEl.textContent = v.title || '';
-      titleEl.hidden = !v.title;
-      subEl.textContent = v.subtitle || '';
-      subEl.hidden = !v.subtitle;
       linksEl.innerHTML = '';
       if (v.link) {
         const a = document.createElement('a');
