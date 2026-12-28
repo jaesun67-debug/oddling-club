@@ -2204,7 +2204,9 @@
     const dx = p.x - (FRAME_GEO.cx + state.frameOx), dy = p.y - (FRAME_GEO.cy + state.frameOy);
     const c = Math.cos(-FRAME_GEO.rot), s = Math.sin(-FRAME_GEO.rot);
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
-    const half = FRAME_GEO.size * (state.frameScale || 1) / 2 + 12;
+    // 엄지 터치 친화 여유 — 사진 틀 크기 바가 열려 있을 때는 +22 (가장자리·테이프·이름표를 살짝 스쳐도 'photo') ,
+    // 닫혀 있을 때는 기존 +12 그대로 (캐릭터 hit 영역을 더 먹지 않게)
+    const half = FRAME_GEO.size * (state.frameScale || 1) / 2 + (frameBarOpen() ? 22 : 12);
     if (Math.abs(lx) <= half && Math.abs(ly) <= half) return 'photo';
     if (lastMascot) {
       if (Math.abs(p.x - lastMascot.cx) <= lastMascot.halfW + 16 &&
@@ -2267,6 +2269,7 @@
 
   function bindStage() {
     const c = stage.canvas;
+    let tapOpenGuardUntil = 0; // 인라인 편집을 연 직후 합성 mousedown 이 포커스를 빼앗지 못하게 막는 보호 시간
     c.addEventListener('pointerdown', function (e) {
       try { c.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2274,15 +2277,18 @@
         const p0 = stagePoint(e);
         const target = hitTarget(p0);
         const kind = editTargetAt(p0);
+        const wasBarOpen = frameBarOpen();
+        // 바가 열려 있을 때 프레임/이름표/테이프 위 어디든 잡고 끌면 프레임 전체 이동 (짧은 탭일 때만 pointerup 에서 이름표 편집·바 닫기)
+        const frameGrab = wasBarOpen && target === 'photo';
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
-        if (kind !== 'frame') closeFrameBar();
+        if (kind !== 'frame' && !frameGrab) closeFrameBar();
         tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
             fox: state.frameOx, foy: state.frameOy } };
         if (!target) { drag = null; return; }
         // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
         drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
-          frameMove: target === 'photo' && frameBarOpen(), frameBaseScale: state.frameScale };
+          frameMove: frameGrab, frameBaseScale: state.frameScale };
         c.classList.add('grabbing');
         c.style.cursor = '';
       } else if (pointers.size === 2) {
@@ -2355,10 +2361,13 @@
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
-          else if (cur.kind) openInline(cur.kind);
+          else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
         }
       }
     }
+    // 터치 탭(pointerup) 직후 브라우저가 뒤따라 보내는 합성 mousedown 이 포커스를 빼앗아 방금 연 인라인 입력칸이
+    // 즉시 닫히지 않도록, 탭으로 인라인을 연 직후의 짧은 동안만 canvas mousedown 기본 동작(포커스 이동)을 막는다
+    c.addEventListener('mousedown', function (e) { if (performance.now() < tapOpenGuardUntil) e.preventDefault(); });
     c.addEventListener('pointerup', endPointer);
     c.addEventListener('pointercancel', endPointer);
     c.addEventListener('pointerleave', function () { if (pointers.size === 0) c.style.cursor = ''; });
