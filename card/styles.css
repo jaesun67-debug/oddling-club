@@ -235,6 +235,7 @@ body{
   display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(120,80,40,.14);
 }
 .mascot-chip .face img{width:30px;height:30px;object-fit:contain;display:block;filter:drop-shadow(0 1px 1px rgba(110,70,35,.2))}
+.face-hongmi{background:radial-gradient(circle at 50% 42%,#FFF1EC,#FFD4C6 72%,#F5B0A2)}
 .face-pino{background:radial-gradient(circle at 50% 42%,#FFF7DC,#FFE6AE 72%,#F9D48E)}
 .face-ember{background:radial-gradient(circle at 50% 42%,#FFEFF5,#F3D3EC 72%,#DDBEE8)}
 .face-nimbo{background:radial-gradient(circle at 50% 42%,#F1F5FC,#D3DFEE 72%,#BCCDE0)}

@@ -45,9 +45,9 @@
       auto: '✨ 자동', charLabel: '캐릭터', charSmaller: '캐릭터 작게', charBigger: '캐릭터 크게',
       flip: '↔️ 뒤집기', bgAria: '배경',
       bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
-      bgNewyearAria: '배경: 2027 새해 인사',
+      bgNewyearAria: '배경: 2027 새해 해돋이',
       bgSpringAria: '배경: 벚꽃 피크닉', bgWinterAria: '배경: 겨울 눈꽃 마을',
-      theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲', theme_newyear: '2027 새해 인사',
+      theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲', theme_newyear: '2027 새해 해돋이',
       theme_spring: '벚꽃 피크닉', theme_winter: '겨울 눈꽃 마을',
       themeMsg_cheer: '{voc}, 힘내! 내가 응원할게!',
       themeMsg_birthday: '{voc}, 생일 축하해!',
@@ -59,7 +59,7 @@
       themeMsg_winter: '{name}, 따뜻한 연말 보내세요!',
       themeMsgBare_winter: '따뜻한 연말 보내세요!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
-      name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
+      name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 사진 저장 완료 — {file} ({mb} MB · 1920×1440 PNG)',
@@ -74,13 +74,13 @@
       errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
       errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
       shareBtn: '📤 공유하기', shareAria: '방금 만든 카드 공유하기',
-      tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
+      tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✅ 링크 복사됨!',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
-      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬',
-      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!',
+      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음',
+      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!',
     },
     en: {
       docTitle: 'Visit Your Story — Celebration Card · Photo & Video',
@@ -101,9 +101,9 @@
       auto: '✨ Auto', charLabel: 'Character', charSmaller: 'Smaller character', charBigger: 'Bigger character',
       flip: '↔️ Flip', bgAria: 'Background',
       bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
-      bgNewyearAria: 'Background: New Year 2027',
+      bgNewyearAria: 'Background: New Year 2027 Sunrise',
       bgSpringAria: 'Background: Cherry Blossom Picnic', bgWinterAria: 'Background: Snowflake Village',
-      theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest', theme_newyear: 'New Year 2027',
+      theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest', theme_newyear: 'New Year 2027 Sunrise',
       theme_spring: 'Cherry Blossom Picnic', theme_winter: 'Snowflake Village',
       themeMsg_cheer: '{voc}, cheer up! I believe in you!',
       themeMsg_birthday: 'Happy birthday, {voc}!',
@@ -115,7 +115,7 @@
       themeMsg_winter: 'Warm wishes to you, {name}!',
       themeMsgBare_winter: 'Warm wishes to you!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
-      name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Photo saved — {file} ({mb} MB · 1920×1440 PNG)',
@@ -130,13 +130,13 @@
       errPhotoSize: 'Please choose a photo under 25 MB.',
       errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
       shareBtn: '📤 Share', shareAria: 'Share the card you just made',
-      tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✅ Link copied!',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
-      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt',
-      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!',
+      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh',
+      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!',
     },
     es: {
       docTitle: 'Visit Your Story — Tarjeta de felicitación · Foto y video',
@@ -157,9 +157,9 @@
       auto: '✨ Auto', charLabel: 'Personaje', charSmaller: 'Personaje más pequeño', charBigger: 'Personaje más grande',
       flip: '↔️ Girar', bgAria: 'Fondo',
       bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
-      bgNewyearAria: 'Fondo: Año Nuevo 2027',
+      bgNewyearAria: 'Fondo: Amanecer de Año Nuevo 2027',
       bgSpringAria: 'Fondo: Pícnic de Cerezos en Flor', bgWinterAria: 'Fondo: Aldea de Copos de Nieve',
-      theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico', theme_newyear: 'Año Nuevo 2027',
+      theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico', theme_newyear: 'Amanecer de Año Nuevo 2027',
       theme_spring: 'Pícnic de Cerezos en Flor', theme_winter: 'Aldea de Copos de Nieve',
       themeMsg_cheer: '¡Ánimo, {voc}! ¡Creo en ti!',
       themeMsg_birthday: '¡Feliz cumpleaños, {voc}!',
@@ -171,7 +171,7 @@
       themeMsg_winter: '¡Felices fiestas, {name}!',
       themeMsgBare_winter: '¡Felices fiestas!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
-      name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ Foto guardada — {file} ({mb} MB · 1920×1440 PNG)',
@@ -186,13 +186,13 @@
       errPhotoSize: 'Usa una foto de menos de 25 MB.',
       errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
       shareBtn: '📤 Compartir', shareAria: 'Compartir la tarjeta que acabas de crear',
-      tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✅ ¡Enlace copiado!',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
-      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado',
-      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!',
+      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada',
+      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!',
     },
     ja: {
       docTitle: '《Visit Your Story》お祝いカード — 写真・動画を保存',
@@ -213,9 +213,9 @@
       auto: '✨ おまかせ', charLabel: 'キャラ', charSmaller: 'キャラを小さく', charBigger: 'キャラを大きく',
       flip: '↔️ 反転', bgAria: '背景',
       bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
-      bgNewyearAria: '背景：2027 新年の挨拶',
+      bgNewyearAria: '背景：2027 初日の出',
       bgSpringAria: '背景：さくらのピクニック', bgWinterAria: '背景：雪の結晶の村',
-      theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森', theme_newyear: '2027 新年の挨拶',
+      theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森', theme_newyear: '2027 初日の出',
       theme_spring: 'さくらのピクニック', theme_winter: '雪の結晶の村',
       themeMsg_cheer: '{voc}、がんばって！応援してるよ！',
       themeMsg_birthday: '{voc}、お誕生日おめでとう！',
@@ -227,7 +227,7 @@
       themeMsg_winter: '{name}、あたたかい冬を！',
       themeMsgBare_winter: 'あたたかい冬を！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
-      name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
+      name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ 写真を保存しました — {file} ({mb} MB・1920×1440 PNG)',
@@ -242,13 +242,13 @@
       errPhotoSize: '25MB以下の写真を選んでください。',
       errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
       shareBtn: '📤 シェア', shareAria: '作ったばかりのカードをシェア',
-      tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
+      tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✅ リンクをコピーしました！',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
-      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ',
-      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！',
+      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い',
+      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！',
     },
     zh: {
       docTitle: '《Visit Your Story》祝福卡片 — 照片·视频导出',
@@ -269,9 +269,9 @@
       auto: '✨ 自动', charLabel: '角色', charSmaller: '缩小角色', charBigger: '放大角色',
       flip: '↔️ 翻转', bgAria: '背景',
       bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
-      bgNewyearAria: '背景：2027 新年问候',
+      bgNewyearAria: '背景：2027 新年日出',
       bgSpringAria: '背景：樱花野餐', bgWinterAria: '背景：雪花小村',
-      theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林', theme_newyear: '2027 新年问候',
+      theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林', theme_newyear: '2027 新年日出',
       theme_spring: '樱花野餐', theme_winter: '雪花小村',
       themeMsg_cheer: '{voc}，加油！我看好你！',
       themeMsg_birthday: '{voc}，生日快乐！',
@@ -283,7 +283,7 @@
       themeMsg_winter: '{name}，温暖过冬！',
       themeMsgBare_winter: '温暖过冬！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
-      name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 照片已保存 — {file} ({mb} MB · 1920×1440 PNG)',
@@ -298,13 +298,13 @@
       errPhotoSize: '请选择 25MB 以下的照片。',
       errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
       shareBtn: '📤 分享', shareAria: '分享刚做好的卡片',
-      tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
+      tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✅ 链接已复制！',
       shareFail: '链接复制失败，请长按地址手动复制。',
-      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头',
-      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！',
+      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑',
+      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！',
     },
   };
 
@@ -344,11 +344,28 @@
     try { window.localStorage.setItem(LANG_KEY, v); } catch (e) { /* 저장 불가 환경은 무시 */ }
   }
 
-  // 포즈 10종 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
-  // 향후 캐릭터(님보·쉴로·루모)는 같은 형식의 키를 이 객체에 추가하면 된다.
+  // 포즈 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
+  //   · 목표 2027 새해: 모든 캐릭터의 맨 앞 두 칸 = 한복 '세배'(SEBAE) · '인사'(POLITE)
+  //   · 홍미(2027 정미년 붉은 아기 양 · #1 기본 주인공): 12포즈 — 첫 칸이 02_SEBAE(큰절 세배, 기본 첫 포즈)
   // labelKey / sayKey → I18N[lang]['pl_'+labelKey] · I18N[lang]['ps_'+sayKey] (5개 국어)
   const POSES = {
+    hongmi: [
+      { code: 'H02', labelKey: 'sebae', sayKey: 'sebae_full', hold: 7, hop: 5, sway: 1.6, bbox: [26, 33, 409, 411] },
+      { code: 'H03', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.4, bbox: [62, 23, 381, 416] },
+      { code: 'H01', labelKey: 'front', sayKey: 'hi', hold: 6, hop: 5, sway: 1.4, bbox: [54, 24, 387, 417] },
+      { code: 'H04', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 8, sway: 2.0, bbox: [53, 23, 385, 419] },
+      { code: 'H05', labelKey: 'v', sayKey: 'v', hold: 6, hop: 8, sway: 2.4, bbox: [53, 22, 390, 415] },
+      { code: 'H06', labelKey: 'heart', sayKey: 'heart', hold: 7, hop: 9, sway: 2.2, bbox: [50, 25, 385, 414] },
+      { code: 'H07', labelKey: 'pouch', sayKey: 'pouch', hold: 7, hop: 10, sway: 2.2, bbox: [51, 26, 392, 410] },
+      { code: 'H08', labelKey: 'hooray', sayKey: 'hooray', hold: 6, hop: 30, sway: 3.0, bbox: [76, 27, 359, 412] },
+      { code: 'H09', labelKey: 'clap', sayKey: 'clap', hold: 6, hop: 13, sway: 2.0, bbox: [52, 25, 388, 412] },
+      { code: 'H10', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [53, 27, 386, 418] },
+      { code: 'H11', labelKey: 'kiss', sayKey: 'kiss', hold: 7, hop: 8, sway: 2.2, bbox: [57, 21, 389, 413] },
+      { code: 'H12', labelKey: 'belly', sayKey: 'belly', hold: 7, hop: 12, sway: 2.4, bbox: [68, 25, 374, 413] },
+    ],
     pino: [
+      { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 5, sway: 1.4, bbox: [34, 23, 404, 413] },
+      { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [77, 26, 363, 414] },
       { code: 'P23', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 10, sway: 2.0, bbox: [27.5, 36.1, 411.3, 402.1] },
       { code: 'P24', labelKey: 'v', sayKey: 'v', hold: 6, hop: 8, sway: 2.4, bbox: [54.4, 26.3, 382.6, 410.7] },
       { code: 'P25', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [35.4, 25.7, 403.9, 411.3] },
@@ -361,6 +378,8 @@
       { code: 'P1', labelKey: 'stand', sayKey: 'hi', hold: 6, hop: 4, sway: 1.2, bbox: [33.0, 28.1, 406.4, 413.1] },
     ],
     ember: [
+      { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 4, sway: 1.2, bbox: [26, 63, 414, 376] },
+      { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [61, 27, 384, 417] },
       { code: 'E23', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 10, sway: 2.0, bbox: [67.2, 34.2, 371.6, 410.7] },
       { code: 'E24', labelKey: 'v', sayKey: 'v', hold: 6, hop: 8, sway: 2.4, bbox: [55.0, 30.6, 392.3, 414.9] },
       { code: 'E25', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [38.5, 26.3, 394.8, 410.7] },
@@ -372,20 +391,26 @@
       { code: 'E6', labelKey: 'smile', sayKey: 'smile', hold: 6, hop: 6, sway: 1.6, bbox: [58.1, 28.1, 384.4, 413.1] },
       { code: 'E1', labelKey: 'stand', sayKey: 'hi', hold: 6, hop: 4, sway: 1.2, bbox: [46.4, 31.8, 390.5, 411.3] },
     ],
-    // 아래 3마리는 공식 시트에서 오려 낸 4시점 스프라이트 (build_char_assets.py · bbox는 _cutout_manifest.json 실측값)
+    // 아래 3마리는 공식 시트에서 오려 낸 4시점 스프라이트 (build_char_assets.py · bbox는 _cutout_manifest.json 실측값) + 새해 한복 세배·인사 2포즈
     nimbo: [
+      { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 4, sway: 1.4, bbox: [84, 25, 355, 418] },
+      { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [93, 28, 345, 416] },
       { code: 'N1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 5, sway: 1.6, bbox: [91, 32, 349, 432] },
       { code: 'N2', labelKey: 'side', sayKey: 'cloud_follow', hold: 8, hop: 7, sway: 2.2, bbox: [22, 32, 418, 432] },
       { code: 'N3', labelKey: 'curl', sayKey: 'cloud_piece', hold: 8, hop: 4, sway: 1.4, bbox: [56, 32, 383, 432] },
       { code: 'N4', labelKey: 'back', sayKey: 'chubby', hold: 8, hop: 6, sway: 2.0, bbox: [97, 32, 343, 432] },
     ],
     sealo: [
+      { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 4, sway: 1.4, bbox: [85, 28, 358, 416] },
+      { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [74, 29, 364, 413] },
       { code: 'S1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 4, sway: 1.4, bbox: [66, 32, 374, 430] },
       { code: 'S2', labelKey: 'side', sayKey: 'slow', hold: 9, hop: 5, sway: 2.0, bbox: [12, 167, 427, 432] },
       { code: 'S3', labelKey: 'tilt', sayKey: 'hello', hold: 8, hop: 6, sway: 2.2, bbox: [12, 68, 428, 432] },
       { code: 'S4', labelKey: 'back', sayKey: 'twirl', hold: 8, hop: 4, sway: 1.8, bbox: [85, 32, 355, 432] },
     ],
     lumo: [
+      { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 4, sway: 1.4, bbox: [34, 44, 408, 406] },
+      { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [100, 39, 342, 416] },
       { code: 'L1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 6, sway: 1.6, bbox: [97, 33, 342, 432] },
       { code: 'L2', labelKey: 'side', sayKey: 'thump', hold: 8, hop: 7, sway: 2.2, bbox: [90, 35, 343, 432] },
       { code: 'L3', labelKey: 'tilt', sayKey: 'sparkle', hold: 8, hop: 8, sway: 2.4, bbox: [88, 32, 342, 432] },
@@ -393,7 +418,17 @@
     ],
   };
 
-  // 배경 세계 6종 (기본: 버섯 궁전 = birthday) — 배경 점 6개로만 전환
+  // ✨ 자동 모드 포즈 순서 — 4시점 캐릭터(님보·씰로·루모)와 홍미(12포즈)는 전체 포즈를 목록 순서대로
+  //   (맨 앞 = 새해 한복 세배·인사 → 홍미 첫 화면은 02_SEBAE 세배로 시작)
+  //   피노·뉴엠버는 테마별 poses 순서(THEMES[theme].poses)를 쓴다.
+  const AUTO_SEQ = {
+    hongmi: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    nimbo: [0, 1, 2, 3, 4, 5],
+    sealo: [0, 1, 2, 3, 4, 5],
+    lumo: [0, 1, 2, 3, 4, 5],
+  };
+
+  // 배경 세계 6종 (기본: 2027 새해 해돋이 = newyear) — 배경 점 6개로만 전환
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
   // newyear·spring·winter: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural) — alwaysGreet: 이름이 비어도 기본 인사 리본 표시
   const THEMES = {
@@ -404,7 +439,8 @@
       tapes: ['#9FD6F2', '#FFC2D4'],
       confetti: ['#FF8FA3', '#FFD166', '#8FD3B6', '#8FB8F0', '#C6A8EB', '#FFFFFF'],
       shapes: ['star', 'tri', 'rect', 'circle'],
-      poses: [3, 4, 5, 1, 0, 6, 2, 7],
+      // 피노·뉴엠버 포즈 목록: 맨 앞 2칸 = 세배(0)·인사(1) 이라 기존 순서는 +2
+      poses: [5, 6, 7, 3, 2, 8, 4, 9],
       melody: 'cheer',
     },
     birthday: {
@@ -414,7 +450,7 @@
       tapes: ['#F7D46B', '#A9DCF2'],
       confetti: ['#FF8FA3', '#FFD166', '#FFC2D4', '#C6A8EB', '#9FD6F2', '#F7E08B'],
       shapes: ['circle', 'ribbon', 'star', 'rect'],
-      poses: [0, 3, 1, 5, 4, 6, 2, 7],
+      poses: [2, 5, 3, 7, 6, 8, 4, 9],
       melody: 'birthday',
     },
     praise: {
@@ -424,7 +460,7 @@
       tapes: ['#F7C7D3', '#B9E0B4'],
       confetti: ['#FFB7C5', '#FFE08A', '#9ED08A', '#BFE3F0', '#FFFFFF', '#C6A8EB'],
       shapes: ['petal', 'star', 'circle', 'rect'],
-      poses: [0, 1, 3, 4, 2, 5, 6, 7],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
       melody: 'praise',
     },
     newyear: {
@@ -434,7 +470,8 @@
       tapes: ['#F6C56B', '#F39A86'],
       confetti: ['#FFD166', '#F26D6D', '#7FE3C4', '#F7B267', '#FFE9A8', '#E85D75'],
       shapes: ['star', 'circle', 'rect', 'tri'],
-      poses: [4, 5, 0, 3, 1, 6, 2, 7],
+      // 🎊 2027 새해 테마: 한복 세배(0) → 인사(1) 최우선 → 만세·점프 → 기존 순서
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
       melody: 'newyear',
       vignette: 'rgba(5,7,26,0.40)',
     },
@@ -446,7 +483,7 @@
       tapes: ['#F7B7C8', '#BFE3B0'],
       confetti: ['#FFD3DF', '#FFC0D2', '#FFE8EE', '#FFF2D8', '#FFD9C6', '#FFFFFF'],
       shapes: ['petal', 'petal', 'circle', 'star'],
-      poses: [0, 1, 3, 6, 4, 5, 2, 7],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
       melody: 'spring',
       vignette: 'rgba(150,80,90,0.15)',
     },
@@ -458,7 +495,7 @@
       tapes: ['#8FC6E8', '#F6C56B'],
       confetti: ['#FFFFFF', '#EAF6FF', '#D6ECFA', '#FFE9C8', '#C9E6F5', '#F7FCFF'],
       shapes: ['flake', 'circle', 'circle', 'star'],
-      poses: [0, 3, 4, 1, 5, 6, 2, 7],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
       melody: 'winter',
       vignette: 'rgba(30,70,110,0.16)',
     },
@@ -568,8 +605,8 @@
   // 2. 상태
   // ============================================================
   const state = {
-    mascot: 'pino',
-    theme: 'birthday',
+    mascot: 'hongmi',      // #1 기본 주인공 — 2027 정미년 붉은 아기 양 '홍미'
+    theme: 'newyear',      // 기본 첫 화면 = 2027 새해 해돋이·불꽃
     name: '',
     message: '',
     photo: null,            // HTMLImageElement (메모리에만 존재 · 저장 안 함)
@@ -1753,13 +1790,13 @@
     if (state.rec && state.rec.active) {
       seq = state.rec.seq; tt = Math.max(0, tick - state.rec.startTick);
     } else if (state.auto) {
-      if (list.length <= 4) {
-        // 4시점 캐릭터(님보·쉴로·루모)는 네 시점을 차례대로
-        seq = list.map(function (_, i) { return i; });
+      if (AUTO_SEQ[state.mascot]) {
+        // 홍미(12포즈 · 첫 칸 02_SEBAE 세배) 와 4시점 캐릭터(님보·쉴로·루모 + 세배·인사)는 목록 순서대로
+        seq = AUTO_SEQ[state.mascot].filter(function (i) { return i < list.length; });
       } else {
         seq = THEMES[state.theme].poses.filter(function (i) { return i < list.length; });
-        if (!seq.length) seq = list.map(function (_, i) { return i; });
       }
+      if (!seq.length) seq = list.map(function (_, i) { return i; });
       tt = tick;
     } else {
       const idx = clamp(state.poseIdx, 0, list.length - 1);

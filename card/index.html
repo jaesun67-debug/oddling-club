@@ -14,7 +14,7 @@
   <div class="topbar-inner">
     <a class="brand" href="../" data-i18n-aria="homeAria">
       <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/pino_p23.webp" alt="" width="34" height="34">
+      <img class="brand-mark" src="assets/poses/hongmi_face.webp" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </a>
     <div class="top-right">
@@ -59,10 +59,14 @@
       <input id="msg-input" class="txt" type="text" maxlength="28" placeholder="메시지 (선택)" autocomplete="off" aria-label="메시지 (선택)" data-i18n-placeholder="msgPh" data-i18n-aria="msgAria">
     </div>
 
-    <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 5마리 · 같은 .mascot-chip 구조로 계속 추가 가능) -->
+    <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 6마리 · #1 홍미 → 피노 → 뉴엠버 → 님보 → 씰로 → 루모) -->
     <div id="mascot-wrap" class="mascot-wrap">
       <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
-        <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="pino" data-name="피노">
+        <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
+          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp" alt="" width="28" height="28"></span>
+          <span class="nm">홍미</span>
+        </button>
+        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
           <span class="face face-pino"><img src="assets/poses/pino_p23.webp" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
         </button>
@@ -91,7 +95,7 @@
       <button id="pose-auto" class="pose-chip auto" type="button" role="radio" aria-checked="true" data-pose="auto" data-i18n="auto">✨ 자동</button>
     </div>
 
-    <!-- ④ 캐릭터 조절 미니 줄 + 배경 점 6개 (기본 = 버섯 궁전 · 🎆 2027 새해 인사는 누를 때만 · 🌸 봄 벚꽃 · ❄️ 겨울 눈꽃) -->
+    <!-- ④ 캐릭터 조절 미니 줄 + 배경 점 6개 (기본 = 🎆 2027 새해 해돋이 · 무지개 마을 · 버섯 궁전 · 마법의 숲 · 🌸 봄 벚꽃 · ❄️ 겨울 눈꽃) -->
     <div class="row row-adjust">
       <span class="adjust-label" data-i18n="charLabel">캐릭터</span>
       <button id="char-minus" class="mini" type="button" aria-label="캐릭터 작게" data-i18n-aria="charSmaller">－</button>
@@ -99,9 +103,9 @@
       <button id="char-flip" class="mini flip" type="button" aria-pressed="false" data-i18n="flip">↔️ 뒤집기</button>
       <div class="bg-dots" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
         <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을" data-i18n-title="theme_cheer" data-i18n-aria="bgCheerAria"></button>
-        <button class="bg-dot" type="button" role="radio" aria-checked="true" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria"></button>
+        <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria"></button>
         <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲" data-i18n-title="theme_praise" data-i18n-aria="bgPraiseAria"></button>
-        <button class="bg-dot newyear" type="button" role="radio" aria-checked="false" data-theme="newyear" title="2027 새해 인사" aria-label="배경: 2027 새해 인사" data-i18n-title="theme_newyear" data-i18n-aria="bgNewyearAria"><svg class="ny-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFF4D0" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.4v4.4M12 15.2v4.4M4.4 12h4.4M15.2 12h4.4M6.6 6.6l3 3M14.4 14.4l3 3M17.4 6.6l-3 3M9.6 14.4l-3 3"/></g><circle cx="12" cy="12" r="2" fill="#FFF6D8"/><g fill="#FFD166"><circle cx="12" cy="2.4" r=".95"/><circle cx="12" cy="21.6" r=".95"/><circle cx="2.4" cy="12" r=".95"/><circle cx="21.6" cy="12" r=".95"/></g></svg></button>
+        <button class="bg-dot newyear" type="button" role="radio" aria-checked="true" data-theme="newyear" title="2027 새해 해돋이" aria-label="배경: 2027 새해 해돋이" data-i18n-title="theme_newyear" data-i18n-aria="bgNewyearAria"><svg class="ny-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFF4D0" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.4v4.4M12 15.2v4.4M4.4 12h4.4M15.2 12h4.4M6.6 6.6l3 3M14.4 14.4l3 3M17.4 6.6l-3 3M9.6 14.4l-3 3"/></g><circle cx="12" cy="12" r="2" fill="#FFF6D8"/><g fill="#FFD166"><circle cx="12" cy="2.4" r=".95"/><circle cx="12" cy="21.6" r=".95"/><circle cx="2.4" cy="12" r=".95"/><circle cx="21.6" cy="12" r=".95"/></g></svg></button>
         <button class="bg-dot spring" type="button" role="radio" aria-checked="false" data-theme="spring" title="벚꽃 피크닉" aria-label="배경: 벚꽃 피크닉" data-i18n-title="theme_spring" data-i18n-aria="bgSpringAria"><svg class="bg-ico sp-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="#FFFFFF"><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2" fill="#FFD166"/></svg></button>
         <button class="bg-dot winter" type="button" role="radio" aria-checked="false" data-theme="winter" title="겨울 눈꽃 마을" aria-label="배경: 겨울 눈꽃 마을" data-i18n-title="theme_winter" data-i18n-aria="bgWinterAria"><svg class="bg-ico sn-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"><path d="M9.6 4.6L12 6.4l2.4-1.8M9.6 19.4L12 17.6l2.4 1.8M3.9 11.3l2.8.5-.9-2.7M20.1 12.7l-2.8-.5.9 2.7M4 12.7l2.7-.5-.8-2.7M20 11.3l-2.7.5.8 2.7"/></g><circle cx="12" cy="12" r="2.1" fill="#FFFFFF"/></svg></button>
       </div>
