@@ -1,0 +1,239 @@
+{
+ "nimbo": {
+  "label": "님보",
+  "source": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+  "face": "assets/poses/nimbo_face.webp",
+  "poses": [
+   {
+    "code": "N1",
+    "label": "정면",
+    "file": "assets/poses/nimbo_n1.webp",
+    "bbox": [
+     91,
+     32,
+     349,
+     432
+    ],
+    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src_box": [
+     109,
+     100,
+     377,
+     516
+    ]
+   },
+   {
+    "code": "N2",
+    "label": "옆모습",
+    "file": "assets/poses/nimbo_n2.webp",
+    "bbox": [
+     22,
+     32,
+     418,
+     432
+    ],
+    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src_box": [
+     458,
+     104,
+     838,
+     488
+    ]
+   },
+   {
+    "code": "N3",
+    "label": "웅크림",
+    "file": "assets/poses/nimbo_n3.webp",
+    "bbox": [
+     56,
+     32,
+     383,
+     432
+    ],
+    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src_box": [
+     46,
+     655,
+     389,
+     1075
+    ]
+   },
+   {
+    "code": "N4",
+    "label": "뒷모습",
+    "file": "assets/poses/nimbo_n4.webp",
+    "bbox": [
+     97,
+     32,
+     343,
+     432
+    ],
+    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src_box": [
+     538,
+     652,
+     805,
+     1087
+    ]
+   }
+  ]
+ },
+ "sealo": {
+  "label": "씰로",
+  "source": "downloads/mascot_sheets_0won/SEALO_OFFICIAL_SHEET.png",
+  "face": "assets/poses/sealo_face.webp",
+  "poses": [
+   {
+    "code": "S1",
+    "label": "정면",
+    "file": "assets/poses/sealo_s1.webp",
+    "bbox": [
+     66,
+     32,
+     374,
+     430
+    ],
+    "src": "downloads/mascot_sheets_0won/SEALO_OFFICIAL_SHEET.png",
+    "src_box": [
+     50,
+     264,
+     272,
+     552
+    ]
+   },
+   {
+    "code": "S2",
+    "label": "옆모습",
+    "file": "assets/poses/sealo_s2.webp",
+    "bbox": [
+     12,
+     167,
+     427,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/SEALO_OFFICIAL_SHEET.png",
+    "src_box": [
+     297,
+     268,
+     717,
+     536
+    ]
+   },
+   {
+    "code": "S3",
+    "label": "비스듬",
+    "file": "assets/poses/sealo_s3.webp",
+    "bbox": [
+     12,
+     68,
+     428,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/SEALO_OFFICIAL_SHEET.png",
+    "src_box": [
+     720,
+     264,
+     1043,
+     547
+    ]
+   },
+   {
+    "code": "S4",
+    "label": "뒷모습",
+    "file": "assets/poses/sealo_s4.webp",
+    "bbox": [
+     85,
+     32,
+     355,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/SEALO_OFFICIAL_SHEET.png",
+    "src_box": [
+     1085,
+     249,
+     1292,
+     556
+    ]
+   }
+  ]
+ },
+ "lumo": {
+  "label": "루모",
+  "source": "downloads/mascot_sheets_0won/LUMO_OFFICIAL_SHEET.png",
+  "face": "assets/poses/lumo_face.webp",
+  "poses": [
+   {
+    "code": "L1",
+    "label": "정면",
+    "file": "assets/poses/lumo_l1.webp",
+    "bbox": [
+     97,
+     33,
+     342,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/LUMO_OFFICIAL_SHEET.png",
+    "src_box": [
+     54,
+     161,
+     328,
+     608
+    ]
+   },
+   {
+    "code": "L2",
+    "label": "옆모습",
+    "file": "assets/poses/lumo_l2.webp",
+    "bbox": [
+     90,
+     35,
+     343,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/LUMO_OFFICIAL_SHEET.png",
+    "src_box": [
+     372,
+     165,
+     664,
+     612
+    ]
+   },
+   {
+    "code": "L3",
+    "label": "비스듬",
+    "file": "assets/poses/lumo_l3.webp",
+    "bbox": [
+     88,
+     32,
+     342,
+     432
+    ],
+    "src": "downloads/mascot_sheets_0won/LUMO_OFFICIAL_SHEET.png",
+    "src_box": [
+     684,
+     164,
+     978,
+     611
+    ]
+   },
+   {
+    "code": "L4",
+    "label": "뒷모습",
+    "file": "assets/poses/lumo_l4.webp",
+    "bbox": [
+     97,
+     34,
+     342,
+     431
+    ],
+    "src": "downloads/mascot_sheets_0won/LUMO_OFFICIAL_SHEET.png",
+    "src_box": [
+     1016,
+     161,
+     1295,
+     616
+    ]
+   }
+  ]
+ }
+}

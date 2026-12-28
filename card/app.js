@@ -1,0 +1,1288 @@
+/* 《Visit Your Story》 통합 1화면 축하 카드 — 100% 브라우저 로컬 (서버 0 · 사진 업로드 0)
+ * 한 화면: 큰 4:3 라이브 카드 위에서 사진·캐릭터를 직접 배치 → 📷 사진 출력(PNG) / 🎬 영상 출력(12fps WebM)
+ * 외부 요청(fetch/XHR/WebSocket) 없음. 사진은 메모리에만 머물고 저장하지 않음.
+ */
+(function () {
+  'use strict';
+
+  // ============================================================
+  // 0. 상수 · 데이터
+  // ============================================================
+  const STAGE_W = 960, STAGE_H = 720;
+  const FPS = 12, FRAME_MS = 1000 / FPS;
+  const EXPORT_W = 1920, EXPORT_H = 1440;
+  const VIDEO_MS = 7000;
+  const MAX_STAGE_BUF = 1280;
+  const PAPER = '#F8F4EC';
+  const FONT_DISPLAY = '"Do Hyeon","Jua","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const FONT_TEXT = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+
+  // 포즈 10종 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
+  // 향후 캐릭터(님보·쉴로·루모)는 같은 형식의 키를 이 객체에 추가하면 된다.
+  const POSES = {
+    pino: [
+      { code: 'P23', label: '꽃받침', say: '꽃받침~', hold: 7, hop: 10, sway: 2.0, bbox: [27.5, 36.1, 411.3, 402.1] },
+      { code: 'P24', label: '브이', say: '브이!', hold: 6, hop: 8, sway: 2.4, bbox: [54.4, 26.3, 382.6, 410.7] },
+      { code: 'P25', label: '볼콕', say: '볼콕!', hold: 6, hop: 6, sway: 2.0, bbox: [35.4, 25.7, 403.9, 411.3] },
+      { code: 'P19', label: '박수', say: '짝짝짝!', hold: 6, hop: 13, sway: 2.0, bbox: [42.8, 30.6, 391.7, 413.1] },
+      { code: 'P15', label: '만세', say: '만세!', hold: 6, hop: 17, sway: 2.6, bbox: [95.3, 28.7, 345.9, 413.1] },
+      { code: 'P9', label: '점프', say: '점프!', hold: 6, hop: 32, sway: 3.2, bbox: [26.3, 43.4, 413.7, 394.2] },
+      { code: 'P21', label: '댄스', say: '신난다~', hold: 6, hop: 11, sway: 5.5, bbox: [38.5, 29.9, 403.3, 413.7] },
+      { code: 'P11', label: '웃음', say: 'ㅋㅋㅋ', hold: 6, hop: 12, sway: 2.4, bbox: [30.6, 28.7, 410.7, 414.9] },
+      { code: 'P6', label: '활짝', say: '최고야!', hold: 6, hop: 6, sway: 1.6, bbox: [34.8, 31.2, 406.4, 413.1] },
+      { code: 'P1', label: '서기', say: '안녕!', hold: 6, hop: 4, sway: 1.2, bbox: [33.0, 28.1, 406.4, 413.1] },
+    ],
+    ember: [
+      { code: 'E23', label: '꽃받침', say: '꽃받침~', hold: 7, hop: 10, sway: 2.0, bbox: [67.2, 34.2, 371.6, 410.7] },
+      { code: 'E24', label: '브이', say: '브이!', hold: 6, hop: 8, sway: 2.4, bbox: [55.0, 30.6, 392.3, 414.9] },
+      { code: 'E25', label: '볼콕', say: '볼콕!', hold: 6, hop: 6, sway: 2.0, bbox: [38.5, 26.3, 394.8, 410.7] },
+      { code: 'E19', label: '박수', say: '짝짝짝!', hold: 6, hop: 13, sway: 2.0, bbox: [69.1, 29.9, 370.9, 413.7] },
+      { code: 'E15', label: '만세', say: '만세!', hold: 6, hop: 17, sway: 2.6, bbox: [106.9, 31.2, 328.2, 408.8] },
+      { code: 'E9', label: '점프', say: '점프!', hold: 6, hop: 32, sway: 3.2, bbox: [29.3, 67.8, 408.8, 366.1] },
+      { code: 'E21', label: '댄스', say: '신난다~', hold: 6, hop: 11, sway: 5.5, bbox: [73.3, 28.7, 367.3, 411.9] },
+      { code: 'E11', label: '웃음', say: 'ㅋㅋㅋ', hold: 6, hop: 12, sway: 2.4, bbox: [51.9, 28.7, 389.9, 410.7] },
+      { code: 'E6', label: '활짝', say: '최고야!', hold: 6, hop: 6, sway: 1.6, bbox: [58.1, 28.1, 384.4, 413.1] },
+      { code: 'E1', label: '서기', say: '안녕!', hold: 6, hop: 4, sway: 1.2, bbox: [46.4, 31.8, 390.5, 411.3] },
+    ],
+    // 아래 3마리는 공식 시트에서 오려 낸 4시점 스프라이트 (build_char_assets.py · bbox는 _cutout_manifest.json 실측값)
+    nimbo: [
+      { code: 'N1', label: '정면', say: '안녕!', hold: 9, hop: 5, sway: 1.6, bbox: [91, 32, 349, 432] },
+      { code: 'N2', label: '옆모습', say: '구름 따라~', hold: 8, hop: 7, sway: 2.2, bbox: [22, 32, 418, 432] },
+      { code: 'N3', label: '웅크림', say: '구름 한 조각~', hold: 8, hop: 4, sway: 1.4, bbox: [56, 32, 383, 432] },
+      { code: 'N4', label: '뒷모습', say: '토실토실', hold: 8, hop: 6, sway: 2.0, bbox: [97, 32, 343, 432] },
+    ],
+    sealo: [
+      { code: 'S1', label: '정면', say: '안녕!', hold: 9, hop: 4, sway: 1.4, bbox: [66, 32, 374, 430] },
+      { code: 'S2', label: '옆모습', say: '느릿느릿~', hold: 9, hop: 5, sway: 2.0, bbox: [12, 167, 427, 432] },
+      { code: 'S3', label: '비스듬', say: '반가워!', hold: 8, hop: 6, sway: 2.2, bbox: [12, 68, 428, 432] },
+      { code: 'S4', label: '뒷모습', say: '빙글빙글', hold: 8, hop: 4, sway: 1.8, bbox: [85, 32, 355, 432] },
+    ],
+    lumo: [
+      { code: 'L1', label: '정면', say: '안녕!', hold: 9, hop: 6, sway: 1.6, bbox: [97, 33, 342, 432] },
+      { code: 'L2', label: '옆모습', say: '두근두근', hold: 8, hop: 7, sway: 2.2, bbox: [90, 35, 343, 432] },
+      { code: 'L3', label: '비스듬', say: '반짝반짝', hold: 8, hop: 8, sway: 2.4, bbox: [88, 32, 342, 432] },
+      { code: 'L4', label: '뒷모습', say: '폴짝!', hold: 7, hop: 16, sway: 2.0, bbox: [97, 34, 342, 431] },
+    ],
+  };
+
+  // 배경 세계 3종 (기본: 버섯 궁전 = birthday) — 배경 점 3개로만 전환
+  const THEMES = {
+    cheer: {
+      name: '무지개 마을', bg: 'assets/bg/bg_cheer.webp',
+      ribbon: '#FFE9A8', ribbonEdge: '#E3C264', ink: '#5B4636',
+      tag: '#FFD9E2', tagInk: '#7A3A4B',
+      tapes: ['#9FD6F2', '#FFC2D4'],
+      confetti: ['#FF8FA3', '#FFD166', '#8FD3B6', '#8FB8F0', '#C6A8EB', '#FFFFFF'],
+      shapes: ['star', 'tri', 'rect', 'circle'],
+      poses: [3, 4, 5, 1, 0, 6, 2, 7],
+      melody: 'cheer',
+      msg: '{voc}, 힘내! 내가 응원할게!',
+    },
+    birthday: {
+      name: '버섯 궁전', bg: 'assets/bg/bg_birthday.webp',
+      ribbon: '#FFD6E1', ribbonEdge: '#EBA6BA', ink: '#5B3A44',
+      tag: '#FFE9A8', tagInk: '#6B4E12',
+      tapes: ['#F7D46B', '#A9DCF2'],
+      confetti: ['#FF8FA3', '#FFD166', '#FFC2D4', '#C6A8EB', '#9FD6F2', '#F7E08B'],
+      shapes: ['circle', 'ribbon', 'star', 'rect'],
+      poses: [0, 3, 1, 5, 4, 6, 2, 7],
+      melody: 'birthday',
+      msg: '{voc}, 생일 축하해!',
+    },
+    praise: {
+      name: '마법의 숲', bg: 'assets/bg/bg_praise.webp',
+      ribbon: '#FFF0B8', ribbonEdge: '#E2C166', ink: '#4F4A2A',
+      tag: '#D9F0D0', tagInk: '#2F5A36',
+      tapes: ['#F7C7D3', '#B9E0B4'],
+      confetti: ['#FFB7C5', '#FFE08A', '#9ED08A', '#BFE3F0', '#FFFFFF', '#C6A8EB'],
+      shapes: ['petal', 'star', 'circle', 'rect'],
+      poses: [0, 1, 3, 4, 2, 5, 6, 7],
+      melody: 'praise',
+      msg: '{voc}, 정말 잘했어!',
+    },
+  };
+
+  // 캔버스 기본 배치 (960×720 논리 좌표)
+  const FRAME_GEO = { cx: 356, cy: 396, size: 400, rot: -0.058, seed: 77 };
+  const MASCOT_GEO = { mx: 716, groundY: 628, draw: 392 };
+
+  // ============================================================
+  // 1. 작은 유틸들
+  // ============================================================
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hash(n) {
+    n = Math.imul(n ^ (n >>> 15), 2246822519);
+    n = Math.imul(n ^ (n >>> 13), 3266489917);
+    n ^= n >>> 16;
+    return (n >>> 0) / 4294967296;
+  }
+  // 12fps 프레임마다 ±1 종이 보일링 노이즈
+  function bnoise(tick, seed) { return hash((tick * 7919 + seed * 104729) | 0) * 2 - 1; }
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 손찢음 다각형 (중앙 원점, 시계방향) — 시드 고정, 프레임마다 미세 보일링
+  const tornCache = new Map();
+  function getTornPoly(w, h, seed, amp, step) {
+    const key = w + 'x' + h + ':' + seed + ':' + Math.round(amp * 10);
+    let p = tornCache.get(key);
+    if (p) return p;
+    const r = mulberry32(seed * 7919 + w * 31 + h * 17);
+    const hw = w / 2, hh = h / 2;
+    const edges = [
+      [-hw, -hh, hw, -hh, 0, -1, w],
+      [hw, -hh, hw, hh, 1, 0, h],
+      [hw, hh, -hw, hh, 0, 1, w],
+      [-hw, hh, -hw, -hh, -1, 0, h],
+    ];
+    const pts = [];
+    for (const e of edges) {
+      const ax = e[0], ay = e[1], bx = e[2], by = e[3], nx = e[4], ny = e[5], len = e[6];
+      const n = Math.max(3, Math.round(len / step));
+      const ctrl = [r() * 2 - 1, r() * 2 - 1, r() * 2 - 1, r() * 2 - 1, r() * 2 - 1];
+      for (let i = 0; i < n; i++) {
+        const u = i / n;
+        const t = u * (ctrl.length - 1);
+        const i0 = Math.floor(t), f = t - i0;
+        const base = ctrl[i0] * (1 - f) + ctrl[Math.min(ctrl.length - 1, i0 + 1)] * f;
+        const off = base * amp + (r() * 2 - 1) * amp * 0.6;
+        const uj = u + (r() - 0.5) * (0.4 / n);
+        pts.push([ax + (bx - ax) * uj + nx * off, ay + (by - ay) * uj + ny * off]);
+      }
+    }
+    tornCache.set(key, pts);
+    return pts;
+  }
+  function tracePolyLocal(ctx, poly, tick, seed, boilAmt) {
+    let rb = null;
+    if (boilAmt) rb = mulberry32(((tick * 2654435 + seed * 40503) >>> 0) || 1);
+    ctx.beginPath();
+    for (let i = 0; i < poly.length; i++) {
+      let x = poly[i][0], y = poly[i][1];
+      if (rb) { x += (rb() - 0.5) * 2 * boilAmt; y += (rb() - 0.5) * 2 * boilAmt; }
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  // 한국어 호격 (사랑이 → 사랑이야, 제형 → 제형아)
+  function vocative(name) {
+    const n = (name || '').trim();
+    if (!n) return '';
+    const code = n.charCodeAt(n.length - 1);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const jong = (code - 0xAC00) % 28;
+      return n + (jong === 0 ? '야' : '아');
+    }
+    return n;
+  }
+
+  // ============================================================
+  // 2. 상태
+  // ============================================================
+  const state = {
+    mascot: 'pino',
+    theme: 'birthday',
+    name: '',
+    message: '',
+    photo: null,            // HTMLImageElement (메모리에만 존재 · 저장 안 함)
+    photoName: '',
+    isSample: false,
+    photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
+    char: { scale: 1, flip: 1, ox: 0, oy: 0 }, // 캐릭터 크기·뒤집기·위치
+    auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
+    poseIdx: 0,
+    rec: null,               // 영상 녹화 중 { active, startTick, seq }
+    musicOn: false,
+  };
+
+  function ribbonText() {
+    const n = state.name.trim(), m = state.message.trim();
+    if (!n && !m) return '';
+    if (m && n) return m.indexOf(n) >= 0 ? m : vocative(n) + ', ' + m;
+    if (m) return m;
+    return THEMES[state.theme].msg.replace('{voc}', vocative(n));
+  }
+
+  // ============================================================
+  // 3. 이미지 로드 (전부 로컬 상대경로)
+  // ============================================================
+  const images = { bg: {}, poses: {}, sample: null };
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      const im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { console.warn('[card] 이미지 로드 실패:', src); resolve(null); };
+      im.src = src;
+    });
+  }
+  function poseImg(who, code) { return images.poses[who + '_' + code] || null; }
+
+  function preload() {
+    const jobs = [];
+    Object.keys(THEMES).forEach(function (k) {
+      jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
+    });
+    Object.keys(POSES).forEach(function (who) {
+      POSES[who].forEach(function (p) {
+        const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
+        jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
+      });
+    });
+    jobs.push(loadImage('assets/sample/sample_sarang.webp').then(function (im) { images.sample = im; }));
+    return Promise.all(jobs).then(function () {
+      if (document.fonts && document.fonts.ready) return document.fonts.ready;
+    });
+  }
+
+  // ============================================================
+  // 4. 캔버스 드로잉 (스테이지 · PNG 내보내기 공용)
+  // ============================================================
+  function drawScrap(ctx, shape, s, col, alt) {
+    ctx.fillStyle = col;
+    ctx.strokeStyle = 'rgba(90,60,40,0.16)';
+    ctx.lineWidth = 1;
+    if (shape === 'circle') {
+      ctx.beginPath(); ctx.arc(0, 0, s * (alt > 0.55 ? 0.32 : 0.44), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (shape === 'star') {
+      const R = s * 0.5, r2 = R * 0.46;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const rad = i % 2 === 0 ? R : r2;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (shape === 'tri') {
+      ctx.beginPath(); ctx.moveTo(0, -s * 0.46); ctx.lineTo(s * 0.44, s * 0.36); ctx.lineTo(-s * 0.44, s * 0.36); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (shape === 'ribbon') {
+      rr(ctx, -s * 0.62, -s * 0.18, s * 1.24, s * 0.36, s * 0.06); ctx.fill(); ctx.stroke();
+    } else if (shape === 'petal') {
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.52, s * 0.27, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else {
+      rr(ctx, -s * 0.46, -s * 0.28, s * 0.92, s * 0.56, s * 0.07); ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // 종이 조각 콘페티 (뒤 레이어 19개 + 앞 레이어 7개)
+  const confetti = (function () {
+    const r = mulberry32(90210), arr = [];
+    for (let i = 0; i < 26; i++) {
+      arr.push({
+        x: r() * STAGE_W, y: r() * (STAGE_H + 100),
+        vy: 1.7 + r() * 3.0, sw: 14 + r() * 30, sf: 0.045 + r() * 0.075,
+        ph: r() * Math.PI * 2, size: 11 + r() * 15, ci: i % 6, sh: i % 4,
+        rot: r() * Math.PI * 2, rv: (r() - 0.5) * 0.30, front: i >= 19,
+      });
+    }
+    return arr;
+  })();
+
+  function drawConfetti(ctx, tick, theme, front) {
+    for (let i = 0; i < confetti.length; i++) {
+      const p = confetti[i];
+      if (p.front !== front) continue;
+      const y = ((p.y + tick * p.vy) % (STAGE_H + 100)) - 50;
+      const x = p.x + Math.sin(tick * p.sf + p.ph) * p.sw;
+      const rot = p.rot + tick * p.rv;
+      const shape = theme.shapes[p.sh % theme.shapes.length];
+      const col = theme.confetti[p.ci % theme.confetti.length];
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.globalAlpha = front ? 0.92 : 1;
+      drawScrap(ctx, shape, p.size * (front ? 1.12 : 1), col, hash((tick >> 2) + p.ci * 13));
+      ctx.restore();
+    }
+  }
+
+  function groundShadow(ctx, x, y, rx, ry) {
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, rx * 0.12, 0, 0, rx);
+    g.addColorStop(0, 'rgba(70,45,25,0.34)');
+    g.addColorStop(1, 'rgba(70,45,25,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTape(ctx, x, y, w, h, rot, color, tick, seed, boilAmt) {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(rot);
+    const poly = getTornPoly(Math.round(w), Math.round(h), seed, h * 0.14, Math.max(6, w / 7));
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.24)'; ctx.shadowBlur = h * 0.6; ctx.shadowOffsetY = h * 0.2;
+    ctx.globalAlpha = 0.88; ctx.fillStyle = color;
+    tracePolyLocal(ctx, poly, tick, seed, boilAmt * 0.6); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    tracePolyLocal(ctx, poly, tick, seed, boilAmt * 0.6); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = h * 0.15;
+    for (let i = -w - h; i < w + h; i += h * 0.62) {
+      ctx.beginPath(); ctx.moveTo(i, -h); ctx.lineTo(i + h * 1.4, h); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawPhotoPlaceholder(ctx, s) {
+    ctx.save();
+    ctx.fillStyle = '#F3E9D5'; ctx.fillRect(-1200, -1200, 2400, 2400);
+    ctx.strokeStyle = '#D6C2A0'; ctx.lineWidth = Math.max(2.5, s * 0.014); ctx.setLineDash([s * 0.045, s * 0.035]);
+    rr(ctx, -s / 2 + s * 0.07, -s / 2 + s * 0.07, s - s * 0.14, s - s * 0.14, s * 0.09); ctx.stroke();
+    ctx.setLineDash([]);
+    const iw = s * 0.26, iy = -s * 0.25;
+    ctx.fillStyle = '#CBB594';
+    rr(ctx, -iw / 2, iy, iw, iw * 0.72, iw * 0.12); ctx.fill();
+    rr(ctx, -iw * 0.18, iy - iw * 0.12, iw * 0.36, iw * 0.2, iw * 0.05); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, iy + iw * 0.36, iw * 0.21, 0, Math.PI * 2); ctx.fillStyle = '#F3E9D5'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, iy + iw * 0.36, iw * 0.12, 0, Math.PI * 2); ctx.fillStyle = '#CBB594'; ctx.fill();
+    const fs = Math.max(13, Math.round(s * 0.095));
+    ctx.fillStyle = '#9A8468'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    ctx.fillText('사진 자리', 0, s * 0.15);
+    ctx.font = '600 ' + Math.round(fs * 0.58) + 'px ' + FONT_TEXT;
+    ctx.fillText('아래 [📷 사진]으로 넣어 주세요', 0, s * 0.15 + fs * 1.25);
+    ctx.restore();
+  }
+
+  // #F8F4EC 손찢음 크림색 종이 액자
+  function drawFrame(ctx, opt) {
+    const size = opt.size, seed = opt.seed, boilAmt = opt.boilAmt || 0, tick = opt.tick || 0;
+    const theme = opt.theme;
+    const inset = Math.max(8, size * 0.045);
+    const outer = getTornPoly(Math.round(size), Math.round(size), seed, size * 0.014, Math.max(10, size * 0.05));
+    const innerSize = Math.round(size - 2 * inset);
+    const inner = getTornPoly(innerSize, innerSize, seed + 17, size * 0.013, Math.max(10, size * 0.05));
+
+    ctx.save();
+    ctx.translate(opt.cx, opt.cy);
+    ctx.rotate(opt.rot);
+
+    // 1) 크림색 종이 (그림자)
+    ctx.save();
+    ctx.shadowColor = 'rgba(72,44,26,0.36)';
+    ctx.shadowBlur = size * 0.06; ctx.shadowOffsetY = size * 0.028; ctx.shadowOffsetX = size * 0.006;
+    tracePolyLocal(ctx, outer, tick, seed, boilAmt);
+    ctx.fillStyle = PAPER; ctx.fill();
+    ctx.restore();
+    tracePolyLocal(ctx, outer, tick, seed, boilAmt);
+    ctx.lineWidth = Math.max(1.5, size * 0.007); ctx.strokeStyle = 'rgba(208,190,160,0.95)'; ctx.stroke();
+
+    // 2) 사진 (안쪽 손찢음 클립)
+    ctx.save();
+    tracePolyLocal(ctx, inner, tick, seed + 17, boilAmt);
+    ctx.clip();
+    const iw = innerSize, ih = innerSize;
+    const photo = opt.photo;
+    if (photo && photo.naturalWidth) {
+      const tr = opt.transform || { zoom: 1, tx: 0, ty: 0 };
+      const base = Math.max(iw / photo.naturalWidth, ih / photo.naturalHeight);
+      const sc = base * tr.zoom;
+      const dw = photo.naturalWidth * sc, dh = photo.naturalHeight * sc;
+      ctx.drawImage(photo, tr.tx * iw - dw / 2, tr.ty * ih - dh / 2, dw, dh);
+      const g = ctx.createLinearGradient(0, -ih / 2, 0, ih / 2);
+      g.addColorStop(0, 'rgba(40,25,10,0.12)'); g.addColorStop(0.16, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,25,10,0.07)');
+      ctx.fillStyle = g; ctx.fillRect(-iw, -ih, iw * 2, ih * 2);
+    } else {
+      drawPhotoPlaceholder(ctx, iw * 0.9);
+    }
+    ctx.restore();
+    tracePolyLocal(ctx, inner, tick, seed + 17, boilAmt);
+    ctx.lineWidth = Math.max(2, size * 0.011); ctx.strokeStyle = 'rgba(82,52,26,0.20)'; ctx.stroke();
+
+    // 3) 마스킹 테이프 두 조각
+    drawTape(ctx, -size * 0.34, -size * 0.465, size * 0.26, size * 0.082, -0.42, theme.tapes[0], tick, seed + 91, boilAmt);
+    drawTape(ctx, size * 0.34, -size * 0.465, size * 0.26, size * 0.082, 0.42, theme.tapes[1], tick, seed + 93, boilAmt);
+
+    // 4) 이름표 (이름을 넣었을 때만)
+    const nm = (opt.name || '').trim();
+    if (nm) {
+      ctx.save();
+      ctx.translate(-size * 0.30, size * 0.445); ctx.rotate(-0.085);
+      ctx.font = '800 ' + Math.round(size * 0.085) + 'px ' + FONT_TEXT;
+      const tw = ctx.measureText(nm).width;
+      const w = Math.round(tw + size * 0.115), h = Math.round(size * 0.14);
+      const tag = getTornPoly(w, h, seed + 733, size * 0.009, Math.max(8, size * 0.04));
+      ctx.save();
+      ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = size * 0.022; ctx.shadowOffsetY = size * 0.012;
+      tracePolyLocal(ctx, tag, tick, seed + 733, boilAmt); ctx.fillStyle = theme.tag; ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(nm, 0, 2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  const grainTiles = (function () {
+    function tile(seed, size) {
+      const c = document.createElement('canvas'); c.width = c.height = size;
+      const x = c.getContext('2d');
+      const id = x.createImageData(size, size);
+      const r = mulberry32(seed);
+      for (let i = 0; i < size * size; i++) {
+        const dark = r() < 0.52;
+        id.data[i * 4] = dark ? 70 : 255;
+        id.data[i * 4 + 1] = dark ? 52 : 250;
+        id.data[i * 4 + 2] = dark ? 34 : 240;
+        id.data[i * 4 + 3] = Math.floor(r() * r() * 52);
+      }
+      x.putImageData(id, 0, 0);
+      return c;
+    }
+    return [tile(11, 180), tile(23, 180), tile(37, 180)];
+  })();
+  const grainPatterns = new WeakMap();
+
+  function drawGrain(ctx, canvas, tick) {
+    let pats = grainPatterns.get(ctx);
+    if (!pats) {
+      pats = grainTiles.map(function (t) { return ctx.createPattern(t, 'repeat'); });
+      grainPatterns.set(ctx, pats);
+    }
+    const pat = pats[tick % 3];
+    ctx.save();
+    const sx = canvas.width / STAGE_W, sy = canvas.height / STAGE_H;
+    ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    ctx.globalAlpha = 0.62;
+    const ox = (hash(tick * 7 + 1) * 60) | 0, oy = (hash(tick * 7 + 2) * 60) | 0;
+    ctx.translate(-ox, -oy);
+    ctx.fillStyle = pat;
+    ctx.fillRect(0, 0, STAGE_W + 60, STAGE_H + 60);
+    ctx.restore();
+  }
+
+  function drawVignette(ctx, canvas) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const w = canvas.width, h = canvas.height;
+    const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.72);
+    g.addColorStop(0, 'rgba(60,35,15,0)');
+    g.addColorStop(1, 'rgba(60,35,15,0.20)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  function drawMiniStar(ctx, x, y, R) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      const rad = i % 2 === 0 ? R : R * 0.4;
+      const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawRibbon(ctx, tick, theme) {
+    const text = ribbonText();
+    if (!text) return; // 이름·메시지가 비어 있으면 리본 없이 깔끔하게
+    ctx.save();
+    let fs = 52;
+    ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
+    let tw = ctx.measureText(text).width;
+    const maxW = 790;
+    if (tw > maxW) {
+      fs = Math.max(26, Math.floor(fs * maxW / tw));
+      ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
+      tw = ctx.measureText(text).width;
+    }
+    const w = Math.round(Math.min(920, tw + 128));
+    const h = Math.round(fs * 1.9) + 8;
+    const poly = getTornPoly(w, h, 501, 6.5, 22);
+    ctx.translate(STAGE_W / 2 + bnoise(tick, 53) * 1.0, 76 + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3);
+    ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
+    ctx.save();
+    ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
+    tracePolyLocal(ctx, poly, tick, 501, 1.0); ctx.fillStyle = theme.ribbon; ctx.fill();
+    ctx.restore();
+    tracePolyLocal(ctx, poly, tick, 501, 1.0);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
+    ctx.fillStyle = theme.ribbonEdge;
+    drawMiniStar(ctx, -w / 2 + fs * 0.62, 1, fs * 0.30);
+    drawMiniStar(ctx, w / 2 - fs * 0.62, 1, fs * 0.30);
+    ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
+    ctx.fillText(text, 0, fs * 0.045);
+    ctx.restore();
+  }
+
+  // 지금 tick에서 어느 포즈인지 (자동 순환 / 고른 포즈 고정 / 영상 녹화 순환)
+  function poseForTick(tick) {
+    const list = POSES[state.mascot];
+    let seq, tt;
+    if (state.rec && state.rec.active) {
+      seq = state.rec.seq; tt = Math.max(0, tick - state.rec.startTick);
+    } else if (state.auto) {
+      if (list.length <= 4) {
+        // 4시점 캐릭터(님보·쉴로·루모)는 네 시점을 차례대로
+        seq = list.map(function (_, i) { return i; });
+      } else {
+        seq = THEMES[state.theme].poses.filter(function (i) { return i < list.length; });
+        if (!seq.length) seq = list.map(function (_, i) { return i; });
+      }
+      tt = tick;
+    } else {
+      const idx = clamp(state.poseIdx, 0, list.length - 1);
+      return { idx: idx, pose: list[idx], off: tick, frozen: true };
+    }
+    let cycle = 0;
+    for (let i = 0; i < seq.length; i++) cycle += list[seq[i]].hold;
+    const ct = ((tt % cycle) + cycle) % cycle;
+    let acc = 0;
+    for (let i = 0; i < seq.length; i++) {
+      const h = list[seq[i]].hold;
+      if (ct < acc + h) return { idx: seq[i], pose: list[seq[i]], off: ct - acc, frozen: false };
+      acc += h;
+    }
+    return { idx: seq[0], pose: list[seq[0]], off: 0, frozen: false };
+  }
+
+  function drawMascot(ctx, tick) {
+    const sel = poseForTick(tick);
+    const pose = sel.pose;
+    const img = poseImg(state.mascot, pose.code);
+    const DRAW = MASCOT_GEO.draw, K = DRAW / 440;
+    const ch = state.char, sc = ch.scale, flip = ch.flip;
+    const mx = MASCOT_GEO.mx + ch.ox, groundY = MASCOT_GEO.groundY + ch.oy;
+    const bob = Math.sin(tick * 0.46 + 0.4);
+    const hop = -(0.35 + Math.abs(bob)) * pose.hop * (sel.frozen ? 0.5 : 1);
+    const sway = bob * pose.sway * (Math.PI / 180);
+    const bx = bnoise(tick, 31) * 1.1, by = bnoise(tick, 37) * 1.1, br = bnoise(tick, 41) * 0.005;
+
+    groundShadow(ctx, mx + 6, groundY + 10, Math.max(40, 146 * sc - (-hop) * 0.85), Math.max(14, 26 * sc));
+
+    ctx.save();
+    ctx.translate(mx + bx, groundY + hop + by);
+    ctx.rotate(sway + br);
+    ctx.scale(flip * sc, sc);
+    if (img) {
+      const b = pose.bbox;
+      ctx.drawImage(img, -((b[0] + b[2]) / 2) * K, -b[3] * K, DRAW, DRAW);
+    }
+    ctx.restore();
+
+    const bh = (pose.bbox[3] - pose.bbox[1]) * K * sc;
+    const halfW = ((pose.bbox[2] - pose.bbox[0]) / 2) * K * sc;
+    return {
+      pose: pose, idx: sel.idx, off: sel.off, frozen: sel.frozen,
+      mx: mx, cx: mx, groundY: groundY, topY: groundY + hop - bh,
+      halfW: Math.max(90, halfW), bottomY: groundY + 12, tick: tick,
+    };
+  }
+
+  function drawBubble(ctx, tick, m) {
+    if (!m) return;
+    const text = m.pose.say;
+    ctx.save();
+    const fs = 34;
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    const tw = ctx.measureText(text).width;
+    const w = Math.round(tw + 54), h = 66;
+    const pop = (!m.frozen && m.off === 0) ? 0.88 : 1;
+    const bx = clamp(m.cx - 2, w / 2 + 14, STAGE_W - w / 2 - 14);
+    const by = Math.max(m.topY - 26, 150);
+    ctx.translate(bx + bnoise(tick, 71) * 0.9, by + bnoise(tick, 73) * 0.9);
+    ctx.rotate(-0.035 + bnoise(tick, 79) * 0.008);
+    ctx.scale(pop, pop);
+    const poly = getTornPoly(w, h, 811, 4.2, 16);
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+    ctx.beginPath();
+    ctx.moveTo(-36, -h + 8); ctx.lineTo(-6, -h + 8); ctx.lineTo(-30, 20); ctx.closePath();
+    ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+    tracePolyLocal(ctx, poly, tick, 811, 0.9); ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    ctx.restore();
+    tracePolyLocal(ctx, poly, tick, 811, 0.9);
+    ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.stroke();
+    ctx.fillStyle = '#5A4034'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    ctx.fillText(text, 0, -h / 2 + 3);
+    ctx.restore();
+  }
+
+  // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
+  function renderScene(ctx, canvas, tick) {
+    if (!ctx) return null;
+    ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+
+    const theme = THEMES[state.theme];
+    const bg = images.bg[state.theme];
+    ctx.fillStyle = '#EADFCB'; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+
+    const zoom = 1.035 + 0.016 * Math.sin(tick * 0.017);
+    const panX = 9 * Math.sin(tick * 0.021 + 1.3);
+    const panY = 5 * Math.cos(tick * 0.015);
+
+    ctx.save();
+    ctx.translate(STAGE_W / 2 + panX, STAGE_H / 2 + panY);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
+
+    if (bg) {
+      ctx.save();
+      ctx.translate(STAGE_W / 2 + bnoise(tick, 11) * 1.0, STAGE_H / 2 + bnoise(tick, 13) * 1.0);
+      ctx.rotate(bnoise(tick, 17) * 0.0018);
+      ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
+      ctx.drawImage(bg, -16, -12, STAGE_W + 32, STAGE_H + 24);
+      ctx.restore();
+    }
+
+    drawConfetti(ctx, tick, theme, false);
+    drawRibbon(ctx, tick, theme);
+
+    drawFrame(ctx, {
+      cx: FRAME_GEO.cx + bnoise(tick, 23) * 1.0,
+      cy: FRAME_GEO.cy + bnoise(tick, 29) * 1.0,
+      size: FRAME_GEO.size,
+      rot: FRAME_GEO.rot + bnoise(tick, 33) * 0.0035,
+      seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
+      theme: theme, photo: state.photo, transform: state.photoTr, name: state.name,
+    });
+
+    const m = drawMascot(ctx, tick);
+    drawBubble(ctx, tick, m);
+    drawConfetti(ctx, tick, theme, true);
+
+    ctx.restore();
+
+    drawGrain(ctx, canvas, tick);
+    drawVignette(ctx, canvas);
+    return m;
+  }
+
+  // ============================================================
+  // 5. 스테이지 버퍼 · 12fps 루프
+  // ============================================================
+  const stage = { canvas: null, ctx: null };
+  let lastMascot = null;
+  let t0 = performance.now(), tickBase = 0, lastTick = -1, dirty = true;
+
+  function curTick() { return tickBase + Math.floor((performance.now() - t0) / FRAME_MS); }
+
+  function resizeStage() {
+    const c = stage.canvas;
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let bw = Math.max(320, Math.round(rect.width * dpr));
+    if (bw > MAX_STAGE_BUF) bw = MAX_STAGE_BUF;
+    bw = Math.floor(bw / 8) * 8;              // 짝수·4:3 정확 버퍼 (VP9 yuv420p 안전)
+    const bh = bw * STAGE_H / STAGE_W;
+    if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+    dirty = true;
+  }
+
+  function loop() {
+    const t = curTick();
+    if (t !== lastTick || dirty) {
+      lastTick = t; dirty = false;
+      const m = renderScene(stage.ctx, stage.canvas, t);
+      if (m) lastMascot = m;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ============================================================
+  // 6. 캔버스 위 직접 조작 — 사진 드래그·핀치/휠 확대, 캐릭터 드래그·핀치 확대
+  // ============================================================
+  function stagePoint(e) {
+    const r = stage.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * STAGE_W / r.width, y: (e.clientY - r.top) * STAGE_H / r.height };
+  }
+  function hitTarget(p) {
+    const dx = p.x - FRAME_GEO.cx, dy = p.y - FRAME_GEO.cy;
+    const c = Math.cos(-FRAME_GEO.rot), s = Math.sin(-FRAME_GEO.rot);
+    const lx = dx * c - dy * s, ly = dx * s + dy * c;
+    if (Math.abs(lx) <= FRAME_GEO.size / 2 + 12 && Math.abs(ly) <= FRAME_GEO.size / 2 + 12) return 'photo';
+    if (lastMascot) {
+      if (Math.abs(p.x - lastMascot.cx) <= lastMascot.halfW + 16 &&
+          p.y >= lastMascot.topY - 12 && p.y <= lastMascot.bottomY + 12) return 'mascot';
+    }
+    return null;
+  }
+  function clampPhoto() {
+    const lim = 0.5 * (state.photoTr.zoom - 1);
+    state.photoTr.tx = clamp(state.photoTr.tx, -lim, lim);
+    state.photoTr.ty = clamp(state.photoTr.ty, -lim, lim);
+  }
+  function setPhotoZoom(z) { state.photoTr.zoom = clamp(z, 1, 3); clampPhoto(); dirty = true; }
+  function clampChar() {
+    const halfW = 185 * state.char.scale;
+    const cx = clamp(MASCOT_GEO.mx + state.char.ox, halfW + 10, STAGE_W - halfW * 0.55);
+    state.char.ox = clamp(cx - MASCOT_GEO.mx, -560, 220);
+    state.char.oy = clamp(MASCOT_GEO.groundY + state.char.oy, 430, 712) - MASCOT_GEO.groundY;
+  }
+  function setCharScale(s) { state.char.scale = clamp(s, 0.55, 1.6); clampChar(); dirty = true; }
+
+  const pointers = new Map();
+  let drag = null;
+  function ptrList() { return Array.from(pointers.values()); }
+  function pointerDist() { const a = ptrList(); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+
+  function bindStage() {
+    const c = stage.canvas;
+    c.addEventListener('pointerdown', function (e) {
+      try { c.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        const target = hitTarget(stagePoint(e));
+        if (!target) { drag = null; return; }
+        drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom };
+        c.classList.add('grabbing');
+      } else if (pointers.size === 2) {
+        const a = ptrList();
+        const mid = { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 };
+        const r = c.getBoundingClientRect();
+        const p = { x: (mid.x - r.left) * STAGE_W / r.width, y: (mid.y - r.top) * STAGE_H / r.height };
+        const target = drag ? drag.target : hitTarget(p);
+        drag = drag || { target: target };
+        drag.target = target;
+        drag.pinchStart = pointerDist() || 1;
+        drag.baseScale = state.char.scale;
+        drag.baseZoom = state.photoTr.zoom;
+      }
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!pointers.has(e.pointerId)) return;
+      const prev = pointers.get(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!drag || !drag.target) return;
+      const r = c.getBoundingClientRect();
+      const kx = STAGE_W / r.width, ky = STAGE_H / r.height;
+      if (pointers.size === 1) {
+        const dx = (e.clientX - prev.x) * kx, dy = (e.clientY - prev.y) * ky;
+        if (drag.target === 'photo') {
+          const inner = FRAME_GEO.size - 2 * Math.max(8, FRAME_GEO.size * 0.045);
+          state.photoTr.tx += dx / inner; state.photoTr.ty += dy / inner; clampPhoto();
+        } else if (drag.target === 'mascot') {
+          state.char.ox += dx; state.char.oy += dy; clampChar();
+        }
+        dirty = true;
+      } else if (pointers.size === 2 && drag.pinchStart > 0) {
+        const ratio = pointerDist() / drag.pinchStart;
+        if (drag.target === 'mascot') setCharScale(drag.baseScale * ratio);
+        else if (drag.target === 'photo') setPhotoZoom(drag.baseZoom * ratio);
+      }
+    });
+    function endPointer(e) {
+      pointers.delete(e.pointerId);
+      if (drag) drag.pinchStart = 0;
+      if (pointers.size === 0) { drag = null; c.classList.remove('grabbing'); }
+    }
+    c.addEventListener('pointerup', endPointer);
+    c.addEventListener('pointercancel', endPointer);
+    c.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      const z = Math.exp(-e.deltaY * 0.0013);
+      const target = hitTarget(stagePoint(e));
+      if (target === 'mascot') setCharScale(state.char.scale * z);
+      else setPhotoZoom(state.photoTr.zoom * z);
+    }, { passive: false });
+    c.addEventListener('dblclick', function (e) {
+      const t = hitTarget(stagePoint(e));
+      if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
+      else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; clampChar(); dirty = true; }
+    });
+  }
+
+  // ============================================================
+  // 7. 오르골 (Web Audio API 합성 — 영상에 자동 믹스)
+  // ============================================================
+  const NOTE_SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function noteFreq(name) {
+    const m = /^([A-G])([b#]?)(-?\d)$/.exec(name);
+    const semi = NOTE_SEMI[m[1]] + (m[2] === 'b' ? -1 : (m[2] === '#' ? 1 : 0));
+    const midi = 12 * (parseInt(m[3], 10) + 1) + semi;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  // 퍼블릭 도메인 '생일 축하' + 자체 작곡 응원 팡파르·반짝 멜로디
+  const MELODIES = {
+    birthday: { beat: 0.44, notes: [
+      ['C4', .75], ['C4', .25], ['D4', 1], ['C4', 1], ['F4', 1], ['E4', 2],
+      ['C4', .75], ['C4', .25], ['D4', 1], ['C4', 1], ['G4', 1], ['F4', 2],
+      ['C4', .75], ['C4', .25], ['C5', 1], ['A4', 1], ['F4', 1], ['E4', 1], ['D4', 2],
+      ['Bb4', .75], ['Bb4', .25], ['A4', 1], ['F4', 1], ['G4', 1], ['F4', 2],
+    ] },
+    cheer: { beat: 0.30, notes: [
+      ['C5', .5], ['E5', .5], ['G5', .5], ['C6', .5], ['G5', .5], ['E5', .5], ['G5', 1],
+      ['A4', .5], ['C5', .5], ['F5', .5], ['A5', .5], ['F5', .5], ['A5', .5], ['C6', 1],
+      ['G4', .5], ['B4', .5], ['D5', .5], ['G5', .5], ['D5', .5], ['G5', .5], ['B5', 1],
+      ['C6', .5], ['E5', .5], ['G5', .5], ['C6', 1.5], ['C6', 1],
+    ] },
+    praise: { beat: 0.36, notes: [
+      ['C5', .5], ['E5', .5], ['G5', .5], ['C6', .5], ['E6', .5], ['C6', .5], ['G5', 1],
+      ['A4', .5], ['C5', .5], ['E5', .5], ['A5', .5], ['C6', .5], ['A5', .5], ['E5', 1],
+      ['F4', .5], ['A4', .5], ['C5', .5], ['F5', .5], ['A5', .5], ['F5', .5], ['C5', 1],
+      ['G4', .5], ['B4', .5], ['D5', .5], ['G5', .5], ['B5', .5], ['G5', .5], ['C6', 1.5],
+    ] },
+  };
+  let ac = null, gate = null, bus = null, recDest = null;
+
+  function ensureAudio() {
+    if (ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      ac = new AC();
+      gate = ac.createGain(); gate.gain.value = 0;
+      bus = ac.createGain(); bus.gain.value = 0.5;
+      bus.connect(gate);
+      gate.connect(ac.destination);
+    } catch (e) { ac = null; return false; }
+    return true;
+  }
+  function tone(t, freq, dur, vel) {
+    const o1 = ac.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+    const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2.004;
+    const o3 = ac.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 4.02;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vel, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + Math.max(0.45, dur));
+    const g2 = ac.createGain(); g2.gain.value = 0.15;
+    const g3 = ac.createGain(); g3.gain.value = 0.045;
+    o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+    g.connect(bus);
+    const end = t + Math.max(0.45, dur) + 0.06;
+    o1.start(t); o2.start(t); o3.start(t);
+    o1.stop(end); o2.stop(end); o3.stop(end);
+  }
+  function scheduleMelody(mel, startAt) {
+    let t = startAt;
+    for (let i = 0; i < mel.notes.length; i++) {
+      const n = mel.notes[i][0], b = mel.notes[i][1];
+      const dur = b * mel.beat;
+      tone(t, noteFreq(n) * 2, Math.max(0.5, dur * 2.1), 0.2);
+      t += dur;
+    }
+    return t - startAt;
+  }
+  function startRecAudio() {
+    if (!ensureAudio()) return null;
+    if (ac.state === 'suspended' && ac.resume) { try { ac.resume(); } catch (e) { /* noop */ } }
+    try {
+      if (!recDest) { recDest = ac.createMediaStreamDestination(); gate.connect(recDest); }
+    } catch (e) { return null; }
+    const mel = MELODIES[THEMES[state.theme].melody] || MELODIES.birthday;
+    const start = ac.currentTime + 0.05;
+    const end = start + VIDEO_MS / 1000 + 0.5;
+    let t = start, guard = 0;
+    while (t < end && guard < 8) { t += scheduleMelody(mel, t) + 0.25; guard++; }
+    gate.gain.cancelScheduledValues(ac.currentTime);
+    gate.gain.setValueAtTime(1, ac.currentTime);
+    state.musicOn = true;
+    return { stream: recDest.stream };
+  }
+  function stopRecAudio() {
+    state.musicOn = false;
+    if (ac && gate) {
+      try {
+        gate.gain.cancelScheduledValues(ac.currentTime);
+        gate.gain.setTargetAtTime(0, ac.currentTime, 0.03);
+      } catch (e) { /* noop */ }
+    }
+  }
+
+  // ============================================================
+  // 8. 출력 — 📷 사진 출력(PNG 1920×1440) / 🎬 영상 출력(12fps · 7초)
+  // ============================================================
+  const pngInfo = { lastSize: 0, lastType: '', lastW: 0, lastH: 0, lastFileName: '', count: 0 };
+  const videoInfo = { active: false, startAt: 0, elapsed: 0, progress: 0, timer: null, rec: null, chunks: [],
+    mime: '', ext: '', recSeq: null, count: 0, lastBlobSize: 0, lastMime: '', lastExt: 0,
+    lastFileName: '', lastDurationMs: 0 };
+  let pngBusy = false;
+
+  function setStatus(text, warn) {
+    const el = document.getElementById('export-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'export-status' + (warn ? ' warn' : '');
+  }
+
+  function exportPng() {
+    if (pngBusy || videoInfo.active) return;
+    pngBusy = true;
+    const c = document.createElement('canvas');
+    c.width = EXPORT_W; c.height = EXPORT_H;
+    const x = c.getContext('2d');
+    renderScene(x, c, curTick());
+    c.toBlob(function (blob) {
+      pngBusy = false;
+      if (!blob) { setStatus('사진을 만들지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+      const fileName = 'oddling_card_' + state.mascot + '.png';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      pngInfo.lastSize = blob.size; pngInfo.lastType = blob.type;
+      pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
+      pngInfo.count++;
+      setStatus('✅ 사진 저장 완료 — ' + fileName + ' (' + (blob.size / 1048576).toFixed(1) + ' MB · ' + EXPORT_W + '×' + EXPORT_H + ' PNG)');
+    }, 'image/png');
+  }
+
+  function pickVideoMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8',
+      'video/webm', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4'];
+    for (let i = 0; i < cands.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) { /* noop */ }
+    }
+    return '';
+  }
+
+  function buildRecSeq() {
+    const list = POSES[state.mascot];
+    let start;
+    if (state.auto) { start = poseForTick(curTick()).idx; }
+    else start = state.poseIdx;
+    const seq = [];
+    for (let i = 0; i < list.length; i++) seq.push((start + i) % list.length);
+    return seq;
+  }
+
+  function tickProgress() {
+    if (!videoInfo.active) return;
+    const el = performance.now() - videoInfo.startAt;
+    videoInfo.elapsed = Math.min(el, VIDEO_MS);
+    const p = Math.min(1, el / VIDEO_MS);
+    videoInfo.progress = p;
+    document.getElementById('progress-fill').style.width = (p * 100).toFixed(1) + '%';
+    document.getElementById('progress-text').textContent =
+      '🎬 영상 만드는 중… ' + (videoInfo.elapsed / 1000).toFixed(1) + ' / ' + (VIDEO_MS / 1000).toFixed(1) + '초 (' + Math.round(p * 100) + '%)';
+    if (el >= VIDEO_MS) {
+      clearInterval(videoInfo.timer); videoInfo.timer = null;
+      document.getElementById('progress-text').textContent = '🎬 영상 마무리 중… 100%';
+      try { videoInfo.rec.stop(); } catch (e) { finishVideoStop(); }
+    }
+  }
+
+  function finishVideoStop() {
+    clearInterval(videoInfo.timer); videoInfo.timer = null;
+    stopRecAudio();
+    state.rec = null;
+    videoInfo.active = false;
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('btn-video').disabled = false;
+    document.getElementById('btn-png').disabled = false;
+    const blob = new Blob(videoInfo.chunks, { type: videoInfo.mime || 'video/webm' });
+    if (!blob.size) {
+      document.getElementById('progress').hidden = true;
+      setStatus('영상을 만들지 못했어요. 다시 한 번 눌러 주세요.', true);
+      return;
+    }
+    const fileName = 'oddling_card_' + state.mascot + '.' + videoInfo.ext;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+    videoInfo.count++;
+    videoInfo.lastBlobSize = blob.size;
+    videoInfo.lastMime = videoInfo.mime;
+    videoInfo.lastFileName = fileName;
+    videoInfo.lastDurationMs = Math.round(performance.now() - videoInfo.startAt);
+    document.getElementById('progress-text').textContent =
+      '✅ 저장 완료 · ' + fileName + ' (' + (blob.size / 1048576).toFixed(2) + ' MB)';
+    setStatus('✅ 영상 저장 완료 — ' + fileName + ' (' + (VIDEO_MS / 1000) + '초 · 12fps · ' + videoInfo.ext.toUpperCase() + ')');
+    dirty = true;
+  }
+
+  function exportVideo() {
+    if (videoInfo.active) return;
+    const canvas = stage.canvas;
+    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+      setStatus('이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.', true);
+      return;
+    }
+    const mime = pickVideoMime();
+    let stream;
+    try { stream = canvas.captureStream(FPS); }
+    catch (e) { setStatus('영상 녹화를 시작하지 못했어요: ' + e.message, true); return; }
+    const tracks = stream.getVideoTracks().slice(0, 1);
+    const audio = startRecAudio();
+    if (audio && audio.stream) audio.stream.getAudioTracks().forEach(function (t) { tracks.push(t); });
+    const ms = new MediaStream(tracks);
+    let rec;
+    try {
+      const opts = { videoBitsPerSecond: 4500000, audioBitsPerSecond: 128000 };
+      if (mime) opts.mimeType = mime;
+      rec = new MediaRecorder(ms, opts);
+    } catch (e1) {
+      try { rec = new MediaRecorder(ms); }
+      catch (e2) { stopRecAudio(); setStatus('영상 녹화를 시작하지 못했어요: ' + e2.message, true); return; }
+    }
+    videoInfo.active = true;
+    videoInfo.chunks = [];
+    videoInfo.rec = rec;
+    videoInfo.mime = rec.mimeType || mime || 'video/webm';
+    videoInfo.ext = videoInfo.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    videoInfo.startAt = performance.now();
+    videoInfo.elapsed = 0;
+    videoInfo.progress = 0;
+    videoInfo.recSeq = buildRecSeq();
+    state.rec = { active: true, startTick: curTick(), seq: videoInfo.recSeq };
+
+    document.getElementById('btn-video').disabled = true;
+    document.getElementById('btn-png').disabled = true;
+    document.getElementById('progress').hidden = false;
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-text').textContent = '🎬 영상 만드는 중… 0.0 / ' + (VIDEO_MS / 1000).toFixed(1) + '초 (0%)';
+    setStatus('');
+
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
+    rec.onerror = function (ev) { console.warn('[card] MediaRecorder 오류', ev && ev.error); };
+    rec.onstop = finishVideoStop;
+    try { rec.start(200); } catch (e) {
+      videoInfo.active = false; state.rec = null; stopRecAudio();
+      document.getElementById('btn-video').disabled = false;
+      document.getElementById('btn-png').disabled = false;
+      document.getElementById('progress').hidden = true;
+      setStatus('영상 녹화를 시작하지 못했어요: ' + e.message, true);
+      return;
+    }
+    videoInfo.timer = setInterval(tickProgress, 80);
+    dirty = true;
+  }
+
+  // ============================================================
+  // 9. UI 연결
+  // ============================================================
+  function setMascot(who) {
+    if (!POSES[who]) return;
+    const prevLabels = POSES[state.mascot].map(function (p) { return p.label; }).join('|');
+    const nextLabels = POSES[who].map(function (p) { return p.label; }).join('|');
+    state.mascot = who;
+    if (prevLabels !== nextLabels) state.poseIdx = 0;   // 포즈 이름 세트가 다르면 첫 포즈로
+    else state.poseIdx = clamp(state.poseIdx, 0, POSES[who].length - 1);
+    document.querySelectorAll('.mascot-chip').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-mascot') === who ? 'true' : 'false');
+    });
+    buildPoseChips();
+    clampChar();
+    dirty = true;
+  }
+  function setTheme(key) {
+    if (!THEMES[key]) return;
+    state.theme = key;
+    document.querySelectorAll('.bg-dot').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-theme') === key ? 'true' : 'false');
+    });
+    dirty = true;
+  }
+  function selectPose(i) {
+    state.auto = false;
+    state.poseIdx = i;
+    syncPoseChips();
+    dirty = true;
+  }
+  function syncPoseChips() {
+    document.querySelectorAll('.pose-chip').forEach(function (el) {
+      const isAuto = el.getAttribute('data-pose') === 'auto';
+      const on = isAuto ? state.auto : (!state.auto && Number(el.getAttribute('data-pose')) === state.poseIdx);
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function buildPoseChips() {
+    const strip = document.getElementById('pose-strip');
+    if (!strip) return;
+    strip.querySelectorAll('.pose-chip:not(.auto)').forEach(function (el) { el.remove(); });
+    const list = POSES[state.mascot];
+    list.forEach(function (p, i) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pose-chip';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('data-pose', String(i));
+      b.setAttribute('data-label', p.label);
+      b.textContent = p.label;
+      b.addEventListener('click', function () { selectPose(i); });
+      strip.appendChild(b);
+    });
+    syncPoseChips();
+  }
+  function setPhoto(img, meta) {
+    state.photo = img;
+    state.photoName = (meta && meta.name) || '';
+    state.isSample = !!(meta && meta.sample);
+    state.photoTr = { zoom: 1, tx: 0, ty: 0 };
+    const tag = document.getElementById('sample-tag');
+    if (tag) tag.hidden = !state.isSample;
+    dirty = true;
+  }
+
+  function syncStripHint() {
+    const wrap = document.getElementById('mascot-wrap');
+    const strip = document.getElementById('mascot-strip');
+    if (!wrap || !strip) return;
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    wrap.classList.toggle('at-end', atEnd);
+  }
+  function bindHorizWheel(strip) {
+    if (!strip) return;
+    strip.addEventListener('wheel', function (e) {
+      if (strip.scrollWidth <= strip.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const atStart = strip.scrollLeft <= 0, atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
+      strip.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }, { passive: false });
+  }
+
+  function bindUI() {
+    // 캐릭터 얼굴 칩 (가로 스와이프 줄)
+    document.querySelectorAll('.mascot-chip').forEach(function (el) {
+      el.addEventListener('click', function () { setMascot(el.getAttribute('data-mascot')); });
+    });
+    const mStrip = document.getElementById('mascot-strip');
+    if (mStrip) mStrip.addEventListener('scroll', syncStripHint, { passive: true });
+    window.addEventListener('resize', syncStripHint);
+    bindHorizWheel(document.getElementById('mascot-strip'));
+    bindHorizWheel(document.getElementById('pose-strip'));
+    // 배경 점
+    document.querySelectorAll('.bg-dot').forEach(function (el) {
+      el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
+    });
+    // 자동 포즈
+    document.getElementById('pose-auto').addEventListener('click', function () {
+      state.auto = true; syncPoseChips(); dirty = true;
+    });
+    // 이름 · 메시지
+    const nameInput = document.getElementById('name-input');
+    const msgInput = document.getElementById('msg-input');
+    nameInput.addEventListener('input', function () { state.name = nameInput.value.slice(0, 10); dirty = true; });
+    msgInput.addEventListener('input', function () { state.message = msgInput.value.slice(0, 28); dirty = true; });
+    // 사진
+    const photoInput = document.getElementById('photo-input');
+    photoInput.addEventListener('change', function () {
+      const f = photoInput.files && photoInput.files[0];
+      if (!f) return;
+      if (f.type && f.type.indexOf('image/') !== 0) { setStatus('사진 파일(JPG·PNG·WEBP)만 열 수 있어요.', true); photoInput.value = ''; return; }
+      if (f.size > 25 * 1024 * 1024) { setStatus('25MB 이하 사진을 넣어 주세요.', true); photoInput.value = ''; return; }
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); setPhoto(img, { name: f.name }); setStatus(''); };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        setStatus('이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.', true);
+      };
+      img.src = url;
+      photoInput.value = '';
+    });
+    // 캐릭터 조절
+    document.getElementById('char-minus').addEventListener('click', function () { setCharScale(state.char.scale / 1.12); });
+    document.getElementById('char-plus').addEventListener('click', function () { setCharScale(state.char.scale * 1.12); });
+    const flipBtn = document.getElementById('char-flip');
+    flipBtn.addEventListener('click', function () {
+      state.char.flip = -state.char.flip;
+      flipBtn.setAttribute('aria-pressed', state.char.flip === -1 ? 'true' : 'false');
+      dirty = true;
+    });
+    // 출력
+    document.getElementById('btn-png').addEventListener('click', exportPng);
+    document.getElementById('btn-video').addEventListener('click', exportVideo);
+  }
+
+  // ============================================================
+  // 10. 시작
+  // ============================================================
+  function init() {
+    stage.canvas = document.getElementById('stage');
+    stage.ctx = stage.canvas.getContext('2d');
+    bindUI();
+    bindStage();
+    buildPoseChips();
+    resizeStage();
+    syncStripHint();
+
+    preload().then(function () {
+      if (images.sample) setPhoto(images.sample, { sample: true, name: 'sample_sarang.webp' });
+      resizeStage();
+      syncStripHint();
+      t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
+      requestAnimationFrame(loop);
+      requestAnimationFrame(function () {
+        const m = renderScene(stage.ctx, stage.canvas, curTick());
+        if (m) lastMascot = m;
+        window.__unifiedReady = true;
+      });
+    });
+
+    window.addEventListener('resize', resizeStage);
+    if (window.ResizeObserver) new ResizeObserver(resizeStage).observe(stage.canvas);
+  }
+
+  // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
+  window.__unifiedDebug = {
+    get ready() { return window.__unifiedReady === true; },
+    get fps() { return FPS; },
+    get tick() { return curTick(); },
+    get pose() { return lastMascot ? lastMascot.pose.code : null; },
+    get poseLabel() { return lastMascot ? lastMascot.pose.label : null; },
+    get poseSay() { return lastMascot ? lastMascot.pose.say : null; },
+    get state() {
+      const rt = ribbonText();
+      return {
+        mascot: state.mascot, theme: state.theme, name: state.name, message: state.message,
+        ribbonText: rt, hasRibbon: rt !== '',
+        hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
+        auto: state.auto, poseIdx: state.poseIdx,
+        flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy,
+        photoZoom: state.photoTr.zoom, photoTx: state.photoTr.tx, photoTy: state.photoTr.ty,
+        recordingLock: !!(state.rec && state.rec.active), musicOn: state.musicOn,
+        audioState: ac ? ac.state : 'none',
+      };
+    },
+    get recording() {
+      return {
+        active: videoInfo.active, elapsedMs: videoInfo.elapsed, progress: videoInfo.progress,
+        count: videoInfo.count, lastBlobSize: videoInfo.lastBlobSize, lastMime: videoInfo.lastMime,
+        lastFileName: videoInfo.lastFileName, lastDurationMs: videoInfo.lastDurationMs,
+        latestMime: videoInfo.mime, supported: pickVideoMime(),
+      };
+    },
+    get png() { return Object.assign({}, pngInfo); },
+    // 고정 tick 한 장면을 그려 해시 (이름·메시지·포즈·뒤집기 반영을 결정적으로 비교)
+    renderHash: function (tick) {
+      const c = document.createElement('canvas');
+      c.width = 480; c.height = 360;
+      const x = c.getContext('2d');
+      renderScene(x, c, tick);
+      const d = x.getImageData(0, 0, 480, 360).data;
+      let h = 2166136261;
+      for (let i = 0; i < d.length; i += 8) { h ^= d[i]; h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16);
+    },
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
