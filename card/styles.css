@@ -201,7 +201,7 @@ body{
 
 /* ---------- 인라인 글씨 편집 — 리본·이름표·말풍선을 톡 누를 때만 보임 (평소엔 숨김) ---------- */
 .inline-edit{
-  position:absolute;z-index:6;display:flex;align-items:center;gap:4px;
+  position:absolute;z-index:6;display:flex;align-items:center;flex-wrap:wrap;gap:4px;
   padding:3px;border-radius:14px;line-height:1.15;
   background:#FFFDF8;border:2px solid #E2CDA6;
   box-shadow:0 6px 16px rgba(90,60,30,.26), inset 0 1px 0 #FFFFFF;
@@ -239,6 +239,22 @@ body{
 }
 .inline-size-btn:active{transform:translateY(1px);box-shadow:none;background:#FFEFD0}
 @media (hover:hover){ .inline-size-btn:hover{background:#FFF1D6} }
+/* ✨ 리본 인라인 편집이 열렸을 때만 입력줄 위에 뜼는 프리셋 칩 4개 (다른 종류·닫혔을 땐 완전 숨김 · 바 높이에 포함되어 잘림 없음) */
+.inline-presets{
+  order:-1;flex:1 0 100%;
+  display:none;flex-wrap:wrap;justify-content:center;gap:4px;
+  padding:0 2px 1px;
+}
+.inline-edit.for-ribbon .inline-presets{display:flex}
+.inline-preset{
+  flex:none;height:26px;padding:0 9px;border-radius:999px;border:1.5px solid #E3D2B2;
+  background:#FFF6E2;color:#7A5B36;font:inherit;font-weight:800;font-size:11.5px;letter-spacing:-.2px;line-height:1;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(174,145,107,.35);
+}
+.inline-preset:active{transform:translateY(1px);box-shadow:none;background:#FFEFD0}
+@media (hover:hover){ .inline-preset:hover{background:#FFF1D6} }
+@media (min-width:980px){ .inline-preset{font-size:11.5px;height:25px} }
 
 /* ---------- control panel ---------- */
 .panel{
@@ -503,6 +519,19 @@ textarea.txt.two-lines{padding-top:3px}
 .bg-dot[data-theme="winter"][aria-checked="true"]{
   box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #7FB3E0;
 }
+/* 🖼️ 7번째 점 — 내 배경 올리기 (사진을 고르면 그 사진이 원형 썸네일로 바뀜 · 기기 안에서만 읽음) */
+.bg-dot.bg-upload{
+  background-image:radial-gradient(circle at 30% 24%, #FFFFFF 0%, #FFF3DE 46%, #F3D9AC 100%);
+  background-clip:padding-box;
+  display:grid;place-items:center;line-height:1;overflow:hidden;
+  color:#7a5a37;
+  box-shadow:0 0 0 1.5px rgba(214,168,96,.75), 0 1px 3px rgba(120,80,40,.25);
+}
+.bg-dot.bg-upload .bg-ico{ display:block; width:14px; height:14px; pointer-events:none; }
+.bg-dot.bg-upload.has-img{ background-size:cover; background-position:center; color:transparent; box-shadow:none; }
+.bg-dot.bg-upload.has-img .bg-ico{ display:none; }
+.bg-dot.bg-upload.has-img[aria-checked="true"]{ box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #E8A94B; }
+.bg-dot.bg-upload:focus-visible{ outline:3px solid #8CC8F0; outline-offset:2px; }
 
 /* ⑤ 출력 버튼 딱 2개 — 말랑한 엠보싱 스티커 */
 .outputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1px}
@@ -611,6 +640,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .bg-dots{gap:2px}
   .bg-dot{width:18px;height:18px}
   .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:11px;height:11px}
+  .bg-dot.bg-upload .bg-ico{width:13px;height:13px}
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
 }
@@ -658,6 +688,17 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   font:inherit;font-weight:800;font-size:14px;letter-spacing:-.2px;line-height:1;cursor:pointer;white-space:nowrap;
   -webkit-tap-highlight-color:transparent;box-shadow:0 2px 0 #E8DCCB;
 }
+/* 📤 모달 하단 카톡·친구에게 보내기 — canShare(files) 지원 스마트폰에서만 표시 (✕ 닫기 바로 위) */
+.photo-modal-share{
+  height:48px;border-radius:14px;border:1px solid #ED849A;
+  background:linear-gradient(180deg,#FFA9B9,#F38DA2);color:#FFFFFF;
+  font:inherit;font-weight:900;font-size:16px;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  text-shadow:0 1px 0 rgba(160,50,75,.28);
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.48), 0 3px 0 #D5758B, 0 6px 14px rgba(196,91,119,.20);
+}
+.photo-modal-share:active{transform:translateY(2px);box-shadow:0 1px 0 #D5758B}
+@media (hover:hover){ .photo-modal-share:hover{filter:brightness(1.03)} }
 .photo-modal-close:active{transform:translateY(1px);box-shadow:none}
 .photo-modal-x{
   position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:2;

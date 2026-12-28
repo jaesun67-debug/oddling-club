@@ -10,7 +10,9 @@
   // ============================================================
   const STAGE_W = 960, STAGE_H = 720;
   const FPS = 12, FRAME_MS = 1000 / FPS;
-  const EXPORT_W = 1920, EXPORT_H = 1440;
+  // 📷 사진 출력 — 카톡 전송·모바일 최적: PC·폰 모두 1280×960 JPEG (quality 0.88 · ~300KB)
+  const EXPORT_W = 1280, EXPORT_H = 960;
+  const EXPORT_JPEG_Q = 0.88;
   const VIDEO_MS = 7000;
   const MAX_STAGE_BUF = 1280;
   const PAPER = '#F8F4EC';
@@ -28,7 +30,7 @@
   const I18N = {
     ko: {
       docTitle: '캐릭터와 사진 찍기 — 이상한 나라의 친구들',
-      metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(PNG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
+      metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       privacy: '🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.',
@@ -71,7 +73,9 @@
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
       worldTabsAria: '세계 고르기', world_oddling: '친구들', world_bbik: '삑삑이', world_saengjon: '생존', world_fairy: '동화',
       worldMore: '더 보기 ▾', worldLess: '접기 ▴', privacyPolicy: '개인정보처리방침', termsOfUse: '이용약관',
+      bgCustom: '내 배경',
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
+      name_rex: '렉스', name_tri: '트리', name_brachi: '브라키', name_stego: '스테고', name_ptera: '프테라', name_cuby: '큐비', name_aura: '아우라', name_bumper: '범퍼',
       name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '뽀야', name_parksajang: '박사장', name_jinsang: '진상 아저씨', name_truckbot: '트럭 로봇',
       name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
@@ -83,6 +87,8 @@
       pngReadyInApp: '완성됐어요! 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalGuide: '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
+      modalShare: '📤 카톡·친구에게 보내기',
+      presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -98,6 +104,7 @@
       shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
       shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기',
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
+      tag_rex: '렉스', tag_tri: '트리', tag_brachi: '브라키', tag_stego: '스테고', tag_ptera: '프테라', tag_cuby: '큐비', tag_aura: '아우라', tag_bumper: '범퍼',
       tag_bbik: '삑삑이', tag_obok: '오복이', tag_cheolkeok: '철컥이', tag_boya: '뽀야', tag_parksajang: '박사장', tag_jinsang: '진상 아저씨', tag_truckbot: '트럭 로봇',
       tag_rio: '리오', tag_roy: '로이', tag_ember_v1: '엠버', tag_ash: '애쉬',
       tag_alice: '앨리스', tag_rabbit: '흰토끼', tag_red: '빨간모자', tag_pinocchio: '피노키오',
@@ -109,12 +116,12 @@
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
-      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음',
-      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!',
+      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
+      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
-      metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (PNG) or a short video (12fps). Your photo stays on this device.',
+      metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (JPEG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language',
       homeLink: 'Home', homeAria: 'Home — back to main page',
       privacy: '🔒 Your photo is never uploaded — it stays on this device.',
@@ -157,7 +164,9 @@
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
       worldTabsAria: 'Choose a world', world_oddling: 'Friends', world_bbik: 'BBik-bbik-i', world_saengjon: 'Survival', world_fairy: 'Fairy Tales',
       worldMore: 'More ▾', worldLess: 'Less ▴', privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use',
+      bgCustom: 'My BG',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
@@ -169,6 +178,8 @@
       pngReadyInApp: 'Ready! Press and hold the photo to save it to your gallery!',
       modalGuide: '👇 Press and hold the photo to save it to your gallery!',
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
+      modalShare: '📤 Send to KakaoTalk · Friends',
+      presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -184,6 +195,7 @@
       shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
       shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICE', tag_rabbit: 'WHITE RABBIT', tag_red: 'LITTLE RED', tag_pinocchio: 'PINOCCHIO',
@@ -195,12 +207,12 @@
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
-      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh',
-      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!',
+      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
+      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
-      metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (PNG) o video (12fps). Tu foto se queda en este dispositivo.',
+      metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (JPEG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
       privacy: '🔒 Tu foto no se sube — solo se crea en este dispositivo.',
@@ -243,7 +255,9 @@
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
       worldTabsAria: 'Elige un mundo', world_oddling: 'Amigos', world_bbik: 'BBik-bbik-i', world_saengjon: 'Supervivencia', world_fairy: 'Cuentos',
       worldMore: 'Más ▾', worldLess: 'Menos ▴', privacyPolicy: 'Privacidad', termsOfUse: 'Términos de uso',
+      bgCustom: 'Mi fondo',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
@@ -255,6 +269,8 @@
       pngReadyInApp: '¡Listo! Mantén pulsada la foto para guardarla en tu galería.',
       modalGuide: '👇 ¡Mantén pulsada la foto para guardarla en tu galería!',
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
+      modalShare: '📤 Enviar a KakaoTalk · amigos',
+      presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -270,6 +286,7 @@
       shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
       shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICIA', tag_rabbit: 'CONEJO BLANCO', tag_red: 'CAPERUCITA', tag_pinocchio: 'PINOCHO',
@@ -281,12 +298,12 @@
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
-      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada',
-      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!',
+      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
+      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
-      metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（PNG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
+      metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（JPEG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
       privacy: '🔒 写真は送信されません — この端末で完結します。',
@@ -329,7 +346,9 @@
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
       worldTabsAria: '世界を選ぶ', world_oddling: '友だち', world_bbik: 'BBik-bbik-i', world_saengjon: 'サバイバル', world_fairy: '童話',
       worldMore: 'もっと ▾', worldLess: '閉じる ▴', privacyPolicy: 'プライバシーポリシー', termsOfUse: '利用規約',
+      bgCustom: '背景写真',
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
+      name_rex: 'レックス', name_tri: 'トリ', name_brachi: 'ブラキ', name_stego: 'ステゴ', name_ptera: 'プテラ', name_cuby: 'キュビ', name_aura: 'アウラ', name_bumper: 'バンパー',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん', name_truckbot: 'トラックロボ',
       name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
@@ -341,6 +360,8 @@
       pngReadyInApp: '完成しました！写真を長押ししてギャラリーに保存してください！',
       modalGuide: '👇 写真を長押ししてギャラリーに保存してください！',
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
+      modalShare: '📤 KakaoTalk・友だちに送る',
+      presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -356,6 +377,7 @@
       shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
       shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
+      tag_rex: 'レックス', tag_tri: 'トリ', tag_brachi: 'ブラキ', tag_stego: 'ステゴ', tag_ptera: 'プテラ', tag_cuby: 'キュビ', tag_aura: 'アウラ', tag_bumper: 'バンパー',
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー', tag_truckbot: 'トラックロボ',
       tag_rio: 'リオ', tag_roy: 'ロイ', tag_ember_v1: 'エンバー', tag_ash: 'アッシュ',
       tag_alice: 'アリス', tag_rabbit: '白うさぎ', tag_red: '赤ずきん', tag_pinocchio: 'ピノキオ',
@@ -367,12 +389,12 @@
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
-      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い',
-      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！',
+      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
+      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
-      metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（PNG）或视频（12fps）。照片只在你的设备上处理。',
+      metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（JPEG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言',
       homeLink: '首页', homeAria: '首页 — 返回主页',
       privacy: '🔒 照片不会上传 — 只在你的设备上制作。',
@@ -415,7 +437,9 @@
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       worldTabsAria: '选择世界', world_oddling: '小伙伴们', world_bbik: 'BBik-bbik-i', world_saengjon: '生存', world_fairy: '童话',
       worldMore: '更多 ▾', worldLess: '收起 ▴', privacyPolicy: '隐私政策', termsOfUse: '使用条款',
+      bgCustom: '自选背景',
       name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      name_rex: '雷克斯', name_tri: '特里', name_brachi: '布拉奇', name_stego: '斯特戈', name_ptera: '普特拉', name_cuby: '库比', name_aura: '奥拉', name_bumper: '邦珀',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
@@ -427,6 +451,8 @@
       pngReadyInApp: '完成啦！长按照片保存到相册吧！',
       modalGuide: '👇 长按照片保存到相册吧！',
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
+      modalShare: '📤 发送到 KakaoTalk · 朋友',
+      presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -442,6 +468,7 @@
       shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
       shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友',
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
+      tag_rex: '雷克斯', tag_tri: '特里', tag_brachi: '布拉奇', tag_stego: '斯特戈', tag_ptera: '普特拉', tag_cuby: '库比', tag_aura: '奥拉', tag_bumper: '邦珀',
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔', tag_truckbot: '卡车机器人',
       tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
       tag_alice: '爱丽丝', tag_rabbit: '白兔', tag_red: '小红帽', tag_pinocchio: '匹诺曹',
@@ -453,8 +480,8 @@
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
-      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑',
-      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！',
+      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
+      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
     },
   };
 
@@ -573,19 +600,23 @@
   };
 
   // ============================================================
-  // 세계 확장 캐릭터 — 친구들(Oddling 6마리 · 기존 그대로) 외에 삑삑이 · 생존 · 동화 3개 세계 14명
+  // 세계 확장 캐릭터 — 친구들(Oddling 6마리 + 🦕 아기 공룡 5종) · 삑삑이(🤖 로봇 3종 포함) · 생존 · 동화
   //   · 각 1포즈 투명 누끼 스프라이트 (440×440 RGBA WebP · ≤120KB) — card/assets/worlds/{world}/{key}.webp
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
+  const CARD_VER = '20261229k';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
-      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo'],
-      faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp' },
+      // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load)
+      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera'],
+      faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp',
+        rex: 'assets/worlds/dino/rex_face.webp?v=' + CARD_VER, tri: 'assets/worlds/dino/tri_face.webp?v=' + CARD_VER, brachi: 'assets/worlds/dino/brachi_face.webp?v=' + CARD_VER,
+        stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER },
     },
     bbik: {
-      say: 'bbik', dir: 'assets/worlds/bbik/', v: '20261229g',
-      order: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang', 'truckbot'],
+      say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
+      order: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'],
       poses: {
         bbik:       { bbox: [134, 20, 305, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
@@ -594,6 +625,10 @@
         parksajang: { bbox: [143, 20, 297, 432] },
         jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
         truckbot:   { bbox: [68, 20, 372, 432] },
+        // 🤖 신규 로봇 3종 (2026-12-29 승인) — 홈 카드/모달 assets/cast_bbik/{cuby,aura,bumper}*.jpg
+        cuby:       { bbox: [56, 20, 384, 432], say: 'cuby' },
+        aura:       { bbox: [119, 20, 320, 432], say: 'aura' },
+        bumper:     { bbox: [66, 20, 374, 432], say: 'bumper' },
       },
     },
     saengjon: {
@@ -607,7 +642,7 @@
       },
     },
     fairy: {
-      say: 'fairy', dir: 'assets/worlds/fairy/', v: '20261229g',
+      say: 'fairy', dir: 'assets/worlds/fairy/', v: CARD_VER,
       order: ['alice', 'rabbit', 'red', 'pinocchio'],
       poses: {
         alice:     { bbox: [120, 20, 320, 432] },
@@ -618,7 +653,7 @@
     },
   };
   const WORLD_KEYS = ['oddling', 'bbik', 'saengjon', 'fairy'];
-  const WORLD_OF = { hongmi: 'oddling', pino: 'oddling', ember: 'oddling', nimbo: 'oddling', sealo: 'oddling', lumo: 'oddling' };
+  const WORLD_OF = { hongmi: 'oddling', pino: 'oddling', ember: 'oddling', nimbo: 'oddling', sealo: 'oddling', lumo: 'oddling', rex: 'oddling', tri: 'oddling', brachi: 'oddling', stego: 'oddling', ptera: 'oddling' };
   Object.keys(WORLDS).forEach(function (w) {
     const W = WORLDS[w];
     if (!W.order) return;
@@ -630,6 +665,50 @@
       POSES[key] = [{ code: 'CUT', labelKey: 'stand', sayKey: W.poses[key].say || W.say, hold: 7, hop: 5, sway: 1.4, bbox: W.poses[key].bbox }];
       AUTO_SEQ[key] = [0];
     });
+  });
+
+  // ============================================================
+  // 🦕 아기 공룡 5종 — 친구들(oddling) 세계 · 각 4포즈 (440×440 RGBA WebP ≤60KB · card/assets/worlds/dino/)
+  //   · P1 = 정본 컷아웃 / P2 = 만세(프테라=활공) / P3 = 점프(프테라=공중제비) / P4 = 꽃받침·낮잠(프테라=구름낮잠)
+  //   · bbox = 440px 스프라이트 알파 실측 bbox [x0, y0, x1, 432] (work/oddling_8cast_deploy/build_assets.py)
+  //   · 첫 화면(preload)에는 안 불러온다 — 친구들 탭에서 공룡 칩을 누르거나 ?world=oddling&char=rex 딥링크일 때만 lazy load
+  // ============================================================
+  const DINO = {
+    rex: [
+      { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 7, hop: 5, sway: 1.6, bbox: [68, 20, 371, 432] },
+      { code: 'P2', labelKey: 'hooray', sayKey: 'dino_yay', hold: 7, hop: 15, sway: 2.4, bbox: [69, 20, 370, 432] },
+      { code: 'P3', labelKey: 'jump', sayKey: 'dino_jump', hold: 6, hop: 28, sway: 2.8, bbox: [54, 20, 385, 432] },
+      { code: 'P4', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 8, sway: 2.0, bbox: [61, 20, 378, 432] },
+    ],
+    tri: [
+      { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 7, hop: 5, sway: 1.4, bbox: [58, 20, 381, 432] },
+      { code: 'P2', labelKey: 'hooray', sayKey: 'dino_yay', hold: 7, hop: 14, sway: 2.2, bbox: [66, 20, 374, 432] },
+      { code: 'P3', labelKey: 'jump', sayKey: 'dino_jump', hold: 6, hop: 24, sway: 2.6, bbox: [41, 20, 399, 432] },
+      { code: 'P4', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 8, sway: 2.0, bbox: [63, 20, 377, 432] },
+    ],
+    brachi: [
+      { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 8, hop: 4, sway: 1.2, bbox: [31, 20, 409, 432] },
+      { code: 'P2', labelKey: 'hooray', sayKey: 'dino_yay', hold: 7, hop: 14, sway: 2.2, bbox: [86, 20, 354, 432] },
+      { code: 'P3', labelKey: 'jump', sayKey: 'dino_jump', hold: 6, hop: 26, sway: 2.6, bbox: [32, 20, 407, 432] },
+      { code: 'P4', labelKey: 'nap', sayKey: 'dino_nap', hold: 8, hop: 3, sway: 0.8, bbox: [11, 50, 429, 432] },
+    ],
+    stego: [
+      { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 8, hop: 4, sway: 1.2, bbox: [11, 71, 429, 432] },
+      { code: 'P2', labelKey: 'hooray', sayKey: 'dino_yay', hold: 7, hop: 14, sway: 2.2, bbox: [34, 20, 405, 432] },
+      { code: 'P3', labelKey: 'jump', sayKey: 'dino_jump', hold: 6, hop: 24, sway: 2.6, bbox: [11, 84, 429, 432] },
+      { code: 'P4', labelKey: 'nap', sayKey: 'dino_nap', hold: 8, hop: 3, sway: 0.8, bbox: [11, 150, 429, 432] },
+    ],
+    ptera: [
+      { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 7, hop: 8, sway: 1.8, bbox: [11, 49, 429, 432] },
+      { code: 'P2', labelKey: 'soar', sayKey: 'dino_soar', hold: 8, hop: 14, sway: 2.0, bbox: [11, 76, 429, 432] },
+      { code: 'P3', labelKey: 'flip', sayKey: 'dino_flip', hold: 7, hop: 22, sway: 3.0, bbox: [11, 52, 429, 432] },
+      { code: 'P4', labelKey: 'cloudnap', sayKey: 'dino_cloudnap', hold: 8, hop: 3, sway: 0.8, bbox: [16, 20, 424, 432] },
+    ],
+  };
+  Object.keys(DINO).forEach(function (key) {
+    DINO[key].forEach(function (p) { p.src = 'assets/worlds/dino/' + key + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER; });
+    POSES[key] = DINO[key];
+    AUTO_SEQ[key] = [0, 1, 2, 3];   // 자동 모드: 4포즈 모두 순환 (테마별 poses 인덱스는 4개 미만이라 쓰지 않는다)
   });
 
   // 배경 세계 6종 (기본: 2027 새해 해돋이 = newyear) — 배경 점 6개로만 전환
@@ -799,6 +878,9 @@
     world: 'oddling',      // 세계 탭: oddling(친구들) | bbik(삑삑이) | saengjon(생존) | fairy(동화)
     worldChar: {},         // 세계별 마지막으로 고른 캐릭터 (탭을 오갈 때 기억 · 없으면 그 세계 첫 캐릭터)
     theme: 'newyear',      // 기본 첫 화면 = 2027 새해 해돋이·불꽃
+    customBg: null,        // 🖼️ 내 배경 HTMLImageElement (기기 안에서만 읽음 · 서버 전송 0건 · 저장 안 함)
+    customBgUrl: '',       // 내 배경 objectURL (원형 썸네일용 · 새 사진 고를 때 이전 URL 해제)
+    customBgOn: false,     // true = 지금 배경이 내 배경 (기존 배경 점 6개 중 하나를 누르면 false 로 복귀)
     name: '',
     message: '',
     photo: null,            // HTMLImageElement (메모리에만 존재 · 저장 안 함)
@@ -864,6 +946,20 @@
   function poseImg(who, code) { return images.poses[who + '_' + code] || null; }
 
   // 세계 탭(삑삑이 · 생존 · 동화) 스프라이트는 그 탭을 누를 때(또는 ?world= 딥링크)만 불러온다 — 첫 화면 용량 그대로
+  // 🦕 아기 공룡 5종(4포즈)은 ?world=oddling 첫 화면에서도 안 불러온다 — 공룡 칩을 누르거나 ?char= 딥링크일 때만 lazy load
+  const dinoLoaded = {};    // { rex: true, ... }
+  const dinoLoading = {};
+  function ensureDinoLoaded(key) {
+    if (!DINO[key] || dinoLoaded[key]) return Promise.resolve();
+    if (dinoLoading[key]) return dinoLoading[key];
+    dinoLoading[key] = Promise.all(DINO[key].map(function (p) {
+      return loadImage(p.src).then(function (im) {
+        if (im) images.poses[key + '_' + p.code] = im;
+        else console.warn('[card] 공룡 스프라이트 로드 실패:', p.src);
+      });
+    })).then(function () { dinoLoaded[key] = true; dirty = true; });
+    return dinoLoading[key];
+  }
   const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
   const worldLoading = {};  // 진행 중인 Promise (중복 요청 방지)
   function ensureWorldLoaded(world) {
@@ -886,6 +982,7 @@
       jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
     });
     WORLDS.oddling.chars.forEach(function (who) {
+      if (DINO[who]) return;   // 🦕 공룡 5종은 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded
       POSES[who].forEach(function (p) {
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
@@ -2504,7 +2601,17 @@
     ctx.scale(zoom, zoom);
     ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
 
-    if (theme && theme.procedural === 'newyear') {
+    const cbg = (state.customBgOn && state.customBg) ? state.customBg : null;
+    if (cbg && cbg.width && cbg.height) {
+      // 🖼️ 내 배경 — cover 비율로 960×720 캔버스 가득 (줌·팬에도 빈 가장자리 없게 32×24 여유). 미리보기·PNG·영상 공통
+      ctx.save();
+      ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
+      const cw = STAGE_W + 32, chh = STAGE_H + 24;
+      const s = Math.max(cw / cbg.width, chh / cbg.height);
+      const sw = cw / s, sh = chh / s;
+      ctx.drawImage(cbg, (cbg.width - sw) / 2, (cbg.height - sh) / 2, sw, sh, -16, -12, cw, chh);
+      ctx.restore();
+    } else if (theme && theme.procedural === 'newyear') {
       // 🎆 2027 새해 — 외부 이미지 없이 캔버스 프로시저럴 렌더링 (0원)
       ctx.save();
       ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
@@ -2554,7 +2661,7 @@
     ctx.restore();
 
     drawGrain(ctx, canvas, tick);
-    drawVignette(ctx, canvas, theme);
+    drawVignette(ctx, canvas, cbg ? { vignette: 'rgba(60,35,15,0.16)' } : theme);
     if (opts && opts.stamp) {
       // 꼬리표는 장면 변환(줌·팬)을 적용한 뒤의 실제 화면 좌표로 겹침을 검사한다
       const sr = tagNom ? {
@@ -3111,6 +3218,20 @@
     try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); }
     try { els.input.select(); } catch (e2) { /* noop */ }
   }
+  // ✨ 리본 프리셋 칩 — 탭하면 그 문구를 리본 입력칸에 넣고 커서를 끝으로 옮겨 바로 이어서 수정하게
+  function applyRibbonPreset(text) {
+    if (!inline || inline.kind !== 'ribbon') return;
+    const els = inlineEls();
+    if (!els.input) return;
+    const val = normalizeRibbon(text);
+    els.input.value = val;
+    setInlineValue('ribbon', val);
+    sizeInlineInput();
+    positionInline();
+    try { els.input.focus({ preventScroll: true }); } catch (e) { els.input.focus(); }
+    const pos = val.length;
+    try { els.input.setSelectionRange(pos, pos); } catch (e2) { /* noop */ }
+  }
   function closeInline(cancel) {
     if (!inline) return;
     const cur = inline;
@@ -3188,6 +3309,14 @@
     }
     bindSizeBtn(els.minus, -1);
     bindSizeBtn(els.plus, 1);
+    // ✨ 프리셋 칩(리본 편집 중에만 보임) — 누르면 입력칸에 채우고 포커스·커서 유지
+    const presets = document.getElementById('inline-presets');
+    if (presets) presets.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.inline-preset') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      applyRibbonPreset(b.textContent || '');
+    });
     // 리본 편집 바 왼쪽 ✥ 손잡이를 끌면 편집 중에도 리본 자리가 따라 움직인다
     const grip = els.grip;
     if (grip) {
@@ -3524,7 +3653,7 @@
   //   MP4(MediaRecorder·WebCodecs) 960×720 · WebM 폴백 1280×960 (둘 다 4:3 짝수 · yuv420p 안전)
   const recSurface = { canvas: null, ctx: null, w: 0, h: 0 };
   function ensureRecSurface(w, h) {
-    w = w || 1280; h = h || 960;
+    w = w || VIDEO_W; h = h || VIDEO_H;
     if (!recSurface.canvas || recSurface.w !== w || recSurface.h !== h) {
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
@@ -3712,6 +3841,7 @@
       img: document.getElementById('photo-modal-img'),
       guide: document.getElementById('photo-modal-guide'),
       close: document.getElementById('photo-modal-close'),
+      share: document.getElementById('photo-modal-share'),
       x: document.getElementById('photo-modal-x'),
       status: document.getElementById('photo-modal-status'),
     };
@@ -3726,17 +3856,29 @@
     s.textContent = text || '';
     s.hidden = !text;
   }
-  function openPhotoModal(dataUrl, fileName, inApp) {
+  function openPhotoModal(dataUrl, fileName, inApp, shareBlob) {
     const els = photoModalEls();
     if (!els.modal || !els.img) return;
     if (inline) closeInline(false);
     closeFrameBar();
-    // 실제 사진 <img> — data:image/png;base64 (blob: 아님) 이라 인앱 WebView 에서도 꾹 눌러 저장·공유 가능
+    // 실제 사진 <img> — data:image/jpeg;base64 (blob: 아님) 이라 인앱 WebView 에서도 꾹 눌러 저장·공유 가능
     els.img.src = dataUrl;
     els.img.alt = t('modalImgAlt');
     if (els.guide) els.guide.textContent = t('modalGuide');
     if (els.close) els.close.textContent = t('modalClose');
     if (els.x) els.x.setAttribute('aria-label', t('modalCloseAria'));
+    // 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 를 지원하는 스마트폰에서만 표시 (PC·미지원 인앱은 자동 숨김)
+    photoModalState.shareBlob = null; photoModalState.shareFile = null;
+    if (els.share) {
+      els.share.textContent = t('modalShare');
+      els.share.hidden = true;
+      try {
+        if (shareBlob && typeof File === 'function' && typeof navigator.canShare === 'function') {
+          const f = new File([shareBlob], fileName || 'oddling_card.jpg', { type: 'image/jpeg' });
+          if (navigator.canShare({ files: [f] })) { photoModalState.shareBlob = shareBlob; photoModalState.shareFile = f; els.share.hidden = false; }
+        }
+      } catch (e) { els.share.hidden = true; }
+    }
     setModalStatus('');
     els.modal.hidden = false;
     photoModalState.open = true;
@@ -3747,8 +3889,10 @@
     const els = photoModalEls();
     if (!els.modal || els.modal.hidden) return;
     els.modal.hidden = true;
-    // data: URL 문자열·디코드된 이미지 메모리 즉시 해제 (안드로이드 WebView OOM 방지)
+    // data: URL 문자열·디코드된 이미지·공유 blob 메모리 즉시 해제 (안드로이드 WebView OOM 방지)
     if (els.img) { els.img.src = ''; els.img.removeAttribute('src'); }
+    photoModalState.shareBlob = null; photoModalState.shareFile = null;
+    if (els.share) els.share.hidden = true;
     setModalStatus('');
     photoModalState.open = false;
   }
@@ -3757,22 +3901,41 @@
     if (!els.modal) return;
     if (els.x) els.x.addEventListener('click', closePhotoModal);
     if (els.close) els.close.addEventListener('click', closePhotoModal);
+    // 📤 모달 안 카톡·친구 보내기 — navigator.share({files}) · 실패·취소는 거짓 토스트 없이 모달 유지
+    if (els.share) els.share.addEventListener('click', function () {
+      const f = photoModalState.shareFile;
+      if (!f || typeof navigator.share !== 'function') return;
+      try {
+        const p = navigator.share({ files: [f], title: t('shareTitle'), text: t('shareText') + '\n' + SHARE_URL });
+        if (p && typeof p.catch === 'function') p.catch(function () { /* 사용자가 취소했거나 막힌 경우 — 아무 안내도 바꾸지 않고 모달 그대로 */ });
+      } catch (e) { /* 모달 유지 */ }
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && photoModalOpen()) closePhotoModal(); });
     // 모달 안의 누름이 뒤 화면(프레임 바 닫힘 등)으로 새지 않게
     els.modal.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   }
-  const photoModalState = { open: false, fileName: '', inApp: false, autoDownload: false };
+  const photoModalState = { open: false, fileName: '', inApp: false, autoDownload: false, shareBlob: null, shareFile: null };
 
   // 최종 저장 전용 흐름 — 파일 공유 시트/윈도우 공유창을 빼고 100% 안 막히는 저장만 (튕김 0)
   //   · 💻 PC(데스크톱): 1920×1440 PNG 자동 <a download> → 다운로드 폴더 저장 · 모달 없음 · 큰 공유 버튼 숨김
   //   · 📱 스마트폰(카톡·인스타·네이버 인앱 포함): 1280×960 경량 JPEG data: URL 풀스크린 모달(꾹 눌러 갤러리 저장) · 하단 ✕ 닫기만
   //   · 오프스크린 캔버스는 toBlob/toDataURL 직후 width=height=0 즉시 해제 · 모달 닫을 때 img.src='' (모바일 WebView OOM 방지)
   const LITE_W = 1280, LITE_H = 960;
+  function dataUrlToBlob(dataUrl) {
+    try {
+      const parts = String(dataUrl).split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
   function exportPng() {
     if (pngBusy || videoInfo.active) return;
     pngBusy = true;
     clearShare();   // 사진 출력은 공유 버튼(#btn-share)을 쓰지 않는다 — 이전 파일의 공유 버튼도 내린다
-    const fileName = 'oddling_card_' + state.mascot + '.png';
+    const fileName = 'oddling_card_' + state.mascot + '.jpg';
     const mobile = isMobileDevice();
     const inApp = isInAppBrowser();
     const tickNow = curTick();
@@ -3791,11 +3954,22 @@
       const lx = lite.getContext('2d');
       renderScene(lx, lite, tickNow, { stamp: true });
       let dataUrl = '';
-      try { dataUrl = lite.toDataURL('image/jpeg', 0.92); } catch (e) { dataUrl = ''; }
+      try { dataUrl = lite.toDataURL('image/jpeg', EXPORT_JPEG_Q); } catch (e) { dataUrl = ''; }
       releaseCanvas(lite);   // 1280×960 캔버스 메모리 즉시 해제 — data URL 문자열만 남긴다
       pngInfo.liteDataUrlLen = dataUrl.length;
       if (dataUrl) {
-        openPhotoModal(dataUrl, fileName, inApp);
+        // 📤 모달 카톡·친구 보내기용 파일 — canShare(files) 지원 스마트폰에서만 blob 생성 (메모리 절약)
+        let shareBlob = null;
+        try {
+          if (typeof navigator.canShare === 'function' && typeof File === 'function') {
+            const b = dataUrlToBlob(dataUrl);
+            if (b) {
+              const f = new File([b], fileName, { type: 'image/jpeg' });
+              if (navigator.canShare({ files: [f] })) shareBlob = b;
+            }
+          }
+        } catch (e) { shareBlob = null; }
+        openPhotoModal(dataUrl, fileName, inApp, shareBlob);
         setStatus(t('pngReadyInApp'));
       } else {
         setStatus(t('errPng'), true);
@@ -3805,13 +3979,13 @@
       return;
     }
 
-    // 💻 PC(데스크톱) — 1920×1440 PNG 자동 내려받기 → 다운로드 폴더 · 모달 없음 · 공유 버튼 없음
+    // 💻 PC(데스크톱) — 1280×960 JPEG(quality 0.88 · ~300KB) 자동 내려받기 → 다운로드 폴더 · 모달 없음 · 공유 버튼 없음 (카톡 전송 최적)
     const c = document.createElement('canvas');
     c.width = EXPORT_W; c.height = EXPORT_H;
     const x = c.getContext('2d');
     renderScene(x, c, tickNow, { stamp: true });
     c.toBlob(function (blob) {
-      releaseCanvas(c); // 오프스크린 1920×1440 캔버스 메모리 즉시 해제 (off.width = 0; off.height = 0)
+      releaseCanvas(c); // 오프스크린 1280×960 캔버스 메모리 즉시 해제 (off.width = 0; off.height = 0)
       if (blob && blob.size) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -3825,7 +3999,7 @@
         setStatus(t('errPng'), true);
       }
       finish();
-    }, 'image/png');
+    }, 'image/jpeg', EXPORT_JPEG_Q);
   }
 
   // ------------------------------------------------------------
@@ -3836,9 +4010,13 @@
   //   외부 요청 0건 · 비용 0원 — 전부 브라우저 안에서 만든다
   //   (검증용: URL 에 ?wm=webcodecs | ?wm=rec | ?wm=webm 를 붙이면 해당 경로를 강제)
   // ------------------------------------------------------------
-  const MP4_WC_W = 960, MP4_WC_H = 720;    // WebCodecs H.264 Baseline/Main L3.1(42001f): 60×45 MB ≤ 3600 MB, 4:3 짝수 yuv420p
-  const MP4_REC_W = 960, MP4_REC_H = 720;  // MediaRecorder 네이티브 MP4 도 960×720 (레벨 3.0/3.1 안전)
-  const WEBM_W = 1280, WEBM_H = 960;       // 최후 폴백 WebM — 기존과 같은 1280×960
+  // 🎬 카톡 전송·모바일 시청 최적 — 720×540(4:3 짝수 · yuv420p 안전 · Level 3.0 avc1.42001e/42E01E 호환) · 12fps · 7초
+  //   · 비디오 1.2Mbps · 오디오 96kbps → 약 1.0MB 이하
+  const VIDEO_W = 720, VIDEO_H = 540;
+  const VIDEO_BITRATE = 1200000, AUDIO_BITRATE = 96000;
+  const MP4_WC_W = VIDEO_W, MP4_WC_H = VIDEO_H;   // WebCodecs H.264 Baseline L3.0 (avc1.42001e / 42E01E 우선)
+  const MP4_REC_W = VIDEO_W, MP4_REC_H = VIDEO_H; // MediaRecorder 네이티브 MP4 도 720×540
+  const WEBM_W = VIDEO_W, WEBM_H = VIDEO_H;       // 최후 폴백 WebM 도 720×540
 
   function videoForceMode() {
     let m = '';
@@ -3885,14 +4063,14 @@
     wcCaps.result = null;
     if (!webCodecsBaseOk()) return Promise.resolve(null);
     const vcands = [
-      { codec: 'avc1.42001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: 2500000, framerate: FPS, avc: { format: 'avc' } },
-      { codec: 'avc1.4d001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: 2500000, framerate: FPS, avc: { format: 'avc' } },
-      { codec: 'avc1.42001e', width: 720, height: 540, bitrate: 1800000, framerate: FPS, avc: { format: 'avc' } },
-      { codec: 'avc1.42E01E', width: 720, height: 540, bitrate: 1800000, framerate: FPS, avc: { format: 'avc' } }
+      { codec: 'avc1.42001e', width: MP4_WC_W, height: MP4_WC_H, bitrate: VIDEO_BITRATE, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.42E01E', width: MP4_WC_W, height: MP4_WC_H, bitrate: VIDEO_BITRATE, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.42001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: VIDEO_BITRATE, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.4d001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: VIDEO_BITRATE, framerate: FPS, avc: { format: 'avc' } }
     ];
     const acands = [
-      { codec: 'mp4a.40.2', sampleRate: 44100, numberOfChannels: 2, bitrate: 128000 },
-      { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }
+      { codec: 'mp4a.40.2', sampleRate: 44100, numberOfChannels: 2, bitrate: AUDIO_BITRATE },
+      { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: AUDIO_BITRATE }
     ];
     let chain = Promise.resolve();
     let vcfg = null, acfg = null;
@@ -4050,7 +4228,7 @@
     const ms = new MediaStream(tracks);
     let rec;
     try {
-      const opts = { videoBitsPerSecond: 4500000, audioBitsPerSecond: 128000 };
+      const opts = { videoBitsPerSecond: VIDEO_BITRATE, audioBitsPerSecond: AUDIO_BITRATE };
       if (mime) opts.mimeType = mime;
       rec = new MediaRecorder(ms, opts);
     } catch (e1) {
@@ -4407,7 +4585,9 @@
     const pick = (charKey && keys.indexOf(charKey) >= 0) ? charKey : (state.worldChar[world] || keys[0]);
     setMascot(pick);
     dirty = true;
-    return ensureWorldLoaded(world);
+    const worldP = ensureWorldLoaded(world);
+    if (DINO[pick]) return worldP.then(function () { return ensureDinoLoaded(pick); });   // 🦕 공룡 딥링크·칩 진입: 4포즈 스프라이트 로드까지 기다린다
+    return worldP;
   }
   // ?world=bbik&char=jinsang 딥링크 — 세계·캐릭터 자동 선택 (없는 값은 무시)
   function parseCardQuery() {
@@ -4458,14 +4638,39 @@
     centerChipIntoView(who);
     buildPoseChips();
     clampChar();
+    if (DINO[who]) ensureDinoLoaded(who);   // 🦕 공룡 칩을 누르면 그때 4포즈 스프라이트를 lazy load
     dirty = true;
   }
   function setTheme(key) {
     if (!THEMES[key]) return;
     state.theme = key;
+    state.customBgOn = false;   // 기존 배경 점 6개 중 하나를 누르면 원래 배경으로 복귀 (고른 내 배경은 세션 내 보관)
     document.querySelectorAll('.bg-dot').forEach(function (el) {
       el.setAttribute('aria-checked', el.getAttribute('data-theme') === key ? 'true' : 'false');
     });
+    dirty = true;
+  }
+  // 🖼️ 내 배경 — 기기 안에서만 읽는다 (objectURL · 서버 전송 0건 · localStorage 저장 0건)
+  function syncBgDotUI() {
+    const btn = document.getElementById('bg-upload-btn');
+    if (!btn) return;
+    btn.classList.toggle('has-img', !!state.customBgUrl);
+    btn.style.backgroundImage = state.customBgUrl ? 'url("' + state.customBgUrl + '")' : '';
+    btn.setAttribute('aria-checked', state.customBgOn ? 'true' : 'false');
+  }
+  function activateCustomBg() {
+    if (!state.customBg) return;
+    state.customBgOn = true;
+    document.querySelectorAll('.bg-dot').forEach(function (el) {
+      if (el.id !== 'bg-upload-btn') el.setAttribute('aria-checked', 'false');
+    });
+    syncBgDotUI();
+    dirty = true;
+  }
+  function setCustomBg(img, url) {
+    if (state.customBgUrl && state.customBgUrl !== url) { try { URL.revokeObjectURL(state.customBgUrl); } catch (e) { /* noop */ } }
+    state.customBg = img; state.customBgUrl = url; state.customBgOn = true;
+    syncBgDotUI();
     dirty = true;
   }
   function selectPose(i) {
@@ -4619,10 +4824,31 @@
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
     bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
-    // 배경 점
-    document.querySelectorAll('.bg-dot').forEach(function (el) {
+    // 배경 점 (기존 6개 — 내 배경을 쓰다 눌러도 원래 배경으로 복귀)
+    document.querySelectorAll('.bg-dot[data-theme]').forEach(function (el) {
+      if (el.id === 'bg-upload-btn') return;
       el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
     });
+    // 🖼️ 내 배경 올리기 — 사진이 없으면 선택창, 있으면(다른 배경 쓰는 중) 세션 내 그 사진으로 복귀, 이미 내 배경이면 다시 고르기
+    const bgUploadBtn = document.getElementById('bg-upload-btn');
+    const bgInput = document.getElementById('bg-input');
+    if (bgUploadBtn && bgInput) {
+      bgUploadBtn.addEventListener('click', function () {
+        if (state.customBg && !state.customBgOn) { activateCustomBg(); return; }
+        bgInput.click();
+      });
+      bgInput.addEventListener('change', function () {
+        const f = bgInput.files && bgInput.files[0];
+        if (!f) return;
+        if (f.type && f.type.indexOf('image/') !== 0) { setStatus(t('errPhotoType'), true); bgInput.value = ''; return; }
+        const url = URL.createObjectURL(f);       // 기기 안 objectURL — 서버 전송 0건
+        const img = new Image();
+        img.onload = function () { setCustomBg(img, url); setStatus(''); };
+        img.onerror = function () { URL.revokeObjectURL(url); setStatus(t('errPhotoOpen'), true); };
+        img.src = url;
+        bgInput.value = '';
+      });
+    }
     // 자동 포즈
     document.getElementById('pose-auto').addEventListener('click', function () {
       state.auto = true; syncPoseChips(); dirty = true;
@@ -4788,6 +5014,7 @@
     bindFrameBar();
     bindPhotoModal();
     bindLangUI();
+    renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
     // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
     applyLang(loadSavedLang(), false);
     // 이름 입력칸 제거 — 사진 왼쪽 아래 이름표 스티커 기본 이름은 '뽀야'(언어별 nameDefault).
@@ -4835,6 +5062,8 @@
           chars: worldKeysOf(w), loaded: w === 'oddling' || !!worldLoaded[w] };
       });
     },
+    get dinoLoaded() { return Object.assign({}, dinoLoaded); },
+    get dinoKeys() { return Object.keys(DINO); },
     get pose() { return lastMascot ? lastMascot.pose.code : null; },
     get poseLabel() { return lastMascot ? labelOf(lastMascot.pose) : null; },
     get poseSay() { return lastMascot ? sayOf(lastMascot.pose) : null; },
@@ -4848,6 +5077,7 @@
       const rt = ribbonText();
       return {
         mascot: state.mascot, world: state.world, theme: state.theme, name: state.name, message: state.message,
+        customBg: state.customBgOn, customBgW: state.customBg ? state.customBg.naturalWidth : 0, customBgH: state.customBg ? state.customBg.naturalHeight : 0,
         ribbonText: rt, hasRibbon: rt !== '',
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
@@ -4882,7 +5112,9 @@
       const els = photoModalEls();
       const open = photoModalOpen();
       const img = els.img;
-      const out = { open: open, inApp: photoModalState.inApp, autoDownload: photoModalState.autoDownload, fileName: photoModalState.fileName };
+      const out = { open: open, inApp: photoModalState.inApp, autoDownload: photoModalState.autoDownload, fileName: photoModalState.fileName,
+        shareVisible: !!(els.share && !els.share.hidden), shareBlob: !!photoModalState.shareBlob, shareLabel: els.share ? els.share.textContent : '',
+        shareBtnInModalHtml: !!els.share };
       if (!open || !els.modal) return out;
       const r = els.modal.getBoundingClientRect();
       const ir = img ? img.getBoundingClientRect() : null;
