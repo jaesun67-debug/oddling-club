@@ -69,7 +69,12 @@
       themeMsgBare_birthday: '생일 축하해!',
       themeMsgBare_praise: '정말 잘했어!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
+      worldTabsAria: '세계 고르기', world_oddling: '친구들', world_bbik: '삑삑이', world_saengjon: '생존', world_fairy: '동화',
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
+      name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '뽀야', name_parksajang: '박사장', name_jinsang: '진상 아저씨',
+      name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
+      name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
+      ps_bbik: '삑! 어서 오세요!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!',
@@ -91,6 +96,9 @@
       shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
       shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기',
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
+      tag_bbik: '삑삑이', tag_obok: '오복이', tag_cheolkeok: '철컥이', tag_boya: '뽀야', tag_parksajang: '박사장', tag_jinsang: '진상 아저씨',
+      tag_rio: '리오', tag_roy: '로이', tag_ember_v1: '엠버', tag_ash: '애쉬',
+      tag_alice: '앨리스', tag_rabbit: '흰토끼', tag_red: '빨간모자', tag_pinocchio: '피노키오',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✓ 링크 복사됨! 카톡·문자에 붙여넣기',
@@ -145,7 +153,12 @@
       themeMsgBare_birthday: 'Happy birthday!',
       themeMsgBare_praise: 'Great job!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
+      worldTabsAria: 'Choose a world', world_oddling: 'Friends', world_bbik: 'BBik-bbik-i', world_saengjon: 'Survival', world_fairy: 'Fairy Tales',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG',
+      name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
+      name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
+      ps_bbik: 'Beep! Welcome!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
@@ -167,6 +180,9 @@
       shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
       shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG',
+      tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
+      tag_alice: 'ALICE', tag_rabbit: 'WHITE RABBIT', tag_red: 'LITTLE RED', tag_pinocchio: 'PINOCCHIO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✓ Link copied! Paste it into KakaoTalk or a text',
@@ -221,7 +237,12 @@
       themeMsgBare_birthday: '¡Feliz cumpleaños!',
       themeMsgBare_praise: '¡Lo hiciste genial!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
+      worldTabsAria: 'Elige un mundo', world_oddling: 'Amigos', world_bbik: 'BBik-bbik-i', world_saengjon: 'Supervivencia', world_fairy: 'Cuentos',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG',
+      name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
+      name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
+      ps_bbik: '¡Bip! ¡Bienvenido!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
@@ -243,6 +264,9 @@
       shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
       shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG',
+      tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
+      tag_alice: 'ALICIA', tag_rabbit: 'CONEJO BLANCO', tag_red: 'CAPERUCITA', tag_pinocchio: 'PINOCHO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✓ ¡Enlace copiado! Pégalo en KakaoTalk o en un mensaje',
@@ -297,7 +321,12 @@
       themeMsgBare_birthday: 'お誕生日おめでとう！',
       themeMsgBare_praise: 'すごいね！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
+      worldTabsAria: '世界を選ぶ', world_oddling: '友だち', world_bbik: 'BBik-bbik-i', world_saengjon: 'サバイバル', world_fairy: '童話',
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん',
+      name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
+      name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
+      ps_bbik: 'ピッ！いらっしゃいませ！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
@@ -319,6 +348,9 @@
       shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
       shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
+      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー',
+      tag_rio: 'リオ', tag_roy: 'ロイ', tag_ember_v1: 'エンバー', tag_ash: 'アッシュ',
+      tag_alice: 'アリス', tag_rabbit: '白うさぎ', tag_red: '赤ずきん', tag_pinocchio: 'ピノキオ',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✓ リンクをコピーしました！カカオトーク・メッセージに貼り付けてね',
@@ -373,7 +405,12 @@
       themeMsgBare_birthday: '生日快乐！',
       themeMsgBare_praise: '太棒了！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
+      worldTabsAria: '选择世界', world_oddling: '小伙伴们', world_bbik: 'BBik-bbik-i', world_saengjon: '生存', world_fairy: '童话',
       name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔',
+      name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
+      name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
+      ps_bbik: '哔！欢迎光临！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
@@ -395,6 +432,9 @@
       shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
       shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友',
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
+      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔',
+      tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
+      tag_alice: '爱丽丝', tag_rabbit: '白兔', tag_red: '小红帽', tag_pinocchio: '匹诺曹',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✓ 链接已复制！粘贴到 KakaoTalk 或短信里',
@@ -521,6 +561,65 @@
     sealo: [0, 1, 2, 3, 4, 5],
     lumo: [0, 1, 2, 3, 4, 5],
   };
+
+  // ============================================================
+  // 세계 확장 캐릭터 — 친구들(Oddling 6마리 · 기존 그대로) 외에 삑삑이 · 생존 · 동화 3개 세계 14명
+  //   · 각 1포즈 투명 누끼 스프라이트 (440×440 RGBA WebP · ≤120KB) — card/assets/worlds/{world}/{key}.webp
+  //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
+  //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
+  // ============================================================
+  const WORLDS = {
+    oddling: {
+      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo'],
+      faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp' },
+    },
+    bbik: {
+      say: 'bbik', dir: 'assets/worlds/bbik/',
+      order: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang'],
+      poses: {
+        bbik:       { bbox: [134, 20, 305, 432] },
+        obok:       { bbox: [80, 20, 359, 432] },
+        cheolkeok:  { bbox: [144, 20, 296, 432] },
+        boya:       { bbox: [61, 20, 378, 432] },
+        parksajang: { bbox: [143, 20, 297, 432] },
+        jinsang:    { bbox: [97, 20, 342, 432] },
+      },
+    },
+    saengjon: {
+      say: 'saengjon', dir: 'assets/worlds/saengjon/',
+      order: ['rio', 'roy', 'ember_v1', 'ash'],
+      poses: {
+        rio:      { bbox: [150, 20, 289, 432] },
+        roy:      { bbox: [143, 20, 297, 432] },
+        ember_v1: { bbox: [76, 20, 364, 432] },
+        ash:      { bbox: [116, 20, 323, 432] },
+      },
+    },
+    fairy: {
+      say: 'fairy', dir: 'assets/worlds/fairy/',
+      order: ['alice', 'rabbit', 'red', 'pinocchio'],
+      poses: {
+        alice:     { bbox: [121, 20, 318, 432] },
+        rabbit:    { bbox: [75, 20, 365, 432] },
+        red:       { bbox: [99, 20, 340, 432] },
+        pinocchio: { bbox: [104, 20, 336, 432] },
+      },
+    },
+  };
+  const WORLD_KEYS = ['oddling', 'bbik', 'saengjon', 'fairy'];
+  const WORLD_OF = { hongmi: 'oddling', pino: 'oddling', ember: 'oddling', nimbo: 'oddling', sealo: 'oddling', lumo: 'oddling' };
+  Object.keys(WORLDS).forEach(function (w) {
+    const W = WORLDS[w];
+    if (!W.order) return;
+    W.order.forEach(function (key) {
+      WORLD_OF[key] = w;
+      W.poses[key].code = 'CUT';
+      W.poses[key].src = W.dir + key + '.webp';
+      W.poses[key].face = W.dir + key + '_face.webp';
+      POSES[key] = [{ code: 'CUT', labelKey: 'stand', sayKey: W.say, hold: 7, hop: 5, sway: 1.4, bbox: W.poses[key].bbox }];
+      AUTO_SEQ[key] = [0];
+    });
+  });
 
   // 배경 세계 6종 (기본: 2027 새해 해돋이 = newyear) — 배경 점 6개로만 전환
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
@@ -686,6 +785,8 @@
   // ============================================================
   const state = {
     mascot: 'hongmi',      // #1 기본 주인공 — 2027 정미년 붉은 아기 양 '홍미'
+    world: 'oddling',      // 세계 탭: oddling(친구들) | bbik(삑삑이) | saengjon(생존) | fairy(동화)
+    worldChar: {},         // 세계별 마지막으로 고른 캐릭터 (탭을 오갈 때 기억 · 없으면 그 세계 첫 캐릭터)
     theme: 'newyear',      // 기본 첫 화면 = 2027 새해 해돋이·불꽃
     name: '',
     message: '',
@@ -751,13 +852,29 @@
   }
   function poseImg(who, code) { return images.poses[who + '_' + code] || null; }
 
+  // 세계 탭(삑삑이 · 생존 · 동화) 스프라이트는 그 탭을 누를 때(또는 ?world= 딥링크)만 불러온다 — 첫 화면 용량 그대로
+  const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
+  const worldLoading = {};  // 진행 중인 Promise (중복 요청 방지)
+  function ensureWorldLoaded(world) {
+    if (world === 'oddling' || worldLoaded[world]) return Promise.resolve();
+    if (worldLoading[world]) return worldLoading[world];
+    const W = WORLDS[world];
+    worldLoading[world] = Promise.all(W.order.map(function (key) {
+      return loadImage(W.poses[key].src).then(function (im) {
+        if (im) images.poses[key + '_CUT'] = im;
+        else console.warn('[card] 세계 스프라이트 로드 실패:', W.poses[key].src);
+      });
+    })).then(function () { worldLoaded[world] = true; dirty = true; });
+    return worldLoading[world];
+  }
+
   function preload() {
     const jobs = [];
     Object.keys(THEMES).forEach(function (k) {
       if (!THEMES[k].bg) return;   // 프로시저럴 테마(newyear)는 이미지 없이 캔버스로 그린다
       jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
     });
-    Object.keys(POSES).forEach(function (who) {
+    WORLDS.oddling.chars.forEach(function (who) {
       POSES[who].forEach(function (p) {
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
@@ -4043,11 +4160,82 @@
   // ============================================================
   // 9. UI 연결
   // ============================================================
+  // ---- 세계 탭(친구들 · 삑삑이 · 생존 · 동화) + 세계별 캐릭터 칩 ----
+  function worldKeysOf(world) { const W = WORLDS[world]; return W.chars || W.order; }
+  function mascotFaceSrc(world, key) { return world === 'oddling' ? WORLDS.oddling.faces[key] : WORLDS[world].poses[key].face; }
+  function renderMascotChips(world) {
+    const strip = document.getElementById('mascot-strip');
+    if (!strip) return;
+    strip.innerHTML = '';
+    worldKeysOf(world).forEach(function (key) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'mascot-chip';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('data-mascot', key);
+      b.setAttribute('data-name', t('name_' + key));
+      const face = document.createElement('span');
+      face.className = 'face ' + (world === 'oddling' ? ('face-' + key) : ('face-w-' + world));
+      const img = document.createElement('img');
+      img.src = mascotFaceSrc(world, key);
+      img.alt = ''; img.width = 28; img.height = 28; img.draggable = false;
+      face.appendChild(img);
+      const nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = t('name_' + key);
+      b.appendChild(face); b.appendChild(nm);
+      strip.appendChild(b);
+    });
+    strip.scrollLeft = 0;
+    refreshStripScrolls();
+  }
+  // 세계를 바꾼다 — 탭 표시 + 그 세계 칩 + (기억한 캐릭터 || 첫 캐릭터) + 스프라이트 lazy load
+  function setWorld(world, charKey) {
+    if (WORLD_KEYS.indexOf(world) < 0) world = 'oddling';
+    const changed = state.world !== world;
+    state.world = world;
+    document.querySelectorAll('.world-tab').forEach(function (el) {
+      const on = el.getAttribute('data-world') === world;
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      el.tabIndex = on ? 0 : -1;
+    });
+    const panel = document.querySelector('.panel');
+    if (panel) panel.setAttribute('data-world', world);
+    if (changed) renderMascotChips(world);
+    const keys = worldKeysOf(world);
+    const pick = (charKey && keys.indexOf(charKey) >= 0) ? charKey : (state.worldChar[world] || keys[0]);
+    setMascot(pick);
+    dirty = true;
+    return ensureWorldLoaded(world);
+  }
+  // ?world=bbik&char=jinsang 딥링크 — 세계·캐릭터 자동 선택 (없는 값은 무시)
+  function parseCardQuery() {
+    let world = null, char = null;
+    try {
+      const q = new URLSearchParams(window.location.search || '');
+      world = q.get('world'); char = q.get('char');
+    } catch (e) { /* noop */ }
+    if (char) {
+      const cw = WORLD_OF[char];
+      if (cw) world = cw;           // 캐릭터가 속한 세계를 따른다
+      else char = null;
+    }
+    if (world && WORLD_KEYS.indexOf(world) < 0) world = null;
+    if (!world && char) world = WORLD_OF[char] || null;
+    return { world: world, char: char };
+  }
+  function applyUrlSelection() {
+    const sel = parseCardQuery();
+    if (!sel.world && !sel.char) return Promise.resolve(false);
+    return setWorld(sel.world || 'oddling', sel.char || undefined).then(function () { return true; });
+  }
+
   function setMascot(who) {
     if (!POSES[who]) return;
     const prevLabels = POSES[state.mascot].map(function (p) { return p.labelKey; }).join('|');
     const nextLabels = POSES[who].map(function (p) { return p.labelKey; }).join('|');
     state.mascot = who;
+    if (state.world) state.worldChar[state.world] = who;
     if (prevLabels !== nextLabels) state.poseIdx = 0;   // 포즈 이름 세트가 다르면 첫 포즈로
     else state.poseIdx = clamp(state.poseIdx, 0, POSES[who].length - 1);
     document.querySelectorAll('.mascot-chip').forEach(function (el) {
@@ -4199,9 +4387,15 @@
   }
 
   function bindUI() {
-    // 캐릭터 얼굴 칩 (가로 스와이프 줄)
-    document.querySelectorAll('.mascot-chip').forEach(function (el) {
-      el.addEventListener('click', function () { setMascot(el.getAttribute('data-mascot')); });
+    // 캐릭터 얼굴 칩 (가로 스와이프 줄) — 칩은 세계 탭마다 다시 그리므로 스트립에 위임
+    const mascotStrip = document.getElementById('mascot-strip');
+    if (mascotStrip) mascotStrip.addEventListener('click', function (e) {
+      const chip = e.target && e.target.closest ? e.target.closest('.mascot-chip') : null;
+      if (chip) setMascot(chip.getAttribute('data-mascot'));
+    });
+    // 세계 탭 (친구들 · 삑삑이 · 생존 · 동화)
+    document.querySelectorAll('.world-tab').forEach(function (el) {
+      el.addEventListener('click', function () { setWorld(el.getAttribute('data-world')); });
     });
     // 가로 스크롤 바(캐릭터·포즈) — 휠·‹/› 버튼·마우스 드래그
     bindStripScroll(document.getElementById('mascot-wrap'), document.getElementById('mascot-strip'),
@@ -4394,10 +4588,15 @@
       syncStripHint();
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
       requestAnimationFrame(loop);
-      requestAnimationFrame(function () {
-        const m = renderScene(stage.ctx, stage.canvas, curTick());
-        if (m) lastMascot = m;
-        window.__unifiedReady = true;
+      // ?world=bbik&char=jinsang 딥링크 — 그 세계 스프라이트를 불러온 뒤 첫 프레임을 확정한다
+      applyUrlSelection().then(function () {
+        resizeStage();
+        syncStripHint();
+        requestAnimationFrame(function () {
+          const m = renderScene(stage.ctx, stage.canvas, curTick());
+          if (m) lastMascot = m;
+          window.__unifiedReady = true;
+        });
       });
     });
 
@@ -4412,6 +4611,13 @@
     get fps() { return FPS; },
     get tick() { return curTick(); },
     get lang() { return lang; },
+    get world() { return state.world; },
+    get worlds() {
+      return WORLD_KEYS.map(function (w) {
+        return { key: w, label: t('world_' + w), on: state.world === w,
+          chars: worldKeysOf(w), loaded: w === 'oddling' || !!worldLoaded[w] };
+      });
+    },
     get pose() { return lastMascot ? lastMascot.pose.code : null; },
     get poseLabel() { return lastMascot ? labelOf(lastMascot.pose) : null; },
     get poseSay() { return lastMascot ? sayOf(lastMascot.pose) : null; },
@@ -4424,7 +4630,7 @@
     get state() {
       const rt = ribbonText();
       return {
-        mascot: state.mascot, theme: state.theme, name: state.name, message: state.message,
+        mascot: state.mascot, world: state.world, theme: state.theme, name: state.name, message: state.message,
         ribbonText: rt, hasRibbon: rt !== '',
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,

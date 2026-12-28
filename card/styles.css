@@ -145,8 +145,8 @@ body{
 @media (max-width:979px){
   /* 세로가 짧은 휴대폰에서도 한 화면 유지: 남는 높이에 맞춰 캔버스가 조금 줄어든다 */
   .stage-col{
-    width:min(100%, calc((100vh - 392px) * 4 / 3));
-    width:min(100%, max(240px, calc((100dvh - 392px) * 4 / 3)));
+    width:min(100%, calc((100vh - 435px) * 4 / 3));
+    width:min(100%, max(240px, calc((100dvh - 435px) * 4 / 3)));
     margin-left:auto;margin-right:auto;
   }
 }
@@ -271,6 +271,30 @@ textarea.txt.two-lines{padding-top:3px}
 .txt:focus{border-color:#79B89F;box-shadow:0 0 0 3px #E0F2E9}
 .txt::placeholder{color:#88776A;font-weight:500;font-size:13.5px}
 
+/* ①-2. 세계 탭 — 친구들 · 삑삑이 · 생존 · 동화 (아주 작은 4칸 알약 바 · 캐릭터 칩 바로 위) */
+.world-tabs{
+  display:flex;align-items:center;gap:2px;min-width:0;
+  padding:2px;border-radius:999px;
+  background:#F3EADB;border:1.5px solid #E7D9C1;
+}
+.world-tab{
+  flex:1 1 auto;min-width:0;height:27px;padding:0 5px;border-radius:999px;
+  border:1.5px solid transparent;background:transparent;color:#6B5648;
+  font:inherit;font-weight:800;font-size:12px;letter-spacing:-.3px;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s ease, color .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.world-tab:active{transform:translateY(1px)}
+.world-tab[aria-selected="true"]{
+  background:#FFFCF6;border-color:#ED91A5;color:#8D3850;
+  box-shadow:0 1.5px 0 #EAC1CA;
+}
+@media (hover:hover){ .world-tab:hover{background:rgba(255,252,246,.6)} .world-tab[aria-selected="true"]:hover{background:#FFFCF6} }
+.panel[data-world="bbik"] .world-tab[aria-selected="true"]{background:#E4F7F1;border-color:#56d8c6;color:#0f5a54}
+.panel[data-world="saengjon"] .world-tab[aria-selected="true"]{background:#101c30;border-color:#5fe3ff;color:#9bedff}
+.panel[data-world="fairy"] .world-tab[aria-selected="true"]{background:#FBF3FF;border-color:#b391e6;color:#5a3a8c}
+
 /* ② 캐릭터 얼굴 칩 — 가로 스와이프 (다음 칩이 살짝 보이게) */
 .mascot-wrap{position:relative;min-width:0}
 .mascot-strip{
@@ -334,6 +358,10 @@ textarea.txt.two-lines{padding-top:3px}
 .face-nimbo{background:radial-gradient(circle at 50% 42%,#F1F5FC,#D3DFEE 72%,#BCCDE0)}
 .face-sealo{background:radial-gradient(circle at 50% 42%,#FFF6E9,#F4DBC0 72%,#E8C5A4)}
 .face-lumo{background:radial-gradient(circle at 50% 42%,#FFF9EB,#F8E7BE 72%,#EFD59D)}
+/* 새 세계(삑삑이 · 생존 · 동화) 캐릭터 칩 얼굴 바탕 */
+.face-w-bbik{background:radial-gradient(circle at 50% 42%,#F1FBF8,#D4F0E8 72%,#B9E2D6)}
+.face-w-saengjon{background:radial-gradient(circle at 50% 42%,#E9F4FF,#C9DDF5 72%,#A9C4E6)}
+.face-w-fairy{background:radial-gradient(circle at 50% 42%,#FFF8EC,#F4E3F7 72%,#E5CDF0)}
 .mascot-chip[aria-checked="true"]{
   background:var(--pink-soft);border-color:#ED91A5;color:#8D3850;
   box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 #EAC1CA;
