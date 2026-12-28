@@ -925,6 +925,7 @@
         shareFail: '링크를 복사하지 못했어요. 주소를 직접 복사해 주세요.',
         installBtn: '앱처럼 저장', installAria: '앱처럼 저장 — 폰 홈 화면에 추가',
         installGuide: '브라우저 메뉴(⋮ 또는 공유 ↑) → “홈 화면에 추가”를 눌러 주세요!',
+        installGuidePC: '주소창 오른쪽 설치 아이콘 또는 ⋮ → “바로가기 만들기”를 눌러 주세요!',
         langAria: '언어 선택'
       },
       en: {
@@ -947,6 +948,7 @@
         shareFail: 'Couldn\'t copy the link. Please copy the address manually.',
         installBtn: 'Save as App', installAria: 'Save as app — add to your home screen',
         installGuide: 'Open the browser menu (⋮ or Share ↑) → tap “Add to Home Screen”!',
+        installGuidePC: 'Click the install icon at the right of the address bar, or ⋮ → “Create shortcut”!',
         langAria: 'Language'
       },
       es: {
@@ -969,6 +971,7 @@
         shareFail: 'No se pudo copiar el enlace. Copia la dirección manualmente.',
         installBtn: 'Instalar', installAria: 'Instalar — añadir a la pantalla de inicio',
         installGuide: 'Abre el menú del navegador (⋮ o Compartir ↑) → toca “Añadir a pantalla de inicio”.',
+        installGuidePC: 'Pulsa el icono de instalar a la derecha de la barra de direcciones, o ⋮ → “Crear acceso directo”.',
         langAria: 'Idioma'
       },
       ja: {
@@ -991,6 +994,7 @@
         shareFail: 'リンクをコピーできませんでした。アドレスを手動でコピーしてください。',
         installBtn: 'アプリで保存', installAria: 'アプリで保存 — ホーム画面に追加',
         installGuide: 'ブラウザのメニュー（⋮ または共有 ↑）→「ホーム画面に追加」を押してね！',
+        installGuidePC: 'アドレスバー右のインストールアイコン、または ⋮ →「ショートカットを作成」を押してね！',
         langAria: '言語'
       },
       zh: {
@@ -1013,6 +1017,7 @@
         shareFail: '链接复制失败，请手动复制地址。',
         installBtn: '添加到桌面', installAria: '添加到桌面 — 把页面存成手机应用',
         installGuide: '打开浏览器菜单（⋮ 或 分享 ↑）→ 点按“添加到主屏幕”！',
+        installGuidePC: '点击地址栏右侧的安装图标，或 ⋮ → “创建快捷方式”！',
         langAria: '语言'
       }
     };
@@ -1581,6 +1586,14 @@
     if (window.matchMedia) {
       try { window.matchMedia('(display-mode: standalone)').addEventListener('change', syncInstallBtn); } catch (e) {}
     }
+    function isPhoneDevice() {
+      try {
+        const ua = navigator.userAgent || '';
+        if (/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)) return true;
+        return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      } catch (e) { return false; }
+    }
+    function installGuideText() { return t(isPhoneDevice() ? 'installGuide' : 'installGuidePC'); }
     function onInstallClick() {
       if (installEvt) {
         const ev = installEvt; installEvt = null;
@@ -1591,14 +1604,26 @@
           };
           if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(done, () => {});
           else if (p && p.then) p.then(done, () => {});
-        } catch (err) { showToast(t('installGuide'), 4200); }
+        } catch (err) { showToast(installGuideText(), 4200); }
         return;
       }
-      showToast(t('installGuide'), 4200);
+      // beforeinstallprompt 미발동(미지원 브라우저·iPhone Safari·인앱 브라우저 등) → 기기별 안내
+      showToast(installGuideText(), 4200);
     }
     if (installBtn) {
       installBtn.addEventListener('click', onInstallClick);
       syncInstallBtn();
+    }
+
+    /* =====================================================================
+       6. SERVICE WORKER — 설치 가능한 앱(PWA) 최소 등록 (루트 전용 · 캐싱 없음)
+         · Android/PC Chrome beforeinstallprompt 조건을 채우기 위한 no-op SW
+         · /card/ 페이지는 이 스크립트를 쓰지 않는다 (프라이버시 원칙 그대로)
+       ===================================================================== */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     bindLangUI();
