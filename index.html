@@ -2011,12 +2011,44 @@
       return null;
     }
 
+    /* 🎲 캐릭터 카드 순서 랜덤 셔플 (Fisher-Yates) — 접속할 때마다.
+       한 접속 안에서는 순서를 유지한다(언어 전환·탭 재방문 시 다시 섞지 않음). */
+    function shuffleArr(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    const castOrder = {};   /* 세계별 셔플된 원본 인덱스 순서 */
+    function castOrderOf(world) {
+      if (!castOrder[world]) castOrder[world] = shuffleArr(CAST[world].items.map((_, i) => i));
+      return castOrder[world];
+    }
+    /* 친구들 탭 — 정적 HTML 카드 18장을 섞고, eager 로딩은 셔플된 맨 앞 4장에만 (나머지 lazy 유지 · 첫 로딩 용량 그대로) */
+    function shuffleOddlingGrid() {
+      const g = $('#grid');
+      if (!g) return;
+      const cards = shuffleArr($$('.card', g));
+      cards.forEach((c) => g.appendChild(c));
+      cards.forEach((c, i) => {
+        const im = $('img', c);
+        if (!im) return;
+        im.loading = i < 4 ? 'eager' : 'lazy';
+        if (i === 0) im.setAttribute('fetchpriority', 'high');
+        else im.removeAttribute('fetchpriority');
+      });
+    }
+
     function renderCastGrid(world) {
       const wrap = castGridOf(world);
       if (!wrap) return;
       const items = CAST[world].items;
+      const order = castOrderOf(world);
+      const visible = !wrap.hidden;   /* 숨은 세계를 언어 전환으로 다시 그릴 때는 eager 금지 */
       wrap.innerHTML = '';
-      items.forEach((o, idx) => {
+      order.forEach((idx, pos) => {
+        const o = items[idx];
         const L = locOf(o);
         const full = L.name + (L.sub ? ' ' + L.sub : '');
         const art = document.createElement('article');
@@ -2035,7 +2067,8 @@
         im.src = o.card;
         im.alt = full + ' — ' + L.line;
         im.width = 600; im.height = 750;
-        im.loading = 'lazy'; im.decoding = 'async';
+        im.loading = (visible && pos < 4) ? 'eager' : 'lazy'; im.decoding = 'async';
+        if (visible && pos === 0) im.setAttribute('fetchpriority', 'high');
         const num = document.createElement('span');
         num.className = 'card-num';
         num.textContent = o.code;
@@ -2627,6 +2660,7 @@
     let deepWorld = '';
     try { deepWorld = (new URLSearchParams(location.search).get('world') || '').toLowerCase(); } catch (e) { deepWorld = ''; }
     if (EXTRA_WORLDS.indexOf(deepWorld) >= 0) setMoreOpen(true);
+    shuffleOddlingGrid();   /* 🎲 친구들 카드 순서를 접속할 때마다 랜덤 셔플 */
     setWorld(deepWorld || 'oddling');
     applyLang(readLang(), false);
     initFeatured();

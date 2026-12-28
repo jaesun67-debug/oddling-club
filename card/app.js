@@ -605,7 +605,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229k';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229l';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load)
@@ -4540,16 +4540,29 @@
     if (!moreOpen && state.world && EXTRA_WORLDS.indexOf(state.world) >= 0) setWorld('oddling');
   }
   function worldKeysOf(world) { const W = WORLDS[world]; return W.chars || W.order; }
+  /* 🎲 캐릭터 칩 순서 랜덤 셔플 (Fisher-Yates) — 접속할 때마다. 한 접속 안에서는 세계별 순서를 유지한다. */
+  function shuffleKeys(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  const mascotOrder = {};
+  function displayKeysOf(world) {
+    if (!mascotOrder[world]) mascotOrder[world] = shuffleKeys(worldKeysOf(world).slice());
+    return mascotOrder[world];
+  }
   function mascotFaceSrc(world, key) { return world === 'oddling' ? WORLDS.oddling.faces[key] : WORLDS[world].poses[key].face; }
   function renderMascotChips(world) {
     const strip = document.getElementById('mascot-strip');
     if (!strip) return;
     strip.innerHTML = '';
-    worldKeysOf(world).forEach(function (key) {
+    displayKeysOf(world).forEach(function (key) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'mascot-chip';
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-checked', key === state.mascot ? 'true' : 'false');
       b.setAttribute('data-mascot', key);
       b.setAttribute('data-name', t('name_' + key));
       const face = document.createElement('span');
@@ -4566,6 +4579,7 @@
     });
     strip.scrollLeft = 0;
     refreshStripScrolls();
+    centerChipIntoView(state.mascot);   /* 기본 진입(딥링크 없음): 지금 주인공(홍미) 칩이 섞인 자리에서도 가로 스트립에 보이게 */
   }
   // 세계를 바꾼다 — 탭 표시 + 그 세계 칩 + (기억한 캐릭터 || 첫 캐릭터) + 스프라이트 lazy load
   function setWorld(world, charKey) {
