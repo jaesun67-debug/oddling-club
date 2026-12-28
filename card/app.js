@@ -64,6 +64,11 @@
       errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
       errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
       errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
+      shareBtn: '📤 공유하기', shareAria: '방금 만든 카드 공유하기',
+      shareTitle: 'Oddling Club — Visit Your Story',
+      shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
+      linkCopied: '✅ 링크 복사됨!',
+      shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬',
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!',
     },
@@ -105,6 +110,11 @@
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
       errPhotoSize: 'Please choose a photo under 25 MB.',
       errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
+      shareBtn: '📤 Share', shareAria: 'Share the card you just made',
+      shareTitle: 'Oddling Club — Visit Your Story',
+      shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
+      linkCopied: '✅ Link copied!',
+      shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt',
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!',
     },
@@ -146,6 +156,11 @@
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
       errPhotoSize: 'Usa una foto de menos de 25 MB.',
       errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
+      shareBtn: '📤 Compartir', shareAria: 'Compartir la tarjeta que acabas de crear',
+      shareTitle: 'Oddling Club — Visit Your Story',
+      shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
+      linkCopied: '✅ ¡Enlace copiado!',
+      shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado',
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!',
     },
@@ -187,6 +202,11 @@
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
       errPhotoSize: '25MB以下の写真を選んでください。',
       errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
+      shareBtn: '📤 シェア', shareAria: '作ったばかりのカードをシェア',
+      shareTitle: 'Oddling Club — Visit Your Story',
+      shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
+      linkCopied: '✅ リンクをコピーしました！',
+      shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ',
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！',
     },
@@ -228,6 +248,11 @@
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
       errPhotoSize: '请选择 25MB 以下的照片。',
       errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
+      shareBtn: '📤 分享', shareAria: '分享刚做好的卡片',
+      shareTitle: 'Oddling Club — Visit Your Story',
+      shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
+      linkCopied: '✅ 链接已复制！',
+      shareFail: '链接复制失败，请长按地址手动复制。',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头',
       ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！',
     },
@@ -840,6 +865,7 @@
       pose: pose, idx: sel.idx, off: sel.off, frozen: sel.frozen,
       mx: mx, cx: mx, groundY: groundY, topY: groundY + hop - bh,
       halfW: Math.max(90, halfW), bottomY: groundY + 12, tick: tick,
+      shadowBottom: groundY + 10 + Math.max(14, 26 * sc),
     };
   }
 
@@ -878,7 +904,9 @@
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
-  function renderScene(ctx, canvas, tick) {
+  // opts.stamp === true 일 때만(출력 PNG · 녹화 영상) 우하단에 작은 Oddling Club 꼬리표를 찍는다.
+  // 미리보기 화면은 opts 없이 그려서 항상 깨끗하다.
+  function renderScene(ctx, canvas, tick, opts) {
     if (!ctx) return null;
     ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
     ctx.clearRect(0, 0, STAGE_W, STAGE_H);
@@ -926,7 +954,55 @@
 
     drawGrain(ctx, canvas, tick);
     drawVignette(ctx, canvas);
+    if (opts && opts.stamp) drawStamp(ctx, m, canvas);
     return m;
+  }
+
+  // ============================================================
+  // 4-B. 출력 전용 꼬리표 — 작고 은근한 크림 알약 스탬프 (🐾 Oddling Club · @OddlingClub)
+  //   · 960×720 논리 좌표 기준 → 1920×1440 PNG 에서도 같은 비율로 작게 찍힌다.
+  //   · 기본은 우하단. 캐릭터(발·그림자)가 그 자리를 밀고 내려오면 좌하단으로 비킨다.
+  //     (좌하단에는 사진 액자 아래 여백이 있어 겹칠 일이 없다)
+  // ============================================================
+  const STAMP_TEXT = '🐾 Oddling Club · @OddlingClub';
+  const STAMP_FS = 12.5, STAMP_H = 26, STAMP_PADX = 11, STAMP_MARGIN = 12;
+  let lastStamp = null, stampW = 0;
+  function stampLayout(m) {
+    if (!stampW) {
+      const probe = document.createElement('canvas').getContext('2d');
+      probe.font = '800 ' + STAMP_FS + 'px ' + FONT_TEXT;
+      stampW = Math.ceil(probe.measureText(STAMP_TEXT).width + STAMP_PADX * 2);
+    }
+    const w = stampW, h = STAMP_H;
+    const br = { x: STAGE_W - STAMP_MARGIN - w, y: STAGE_H - STAMP_MARGIN - h, w: w, h: h };
+    const bl = { x: STAMP_MARGIN, y: STAGE_H - STAMP_MARGIN - h, w: w, h: h };
+    const hitsMascot = function (r) {
+      if (!m) return false;
+      const x0 = m.cx - m.halfW - 4, x1 = m.cx + m.halfW + 4;
+      const y0 = m.topY - 4, y1 = Math.max(m.bottomY, m.shadowBottom || 0) + 6;
+      return r.x < x1 && r.x + r.w > x0 && r.y < y1 && r.y + r.h > y0;
+    };
+    let side = 'br', r = br;
+    if (hitsMascot(br) && !hitsMascot(bl)) { side = 'bl'; r = bl; }
+    return { x: r.x, y: r.y, w: r.w, h: r.h, side: side };
+  }
+  function drawStamp(ctx, m, canvas) {
+    const r = stampLayout(m);
+    lastStamp = { x: r.x, y: r.y, w: r.w, h: r.h, side: r.side,
+      canvasW: canvas ? canvas.width : 0, canvasH: canvas ? canvas.height : 0 };
+    ctx.save();
+    ctx.shadowColor = 'rgba(70,40,20,0.16)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+    rr(ctx, r.x, r.y, r.w, r.h, r.h / 2);
+    ctx.fillStyle = 'rgba(255,250,240,0.84)'; ctx.fill();
+    ctx.restore();
+    rr(ctx, r.x, r.y, r.w, r.h, r.h / 2);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(160,125,85,0.26)'; ctx.stroke();
+    ctx.save();
+    ctx.font = '800 ' + STAMP_FS + 'px ' + FONT_TEXT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(112,86,66,0.86)';
+    ctx.fillText(STAMP_TEXT, r.x + r.w / 2, r.y + r.h / 2 + 0.5);
+    ctx.restore();
   }
 
   // ============================================================
@@ -958,6 +1034,9 @@
       lastTick = t; dirty = false;
       const m = renderScene(stage.ctx, stage.canvas, t);
       if (m) lastMascot = m;
+      // 영상 녹화 중에는 화면 밖 전용 캔버스에 꼬리표 포함 장면을 그려 그걸 녹화한다
+      // (미리보기 화면은 녹화 중에도 꼬리표 없이 깨끗)
+      if (videoInfo.active && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
     }
     requestAnimationFrame(loop);
   }
@@ -1172,6 +1251,79 @@
     lastFileName: '', lastDurationMs: 0 };
   let pngBusy = false;
 
+  // 영상 녹화 전용 화면 밖 캔버스 (1280×960) — 꼬리표 포함 장면을 이 캔버스에 그려 녹화한다
+  const recSurface = { canvas: null, ctx: null };
+  function ensureRecSurface() {
+    if (!recSurface.canvas) {
+      const c = document.createElement('canvas');
+      c.width = 1280; c.height = 960;
+      recSurface.canvas = c;
+      recSurface.ctx = c.getContext('2d');
+    }
+    return recSurface.canvas;
+  }
+
+  // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
+  const SHARE_URL = 'https://jaesun67-debug.github.io/oddling-club/card/';
+  const shareState = { blob: null, name: '', type: '' };
+  function setShareReady(blob, fileName, mime) {
+    if (!blob || !blob.size) return;
+    shareState.blob = blob; shareState.name = fileName;
+    shareState.type = String(mime || blob.type || '').split(';')[0] || 'application/octet-stream';
+    const btn = document.getElementById('btn-share');
+    if (btn) btn.hidden = false;
+  }
+  function clearShare() {
+    shareState.blob = null; shareState.name = ''; shareState.type = '';
+    const btn = document.getElementById('btn-share');
+    if (btn) btn.hidden = true;
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    } catch (e) { return Promise.reject(e); }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function shareFailed(err) {
+    if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
+    copyText(SHARE_URL).then(function () { setStatus(t('linkCopied')); },
+      function () { setStatus(t('shareFail'), true); });
+  }
+  function onShareClick() {
+    const title = t('shareTitle');
+    const text = t('shareText');
+    const blob = shareState.blob;
+    if (blob && blob.size && typeof File === 'function') {
+      let file = null;
+      try { file = new File([blob], shareState.name || 'oddling_card', { type: shareState.type }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.share) {
+        let canFiles = false;
+        try { canFiles = !!navigator.canShare({ files: [file] }); } catch (e) { canFiles = false; }
+        if (canFiles) {
+          navigator.share({ files: [file], title: title, text: text + '\n' + SHARE_URL }).catch(shareFailed);
+          return;
+        }
+      }
+    }
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: SHARE_URL }).catch(shareFailed);
+      return;
+    }
+    shareFailed(null);   // 공유 API 미지원 → 링크 복사 + "링크 복사됨!"
+  }
+
   function setStatus(text, warn) {
     const el = document.getElementById('export-status');
     if (!el) return;
@@ -1182,10 +1334,11 @@
   function exportPng() {
     if (pngBusy || videoInfo.active) return;
     pngBusy = true;
+    clearShare();   // 새로 저장하는 파일의 공유 버튼이 되도록 이전 파일은 내린다
     const c = document.createElement('canvas');
     c.width = EXPORT_W; c.height = EXPORT_H;
     const x = c.getContext('2d');
-    renderScene(x, c, curTick());
+    renderScene(x, c, curTick(), { stamp: true });
     c.toBlob(function (blob) {
       pngBusy = false;
       if (!blob) { setStatus(t('errPng'), true); return; }
@@ -1199,6 +1352,7 @@
       pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
       pngInfo.count++;
       setStatus(fmt(t('pngDone'), { file: fileName, mb: (blob.size / 1048576).toFixed(1) }));
+      setShareReady(blob, fileName, 'image/png');
     }, 'image/png');
   }
 
@@ -1266,12 +1420,14 @@
     document.getElementById('progress-text').textContent =
       fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
     setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: videoInfo.ext.toUpperCase() }));
+    setShareReady(blob, fileName, videoInfo.ext === 'mp4' ? 'video/mp4' : 'video/webm');
     dirty = true;
   }
 
   function exportVideo() {
     if (videoInfo.active) return;
-    const canvas = stage.canvas;
+    clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
+    const canvas = ensureRecSurface();
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
       setStatus(t('vidUnsupported'), true);
       return;
@@ -1311,6 +1467,8 @@
     document.getElementById('progress-text').textContent =
       fmt(t('vidProgress'), { t: '0.0', dur: (VIDEO_MS / 1000).toFixed(1), p: 0 });
     setStatus('');
+    // 첫 프레임(꼬리표 포함)을 바로 그려 녹화 시작 전에 화면이 비지 않게 한다
+    renderScene(recSurface.ctx, recSurface.canvas, curTick(), { stamp: true });
 
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
     rec.onerror = function (ev) { console.warn('[card] MediaRecorder 오류', ev && ev.error); };
@@ -1465,6 +1623,9 @@
     // 출력
     document.getElementById('btn-png').addEventListener('click', exportPng);
     document.getElementById('btn-video').addEventListener('click', exportVideo);
+    // 저장 직후 공유하기
+    const shareBtn = document.getElementById('btn-share');
+    if (shareBtn) shareBtn.addEventListener('click', onShareClick);
   }
 
   // ============================================================
@@ -1621,6 +1782,17 @@
       };
     },
     get png() { return Object.assign({}, pngInfo); },
+    get share() {
+      const b = document.getElementById('btn-share');
+      return { ready: !!(shareState.blob && shareState.blob.size), name: shareState.name, type: shareState.type,
+        visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
+    },
+    get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
+    get mascotBox() {
+      if (!lastMascot) return null;
+      const m = lastMascot;
+      return { cx: m.cx, halfW: m.halfW, topY: m.topY, bottomY: m.bottomY, shadowBottom: m.shadowBottom };
+    },
     // 고정 tick 한 장면을 그려 해시 (이름·메시지·포즈·뒤집기 반영을 결정적으로 비교)
     renderHash: function (tick) {
       const c = document.createElement('canvas');

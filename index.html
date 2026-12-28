@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a120d">
+  <meta name="theme-color" content="#121614">
   <title>이상한 나라의 친구들 — Oddling Club</title>
   <meta name="description" content="이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 12마리 친구들, 그리고 캐릭터와 사진 찍기.">
   <meta property="og:title" content="이상한 나라의 친구들 — Oddling Club">
@@ -12,7 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/hero.jpg">
   <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
-  <link rel="apple-touch-icon" href="assets/icon.jpg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Oddling">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <style>
     /* ============================================================
@@ -315,6 +320,10 @@
       padding:42px var(--pad) 6px;
       display:flex; justify-content:center;
     }
+    .cta-row{
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+      gap:12px 14px; width:100%;
+    }
     .cta-big{
       display:inline-flex; align-items:center; justify-content:center; gap:10px;
       width:min(100%, 460px);
@@ -329,6 +338,45 @@
     .cta-big:active{ transform:scale(.985); }
     .cta-big:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
     .cta-big .emo{ font-size:1.12em; line-height:1; }
+    /* 보조 알약 — 친구에게 보내기 (링크 공유·복사) */
+    .cta-share{
+      flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      min-height:46px; padding:0 21px; border-radius:999px;
+      border:1.5px solid rgba(240,178,90,.5); background:rgba(245,238,223,.05);
+      color:var(--gold-b); font:inherit; font-size:clamp(13.5px, 3.6vw, 15px); font-weight:700;
+      letter-spacing:-.01em; line-height:1.2; white-space:nowrap; cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .cta-share:hover{ background:rgba(240,178,90,.12); border-color:rgba(240,178,90,.8); }
+    .cta-share:active{ transform:scale(.97); }
+    .cta-share:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+    @media (max-width:600px){
+      .cta-row{ flex-direction:column; gap:12px; }
+      .cta-sub{ gap:8px; }
+      .cta-share{ min-height:42px; padding:0 16px; }
+    }
+    .cta-sub{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; }
+    .cta-install{
+      min-height:42px; padding:0 18px; font-size:clamp(13px, 3.4vw, 14px);
+      border-color:rgba(245,238,223,.24); background:rgba(245,238,223,.045); color:var(--cream);
+    }
+    .cta-install:hover{ background:rgba(245,238,223,.10); border-color:rgba(245,238,223,.46); }
+
+    /* ---------------- Toast (링크 복사됨!) ---------------- */
+    .toast{
+      position:fixed; left:12px; right:12px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:90;
+      width:fit-content; margin:0 auto; max-width:min(520px, calc(100vw - 24px));
+      transform:translateY(10px); opacity:0; pointer-events:none;
+      padding:11px 18px; border-radius:20px;
+      background:linear-gradient(180deg, #f9e7c4, #f2cf92); color:#231607;
+      font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.4;
+      box-shadow:0 16px 38px -10px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.5);
+      transition:opacity .2s ease, transform .2s ease; text-align:center;
+    }
+    .toast.show{ opacity:1; transform:translateY(0); }
+    @media (min-width:600px){ .toast{ left:50%; right:auto; transform:translate(-50%, 10px); font-size:14px; } .toast.show{ transform:translate(-50%, 0); } }
+    .toast[hidden]{ display:none; }
 
     /* ---------------- Footer ---------------- */
     .site-footer{
@@ -680,9 +728,19 @@
       </div>
     </section>
 
-    <!-- ============ 3. Big CTA — one button ============ -->
+    <!-- ============ 3. Big CTA — one button + share pill ============ -->
     <section class="cta-sec" aria-label="캐릭터와 사진 찍기" data-i18n-aria="ctaAria">
-      <a class="cta-big" href="./card/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
+      <div class="cta-row">
+        <a class="cta-big" href="./card/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
+        <div class="cta-sub">
+          <button class="cta-share" id="btn-share-friends" type="button" aria-label="친구에게 보내기" data-i18n-aria="shareAria">
+            <span aria-hidden="true">🔗</span> <span data-i18n="shareBtn">친구에게 보내기</span>
+          </button>
+          <button class="cta-share cta-install" id="btn-install-app" type="button" aria-label="앱처럼 저장 — 홈 화면에 추가" data-i18n-aria="installAria">
+            <span aria-hidden="true">📲</span> <span data-i18n="installBtn">앱처럼 저장</span>
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -694,6 +752,9 @@
       <span>© RIO STUDIO</span>
     </p>
   </footer>
+
+  <!-- 링크 복사 안내 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- ============ Detail modal (character dex entry) ============ -->
   <div class="modal" id="modal" hidden aria-hidden="true">
@@ -856,7 +917,14 @@
         footerInquiry: '고화질·맞춤 제작 문의:',
         soonLabel: '곧 공개', soonSub: '새 영상이 준비 중이에요',
         chipAriaSoon: '{n}번 — {name} 곧 공개', chipAriaLive: '{n}번 — {title}',
-        linkMore: 'More on @OddlingClub', linkWatch: 'Watch on @OddlingClub',
+        linkMore: '유튜브에 더 많은 영상이 있어요 → @OddlingClub', linkWatch: '유튜브에 더 많은 영상이 있어요 → @OddlingClub',
+        shareBtn: '친구에게 보내기', shareAria: '친구에게 보내기 — 링크 공유 또는 복사',
+        shareTitle: '이상한 나라의 친구들 — Oddling Club',
+        shareText: '캐릭터랑 무료로 사진 찍어 볼래? 👇',
+        shareCopied: '✅ 링크 복사됨!',
+        shareFail: '링크를 복사하지 못했어요. 주소를 직접 복사해 주세요.',
+        installBtn: '앱처럼 저장', installAria: '앱처럼 저장 — 폰 홈 화면에 추가',
+        installGuide: '브라우저 메뉴(⋮ 또는 공유 ↑) → “홈 화면에 추가”를 눌러 주세요!',
         langAria: '언어 선택'
       },
       en: {
@@ -871,7 +939,14 @@
         footerInquiry: 'HD & custom requests:',
         soonLabel: 'Coming soon', soonSub: 'A new video is on the way',
         chipAriaSoon: '{n} — {name} coming soon', chipAriaLive: '{n} — {title}',
-        linkMore: 'More on @OddlingClub', linkWatch: 'Watch on @OddlingClub',
+        linkMore: 'More videos on YouTube → @OddlingClub', linkWatch: 'More videos on YouTube → @OddlingClub',
+        shareBtn: 'Share with Friends', shareAria: 'Share with friends — share or copy the link',
+        shareTitle: 'Oddlings in Wonderland — Oddling Club',
+        shareText: 'Want to take a free photo with an Oddling character? 👇',
+        shareCopied: '✅ Link copied!',
+        shareFail: 'Couldn\'t copy the link. Please copy the address manually.',
+        installBtn: 'Save as App', installAria: 'Save as app — add to your home screen',
+        installGuide: 'Open the browser menu (⋮ or Share ↑) → tap “Add to Home Screen”!',
         langAria: 'Language'
       },
       es: {
@@ -886,7 +961,14 @@
         footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
         soonLabel: 'Próximamente', soonSub: 'Un video nuevo está en camino',
         chipAriaSoon: '{n} — {name} próximamente', chipAriaLive: '{n} — {title}',
-        linkMore: 'Más en @OddlingClub', linkWatch: 'Ver en @OddlingClub',
+        linkMore: 'Más videos en YouTube → @OddlingClub', linkWatch: 'Más videos en YouTube → @OddlingClub',
+        shareBtn: 'Compartir', shareAria: 'Compartir con amigos — compartir o copiar el enlace',
+        shareTitle: 'Amigos del País de las Maravillas — Oddling Club',
+        shareText: '¿Te animas a hacerte una foto gratis con un personaje? 👇',
+        shareCopied: '✅ ¡Enlace copiado!',
+        shareFail: 'No se pudo copiar el enlace. Copia la dirección manualmente.',
+        installBtn: 'Instalar', installAria: 'Instalar — añadir a la pantalla de inicio',
+        installGuide: 'Abre el menú del navegador (⋮ o Compartir ↑) → toca “Añadir a pantalla de inicio”.',
         langAria: 'Idioma'
       },
       ja: {
@@ -901,7 +983,14 @@
         footerInquiry: '高画質・オーダーメイドのご相談：',
         soonLabel: '近日公開', soonSub: '新しい動画を準備中です',
         chipAriaSoon: '{n}番 — {name} 近日公開', chipAriaLive: '{n}番 — {title}',
-        linkMore: '@OddlingClub をもっと見る', linkWatch: '@OddlingClub で見る',
+        linkMore: 'YouTubeにもっと動画があります → @OddlingClub', linkWatch: 'YouTubeにもっと動画があります → @OddlingClub',
+        shareBtn: '友だちに送る', shareAria: '友だちに送る — リンクをシェアまたはコピー',
+        shareTitle: 'ふしぎな国の友だち — Oddling Club',
+        shareText: 'キャラクターと無料で写真を撮ってみない？👇',
+        shareCopied: '✅ リンクをコピーしました！',
+        shareFail: 'リンクをコピーできませんでした。アドレスを手動でコピーしてください。',
+        installBtn: 'アプリで保存', installAria: 'アプリで保存 — ホーム画面に追加',
+        installGuide: 'ブラウザのメニュー（⋮ または共有 ↑）→「ホーム画面に追加」を押してね！',
         langAria: '言語'
       },
       zh: {
@@ -916,7 +1005,14 @@
         footerInquiry: '高清·定制咨询：',
         soonLabel: '即将上线', soonSub: '新视频正在准备中',
         chipAriaSoon: '第 {n} 个 — {name} 即将上线', chipAriaLive: '第 {n} 个 — {title}',
-        linkMore: '更多内容 @OddlingClub', linkWatch: '在 @OddlingClub 观看',
+        linkMore: 'YouTube 上有更多视频 → @OddlingClub', linkWatch: 'YouTube 上有更多视频 → @OddlingClub',
+        shareBtn: '分享给朋友', shareAria: '分享给朋友 — 分享或复制链接',
+        shareTitle: '奇幻王国的小伙伴 — Oddling Club',
+        shareText: '要不要和角色免费合张影？👇',
+        shareCopied: '✅ 链接已复制！',
+        shareFail: '链接复制失败，请手动复制地址。',
+        installBtn: '添加到桌面', installAria: '添加到桌面 — 把页面存成手机应用',
+        installGuide: '打开浏览器菜单（⋮ 或 分享 ↑）→ 点按“添加到主屏幕”！',
         langAria: '语言'
       }
     };
@@ -973,9 +1069,9 @@
     function locOf(o) { return o.loc[lang] || o.loc.ko; }
     function localizeSlot(v) {
       const z = (VIDEO_I18N[v.slot] || {})[lang];
-      if (!z) return v;
       const isWatch = /watch/i.test(v.linkLabel || '');
-      const ll = (lang === 'ko' || lang === 'en') ? v.linkLabel : (isWatch ? t('linkWatch') : t('linkMore'));
+      const ll = t(isWatch ? 'linkWatch' : 'linkMore');
+      if (!z) return Object.assign({}, v, { linkLabel: ll });
       return Object.assign({}, v, { title: z.title || v.title, subtitle: z.subtitle || v.subtitle, linkLabel: ll });
     }
     function localizeGrid() {
@@ -1205,7 +1301,8 @@
         a.href = v.link;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.textContent = (v.linkLabel || 'More on @OddlingClub') + ' ↗';
+        const lab = v.linkLabel || t('linkMore');
+        a.textContent = lab.indexOf('→') >= 0 ? lab : lab + ' ↗';
         linksEl.appendChild(a);
       }
     }
@@ -1397,6 +1494,111 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !menu.hidden) { openLangMenu(false); btn.focus(); }
       });
+    }
+
+    /* =====================================================================
+       4. SHARE — 친구에게 보내기 (navigator.share → 없으면 링크 복사 + 토스트)
+       ===================================================================== */
+    const SHARE_URL = 'https://jaesun67-debug.github.io/oddling-club/';
+    const toastEl = $('#toast');
+    let toastTimer = 0, toastHideTimer = 0;
+    function showToast(msg, dur) {
+      if (!toastEl) return;
+      clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      requestAnimationFrame(() => toastEl.classList.add('show'));
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+        toastHideTimer = setTimeout(() => { toastEl.hidden = true; }, 240);
+      }, dur || 2400);
+    }
+    function legacyCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+      } catch (e) { return Promise.reject(e); }
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      return legacyCopy(text);
+    }
+    function shareFallbackCopy() {
+      copyText(SHARE_URL).then(() => showToast(t('shareCopied')),
+        () => showToast(t('shareFail')));
+    }
+    function onShareFriends() {
+      if (navigator.share) {
+        try {
+          const p = navigator.share({ title: t('shareTitle'), text: t('shareText'), url: SHARE_URL });
+          if (p && p.catch) p.catch((err) => { if (!err || err.name !== 'AbortError') shareFallbackCopy(); });
+          return;
+        } catch (e) { /* 아래 복사 경로로 */ }
+      }
+      shareFallbackCopy();
+    }
+    (function bindShare() {
+      const btn = $('#btn-share-friends');
+      if (!btn) return;
+      btn.addEventListener('click', onShareFriends);
+    })();
+
+    /* =====================================================================
+       5. INSTALL — 📲 앱처럼 저장
+         · Android Chrome: beforeinstallprompt 캐치 → 클릭 시 네이티브 설치 팝업
+         · iPhone Safari·기타 미지원: "홈 화면에 추가" 안내 토스트 (5개 국어)
+         · 이미 설치(standalone) 모드면 버튼 자동 숨김
+       ===================================================================== */
+    let installEvt = null;
+    let installAccepted = false;
+    const installBtn = $('#btn-install-app');
+    function isStandalone() {
+      try {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      } catch (e) { return false; }
+    }
+    function syncInstallBtn() {
+      if (!installBtn) return;
+      installBtn.hidden = isStandalone() || installAccepted;
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installEvt = e;
+      installAccepted = false;
+      syncInstallBtn();
+    });
+    window.addEventListener('appinstalled', () => {
+      installEvt = null; installAccepted = true; syncInstallBtn();
+    });
+    if (window.matchMedia) {
+      try { window.matchMedia('(display-mode: standalone)').addEventListener('change', syncInstallBtn); } catch (e) {}
+    }
+    function onInstallClick() {
+      if (installEvt) {
+        const ev = installEvt; installEvt = null;
+        try {
+          const p = ev.prompt();
+          const done = (res) => {
+            if (res && res.outcome === 'accepted') { installAccepted = true; syncInstallBtn(); }
+          };
+          if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(done, () => {});
+          else if (p && p.then) p.then(done, () => {});
+        } catch (err) { showToast(t('installGuide'), 4200); }
+        return;
+      }
+      showToast(t('installGuide'), 4200);
+    }
+    if (installBtn) {
+      installBtn.addEventListener('click', onInstallClick);
+      syncInstallBtn();
     }
 
     bindLangUI();
