@@ -548,16 +548,6 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   flex:none;width:100%;max-width:560px;
   display:flex;flex-direction:column;align-items:stretch;gap:7px;
 }
-.photo-modal-share{
-  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:48px;padding:0 16px;border-radius:15px;border:2px solid #D9627D;
-  background:linear-gradient(180deg,#FFA0B3 0%,#F47D96 55%,#EC6985 100%);
-  color:#FFFFFF;font:inherit;font-weight:900;font-size:16px;letter-spacing:-.2px;line-height:1;white-space:nowrap;
-  text-shadow:0 1px 0 rgba(160,50,75,.30);cursor:pointer;-webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), 0 4px 0 #CE5C78, 0 9px 18px rgba(196,91,119,.28);
-}
-.photo-modal-share:active{transform:translateY(2px);box-shadow:inset 0 1.5px 2px rgba(150,50,80,.22), 0 2px 0 #CE5C78}
-.photo-modal-share:disabled{opacity:.55;cursor:default}
 .photo-modal-close{
   height:42px;border-radius:13px;border:2px solid #E3D2B2;background:#FFF6E2;color:#7A5B36;
   font:inherit;font-weight:800;font-size:14px;letter-spacing:-.2px;line-height:1;cursor:pointer;white-space:nowrap;
@@ -572,6 +562,5 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 }
 .photo-modal-x:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){
-  .photo-modal-share:hover{filter:brightness(1.03)}
   .photo-modal-close:hover,.photo-modal-x:hover{background:#FFF1D6}
 }

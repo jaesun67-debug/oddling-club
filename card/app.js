@@ -65,9 +65,9 @@
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
-      pngDone: '✅ 사진 저장 완료 — {file} ({mb} MB · 1920×1440 PNG)',
-      pngReadyInApp: '완성됐어요! 아래 사진을 꾹 눌러 저장하세요!',
-      modalGuide: '👇 사진을 꾹~ 누르면 저장·공유돼요!',
+      pngDone: '✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!',
+      pngReadyInApp: '완성됐어요! 사진을 꾹~ 눌러 갤러리에 저장하세요!',
+      modalGuide: '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
@@ -134,9 +134,9 @@
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
-      pngDone: '✅ Photo saved — {file} ({mb} MB · 1920×1440 PNG)',
-      pngReadyInApp: 'Ready! Press & hold the photo below to save it!',
-      modalGuide: '👇 Press & hold the photo to save or share!',
+      pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
+      pngReadyInApp: 'Ready! Press and hold the photo to save it to your gallery!',
+      modalGuide: '👇 Press and hold the photo to save it to your gallery!',
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
@@ -203,9 +203,9 @@
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
-      pngDone: '✅ Foto guardada — {file} ({mb} MB · 1920×1440 PNG)',
-      pngReadyInApp: '¡Listo! Mantén pulsada la foto de abajo para guardarla.',
-      modalGuide: '👇 ¡Mantén pulsada la foto para guardarla o compartirla!',
+      pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
+      pngReadyInApp: '¡Listo! Mantén pulsada la foto para guardarla en tu galería.',
+      modalGuide: '👇 ¡Mantén pulsada la foto para guardarla en tu galería!',
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
@@ -272,9 +272,9 @@
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
-      pngDone: '✅ 写真を保存しました — {file} ({mb} MB・1920×1440 PNG)',
-      pngReadyInApp: '完成しました！下の写真を長押しして保存してください！',
-      modalGuide: '👇 写真を長押しすると保存・共有できます！',
+      pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
+      pngReadyInApp: '完成しました！写真を長押ししてギャラリーに保存してください！',
+      modalGuide: '👇 写真を長押ししてギャラリーに保存してください！',
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
@@ -341,9 +341,9 @@
       name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
-      pngDone: '✅ 照片已保存 — {file} ({mb} MB · 1920×1440 PNG)',
-      pngReadyInApp: '完成啦！长按下方照片即可保存！',
-      modalGuide: '👇 长按照片即可保存或分享！',
+      pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
+      pngReadyInApp: '完成啦！长按照片保存到相册吧！',
+      modalGuide: '👇 长按照片保存到相册吧！',
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
@@ -656,6 +656,8 @@
     char: { scale: 1, flip: 1, ox: 0, oy: 0 }, // 캐릭터 크기·뒤집기·위치
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
     frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
+    frameOx: 0,              // 사진 틀(액자) 전체 이동 — 사진 틀 바가 열린 상태에서 프레임을 끌면 테이프·액자·이름표·사진 통째로 이동 (960×720 좌표)
+    frameOy: 0,
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
@@ -2027,8 +2029,8 @@
     drawRibbon(ctx, tick, theme);
 
     drawFrame(ctx, {
-      cx: FRAME_GEO.cx + bnoise(tick, 23) * 1.0,
-      cy: FRAME_GEO.cy + bnoise(tick, 29) * 1.0,
+      cx: FRAME_GEO.cx + state.frameOx + bnoise(tick, 23) * 1.0,
+      cy: FRAME_GEO.cy + state.frameOy + bnoise(tick, 29) * 1.0,
       // 사진 틀 중심 기준 확대·축소 — 테이프·이름표 스티커·사진 내용물까지 함께 스케일 (미리보기·PNG·영상 공통)
       size: FRAME_GEO.size * (state.frameScale || 1),
       rot: FRAME_GEO.rot + bnoise(tick, 33) * 0.0035,
@@ -2199,7 +2201,7 @@
     return { x: (e.clientX - r.left) * STAGE_W / r.width, y: (e.clientY - r.top) * STAGE_H / r.height };
   }
   function hitTarget(p) {
-    const dx = p.x - FRAME_GEO.cx, dy = p.y - FRAME_GEO.cy;
+    const dx = p.x - (FRAME_GEO.cx + state.frameOx), dy = p.y - (FRAME_GEO.cy + state.frameOy);
     const c = Math.cos(-FRAME_GEO.rot), s = Math.sin(-FRAME_GEO.rot);
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
     const half = FRAME_GEO.size * (state.frameScale || 1) / 2 + 12;
@@ -2255,7 +2257,7 @@
       const r = lastRibbon;
       if (Math.abs(q.x - r.x) <= r.w / 2 + 10 && Math.abs(q.y - r.y) <= r.h / 2 + 10) return 'ribbon';
     }
-    const fdx = q.x - FRAME_GEO.cx, fdy = q.y - FRAME_GEO.cy;
+    const fdx = q.x - (FRAME_GEO.cx + state.frameOx), fdy = q.y - (FRAME_GEO.cy + state.frameOy);
     const fc = Math.cos(-FRAME_GEO.rot), fs = Math.sin(-FRAME_GEO.rot);
     const flx = fdx * fc - fdy * fs, fly = fdx * fs + fdy * fc;
     const fhalf = FRAME_GEO.size * (state.frameScale || 1) / 2 + 8;
@@ -2275,9 +2277,12 @@
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
         if (kind !== 'frame') closeFrameBar();
         tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
-          orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy } };
+          orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
+            fox: state.frameOx, foy: state.frameOy } };
         if (!target) { drag = null; return; }
-        drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom };
+        // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
+        drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
+          frameMove: target === 'photo' && frameBarOpen(), frameBaseScale: state.frameScale };
         c.classList.add('grabbing');
         c.style.cursor = '';
       } else if (pointers.size === 2) {
@@ -2292,6 +2297,7 @@
         drag.pinchStart = pointerDist() || 1;
         drag.baseScale = state.char.scale;
         drag.baseZoom = state.photoTr.zoom;
+        drag.frameBaseScale = state.frameScale;
       }
     });
     c.addEventListener('pointermove', function (e) {
@@ -2299,7 +2305,7 @@
         // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
         if (pointers.size === 0) {
           const et = editTargetAt(stagePoint(e));
-          c.style.cursor = (et && et !== 'frame') ? 'text' : '';
+          c.style.cursor = (et && et !== 'frame') ? 'text' : (et === 'frame' && frameBarOpen() ? 'move' : '');
         }
         return;
       }
@@ -2315,9 +2321,15 @@
       if (pointers.size === 1) {
         const dx = (e.clientX - prev.x) * kx, dy = (e.clientY - prev.y) * ky;
         if (drag.target === 'photo') {
-          const fsz = FRAME_GEO.size * (state.frameScale || 1);
-          const inner = fsz - 2 * Math.max(8, fsz * 0.045);
-          state.photoTr.tx += dx / inner; state.photoTr.ty += dy / inner; clampPhoto();
+          if (drag.frameMove) {
+            // 사진 틀 바가 열린 상태 — 프레임 전체를 끌어 옮긴다 (안쪽 사진 위치는 그대로)
+            state.frameOx += dx; state.frameOy += dy; clampFramePos();
+            positionFrameBar(); // －/＋ 바가 틀 아래 가장자리 중앙을 실시간으로 따라온다
+          } else {
+            const fsz = FRAME_GEO.size * (state.frameScale || 1);
+            const inner = fsz - 2 * Math.max(8, fsz * 0.045);
+            state.photoTr.tx += dx / inner; state.photoTr.ty += dy / inner; clampPhoto();
+          }
         } else if (drag.target === 'mascot') {
           state.char.ox += dx; state.char.oy += dy; clampChar();
         }
@@ -2325,6 +2337,7 @@
       } else if (pointers.size === 2 && drag.pinchStart > 0) {
         const ratio = pointerDist() / drag.pinchStart;
         if (drag.target === 'mascot') setCharScale(drag.baseScale * ratio);
+        else if (drag.target === 'photo' && drag.frameMove) setFrameScale((drag.frameBaseScale || 1) * ratio);
         else if (drag.target === 'photo') setPhotoZoom(drag.baseZoom * ratio);
       }
     });
@@ -2340,6 +2353,7 @@
           // 탭 순간의 미세한 손가락 흔들림이 사진·캐릭터를 살짝 옮기지 않게 원위치
           if (state.photoTr.tx !== cur.orig.tx || state.photoTr.ty !== cur.orig.ty) { state.photoTr.tx = cur.orig.tx; state.photoTr.ty = cur.orig.ty; dirty = true; }
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
+          if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           else if (cur.kind) openInline(cur.kind);
         }
@@ -2558,6 +2572,18 @@
   //   · 하단 패널은 건드리지 않고 스테이지 위에만 뜨는 바 · renderScene 을 타므로 PNG·영상에도 그대로 반영
   // ============================================================
   const FRAME_LIMITS = { min: 0.70, max: 1.30, step: 0.10 };
+  // 사진 틀 전체 이동 클램프 — 틀 중심이 캔버스(960×720)를 벗어나지 않게 (최소 절반·중심 기준 사분면은 항상 캔버스 안에 남는다)
+  //   · 캔버스 밖으로 완전히 사라지지 않고, 남은 부분을 잡아 다시 끌어올 수 있는 크기를 보장
+  function clampFramePos() {
+    const cx = clamp(FRAME_GEO.cx + state.frameOx, 0, STAGE_W);
+    const cy = clamp(FRAME_GEO.cy + state.frameOy, 0, STAGE_H);
+    state.frameOx = cx - FRAME_GEO.cx;
+    state.frameOy = cy - FRAME_GEO.cy;
+  }
+  function frameBarOpen() {
+    const els = frameBarEls();
+    return !!(els.bar && !els.bar.hidden);
+  }
   function frameBarEls() {
     return {
       bar: document.getElementById('frame-size'),
@@ -2569,6 +2595,7 @@
     const nv = Math.round(clamp(v, FRAME_LIMITS.min, FRAME_LIMITS.max) * 100) / 100;
     if (nv === state.frameScale) return;
     state.frameScale = nv;
+    clampFramePos(); // 크기가 바뀌면 틀 안쪽 최소 겹침도 다시 보정
     dirty = true;
     positionFrameBar();
   }
@@ -2583,7 +2610,7 @@
     const bw = bar.offsetWidth || 110, bh = bar.offsetHeight || 36;
     const pad = Math.max(6, r.width * 0.02);
     const size = FRAME_GEO.size * (state.frameScale || 1);
-    const p = stageView(FRAME_GEO.cx, FRAME_GEO.cy + size / 2);
+    const p = stageView(FRAME_GEO.cx + state.frameOx, FRAME_GEO.cy + state.frameOy + size / 2);
     let left = clamp(p.x - bw / 2, pad, Math.max(pad, r.width - bw - pad));
     let top = clamp(p.y + 4, pad, Math.max(pad, r.height - bh - pad));
     const t = lastPhotoTag;
@@ -2802,7 +2829,8 @@
   // ============================================================
   // 8. 출력 — 📷 사진 출력(PNG 1920×1440) / 🎬 영상 출력(12fps · 7초)
   // ============================================================
-  const pngInfo = { lastSize: 0, lastType: '', lastW: 0, lastH: 0, lastFileName: '', count: 0 };
+  const pngInfo = { lastSize: 0, lastType: '', lastW: 0, lastH: 0, lastFileName: '', count: 0,
+    shareSize: 0, shareW: 0, shareH: 0, liteDataUrlLen: 0, canvasesReleased: false };
   const videoInfo = { active: false, startAt: 0, elapsed: 0, progress: 0, timer: null, rec: null, chunks: [],
     mime: '', ext: '', engine: '', mode: '', recSeq: null, count: 0, lastBlobSize: 0, lastMime: '', lastExt: '',
     lastFileName: '', lastDurationMs: 0, lastEngine: '' };
@@ -2835,9 +2863,6 @@
     const ariaKey = kind === 'photo' ? 'shareAriaPhoto' : (kind === 'video' ? 'shareAriaVideo' : 'shareAria');
     if (lab) lab.textContent = t(key);
     if (btn) btn.setAttribute('aria-label', t(ariaKey));
-    // 사진 결과 모달의 큰 공유 버튼 라벨도 같은 언어·같은 문구로
-    const mlab = document.getElementById('photo-modal-share-label');
-    if (mlab) mlab.textContent = t(kind === 'video' ? 'shareBtnVideo' : 'shareBtnPhoto');
   }
   function setShareReady(blob, fileName, mime) {
     if (!blob || !blob.size) return;
@@ -2847,9 +2872,6 @@
     renderShareLabel();
     const btn = document.getElementById('btn-share');
     if (btn) btn.hidden = false;
-    // 모달의 큰 공유 버튼 — toBlob 이 끝나 실제 파일이 준비됐으니 잠금 해제
-    const mshare = document.getElementById('photo-modal-share');
-    if (mshare) mshare.disabled = false;
   }
   function clearShare() {
     shareState.blob = null; shareState.name = ''; shareState.type = ''; shareState.kind = '';
@@ -2973,13 +2995,26 @@
       return false;
     } catch (e) { return false; }
   }
+  // 스마트폰(안드로이드·아이폰·인앱 포함) 판별 — 모바일은 꾹 눌러 갤러리 저장 모달, PC는 자동 다운로드
+  function isMobileDevice() {
+    try {
+      const ua = navigator.userAgent || '';
+      if (/Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini|IEMobile/i.test(ua)) return true;
+      if (navigator.userAgentData && navigator.userAgentData.mobile) return true; // UA Client Hints
+      if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return true;     // iPadOS 13+ (Mac UA + 터치)
+      if (window.matchMedia) {
+        const coarse = window.matchMedia('(pointer: coarse)').matches;
+        const fine = window.matchMedia('(pointer: fine)').matches;
+        if (coarse && !fine) return true;                                        // 터치 전용 기기
+      }
+      return false;
+    } catch (e) { return false; }
+  }
   function photoModalEls() {
     return {
       modal: document.getElementById('photo-modal'),
       img: document.getElementById('photo-modal-img'),
       guide: document.getElementById('photo-modal-guide'),
-      share: document.getElementById('photo-modal-share'),
-      shareLabel: document.getElementById('photo-modal-share-label'),
       close: document.getElementById('photo-modal-close'),
       x: document.getElementById('photo-modal-x'),
       status: document.getElementById('photo-modal-status'),
@@ -3004,11 +3039,6 @@
     els.img.src = dataUrl;
     els.img.alt = t('modalImgAlt');
     if (els.guide) els.guide.textContent = t('modalGuide');
-    if (els.shareLabel) els.shareLabel.textContent = t('shareBtnPhoto');
-    if (els.share) {
-      els.share.setAttribute('aria-label', t('shareAriaPhoto'));
-      els.share.disabled = !(shareState.blob && shareState.blob.size); // toBlob 완료 전엔 잠금 (곧 풀림)
-    }
     if (els.close) els.close.textContent = t('modalClose');
     if (els.x) els.x.setAttribute('aria-label', t('modalCloseAria'));
     setModalStatus('');
@@ -3021,7 +3051,8 @@
     const els = photoModalEls();
     if (!els.modal || els.modal.hidden) return;
     els.modal.hidden = true;
-    if (els.img) els.img.removeAttribute('src');
+    // data: URL 문자열·디코드된 이미지 메모리 즉시 해제 (안드로이드 WebView OOM 방지)
+    if (els.img) { els.img.src = ''; els.img.removeAttribute('src'); }
     setModalStatus('');
     photoModalState.open = false;
   }
@@ -3030,53 +3061,74 @@
     if (!els.modal) return;
     if (els.x) els.x.addEventListener('click', closePhotoModal);
     if (els.close) els.close.addEventListener('click', closePhotoModal);
-    if (els.share) els.share.addEventListener('click', function () {
-      if (els.share.disabled) return;
-      onShareClick();
-    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && photoModalOpen()) closePhotoModal(); });
     // 모달 안의 누름이 뒤 화면(프레임 바 닫힘 등)으로 새지 않게
     els.modal.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   }
   const photoModalState = { open: false, fileName: '', inApp: false, autoDownload: false };
 
+  // 최종 저장 전용 흐름 — 파일 공유 시트/윈도우 공유창을 빼고 100% 안 막히는 저장만 (튕김 0)
+  //   · 💻 PC(데스크톱): 1920×1440 PNG 자동 <a download> → 다운로드 폴더 저장 · 모달 없음 · 큰 공유 버튼 숨김
+  //   · 📱 스마트폰(카톡·인스타·네이버 인앱 포함): 1280×960 경량 JPEG data: URL 풀스크린 모달(꾹 눌러 갤러리 저장) · 하단 ✕ 닫기만
+  //   · 오프스크린 캔버스는 toBlob/toDataURL 직후 width=height=0 즉시 해제 · 모달 닫을 때 img.src='' (모바일 WebView OOM 방지)
+  const LITE_W = 1280, LITE_H = 960;
   function exportPng() {
     if (pngBusy || videoInfo.active) return;
     pngBusy = true;
-    clearShare();   // 새로 저장하는 파일의 공유 버튼이 되도록 이전 파일은 내린다
+    clearShare();   // 사진 출력은 공유 버튼(#btn-share)을 쓰지 않는다 — 이전 파일의 공유 버튼도 내린다
+    const fileName = 'oddling_card_' + state.mascot + '.png';
+    const mobile = isMobileDevice();
+    const inApp = isInAppBrowser();
+    const tickNow = curTick();
+    pngInfo.canvasesReleased = false;
+    function releaseCanvas(cv) { try { cv.width = 0; cv.height = 0; } catch (e) { /* noop */ } }
+    function finish() {
+      pngBusy = false;
+      pngInfo.canvasesReleased = true;
+      pngInfo.count++;
+    }
+
+    if (mobile) {
+      // 📱 스마트폰(모바일 Chrome · 카톡/인스타/네이버 인앱 포함) — 경량 모달만, blob 다운로드·OS 공유 시트 없음
+      const lite = document.createElement('canvas');
+      lite.width = LITE_W; lite.height = LITE_H;
+      const lx = lite.getContext('2d');
+      renderScene(lx, lite, tickNow, { stamp: true });
+      let dataUrl = '';
+      try { dataUrl = lite.toDataURL('image/jpeg', 0.92); } catch (e) { dataUrl = ''; }
+      releaseCanvas(lite);   // 1280×960 캔버스 메모리 즉시 해제 — data URL 문자열만 남긴다
+      pngInfo.liteDataUrlLen = dataUrl.length;
+      if (dataUrl) {
+        openPhotoModal(dataUrl, fileName, inApp);
+        setStatus(t('pngReadyInApp'));
+      } else {
+        setStatus(t('errPng'), true);
+        if (photoModalOpen()) setModalStatus(t('errPng'));
+      }
+      finish();
+      return;
+    }
+
+    // 💻 PC(데스크톱) — 1920×1440 PNG 자동 내려받기 → 다운로드 폴더 · 모달 없음 · 공유 버튼 없음
     const c = document.createElement('canvas');
     c.width = EXPORT_W; c.height = EXPORT_H;
     const x = c.getContext('2d');
-    renderScene(x, c, curTick(), { stamp: true });
-    const fileName = 'oddling_card_' + state.mascot + '.png';
-    const inApp = isInAppBrowser();
-    // ① 실제 <img> 용 data:image/png;base64 — 즉시 풀 스크린 모달로 띄운다
-    let dataUrl = '';
-    try { dataUrl = c.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
-    if (dataUrl) openPhotoModal(dataUrl, fileName, inApp);
+    renderScene(x, c, tickNow, { stamp: true });
     c.toBlob(function (blob) {
-      pngBusy = false;
-      if (!blob) {
-        setStatus(t('errPng'), true);
-        if (photoModalOpen()) setModalStatus(t('errPng'));
-        return;
-      }
-      // ② 자동 <a download> — 일반 Chrome·Safari·PC 에서만. 인앱에서는 헛된 '지원하지 않는 형식' 팝업을 막으려고 건너뛴다.
-      photoModalState.autoDownload = !inApp;
-      if (!inApp) {
+      releaseCanvas(c); // 오프스크린 1920×1440 캔버스 메모리 즉시 해제 (off.width = 0; off.height = 0)
+      if (blob && blob.size) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url; a.download = fileName;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        pngInfo.lastSize = blob.size; pngInfo.lastType = blob.type;
+        pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
+        setStatus(t('pngDone')); // ✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!
+      } else {
+        setStatus(t('errPng'), true);
       }
-      pngInfo.lastSize = blob.size; pngInfo.lastType = blob.type;
-      pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
-      pngInfo.count++;
-      // ③ 정직한 상태 문구 — 인앱에서는 절대 '갤러리 저장 완료' 라고 하지 않는다
-      if (inApp) setStatus(t('pngReadyInApp'));
-      else setStatus(fmt(t('pngDone'), { file: fileName, mb: (blob.size / 1048576).toFixed(1) }));
-      setShareReady(blob, fileName, 'image/png');
+      finish();
     }, 'image/png');
   }
 
@@ -3894,6 +3946,7 @@
         ribbonText: rt, hasRibbon: rt !== '',
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
+        frameOx: state.frameOx, frameOy: state.frameOy,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy,
@@ -3928,10 +3981,10 @@
       return Object.assign(out, {
         guide: els.guide ? els.guide.textContent : '',
         closeLabel: els.close ? els.close.textContent : '',
-        shareLabel: els.shareLabel ? els.shareLabel.textContent : '',
-        shareDisabled: !!(els.share && els.share.disabled),
         status: els.status ? els.status.textContent : '',
         srcPrefix: img && img.getAttribute('src') ? img.getAttribute('src').slice(0, 22) : '',
+        srcLen: img && img.getAttribute('src') ? img.getAttribute('src').length : 0,
+        shareBtnInModal: !!document.getElementById('photo-modal-share'),
         imgNatural: img ? { w: img.naturalWidth, h: img.naturalHeight } : null,
         imgRect: ir ? { x: Math.round(ir.left), y: Math.round(ir.top), w: Math.round(ir.width), h: Math.round(ir.height) } : null,
         modalRect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
@@ -3941,6 +3994,7 @@
     get share() {
       const b = document.getElementById('btn-share');
       return { ready: !!(shareState.blob && shareState.blob.size), name: shareState.name, type: shareState.type,
+        size: shareState.blob ? shareState.blob.size : 0,
         kind: shareState.kind, visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
@@ -3955,7 +4009,10 @@
     get frameBar() {
       const els = frameBarEls();
       const open = !!(els.bar && !els.bar.hidden);
-      const base = { open: open, scale: state.frameScale, min: FRAME_LIMITS.min, max: FRAME_LIMITS.max, step: FRAME_LIMITS.step };
+      const base = { open: open, scale: state.frameScale, min: FRAME_LIMITS.min, max: FRAME_LIMITS.max, step: FRAME_LIMITS.step,
+        ox: Math.round(state.frameOx * 10) / 10, oy: Math.round(state.frameOy * 10) / 10,
+        cx: Math.round((FRAME_GEO.cx + state.frameOx) * 10) / 10, cy: Math.round((FRAME_GEO.cy + state.frameOy) * 10) / 10,
+        size: Math.round(FRAME_GEO.size * state.frameScale) };
       if (!open) return base;
       const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
       return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) } });
