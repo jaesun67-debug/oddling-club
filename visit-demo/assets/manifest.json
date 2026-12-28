@@ -1,0 +1,367 @@
+{
+ "poses": {
+  "pino": [
+   {
+    "code": "P23",
+    "label": "꽃받침",
+    "say": "꽃받침~",
+    "hold": 7,
+    "hop": 10,
+    "file": "assets/poses/pino_p23.webp",
+    "bbox": [
+     27.5,
+     36.1,
+     411.3,
+     402.1
+    ],
+    "kr": "이쁜 척 ① 꽃받침 · 양볼 감싸기",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/PINO_P23_CUTE_FLOWER_CHIN.png"
+   },
+   {
+    "code": "P24",
+    "label": "브이",
+    "say": "브이!",
+    "hold": 6,
+    "hop": 8,
+    "file": "assets/poses/pino_p24.webp",
+    "bbox": [
+     54.4,
+     26.3,
+     382.6,
+     410.7
+    ],
+    "kr": "이쁜 척 ② 턱 밑 브이 · 깜찍 윙크",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/PINO_P24_CUTE_PEACE_V.png"
+   },
+   {
+    "code": "P25",
+    "label": "볼콕",
+    "say": "볼콕!",
+    "hold": 6,
+    "hop": 6,
+    "file": "assets/poses/pino_p25.webp",
+    "bbox": [
+     35.4,
+     25.7,
+     403.9,
+     411.3
+    ],
+    "kr": "이쁜 척 ③ 볼 콕 · 통통 볼 찔러보기",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/PINO_P25_CUTE_CHEEK_POKE.png"
+   },
+   {
+    "code": "P19",
+    "label": "박수",
+    "say": "짝짝짝!",
+    "hold": 6,
+    "hop": 12,
+    "file": "assets/poses/pino_p19.webp",
+    "bbox": [
+     42.8,
+     30.6,
+     391.7,
+     413.1
+    ],
+    "kr": "짝짝짝 박수 환호 · 활짝 웃음",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/PINO_P19_CLAP_HAPPY.png"
+   },
+   {
+    "code": "P15",
+    "label": "만세",
+    "say": "만세!",
+    "hold": 6,
+    "hop": 16,
+    "file": "assets/poses/pino_p15.webp",
+    "bbox": [
+     95.3,
+     28.7,
+     345.9,
+     413.1
+    ],
+    "kr": "한 발 번쩍 · 의기양양 승리 세리머니",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/PINO_P15_VICTORY_WAVE.png"
+   },
+   {
+    "code": "P9",
+    "label": "점프",
+    "say": "점프!",
+    "hold": 6,
+    "hop": 30,
+    "file": "assets/poses/pino_p9.webp",
+    "bbox": [
+     26.3,
+     43.4,
+     413.7,
+     394.2
+    ],
+    "kr": "대각선 공중 점프 · 환호",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/PINO_P9_JUMP_JOY.png"
+   },
+   {
+    "code": "P21",
+    "label": "댄스",
+    "say": "신난다~",
+    "hold": 6,
+    "hop": 10,
+    "file": "assets/poses/pino_p21.webp",
+    "bbox": [
+     38.5,
+     29.9,
+     403.3,
+     413.7
+    ],
+    "kr": "엉덩이 실룩 댄스 · 양팔 대각선",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/PINO_P21_WIGGLE_DANCE.png"
+   },
+   {
+    "code": "P11",
+    "label": "웃음",
+    "say": "ㅋㅋㅋ",
+    "hold": 6,
+    "hop": 12,
+    "file": "assets/poses/pino_p11.webp",
+    "bbox": [
+     30.6,
+     28.7,
+     410.7,
+     414.9
+    ],
+    "kr": "배 잡고 뒤로 젖혀 폭소",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/PINO_P11_BELLY_LAUGH.png"
+   },
+   {
+    "code": "P6",
+    "label": "활짝",
+    "say": "최고야!",
+    "hold": 6,
+    "hop": 6,
+    "file": "assets/poses/pino_p6.webp",
+    "bbox": [
+     34.8,
+     31.2,
+     406.4,
+     413.1
+    ],
+    "kr": "활짝 만족 · 양볼 감싼 미소",
+    "src": "downloads/oddling_stop_teapot_poses_0won/PINO_P6_HAPPY.png"
+   },
+   {
+    "code": "P1",
+    "label": "서기",
+    "say": "안녕!",
+    "hold": 6,
+    "hop": 4,
+    "file": "assets/poses/pino_p1.webp",
+    "bbox": [
+     33.0,
+     28.1,
+     406.4,
+     413.1
+    ],
+    "kr": "정본 서기 · 기본 자세",
+    "src": "work/oddling_diorama_test_0won/assets/poses/PINO_P1.png"
+   }
+  ],
+  "ember": [
+   {
+    "code": "E23",
+    "label": "꽃받침",
+    "say": "꽃받침~",
+    "hold": 7,
+    "hop": 10,
+    "file": "assets/poses/ember_e23.webp",
+    "bbox": [
+     67.2,
+     34.2,
+     371.6,
+     410.7
+    ],
+    "kr": "이쁜 척 ① 꽃받침 · 양볼 감싸기",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/EMBER_E23_CUTE_FLOWER_CHIN.png"
+   },
+   {
+    "code": "E24",
+    "label": "브이",
+    "say": "브이!",
+    "hold": 6,
+    "hop": 8,
+    "file": "assets/poses/ember_e24.webp",
+    "bbox": [
+     55.0,
+     30.6,
+     392.3,
+     414.9
+    ],
+    "kr": "이쁜 척 ② 턱 밑 브이 · 깜찍 윙크",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/EMBER_E24_CUTE_PEACE_V.png"
+   },
+   {
+    "code": "E25",
+    "label": "볼콕",
+    "say": "볼콕!",
+    "hold": 6,
+    "hop": 6,
+    "file": "assets/poses/ember_e25.webp",
+    "bbox": [
+     38.5,
+     26.3,
+     394.8,
+     410.7
+    ],
+    "kr": "이쁜 척 ③ 볼 콕 · 통통 볼 찔러보기",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/EMBER_E25_CUTE_CHEEK_POKE.png"
+   },
+   {
+    "code": "E19",
+    "label": "박수",
+    "say": "짝짝짝!",
+    "hold": 6,
+    "hop": 12,
+    "file": "assets/poses/ember_e19.webp",
+    "bbox": [
+     69.1,
+     29.9,
+     370.9,
+     413.7
+    ],
+    "kr": "짝짝짝 박수 환호 · 활짝 웃음",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/EMBER_E19_CLAP_HAPPY.png"
+   },
+   {
+    "code": "E15",
+    "label": "만세",
+    "say": "만세!",
+    "hold": 6,
+    "hop": 16,
+    "file": "assets/poses/ember_e15.webp",
+    "bbox": [
+     106.9,
+     31.2,
+     328.2,
+     408.8
+    ],
+    "kr": "두 발로 폴짝 · 한 발 높이 만세",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/EMBER_E15_VICTORY_PAW.png"
+   },
+   {
+    "code": "E9",
+    "label": "점프",
+    "say": "점프!",
+    "hold": 6,
+    "hop": 30,
+    "file": "assets/poses/ember_e9.webp",
+    "bbox": [
+     29.3,
+     67.8,
+     408.8,
+     366.1
+    ],
+    "kr": "대각선 공중 도약 · 앞발 뻗기",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/EMBER_E9_HOP_POUNCE.png"
+   },
+   {
+    "code": "E21",
+    "label": "댄스",
+    "say": "신난다~",
+    "hold": 6,
+    "hop": 10,
+    "file": "assets/poses/ember_e21.webp",
+    "bbox": [
+     73.3,
+     28.7,
+     367.3,
+     411.9
+    ],
+    "kr": "엉덩이 실룩 댄스 · 양팔 대각선",
+    "src": "downloads/oddling_stop_teapot_poses_25pack_0won/EMBER_E21_WIGGLE_DANCE.png"
+   },
+   {
+    "code": "E11",
+    "label": "웃음",
+    "say": "ㅋㅋㅋ",
+    "hold": 6,
+    "hop": 12,
+    "file": "assets/poses/ember_e11.webp",
+    "bbox": [
+     51.9,
+     28.7,
+     389.9,
+     410.7
+    ],
+    "kr": "뒤로 젖혀 배 보이고 두 발 벌린 폭소",
+    "src": "downloads/oddling_stop_teapot_poses_15pack_0won/EMBER_E11_HAPPY_LAUGH.png"
+   },
+   {
+    "code": "E6",
+    "label": "활짝",
+    "say": "최고야!",
+    "hold": 6,
+    "hop": 6,
+    "file": "assets/poses/ember_e6.webp",
+    "bbox": [
+     58.1,
+     28.1,
+     384.4,
+     413.1
+    ],
+    "kr": "활짝 만족 · 눈웃음",
+    "src": "downloads/oddling_stop_teapot_poses_0won/EMBER_E6_HAPPY.png"
+   },
+   {
+    "code": "E1",
+    "label": "서기",
+    "say": "안녕!",
+    "hold": 6,
+    "hop": 4,
+    "file": "assets/poses/ember_e1.webp",
+    "bbox": [
+     46.4,
+     31.8,
+     390.5,
+     411.3
+    ],
+    "kr": "정본 서기 · 기본 자세",
+    "src": "work/oddling_diorama_test_0won/assets/poses/EMBER_E1.png"
+   }
+  ]
+ },
+ "bg": {
+  "cheer": {
+   "file": "assets/bg/bg_cheer.webp",
+   "src": "downloads/oddling_storybook_bg_v3/01_BG_RAINBOW_VILLAGE_16x9_2K.jpg",
+   "crop": [
+    340,
+    0,
+    2380,
+    1530
+   ]
+  },
+  "birthday": {
+   "file": "assets/bg/bg_birthday.webp",
+   "src": "downloads/oddling_storybook_bg_v3/04_BG_FAIRY_CASTLE_16x9_2K.jpg",
+   "crop": [
+    340,
+    0,
+    2380,
+    1530
+   ]
+  },
+  "praise": {
+   "file": "assets/bg/bg_praise.webp",
+   "src": "downloads/oddling_storybook_bg_v3/02_BG_MAGIC_FOREST_16x9_2K.jpg",
+   "crop": [
+    340,
+    0,
+    2380,
+    1530
+   ]
+  }
+ },
+ "sample": {
+  "file": "assets/sample/sample_sarang.webp",
+  "src": "downloads/sarang_turnaround/07_expression.png",
+  "note": "AI-rendered sample character (사랑이 turnaround) — not a real child photo"
+ },
+ "sprite_px": 440,
+ "total_bytes": 869706
+}
