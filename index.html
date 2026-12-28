@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121614">
-  <title>이상한 나라의 친구들 — Oddling Club</title>
-  <meta name="description" content="이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 13마리 친구들, 그리고 캐릭터와 사진 찍기.">
-  <meta property="og:title" content="이상한 나라의 친구들 — Oddling Club">
-  <meta property="og:description" content="캐릭터 영상과 13마리 친구들. 캐릭터와 사진 찍기.">
+  <title>Oddling Club — Snap & Say Hi!</title>
+  <meta name="description" content="Oddling Club — Snap & Say Hi! 캐릭터 영상과 친구들, 그리고 캐릭터와 사진 찍기.">
+  <meta property="og:title" content="Oddling Club — Snap & Say Hi!">
+  <meta property="og:description" content="캐릭터 영상과 친구들. 캐릭터와 사진 찍기.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oddling Club — Snap & Say Hi!">
+  <meta name="twitter:description" content="캐릭터 영상과 친구들. 캐릭터와 사진 찍기.">
+  <meta name="twitter:image" content="assets/hero.jpg">
   <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
@@ -75,6 +79,7 @@
       -webkit-backdrop-filter:saturate(140%) blur(14px);
       backdrop-filter:saturate(140%) blur(14px);
       border-bottom:1px solid var(--line);
+      transition:background-color .45s ease, border-color .45s ease;
     }
     .brand{ display:flex; align-items:center; gap:9px; min-width:0; text-decoration:none; color:var(--cream); }
     .brand img{ width:30px; height:30px; border-radius:9px; display:block; flex:none; }
@@ -92,7 +97,7 @@
       color:#231607; font-size:clamp(11.5px, 3vw, 13px); font-weight:800; letter-spacing:-.01em;
       text-decoration:none; white-space:nowrap;
       box-shadow:0 4px 16px rgba(240,178,90,.22), inset 0 1px 0 rgba(255,255,255,.4);
-      transition:transform .18s ease, box-shadow .18s ease;
+      transition:transform .18s ease, box-shadow .18s ease, background-color .45s ease, color .45s ease;
     }
     .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
     .top-cta:active{ transform:scale(.97); }
@@ -105,7 +110,7 @@
       border-radius:999px; border:1px solid var(--line-2); background:rgba(10,18,13,.6);
       color:var(--cream); font:inherit; font-size:clamp(10.5px, 2.8vw, 12px); font-weight:700; line-height:1;
       cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
-      transition:border-color .18s ease, background .18s ease, transform .18s ease;
+      transition:border-color .18s ease, background-color .45s ease, transform .18s ease;
     }
     .lang-btn:hover{ border-color:rgba(240,178,90,.7); }
     .lang-btn:active{ transform:scale(.96); }
@@ -115,12 +120,14 @@
       position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px;
       background:#131f17; border:1px solid var(--line-2); border-radius:14px; padding:4px;
       box-shadow:0 18px 40px -12px rgba(0,0,0,.92); display:flex; flex-direction:column; gap:2px;
+      transition:background-color .45s ease, border-color .45s ease;
     }
     .lang-menu[hidden]{ display:none; }
     .lang-opt{
       display:flex; align-items:center; justify-content:space-between; gap:10px;
       width:100%; padding:8px 10px; border:0; border-radius:10px; background:transparent;
       color:var(--cream); font:inherit; font-size:13px; font-weight:600; text-align:left; cursor:pointer; white-space:nowrap;
+      transition:background-color .3s ease, color .3s ease;
     }
     .lang-opt:hover{ background:rgba(245,238,223,.08); }
     .lang-opt[aria-checked="true"]{ background:rgba(240,178,90,.16); color:var(--gold-b); }
@@ -222,7 +229,7 @@
       border:1px solid var(--line-2); background:#0b130e;
       color:var(--cream); font:inherit; padding:0; overflow:hidden; cursor:pointer;
       filter:saturate(.86) brightness(.82);
-      transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, filter .16s ease;
+      transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, filter .16s ease, background-color .45s ease;
     }
     .chip img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
     .chip-num{
@@ -247,8 +254,9 @@
 
     /* 영상 아래에는 유튜브 링크 1줄만 (라벨·제목·부제 제거) */
     .feat-meta{ margin-top:14px; margin-bottom:2px; display:flex; flex-direction:column; align-items:center; max-width:620px; }
-    .feat-links{ margin-top:0; }
+    .feat-links{ margin-top:0; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap; white-space:nowrap; }
     .feat-links:empty{ display:none; }
+    .feat-sep{ font-size:12px; color:var(--muted-2); line-height:1; }
     .feat-link{ font-size:12.5px; font-weight:600; color:var(--gold-b); text-decoration:none; opacity:.92; }
     .feat-link:hover{ text-decoration:underline; }
 
@@ -263,13 +271,37 @@
     .dex-en{ font-size:11.5px; font-weight:600; letter-spacing:.14em; color:var(--muted-2); }
     .dex-hint{ font-size:11.5px; color:var(--muted-2); letter-spacing:.02em; }
 
+    /* ---------------- World tabs (친구들 / 삑삑이 / 생존) ---------------- */
+    .dex-title-tabs{ align-items:center; }
+    .world-tabs{
+      display:inline-flex; align-items:center; gap:4px; padding:4px;
+      border-radius:999px; background:rgba(245,238,223,.06); border:1px solid var(--line);
+    }
+    .world-tab{
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:38px; padding:0 17px; border-radius:999px; border:0;
+      background:transparent; color:var(--muted);
+      font:inherit; font-size:clamp(14px, 3.7vw, 16.5px); font-weight:800; letter-spacing:-.01em; line-height:1;
+      white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent;
+      transition:background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .16s ease;
+    }
+    .world-tab:hover{ color:var(--cream); background:rgba(245,238,223,.08); }
+    .world-tab:active{ transform:scale(.96); }
+    .world-tab:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .world-tab[aria-selected="true"]{
+      background:linear-gradient(180deg, var(--gold-b), var(--gold-d));
+      color:#231607;
+      box-shadow:0 8px 20px -10px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+
     .grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+    .grid[hidden]{ display:none; }
     @media (min-width:720px){ .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; } }
     @media (min-width:1000px){ .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; } }
 
     .card{
       background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden;
-      transition:transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+      transition:transform .24s ease, border-color .24s ease, box-shadow .24s ease, background-color .45s ease;
     }
     .card:hover{
       transform:translateY(-4px);
@@ -281,7 +313,7 @@
       color:inherit; font:inherit; text-align:left; cursor:pointer;
     }
     .card-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px; border-radius:16px; }
-    .card-media{ position:relative; aspect-ratio:4 / 5; overflow:hidden; background:#0b130e; }
+    .card-media{ position:relative; aspect-ratio:4 / 5; overflow:hidden; background:#0b130e; transition:background-color .45s ease; }
     .card-media img{
       width:100%; height:100%; object-fit:cover; display:block;
       transition:transform .5s cubic-bezier(.2,.7,.2,1);
@@ -293,6 +325,7 @@
       background:rgba(8,14,10,.56); border:1px solid rgba(245,238,223,.14);
       -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
       padding:3px 7px; border-radius:999px; line-height:1.2;
+      transition:background-color .45s ease, color .45s ease, border-color .45s ease;
     }
     .card-body{ padding:11px 12px 13px; display:flex; flex-direction:column; gap:3px; }
     .card-name{
@@ -303,6 +336,7 @@
     .card-line{
       margin:0; font-size:12.5px; line-height:1.45; color:#a8b5a7; word-break:keep-all;
       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+      transition:color .45s ease;
     }
 
     /* ---------------- Big CTA ---------------- */
@@ -323,7 +357,7 @@
       color:#231607; font-size:clamp(17px, 4.6vw, 22px); font-weight:800; letter-spacing:-.01em;
       text-decoration:none;
       box-shadow:0 20px 44px -16px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.5);
-      transition:transform .2s ease, box-shadow .2s ease;
+      transition:transform .2s ease, box-shadow .2s ease, background-color .45s ease, color .45s ease;
     }
     .cta-big:hover{ transform:translateY(-2px); box-shadow:0 26px 52px -16px rgba(240,178,90,.7), inset 0 1px 0 rgba(255,255,255,.5); }
     .cta-big:active{ transform:scale(.985); }
@@ -337,7 +371,7 @@
       color:var(--gold-b); font:inherit; font-size:clamp(13.5px, 3.6vw, 15px); font-weight:700;
       letter-spacing:-.01em; line-height:1.2; white-space:nowrap; cursor:pointer;
       -webkit-tap-highlight-color:transparent;
-      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+      transition:transform .18s ease, background-color .18s ease, border-color .18s ease, color .45s ease;
     }
     .cta-share:hover{ background:rgba(240,178,90,.12); border-color:rgba(240,178,90,.8); }
     .cta-share:active{ transform:scale(.97); }
@@ -388,9 +422,10 @@
       box-shadow:0 44px 110px -30px rgba(0,0,0,.92);
       outline:none;
       animation:modalIn .22s ease both;
+      transition:background-color .45s ease;
     }
     @keyframes modalIn{ from{ opacity:0; transform:translateY(10px) scale(.985); } to{ opacity:1; transform:none; } }
-    .m-media{ position:relative; background:#070e0a; overflow:hidden; aspect-ratio:9 / 16; min-width:0; }
+    .m-media{ position:relative; background:#070e0a; overflow:hidden; aspect-ratio:9 / 16; min-width:0; transition:background-color .45s ease; }
     .m-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
     .m-nav{
       position:absolute; top:50%; transform:translateY(-50%);
@@ -398,7 +433,7 @@
       border:1px solid rgba(245,238,223,.2); background:rgba(8,14,10,.58);
       -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
       color:var(--cream); display:grid; place-items:center; cursor:pointer;
-      transition:border-color .18s ease, color .18s ease, transform .18s ease;
+      transition:border-color .18s ease, color .18s ease, transform .18s ease, background-color .45s ease;
     }
     .m-nav:hover{ border-color:rgba(240,178,90,.75); color:var(--gold-b); }
     .m-nav:active{ transform:translateY(-50%) scale(.94); }
@@ -418,7 +453,7 @@
       border:1px solid rgba(245,238,223,.2); background:rgba(8,14,10,.6);
       -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
       color:var(--cream); display:grid; place-items:center; cursor:pointer;
-      transition:border-color .18s ease, color .18s ease, transform .18s ease;
+      transition:border-color .18s ease, color .18s ease, transform .18s ease, background-color .45s ease;
     }
     .m-close:hover{ border-color:rgba(240,178,90,.75); color:var(--gold-b); }
     .m-close:active{ transform:scale(.94); }
@@ -449,11 +484,12 @@
       background:linear-gradient(180deg, #f9d28d, #eca94f); color:#231607;
       font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
       box-shadow:0 12px 30px -12px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.5);
-      transition:transform .18s ease, box-shadow .18s ease;
+      transition:transform .18s ease, box-shadow .18s ease, background-color .45s ease, color .45s ease;
     }
     .m-cta:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(240,178,90,.7), inset 0 1px 0 rgba(255,255,255,.5); }
     .m-cta:active{ transform:scale(.98); }
     .m-cta:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+    .m-cta[hidden]{ display:none; }
     .m-cta .emo{ font-size:1.1em; line-height:1; }
     .m-dots{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .m-dot{ width:5px; height:5px; border-radius:50%; background:rgba(245,238,223,.18); transition:all .2s ease; }
@@ -473,13 +509,145 @@
       .brand-text small{ display:none; }
     }
 
+    /* ============================================================
+       WORLD THEMES — body[data-world="oddling | bbik | saengjon"]
+       oddling = 기본(이 CSS 그대로) · bbik = 밤 편의점 민트·코랄 · saengjon = 딥 네이비·엠버·시안
+       ============================================================ */
+    body{ position:relative; }
+    .world-bg{ position:absolute; top:0; left:0; right:0; height:100vh; z-index:-1; pointer-events:none; overflow:hidden; }
+    .world-bg .wb{ position:absolute; inset:0; opacity:0; transition:opacity .65s ease; background-size:cover; background-position:center; background-repeat:no-repeat; }
+    .world-bg .wb-bbik{
+      background-image:
+        linear-gradient(180deg, rgba(233,249,244,.56) 0%, rgba(233,249,244,.56) 36%, rgba(233,249,244,.88) 74%, rgba(233,249,244,1) 100%),
+        url("assets/bg_bbik.webp");
+    }
+    .world-bg .wb-saengjon{
+      background-image:
+        linear-gradient(180deg, rgba(5,10,20,.46) 0%, rgba(5,10,20,.50) 36%, rgba(5,10,20,.86) 74%, rgba(5,10,20,1) 100%),
+        url("assets/bg_saengjon.webp");
+    }
+    body[data-world="bbik"] .wb-bbik{ opacity:1; }
+    body[data-world="saengjon"] .wb-saengjon{ opacity:1; }
+
+    /* —— world: bbik (편의점 밤·민트·코랄·밝은 시트콤) —— */
+    body[data-world="bbik"]{
+      --bg:#e9f9f4;
+      --bg-soft:#d8f3ea;
+      --panel:#ffffff;
+      --cream:#0f3038;
+      --muted:#3f6670;
+      --muted-2:#46686f;
+      --line:rgba(15,48,56,.10);
+      --line-2:rgba(15,48,56,.20);
+      --gold:#ff5d6c;
+      --gold-b:#c9344b;
+      --gold-d:#ee4a5e;
+      background:
+        radial-gradient(900px 480px at 50% -12%, rgba(255,107,107,.16), transparent 66%),
+        radial-gradient(720px 460px at 100% 30%, rgba(46,205,176,.20), transparent 70%),
+        var(--bg);
+    }
+    body[data-world="bbik"] .top{ background:rgba(233,249,244,.80); }
+    body[data-world="bbik"] .lang-btn{ background:rgba(255,255,255,.72); }
+    body[data-world="bbik"] .lang-menu{ background:#ffffff; box-shadow:0 18px 40px -12px rgba(15,48,56,.28); }
+    body[data-world="bbik"] .lang-opt:hover{ background:rgba(15,48,56,.06); }
+    body[data-world="bbik"] .lang-opt[aria-checked="true"]{ background:rgba(255,93,108,.12); color:#b3293f; }
+    body[data-world="bbik"] .stage{ background:#0b2a2e; }
+    body[data-world="bbik"] .feat-play{ background:rgba(8,26,28,.34); }
+    body[data-world="bbik"] .chip{ background:#cfeee6; }
+    body[data-world="bbik"] .card{ box-shadow:0 14px 30px -22px rgba(15,48,56,.35); }
+    body[data-world="bbik"] .card:hover{ box-shadow:0 20px 40px -24px rgba(15,48,56,.42); }
+    body[data-world="bbik"] .card-media{ background:#dcf3ed; }
+    body[data-world="bbik"] .card-num{ color:#0f3038; background:rgba(255,255,255,.76); border-color:rgba(15,48,56,.14); }
+    body[data-world="bbik"] .card-line{ color:#3f6670; }
+    body[data-world="bbik"] .world-tabs{ background:rgba(15,48,56,.06); }
+    body[data-world="bbik"] .world-tab:hover{ background:rgba(15,48,56,.08); }
+    body[data-world="bbik"] .world-tab[aria-selected="true"]{
+      color:#3c0a12; background:linear-gradient(180deg,#ff9a8f,#ff5f70);
+      box-shadow:0 8px 20px -10px rgba(255,95,112,.65), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    body[data-world="bbik"] .top-cta,
+    body[data-world="bbik"] .cta-big,
+    body[data-world="bbik"] .m-cta{
+      background:linear-gradient(180deg,#ff9a8f,#ff5f70); color:#3c0a12;
+      box-shadow:0 12px 28px -12px rgba(255,95,112,.55), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    body[data-world="bbik"] .cta-share{ border-color:rgba(255,93,108,.55); background:rgba(255,93,108,.07); color:#b3293f; }
+    body[data-world="bbik"] .cta-share:hover{ background:rgba(255,93,108,.14); border-color:rgba(255,93,108,.8); }
+    body[data-world="bbik"] .modal-backdrop{ background:rgba(8,36,40,.55); }
+    body[data-world="bbik"] .modal-panel{ background:linear-gradient(155deg,#ffffff,#e7f8f2); }
+    body[data-world="bbik"] .m-media{ background:#0b2a2e; }
+    body[data-world="bbik"] .m-nav,
+    body[data-world="bbik"] .m-close,
+    body[data-world="bbik"] .m-count{ background:rgba(255,255,255,.72); color:#0f3038; border-color:rgba(15,48,56,.2); }
+    body[data-world="bbik"] .m-nav:hover,
+    body[data-world="bbik"] .m-close:hover{ border-color:rgba(255,93,108,.7); color:#c9344b; }
+    body[data-world="bbik"] .toast{ background:linear-gradient(180deg,#fff3ef,#ffd9d3); color:#3c0a12; }
+
+    /* —— world: saengjon (딥 네이비·엠버 불꽃·시안 상태창) —— */
+    body[data-world="saengjon"]{
+      --bg:#050a15;
+      --bg-soft:#0a1425;
+      --panel:#0c192c;
+      --cream:#e9f1ff;
+      --muted:#8ea3c0;
+      --muted-2:#7c91af;
+      --line:rgba(233,241,255,.10);
+      --line-2:rgba(233,241,255,.20);
+      --gold:#ff8a3d;
+      --gold-b:#ffb066;
+      --gold-d:#e4662a;
+      background:
+        radial-gradient(900px 480px at 50% -12%, rgba(255,122,60,.17), transparent 66%),
+        radial-gradient(760px 480px at 8% 36%, rgba(63,224,255,.10), transparent 70%),
+        var(--bg);
+    }
+    body[data-world="saengjon"] .top{ background:rgba(5,10,21,.76); }
+    body[data-world="saengjon"] .lang-btn{ background:rgba(10,20,37,.7); }
+    body[data-world="saengjon"] .lang-menu{ background:#0c192c; }
+    body[data-world="saengjon"] .lang-opt[aria-checked="true"]{ background:rgba(63,224,255,.14); color:#8ae9ff; }
+    body[data-world="saengjon"] .stage{
+      background:#03070f; border-color:rgba(63,224,255,.28);
+      box-shadow:0 28px 70px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(63,224,255,.10);
+    }
+    body[data-world="saengjon"] .chip{ background:#091425; }
+    body[data-world="saengjon"] .card-media{ background:#08111f; }
+    body[data-world="saengjon"] .card-num{ background:rgba(5,10,20,.64); }
+    body[data-world="saengjon"] .card-line{ color:#9db2cf; }
+    body[data-world="saengjon"] .world-tabs{ background:rgba(233,241,255,.07); }
+    body[data-world="saengjon"] .world-tab:hover{ background:rgba(233,241,255,.09); }
+    body[data-world="saengjon"] .world-tab[aria-selected="true"]{
+      color:#03131f; background:linear-gradient(180deg,#8bf0ff,#2fb4e8);
+      box-shadow:0 8px 22px -10px rgba(63,224,255,.7), inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    body[data-world="saengjon"] .top-cta,
+    body[data-world="saengjon"] .cta-big{
+      background:linear-gradient(180deg,#ffa55c,#ff7a3d); color:#2a1206;
+      box-shadow:0 14px 34px -14px rgba(255,122,60,.6), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    body[data-world="saengjon"] .m-cta{
+      background:linear-gradient(180deg,#8bf0ff,#2fb4e8); color:#03131f;
+      box-shadow:0 12px 30px -12px rgba(63,224,255,.55), inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    body[data-world="saengjon"] .cta-share{ border-color:rgba(255,138,61,.55); background:rgba(255,138,61,.08); color:#ffb066; }
+    body[data-world="saengjon"] .cta-share:hover{ background:rgba(255,138,61,.16); border-color:rgba(255,138,61,.85); }
+    body[data-world="saengjon"] .modal-backdrop{ background:rgba(1,4,10,.84); }
+    body[data-world="saengjon"] .modal-panel{ background:linear-gradient(155deg,#0e1c34,#060d1a); }
+    body[data-world="saengjon"] .m-media{ background:#040911; }
+    body[data-world="saengjon"] .m-nav,
+    body[data-world="saengjon"] .m-close,
+    body[data-world="saengjon"] .m-count{ background:rgba(5,10,20,.64); }
+
     @media (prefers-reduced-motion:reduce){
       *, *::before, *::after{ animation:none !important; transition:none !important; }
       html{ scroll-behavior:auto; }
     }
   </style>
 </head>
-<body id="top">
+<body id="top" data-world="oddling">
+
+  <!-- world ambient background (friend / bbik / saengjon — fixed, no external requests) -->
+  <div class="world-bg" id="world-bg" aria-hidden="true"><i class="wb wb-bbik"></i><i class="wb wb-saengjon"></i></div>
 
   <!-- SVG icon sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
@@ -552,17 +720,22 @@
       </div>
     </section>
 
-    <!-- ============ 2. Character dex — 13 friends (1st = HONGMI #013, 2027 정미년 붉은 아기 양) ============ -->
+    <!-- ============ 2. Character dex — 3 world tabs: 친구들 (Oddling) / 삑삑이 (편의점 삑삑이) / 생존 (《생존》) ============ -->
     <section class="dex" id="dex" aria-labelledby="dex-title">
+      <h2 class="sr-only" id="dex-title" data-i18n="dexTitle">친구들</h2>
       <div class="dex-head">
-        <div class="dex-title">
-          <h2 id="dex-title" data-i18n="dexTitle">친구들</h2>
-          <span class="dex-en" data-i18n="dexEn">ODDLING · 도감</span>
+        <div class="dex-title dex-title-tabs">
+          <div class="world-tabs" role="tablist" aria-label="세계 고르기" data-i18n-aria="tabsAria">
+            <button class="world-tab" type="button" role="tab" id="tab-oddling" data-world-tab="oddling" aria-selected="true" aria-controls="grid" data-i18n="tabOddling">친구들</button>
+            <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
+            <button class="world-tab" type="button" role="tab" id="tab-saengjon" data-world-tab="saengjon" aria-selected="false" aria-controls="grid-saengjon" tabindex="-1" data-i18n="tabSaengjon">생존</button>
+          </div>
+          <span class="dex-en" id="dex-en">ODDLING · 도감</span>
         </div>
         <span class="dex-hint" data-i18n="dexHint">카드를 눌러 자세히 보기</span>
       </div>
 
-      <div class="grid" id="grid">
+      <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-oddling">
         <article class="card" data-id="013">
           <button class="card-btn" type="button" data-id="013" aria-haspopup="dialog" aria-label="No.013 HONGMI 홍미 — 자세히 보기">
             <div class="card-media">
@@ -732,6 +905,10 @@
           </button>
         </article>
       </div>
+
+      <!-- 세계 탭 2: 편의점 삑삑이 · 3: 《생존》 — 카드 목록은 스크립트(`CAST`)가 렌더링 -->
+      <div class="grid" id="grid-bbik" role="tabpanel" aria-labelledby="tab-bbik" hidden></div>
+      <div class="grid" id="grid-saengjon" role="tabpanel" aria-labelledby="tab-saengjon" hidden></div>
     </section>
 
     <!-- ============ 3. Big CTA — one button + share pill ============ -->
@@ -775,12 +952,13 @@
         <span class="m-count" id="m-count" aria-hidden="true">1 / 13</span>
       </div>
       <div class="m-info">
-        <p class="m-eyebrow"><span id="m-num">#001</span> · ODDLING</p>
+        <p class="m-eyebrow"><span id="m-num">#001</span> · <span id="m-world">ODDLING</span></p>
         <h2 class="m-head"><span id="m-name">EMBER</span> <span class="m-kr" id="m-kr">엠버</span></h2>
         <hr class="m-rule">
         <p class="m-tag-kr" id="m-tag-kr"></p>
         <p class="m-tag-en" id="m-tag-en"></p>
         <a class="m-cta" id="m-cta" href="./card/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="mCta">이 친구와 사진 찍기</span></a>
+        <a class="m-cta" id="m-yt" href="https://www.youtube.com/@RIOStudioKR" target="_blank" rel="noopener noreferrer" hidden><span class="emo" aria-hidden="true">▶</span> <span id="m-yt-txt"></span></a>
         <div class="m-dots" id="m-dots" aria-hidden="true"></div>
       </div>
     </section>
@@ -905,6 +1083,198 @@
     ];
 
     /* =====================================================================
+       1-B. WORLD CAST — 탭 2 「삑삑이」(《편의점 삑삑이》) · 탭 3 「생존」(《생존》)
+       · 카드 = assets/cast_<world>/<key>.jpg (600×750) · 모달 = <key>_view.jpg (720×1280)
+       · loc = ko / en / es / ja / zh { name, sub, line, long }
+       ===================================================================== */
+    const CAST = {
+      bbik: {
+        channel: 'https://www.youtube.com/@RIOStudioKR',
+        handle: '@RIOStudioKR',
+        ig: 'https://www.instagram.com/riostudiokr/',
+        igHandle: '@riostudiokr',
+        items: [
+          { key:'bbik', code:'BEEP-24', accent:'#56d8c6', card:'assets/cast_bbik/bbik.jpg', view:'assets/cast_bbik/bbik_view.jpg',
+            loc: {
+              ko: { name:'삑삑이', sub:'BBik-bbik-i', line:'삑! 소리로 손님을 맞이하는 편의점 알바 1호 로봇', long:'바코드 스캐너 소리 “삑”에서 이름을 얻은 165cm CRT 얼굴 로봇 알바. 무덤덤한 표정과 달리 손님을 누구보다 다정하게 챙겨요.' },
+              en: { name:'BBik-bbik-i', sub:'No.1 clerk', line:"Beep! The convenience store's No.1 robot clerk", long:'A 165cm robot clerk with a CRT face, named after the “beep” of the barcode scanner — deadpan outside, a soft heart inside.' },
+              es: { name:'BBik-bbik-i', sub:'dependiente n.º 1', line:'¡Bip! El robot dependiente número 1 de la tienda', long:'Un dependiente robot de 165 cm con cara de tele CRT, bautizado por el “bip” del lector de código de barras: cara seria por fuera, corazón tierno por dentro.' },
+              ja: { name:'BBik-bbik-i', sub:'店員1号', line:'ピッ！でお客さんを迎えるコンビニのロボット店員1号', long:'バーコードの「ピッ」から名をもらった165cm・CRT顔のロボット店員。無表情なのに、だれよりも優しくお客さんを気遣う。' },
+              zh: { name:'BBik-bbik-i', sub:'1号店员', line:'“哔”一声迎接客人的便利店1号机器人店员', long:'名字来自扫码器的“哔”声——165厘米高、CRT脸的机器人店员。面无表情，却比谁都温柔地照顾客人。' }
+            } },
+          { key:'obok', code:'OBOK-I', accent:'#f0b25a', card:'assets/cast_bbik/obok.jpg', view:'assets/cast_bbik/obok_view.jpg',
+            loc: {
+              ko: { name:'오복이', sub:'Obok-i', line:'금색 방울을 단 편의점 카운터의 턱시도 고양이', long:'어느 날부터 편의점 카운터에 살기 시작한 정겨운 턱시도 고양이. 금색 방울 소리 “딸랑”이 등장 신호였어요.' },
+              en: { name:'Obok-i', sub:'store cat', line:'The tuxedo cat of the counter, with a little golden bell', long:'The dear tuxedo cat who made the convenience store counter his home. The soft jingle of his golden bell was his way of saying hello.' },
+              es: { name:'Obok-i', sub:'gato de la tienda', line:'El gato de esmoquin del mostrador, con una campanilla dorada', long:'El querido gato de esmoquin que hizo su casa del mostrador de la tienda. El suave tintineo de su campanilla dorada era su saludo.' },
+              ja: { name:'Obok-i', sub:'看板猫', line:'金の鈴をつけたカウンターのタキシード猫', long:'ある日からコンビニのカウンターに住みついた、愛らしいタキシード猫。金の鈴の「チリン」が登場の合図でした。' },
+              zh: { name:'Obok-i', sub:'店猫', line:'戴着金色铃铛的收银台燕尾服猫咪', long:'不知从哪天起住在便利店收银台上的燕尾服猫咪。金色铃铛轻轻一响，就是他来打招呼的方式。' }
+            } },
+          { key:'cheolkeok', code:'CHEOLKEOK', accent:'#9fd8ff', card:'assets/cast_bbik/cheolkeok.jpg', view:'assets/cast_bbik/cheolkeok_view.jpg',
+            loc: {
+              ko: { name:'철컥이', sub:'CHEOLKEOK', line:'차를 갖고 오라는 3단 변신 메카 손님', long:'펄 화이트와 다크 티타늄, 시안 LED 바이저의 2.4m 3단 변신 메카. “주차 등록 부탁한다” 하고 나타나, 알고 보니 자기가 바로 그 차였어요.' },
+              en: { name:'CHEOLKEOK', sub:'transforming mecha guest', line:'The 3-stage transforming mecha who wants his car back', long:'A 2.4m three-stage transforming mecha in pearl white and dark titanium, with a cyan LED visor. He arrives asking to register his car — and turns out he is the car.' },
+              es: { name:'CHEOLKEOK', sub:'cliente mecha', line:'El mecha de tres fases que pide que le traigan su coche', long:'Un mecha de 2,4 m con tres fases de transformación, blanco perla y titanio oscuro, con visor LED cian. Llega pidiendo registrar su coche… y resulta que él mismo es el coche.' },
+              ja: { name:'CHEOLKEOK', sub:'変形メカのお客さん', line:'「車を持って来い」と3段変形メカのお客さん', long:'パールホワイトとダークチタン、シアンLEDバイザーの2.4m・3段変形メカ。駐車登録を頼みにきたのに、実は自分が「車」でした。' },
+              zh: { name:'CHEOLKEOK', sub:'变形机甲客人', line:'要求“把车开来”的三段变形机甲客人', long:'珍珠白与深钛色、青色LED护目镜的2.4米三段变形机甲。来登记停车，结果自己就是那辆“车”。' }
+            } },
+          { key:'boya', code:'BOYA', accent:'#ffb0c4', card:'assets/cast_bbik/boya.jpg', view:'assets/cast_bbik/boya_view.jpg',
+            loc: {
+              ko: { name:'뽀야', sub:'BOYA', line:'무로고 막대사탕을 든 진고동 머리 아기 손님', long:'강아지 모자와 진고동 머리, 맨손 다섯 손가락이 트레이드마크인 오리지널 아기 손님. “쩌돈!” 한마디로 계산대를 접수했어요.' },
+              en: { name:'BOYA', sub:'baby guest', line:'The baby guest with a lollipop and a bright “500 won!”', long:'An original baby guest with a puppy hat, dark-brown hair and five bare fingers. One word — “500 won!” — and the counter was hers.' },
+              es: { name:'BOYA', sub:'bebé cliente', line:'La bebé clienta de la piruleta y el “¡500 wones!”', long:'Una bebé clienta original con gorro de perrito, pelo castaño oscuro y cinco dedos al aire. Con un solo “¡500 wones!” conquistó el mostrador.' },
+              ja: { name:'BOYA', sub:'赤ちゃんお客さん', line:'無地のペロペロキャンディを持った赤ちゃんお客さん', long:'わんちゃん帽子にこげ茶の髪、素手の五本指がトレードマークのオリジナル赤ちゃんお客さん。「ごひゃくえん！」の一言でレジを制覇。' },
+              zh: { name:'BOYA', sub:'宝宝客人', line:'拿着无商标棒棒糖的宝宝客人', long:'小狗帽、深棕头发、光光头五根手指是标志的原创宝宝客人。一句“五百块！”就占领了收银台。' }
+            } },
+          { key:'sera', code:'SERA', accent:'#7fe0b5', card:'assets/cast_bbik/sera.jpg', view:'assets/cast_bbik/sera_view.jpg',
+            loc: {
+              ko: { name:'세라', sub:'SERA', line:'에메랄드 벨벳 조끼의 도자기 안드로이드', long:'매끈한 진주백색 도자기 얼굴과 샴페인 골드 헤어라인 심. 본사에서 파견된 초신형 플래그십 시범 알바 로봇이에요.' },
+              en: { name:'SERA', sub:'porcelain android', line:'The porcelain android in an emerald velvet vest', long:'A sleek pearl-white porcelain android with champagne-gold seams — the flagship trial clerk sent from headquarters.' },
+              es: { name:'SERA', sub:'androide de porcelana', line:'La androide de porcelana con chaleco de terciopelo esmeralda', long:'Una androide de porcelana blanca perla con costuras doradas: la dependienta de prueba de última generación enviada por la central.' },
+              ja: { name:'SERA', sub:'陶器のアンドロイド', line:'エメラルドのベルベットベストを着た陶器のアンドロイド', long:'つるりとした真珠色の陶器の顔とシャンパンゴールドの継ぎ目。本社から派遣された超新型フラッグシップのお試しアルバイト。' },
+              zh: { name:'SERA', sub:'瓷肌仿生人', line:'穿墨绿丝绒马甲的瓷肌仿生人', long:'光滑的珍珠白瓷脸与香槟金接缝——总部派来的超新型旗舰试用店员。' }
+            } },
+          { key:'seongmin', code:'SEONGMIN', accent:'#7aa7ff', card:'assets/cast_bbik/seongmin.jpg', view:'assets/cast_bbik/seongmin_view.jpg',
+            loc: {
+              ko: { name:'성민', sub:'SEONGMIN', line:'세계 스트리트 댄스 챔피언 신입 알바', long:'170cm 신입 남알바. 세계 스트리트 댄스 챔피언답게 음악만 나오면 몸이 먼저 움직여요.' },
+              en: { name:'SEONGMIN', sub:'rookie clerk', line:'The rookie clerk who is a world street dance champion', long:'A 170cm rookie clerk — and a world street dance champion whose feet start moving the moment the music drops.' },
+              es: { name:'SEONGMIN', sub:'dependiente novato', line:'El dependiente novato, campeón mundial de street dance', long:'Un dependiente novato de 170 cm y campeón mundial de street dance: en cuanto suena la música, su cuerpo se mueve solo.' },
+              ja: { name:'SEONGMIN', sub:'新人アルバイト', line:'世界ストリートダンス王者の新人アルバイト', long:'身長170cmの新人バイト。世界ストリートダンス王者だけあって、音楽が流れると体が先に動く。' },
+              zh: { name:'SEONGMIN', sub:'新店员', line:'世界街舞冠军出身的新店员', long:'身高170厘米的新人店员，也是世界街舞冠军——音乐一响，身体先动。' }
+            } },
+          { key:'hoya', code:'HOYA', accent:'#b8e0ff', card:'assets/cast_bbik/hoya.jpg', view:'assets/cast_bbik/hoya_view.jpg',
+            loc: {
+              ko: { name:'호야', sub:'HOYA', line:'하얀 패딩 점퍼 입은 꼬마 단골', long:'매일 매장에 들러 반갑게 인사하는 꼬마 단골 손님. 동그란 눈과 하얀 패딩 점퍼가 트레이드마크예요.' },
+              en: { name:'HOYA', sub:'little regular', line:'The little regular in a white padded jacket', long:'The little regular who drops by every day to say hi — round eyes and a white padded jacket.' },
+              es: { name:'HOYA', sub:'pequeño cliente fiel', line:'El pequeño cliente fiel de la chaqueta blanca acolchada', long:'El cliente menudito que pasa cada día a saludar, con ojitos redondos y una chaqueta blanca acolchada.' },
+              ja: { name:'HOYA', sub:'ちびっこ常連', line:'白いキルティングのジャンパーを着たちびっこ常連', long:'毎日お店に立ち寄って元気にあいさつしてくれる小さな常連さん。まんまるの目と白いキルティングジャンパーが目印。' },
+              zh: { name:'HOYA', sub:'小常客', line:'穿白色棉服的小常客', long:'每天都会来店里打招呼的小常客，圆圆的眼睛和白色棉服是他的标志。' }
+            } },
+          { key:'hangyeoul', code:'HANGYEOUL', accent:'#7fc4ff', card:'assets/cast_bbik/hangyeoul.jpg', view:'assets/cast_bbik/hangyeoul_view.jpg',
+            loc: {
+              ko: { name:'한겨울', sub:'HANGYEOUL', line:'파란 조끼 입은 편의점 알바생', long:'편의점 카운터를 지키는 성실한 알바생. 차분한 표정과 파란 조끼, 짧은 단발머리가 트레이드마크예요.' },
+              en: { name:'HANGYEOUL', sub:'store clerk', line:'The clerk in the blue vest', long:'The diligent clerk behind the convenience store counter — a calm face, a blue vest and a neat bob haircut.' },
+              es: { name:'HANGYEOUL', sub:'dependienta', line:'La dependienta del chaleco azul', long:'La diligente dependienta del mostrador: expresión serena, chaleco azul y un corte bob prolijo.' },
+              ja: { name:'HANGYEOUL', sub:'アルバイト店員', line:'青いベストのアルバイト店員', long:'コンビニのカウンターを守るまじめなアルバイト店員。落ち着いた表情と青いベスト、ショートボブが目印。' },
+              zh: { name:'HANGYEOUL', sub:'店员', line:'穿蓝色马甲的便利店店员', long:'守着便利店收银台的认真店员——沉静的表情、蓝色马甲和利落的短发是她的标志。' }
+            } },
+          { key:'park', code:'MR. PARK', accent:'#e9a15c', card:'assets/cast_bbik/park.jpg', view:'assets/cast_bbik/park_view.jpg',
+            loc: {
+              ko: { name:'박사장', sub:'MR. PARK', line:'빨간 목도리 두른 편의점 사장님', long:'편의점을 지키는 넉넉한 사장님. 갈색 조끼와 빨간 목도리, 늘 손을 모으고 웃는 모습이 트레이드마크예요.' },
+              en: { name:'MR. PARK', sub:'the owner', line:'The warm-hearted store owner with a red scarf', long:'The generous owner of the convenience store — brown vest, red scarf, and hands folded with a smile.' },
+              es: { name:'MR. PARK', sub:'el dueño', line:'El dueño de la tienda, con bufanda roja', long:'El bonachón dueño de la tienda: chaleco marrón, bufanda roja y las manos juntas con una sonrisa.' },
+              ja: { name:'MR. PARK', sub:'店長', line:'赤いマフラーのコンビニ店長', long:'お店を守るおおらかな店長。茶色のベストに赤いマフラー、いつも手を組んでにっこり笑う。' },
+              zh: { name:'MR. PARK', sub:'店长', line:'围着红围巾的便利店店长', long:'守着便利店的宽厚店长——棕色马甲、红围巾，总是双手合拢笑眯眯的。' }
+            } },
+          { key:'santa', code:'SANTA', accent:'#ff6b6b', card:'assets/cast_bbik/santa.jpg', view:'assets/cast_bbik/santa_view.jpg',
+            loc: {
+              ko: { name:'만취 산타', sub:'SANTA', line:'송년회 끝에 편의점에 들른 빨간 산타', long:'크리스마스 특집 〈만취 산타와 숙취해소제〉의 빨간 산타. 취기 오른 채 당근을 들고 계산대에 기대어 숙취해소제를 찾았어요.' },
+              en: { name:'TIPSY SANTA', sub:'holiday guest', line:'The jolly red Santa who stopped by after the party', long:'The red-suited Santa from the holiday special. Tipsy after a year-end party, he leaned on the counter with a carrot, looking for a hangover cure.' },
+              es: { name:'PAPÁ NOEL ACHISPADO', sub:'invitado navideño', line:'El Santa rojo que pasó por la tienda tras la fiesta', long:'El Santa del especial navideño. Un poco achispado tras la fiesta de fin de año, llegó al mostrador con una zanahoria buscando algo para el guayabo.' },
+              ja: { name:'ほろ酔いサンタ', sub:'忘年会帰りの客', line:'忘年会の帰りにコンビニへ寄った赤いサンタ', long:'クリスマス特番の赤いサンタ。ほろ酔いでニンジンを持ち、カウンターにもたれて二日酔い止めを探していた。' },
+              zh: { name:'微醺圣诞老人', sub:'节日客人', line:'年会结束后顺路走进便利店的红色圣诞老人', long:'圣诞特别篇里的红色圣诞老人。微醺地拿着胡萝卜靠在收银台，寻找解酒药。' }
+            } },
+          { key:'truckbot', code:'TRUCK BOT', accent:'#ffd24d', card:'assets/cast_bbik/truckbot.jpg', view:'assets/cast_bbik/truckbot_view.jpg',
+            loc: {
+              ko: { name:'트럭 로봇', sub:'TRUCK BOT', line:'노란 안전모를 쓴 트럭 변신 로봇', long:'노란 안전모와 민트빛 장갑이 귀여운 2.4m 트럭 로봇. 아직 등장을 기다리는 예비 손님이에요.' },
+              en: { name:'TRUCK BOT', sub:'rookie robot', line:'The truck robot in a yellow hard hat', long:'A 2.4m truck robot with a yellow hard hat and mint gloves — a new guest still waiting for his episode.' },
+              es: { name:'TRUCK BOT', sub:'robot camión', line:'El robot camión con casco amarillo', long:'Un robot camión de 2,4 m con casco amarillo y guantes menta, un nuevo invitado que aún espera su capítulo.' },
+              ja: { name:'TRUCK BOT', sub:'トラックロボ', line:'黄色いヘルメットのトラックロボ', long:'黄色いヘルメットとミント色の手袋がかわいい2.4mのトラックロボ。まだ登場を待つ予備のお客さん。' },
+              zh: { name:'TRUCK BOT', sub:'卡车机器人', line:'戴着黄色安全帽的卡车机器人', long:'有着黄色安全帽和薄荷绿手套的2.4米卡车机器人——还在等待登场的新客人。' }
+            } }
+        ]
+      },
+      saengjon: {
+        channel: 'https://www.youtube.com/@SurvivalWithAIOfficial',
+        handle: '@SurvivalWithAIOfficial',
+        ig: 'https://www.instagram.com/survivalwithai/',
+        igHandle: '@survivalwithai',
+        items: [
+          { key:'rio', code:'RIO', accent:'#ff8a4c', card:'assets/cast_saengjon/rio.jpg', view:'assets/cast_saengjon/rio_view.jpg',
+            loc: {
+              ko: { name:'리오', sub:'RIO', line:'Lv.1, 스킬 0개로 이세계에 떨어진 평범한 인간', long:'AI 로이를 머리에 이식받고 눈을 뜬 곳은 모르는 세계. 능력도 스킬도 없지만 머리와 손으로 살아남는 주인공이에요.' },
+              en: { name:'RIO', sub:'', line:'An ordinary human — Lv.1, zero skills — dropped into another world', long:'He woke up in an unknown world with an AI named Roy in his head. No powers, no skills — just his wits and his hands to survive.' },
+              es: { name:'RIO', sub:'', line:'Un humano común —nivel 1, cero habilidades— en otro mundo', long:'Despertó en un mundo desconocido con un AI llamado Roy en la cabeza. Sin poderes ni habilidades: solo su ingenio y sus manos para sobrevivir.' },
+              ja: { name:'リオ', sub:'', line:'Lv.1・スキル0で異世界に落ちた普通の人間', long:'AIのロイを頭に移植され、目を覚ましたのは見知らぬ世界。力もスキルもないけれど、知恵と手で生き延びる主人公。' },
+              zh: { name:'里奥', sub:'', line:'Lv.1、零技能掉进异世界的普通人', long:'脑中植入了AI罗伊，醒来时已身处陌生世界。没有能力也没有技能，只靠头脑和双手活下去的主角。' }
+            } },
+          { key:'roy', code:'ROY', accent:'#5fe3ff', card:'assets/cast_saengjon/roy.jpg', view:'assets/cast_saengjon/roy_view.jpg',
+            loc: {
+              ko: { name:'로이', sub:'ROY', line:'리오의 머릿속에 사는 중성 AI 동반자', long:'자아와 과거가 있는 반투명 시안 홀로그램 AI. 평소에는 목소리와 상태창 하나로 리오 곁에 머물러요.' },
+              en: { name:'ROY', sub:'', line:'The genderless AI companion living inside Rio’s head', long:'A translucent cyan hologram AI with a will and a past of his own. Most of the time he stays beside Rio as a voice and a single status window.' },
+              es: { name:'ROY', sub:'', line:'El compañero AI sin género que vive en la cabeza de Rio', long:'Un AI holográfico cian y translúcido con voluntad y pasado propios. Casi siempre acompaña a Rio como una voz y una sola ventana de estado.' },
+              ja: { name:'ロイ', sub:'', line:'リオの頭の中に住む中性的なAIの相棒', long:'自我と過去を持つ、半透明のシアンのホログラムAI。ふだんは声とステータスウィンドウひとつでリオのそばにいる。' },
+              zh: { name:'罗伊', sub:'', line:'住在里奥脑海里的中性AI伙伴', long:'拥有自我与过去的半透明青色全息AI。平时只以声音和一块状态窗陪在里奥身边。' }
+            } },
+          { key:'ember', code:'EMBER', accent:'#ff7a3c', card:'assets/cast_saengjon/ember.jpg', view:'assets/cast_saengjon/ember_view.jpg',
+            loc: {
+              ko: { name:'엠버', sub:'EMBER', line:'꼬리 끝 숯불이 생명인 아기 뿔 삵', long:'애쉬가 남긴 불씨에서 태어난 아기 뿔 삵. 리오의 슬링백 속에 있다가 위험 1초 전, 눈이 새빨갛게 빛나 경고해요.' },
+              en: { name:'EMBER', sub:'', line:'The baby horned lynx whose tail-tip ember is its life', long:'A baby horned lynx born from the ember Ash left behind. He rides in Rio’s sling bag and, one second before danger, his eyes glow red.' },
+              es: { name:'EMBER', sub:'', line:'El cachorro de lince con cuernos cuya brasa en la cola es su vida', long:'Un cachorro de lince con cuernos nacido de la brasa que dejó Ash. Viaja en la bolsa de Rio y, un segundo antes del peligro, sus ojos brillan rojos.' },
+              ja: { name:'エンバー', sub:'', line:'しっぽ先の炭火が命の子ツノヤマネコ', long:'アッシュが残した火種から生まれた子ツノヤマネコ。リオのスリングバッグの中にいて、危険の1秒前に目が真っ赤に光って警告する。' },
+              zh: { name:'恩伯', sub:'', line:'尾尖炭火即生命的角猫宝宝', long:'从阿什留下的火种中诞生的角猫宝宝。平时待在里奥的斜挎包里，危险来临前一秒，眼睛会亮得通红发出警告。' }
+            } },
+          { key:'ash', code:'ASH', accent:'#c9a06a', card:'assets/cast_saengjon/ash.jpg', view:'assets/cast_saengjon/ash_view.jpg',
+            loc: {
+              ko: { name:'애쉬', sub:'ASH', line:'리오에게는 고양이, 로이에게는 괴물인 뿔 달린 삵', long:'잿빛 몸과 페일 베이지 발털, 호박빛 눈을 가진 뿔 달린 삵. 엠버의 엄마이자 리오를 지켜 준 포식자예요.' },
+              en: { name:'ASH', sub:'', line:'A horned lynx — a cat to Rio, a monster to Roy', long:'A horned lynx with ash-grey fur, pale beige paws and amber eyes. Mother of Ember and a predator who watched over Rio.' },
+              es: { name:'ASH', sub:'', line:'Un lince con cuernos: gato para Rio, monstruo para Roy', long:'Un lince con cuernos de pelaje gris ceniza, patas beige pálido y ojos ámbar. Madre de Ember y depredadora que cuidó de Rio.' },
+              ja: { name:'アッシュ', sub:'', line:'リオには猫、ロイには怪物に見えるツノヤマネコ', long:'灰がかった体にペールベージュの足先、琥珀色の目を持つツノヤマネコ。エンバーの母であり、リオを見守った捕食者。' },
+              zh: { name:'阿什', sub:'', line:'对里奥是猫、对罗伊是怪物的角猞猁', long:'灰烬色身体、浅米色脚毛、琥珀色眼睛的角猞猁。是恩伯的母亲，也是守护里奥的掠食者。' }
+            } },
+          { key:'scar', code:'SCAR', accent:'#ff5545', card:'assets/cast_saengjon/scar.jpg', view:'assets/cast_saengjon/scar_view.jpg',
+            loc: {
+              ko: { name:'스카', sub:'SCAR', line:'부러진 왼뿔과 우윳빛 왼눈의 차콜 삵', long:'오래된 숙적, 설원의 황제라 불리는 거대한 차콜 삵. 실명한 왼눈과 꼬리를 감싸는 번개가 트레이드마크예요.' },
+              en: { name:'SCAR', sub:'', line:'The charcoal lynx with a broken left horn and a milky blind eye', long:'The old nemesis — a huge charcoal lynx called the Emperor of the Snowfield. His blind milky left eye and the lightning around his tail are his mark.' },
+              es: { name:'SCAR', sub:'', line:'El lince carbón de cuerno izquierdo roto y ojo lechoso', long:'El viejo enemigo: un enorme lince carbón llamado el Emperador del Campo de Nieve. Su ojo izquierdo ciego y el rayo que enrosca su cola son su marca.' },
+              ja: { name:'スカー', sub:'', line:'折れた左角と乳白色の左目を持つチャコール色のヤマネコ', long:'宿敵――雪原の皇帝と呼ばれる巨大なチャコール色のヤマネコ。失明した白い左目と、しっぽを巻く稲妻が目印。' },
+              zh: { name:'斯卡', sub:'', line:'左角折断、左眼乳白的炭黑猞猁', long:'宿敌——被称为雪原皇帝的巨大炭黑猞猁。失明的乳白左眼与缠绕尾巴的闪电是他的标志。' }
+            } },
+          { key:'dami', code:'DAMI', accent:'#d9c3a0', card:'assets/cast_saengjon/dami.jpg', view:'assets/cast_saengjon/dami_view.jpg',
+            loc: {
+              ko: { name:'다미', sub:'DAMI', line:'절벽 마을의 억척스러운 아가씨', long:'20대 초중반, 낮은 포니테일의 절벽 마을 아가씨. 검은 끈에 단 돌 유물 목걸이를 늘 걸고 다녀요.' },
+              en: { name:'DAMI', sub:'', line:'The plucky young woman of the cliffside village', long:'A twenty-something from the cliff village with a low ponytail — never seen without the stone relic pendant on its black cord.' },
+              es: { name:'DAMI', sub:'', line:'La joven resuelta de la aldea del acantilado', long:'Una veinteañera de la aldea del acantilado, con coleta baja y el colgante de piedra relicta siempre al cuello.' },
+              ja: { name:'ダミ', sub:'', line:'崖の村のたくましいお姉さん', long:'20代前半、低いポニーテールの崖の村の娘。黒い紐に下げた石の遺物ペンダントをいつも身につけている。' },
+              zh: { name:'达米', sub:'', line:'悬崖村里能干的姑娘', long:'二十出头的悬崖村姑娘，扎着低马尾，黑绳石制遗物吊坠从不离身。' }
+            } },
+          { key:'ian', code:'IAN', accent:'#8fae7a', card:'assets/cast_saengjon/ian.jpg', view:'assets/cast_saengjon/ian_view.jpg',
+            loc: {
+              ko: { name:'이안', sub:'IAN', line:'숲속의 사냥꾼, 활과 화살의 명수', long:'짙은 회녹색 후드 망토를 쓴 숲속 사냥꾼. 날카로운 눈빛과 굵게 땋은 머리, 가죽 화살통이 트레이드마크예요.' },
+              en: { name:'IAN', sub:'', line:'The forest hunter with a steady bow', long:'A forest hunter in a dark grey-green hooded cloak — sharp eyes, thick braids and a leather quiver on her back.' },
+              es: { name:'IAN', sub:'', line:'La cazadora del bosque, experta en arco y flecha', long:'Una cazadora del bosque con capa oscura de capucha gris verdosa: mirada filosa, trenzas gruesas y carcaj de cuero.' },
+              ja: { name:'イアン', sub:'', line:'森の狩人、弓と矢の名手', long:'濃い灰緑のフード付きマントをまとった森の狩人。鋭いまなざしと太い三つ編み、革の矢筒が目印。' },
+              zh: { name:'伊安', sub:'', line:'森林里的猎人，弓箭好手', long:'披着深灰绿兜帽斗篷的森林猎人——锐利的眼神、粗辫子和皮质箭筒是她的标志。' }
+            } },
+          { key:'elf', code:'ELF', accent:'#6fe0b0', card:'assets/cast_saengjon/elf.jpg', view:'assets/cast_saengjon/elf_view.jpg',
+            loc: {
+              ko: { name:'엘프 공주', sub:'ELF PRINCESS', line:'에메랄드 망토의 엘프 마을 공주', long:'얇은 은빛 나뭇잎 서클릿과 아이보리-실버 롱 로브, 딥 에메랄드 벨벳 망토. 긴 뾰족 귀가 돋보이는 신비로운 공주예요.' },
+              en: { name:'ELF PRINCESS', sub:'', line:'The elf village princess in an emerald velvet cloak', long:'A thin silver leaf circlet, an ivory-silver long robe and a deep emerald velvet cloak — a mysterious princess with long pointed ears.' },
+              es: { name:'PRINCESA ELFA', sub:'', line:'La princesa de la aldea élfica, con capa esmeralda', long:'Una fina diadema de hojas de plata, túnica larga marfil-plata y capa de terciopelo esmeralda. Una princesa misteriosa de largas orejas puntiagudas.' },
+              ja: { name:'エルフの姫', sub:'', line:'エメラルドのマントをまとったエルフの村の姫', long:'細い銀の葉のサークレット、アイボリーとシルバーのローブ、深いエメラルドのベルベットマント。長いとがり耳が印象的な神秘の姫。' },
+              zh: { name:'精灵公主', sub:'', line:'披着祖母绿斗篷的精灵村公主', long:'纤细的银叶头冠、象牙银长袍与深祖母绿丝绒斗篷——长尖耳的神秘公主。' }
+            } },
+          { key:'dewfairy', code:'DEW', accent:'#a8e6ff', card:'assets/cast_saengjon/dewfairy.jpg', view:'assets/cast_saengjon/dewfairy_view.jpg',
+            loc: {
+              ko: { name:'이슬요정', sub:'DEW FAIRY', line:'이슬방울에 깃든 작은 빛의 요정', long:'숲의 이슬 한 방울에서 태어난 작은 요정. 물방울 같은 몸에 새싹 같은 잎, 동그란 눈을 가졌어요.' },
+              en: { name:'DEW FAIRY', sub:'', line:'A tiny light fairy born inside a dewdrop', long:'A little fairy born from a single dewdrop in the forest — a droplet body, sprout-like leaves and round, bright eyes.' },
+              es: { name:'HADA DEL ROCÍO', sub:'', line:'Una pequeña hada de luz nacida en una gota de rocío', long:'Una hadita nacida de una gota de rocío del bosque: cuerpo de gota, hojas como brotes y ojos redondos.' },
+              ja: { name:'露の妖精', sub:'', line:'露のしずくに宿る小さな光の妖精', long:'森の露ひとしずくから生まれた小さな妖精。しずくのような体に新芽のような葉、まんまるの目をしている。' },
+              zh: { name:'露水精灵', sub:'', line:'住在露珠里的小小光之精灵', long:'从森林的一滴露水中诞生的小精灵——水滴般的身体、嫩芽似的叶子，还有圆圆的亮眼睛。' }
+            } },
+          { key:'predator', code:'PREDATOR', accent:'#ff6a4a', card:'assets/cast_saengjon/predator.jpg', view:'assets/cast_saengjon/predator_view.jpg',
+            loc: {
+              ko: { name:'포식자', sub:'PREDATOR', line:'마을을 노리는 뿔 달린 삵형 포식자', long:'긴 뿔과 날카로운 송곳니를 가진 삵형 포식자. 무리 지어 마을을 습격하고, 물가에서 매복해요.' },
+              en: { name:'PREDATOR', sub:'', line:'The horned lynx-like predators that stalk the village', long:'Horned, fanged lynx-like predators that hunt in packs, raid the village and ambush at the water’s edge.' },
+              es: { name:'DEPREDADOR', sub:'', line:'Los depredadores con cuernos que acechan la aldea', long:'Depredadores con cuernos y colmillos como linces que cazan en manada, asaltan la aldea y acechan junto al agua.' },
+              ja: { name:'捕食者', sub:'', line:'村を狙うツノ付きヤマネコ型の捕食者', long:'長いツノと鋭い牙を持つヤマネコ型の捕食者。群れで村を襲い、水辺で待ち伏せする。' },
+              zh: { name:'掠食者', sub:'', line:'觊觎村庄的长角猞猁型掠食者', long:'长着长角和利齿的猞猁型掠食者，成群袭击村庄，在水边埋伏。' }
+            } }
+        ]
+      }
+    };
+
+    /* =====================================================================
        1-A. i18n (한국어 기본 · English · Español · 日本語 · 中文)
        · 고른 언어만 localStorage 'oddling_lang' 에 저장 (홈·/card/ 공유)
        ===================================================================== */
@@ -916,100 +1286,125 @@
 
     const I18N = {
       ko: {
-        docTitle: '이상한 나라의 친구들 — Oddling Club',
+        docTitle: 'Oddling Club — Snap & Say Hi!',
         metaDesc: '이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 13마리 친구들, 그리고 캐릭터와 사진 찍기.',
         brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
         cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동',
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
+        tabsAria: '세계 고르기', tabOddling: '친구들', tabBbik: '삑삑이', tabSaengjon: '생존',
+        castAria: '{name} — 자세히 보기', mYt: '유튜브에서 더 보기',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI',
+        dexEnBbik: 'BBIK-BBIK-I · 도감', dexEnSaengjon: 'SURVIVAL WITH AI · 도감',
+        linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구', mCta: '이 친구와 사진 찍기',
         footerInquiry: '고화질·맞춤 제작 문의:',
         soonLabel: '곧 공개', soonSub: '새 영상이 준비 중이에요',
         chipAriaSoon: '{n}번 — {name} 곧 공개', chipAriaLive: '{n}번 — {title}',
         linkMore: '유튜브에 더 많은 영상이 있어요 → @OddlingClub', linkWatch: '유튜브에 더 많은 영상이 있어요 → @OddlingClub',
         shareBtn: '친구에게 보내기', shareAria: '친구에게 보내기 — 링크 공유 또는 복사',
-        shareTitle: '이상한 나라의 친구들 — Oddling Club',
+        shareTitle: 'Oddling Club — Snap & Say Hi!',
         shareText: '캐릭터랑 무료로 사진 찍어 볼래? 👇',
         shareCopied: '✅ 링크 복사됨!',
         shareFail: '링크를 복사하지 못했어요. 주소를 직접 복사해 주세요.',
         langAria: '언어 선택'
       },
       en: {
-        docTitle: 'Oddlings in Wonderland — Oddling Club',
+        docTitle: 'Oddling Club — Snap & Say Hi!',
         metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 13 friends, and take a photo with a character.',
         brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
         cta: 'Take a Photo', ctaAria: 'Take a photo with a character',
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
+        tabsAria: 'Choose a world', tabOddling: 'Friends', tabBbik: 'BBik-bbik-i', tabSaengjon: 'Survival',
+        castAria: '{name} — view details', mYt: 'Watch more on YouTube',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI',
+        dexEnBbik: 'BBIK-BBIK-I · FIELD GUIDE', dexEnSaengjon: 'SURVIVAL WITH AI · FIELD GUIDE',
+        linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend', mCta: 'Take a photo with this friend',
         footerInquiry: 'HD & custom requests:',
         soonLabel: 'Coming soon', soonSub: 'A new video is on the way',
         chipAriaSoon: '{n} — {name} coming soon', chipAriaLive: '{n} — {title}',
         linkMore: 'More videos on YouTube → @OddlingClub', linkWatch: 'More videos on YouTube → @OddlingClub',
         shareBtn: 'Share with Friends', shareAria: 'Share with friends — share or copy the link',
-        shareTitle: 'Oddlings in Wonderland — Oddling Club',
+        shareTitle: 'Oddling Club — Snap & Say Hi!',
         shareText: 'Want to take a free photo with an Oddling character? 👇',
         shareCopied: '✅ Link copied!',
         shareFail: 'Couldn\'t copy the link. Please copy the address manually.',
         langAria: 'Language'
       },
       es: {
-        docTitle: 'Amigos del País de las Maravillas — Oddling Club',
+        docTitle: 'Oddling Club — Snap & Say Hi!',
         metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 13 amigos y foto con tu personaje.',
         brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
         cta: 'Foto con personaje', ctaAria: 'Foto con personaje',
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
+        tabsAria: 'Elige un mundo', tabOddling: 'Amigos', tabBbik: 'BBik-bbik-i', tabSaengjon: 'Supervivencia',
+        castAria: '{name} — ver detalles', mYt: 'Ver más en YouTube',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI',
+        dexEnBbik: 'BBIK-BBIK-I · GUÍA', dexEnSaengjon: 'SURVIVAL WITH AI · GUÍA',
+        linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo', mCta: 'Foto con este amigo',
         footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
         soonLabel: 'Próximamente', soonSub: 'Un video nuevo está en camino',
         chipAriaSoon: '{n} — {name} próximamente', chipAriaLive: '{n} — {title}',
         linkMore: 'Más videos en YouTube → @OddlingClub', linkWatch: 'Más videos en YouTube → @OddlingClub',
         shareBtn: 'Compartir', shareAria: 'Compartir con amigos — compartir o copiar el enlace',
-        shareTitle: 'Amigos del País de las Maravillas — Oddling Club',
+        shareTitle: 'Oddling Club — Snap & Say Hi!',
         shareText: '¿Te animas a hacerte una foto gratis con un personaje? 👇',
         shareCopied: '✅ ¡Enlace copiado!',
         shareFail: 'No se pudo copiar el enlace. Copia la dirección manualmente.',
         langAria: 'Idioma'
       },
       ja: {
-        docTitle: 'ふしぎな国の友だち — Oddling Club',
+        docTitle: 'Oddling Club — Snap & Say Hi!',
         metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と13人の友だち、キャラクターと写真を撮ろう。',
         brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
         cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る',
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
+        tabsAria: '世界を選ぶ', tabOddling: '友だち', tabBbik: 'BBik-bbik-i', tabSaengjon: 'サバイバル',
+        castAria: '{name} — 詳しく見る', mYt: 'YouTubeで続きを見る',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI',
+        dexEnBbik: 'BBik-bbik-i · ずかん', dexEnSaengjon: 'SURVIVAL WITH AI · ずかん',
+        linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち', mCta: 'この友だちと写真を撮る',
         footerInquiry: '高画質・オーダーメイドのご相談：',
         soonLabel: '近日公開', soonSub: '新しい動画を準備中です',
         chipAriaSoon: '{n}番 — {name} 近日公開', chipAriaLive: '{n}番 — {title}',
         linkMore: 'YouTubeにもっと動画があります → @OddlingClub', linkWatch: 'YouTubeにもっと動画があります → @OddlingClub',
         shareBtn: '友だちに送る', shareAria: '友だちに送る — リンクをシェアまたはコピー',
-        shareTitle: 'ふしぎな国の友だち — Oddling Club',
+        shareTitle: 'Oddling Club — Snap & Say Hi!',
         shareText: 'キャラクターと無料で写真を撮ってみない？👇',
         shareCopied: '✅ リンクをコピーしました！',
         shareFail: 'リンクをコピーできませんでした。アドレスを手動でコピーしてください。',
         langAria: '言語'
       },
       zh: {
-        docTitle: '奇幻王国的小伙伴 — Oddling Club',
+        docTitle: 'Oddling Club — Snap & Say Hi!',
         metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、13位朋友，还能和角色合影。',
         brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
         cta: '和角色合影', ctaAria: '和角色合影',
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',
+        tabsAria: '选择世界', tabOddling: '小伙伴们', tabBbik: 'BBik-bbik-i', tabSaengjon: '生存',
+        castAria: '{name} — 查看详情', mYt: '在 YouTube 观看更多',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI',
+        dexEnBbik: 'BBik-bbik-i · 图鉴', dexEnSaengjon: 'SURVIVAL WITH AI · 图鉴',
+        linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友', mCta: '和这位朋友合影',
         footerInquiry: '高清·定制咨询：',
         soonLabel: '即将上线', soonSub: '新视频正在准备中',
         chipAriaSoon: '第 {n} 个 — {name} 即将上线', chipAriaLive: '第 {n} 个 — {title}',
         linkMore: 'YouTube 上有更多视频 → @OddlingClub', linkWatch: 'YouTube 上有更多视频 → @OddlingClub',
         shareBtn: '分享给朋友', shareAria: '分享给朋友 — 分享或复制链接',
-        shareTitle: '奇幻王国的小伙伴 — Oddling Club',
+        shareTitle: 'Oddling Club — Snap & Say Hi!',
         shareText: '要不要和角色免费合张影？👇',
         shareCopied: '✅ 链接已复制！',
         shareFail: '链接复制失败，请手动复制地址。',
@@ -1118,37 +1513,69 @@
     const mNext   = $('#m-next');
     const mClose  = $('#m-close');
 
+    const mWorld  = $('#m-world');
+    const mCta    = $('#m-cta');
+    const mYt     = $('#m-yt');
+    const mYtTxt  = $('#m-yt-txt');
+
     let cur = 0;
     let lastFocus = null;
+    let modalWorld = 'oddling';
+    let modalList = ODDLINGS;
 
-    ODDLINGS.forEach(() => {
-      const d = document.createElement('span');
-      d.className = 'm-dot';
-      mDots.appendChild(d);
-    });
+    function buildDots(n) {
+      mDots.innerHTML = '';
+      for (let k = 0; k < n; k++) {
+        const d = document.createElement('span');
+        d.className = 'm-dot';
+        mDots.appendChild(d);
+      }
+    }
+    buildDots(ODDLINGS.length);
 
     function renderModal(i) {
-      cur = ((i % ODDLINGS.length) + ODDLINGS.length) % ODDLINGS.length;
-      const o = ODDLINGS[cur];
+      const list = modalList;
+      cur = ((i % list.length) + list.length) % list.length;
+      const o = list[cur];
       const L = locOf(o);
       const enL = o.loc.en || L;
-      mImg.alt = 'Oddling #' + o.id + ' ' + o.name + (L.kr ? ' ' + L.kr : '') + ' — ' + L.line;
-      if (mImg.getAttribute('src') !== o.wallpaper) mImg.src = o.wallpaper;
-      mNum.textContent = '#' + o.id;
-      mName.textContent = o.name;
-      mKr.textContent = L.kr || '';
-      mKr.hidden = !L.kr;
+      const isCast = modalWorld !== 'oddling';
+      const title = isCast ? L.name : o.name;
+      const subKr = isCast ? (L.sub || '') : (L.kr || '');
+      const imgSrc = isCast ? o.view : o.wallpaper;
+      mImg.alt = (isCast ? o.code : 'Oddling #' + o.id) + ' ' + title + (subKr ? ' ' + subKr : '') + ' — ' + L.line;
+      if (mImg.getAttribute('src') !== imgSrc) mImg.src = imgSrc;
+      mNum.textContent = isCast ? o.code : ('#' + o.id);
+      if (mWorld) mWorld.textContent = t(WORLD_LABEL[modalWorld] || 'worldOddling');
+      mName.textContent = title;
+      mKr.textContent = subKr;
+      mKr.hidden = !subKr;
       mTagKr.textContent = L.long;
       // 보조 영문 설명: 한국어·스페인어·일본어·중국어에서는 영어 원문을 함께, 영어일 때는 숨김
       const sub = (lang === 'en') ? '' : (enL && enL.long !== L.long ? enL.long : '');
       mTagEn.textContent = sub;
       mTagEn.hidden = !sub;
-      mCount.textContent = (cur + 1) + ' / ' + ODDLINGS.length;
+      mCount.textContent = (cur + 1) + ' / ' + list.length;
       panel.style.setProperty('--acc', o.accent);
       $$('.m-dot', mDots).forEach((d, k) => d.classList.toggle('on', k === cur));
+      if (mCta) mCta.hidden = isCast;
+      if (mYt) {
+        mYt.hidden = !isCast;
+        if (isCast) {
+          const w = CAST[modalWorld];
+          mYt.href = w.channel;
+          if (mYtTxt) mYtTxt.textContent = t('mYt') + ' · ' + w.handle;
+        }
+      }
     }
 
-    function openModal(i, trigger) {
+    function openModal(i, trigger, world) {
+      const w = (!world || world === 'oddling' || !CAST[world]) ? 'oddling' : world;
+      if (w !== modalWorld) {
+        modalWorld = w;
+        modalList = (w === 'oddling') ? ODDLINGS : CAST[w].items;
+        buildDots(modalList.length);
+      }
       lastFocus = trigger || document.activeElement;
       renderModal(i);
       modal.hidden = false;
@@ -1168,7 +1595,123 @@
       const btn = e.target.closest('.card-btn');
       if (!btn) return;
       const idx = ODDLINGS.findIndex(o => o.id === btn.dataset.id);
-      if (idx >= 0) openModal(idx, btn);
+      if (idx >= 0) openModal(idx, btn, 'oddling');
+    });
+
+    /* =====================================================================
+       1-C. WORLD TABS — 친구들(oddling) / 삑삑이(bbik) / 생존(saengjon)
+       · 탭 클릭 → 표시 캐릭터 목록(grid) + body[data-world] 배경 분위기 전환
+       · cast 카드 클릭 → 같은 모달에 그 세계 목록으로 열림
+       ===================================================================== */
+    const worldTabs = $$('.world-tab');
+    const gridBbik = $('#grid-bbik');
+    const gridSaengjon = $('#grid-saengjon');
+    const dexEnEl = $('#dex-en');
+    const WORLD_LABEL = { oddling: 'worldOddling', bbik: 'worldBbik', saengjon: 'worldSaengjon' };
+    const DEX_EN_KEY = { oddling: 'dexEn', bbik: 'dexEnBbik', saengjon: 'dexEnSaengjon' };
+    let curWorld = 'oddling';
+
+    function castGridOf(world) { return world === 'bbik' ? gridBbik : (world === 'saengjon' ? gridSaengjon : null); }
+
+    function renderCastGrid(world) {
+      const wrap = castGridOf(world);
+      if (!wrap) return;
+      const items = CAST[world].items;
+      wrap.innerHTML = '';
+      items.forEach((o, idx) => {
+        const L = locOf(o);
+        const full = L.name + (L.sub ? ' ' + L.sub : '');
+        const art = document.createElement('article');
+        art.className = 'card';
+        art.dataset.id = o.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card-btn';
+        btn.dataset.cast = world;
+        btn.dataset.idx = String(idx);
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.setAttribute('aria-label', fmt(t('castAria'), { name: full }));
+        const media = document.createElement('div');
+        media.className = 'card-media';
+        const im = document.createElement('img');
+        im.src = o.card;
+        im.alt = full + ' — ' + L.line;
+        im.width = 600; im.height = 750;
+        im.loading = 'lazy'; im.decoding = 'async';
+        const num = document.createElement('span');
+        num.className = 'card-num';
+        num.textContent = o.code;
+        media.appendChild(im); media.appendChild(num);
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        const h3 = document.createElement('h3');
+        h3.className = 'card-name';
+        h3.appendChild(document.createTextNode(L.name + ' '));
+        const kr = document.createElement('span');
+        kr.className = 'card-kr';
+        kr.textContent = L.sub || '';
+        kr.hidden = !L.sub;
+        h3.appendChild(kr);
+        const line = document.createElement('p');
+        line.className = 'card-line';
+        line.textContent = L.line;
+        body.appendChild(h3); body.appendChild(line);
+        btn.appendChild(media); btn.appendChild(body);
+        art.appendChild(btn);
+        wrap.appendChild(art);
+      });
+      wrap.dataset.rendered = '1';
+    }
+
+    function updateDexEn() {
+      if (dexEnEl) dexEnEl.textContent = t(DEX_EN_KEY[curWorld] || 'dexEn');
+    }
+
+    function setWorld(w) {
+      if (w !== 'oddling' && !CAST[w]) w = 'oddling';
+      curWorld = w;
+      document.body.dataset.world = w;
+      worldTabs.forEach((tb) => {
+        const on = tb.dataset.worldTab === w;
+        tb.setAttribute('aria-selected', on ? 'true' : 'false');
+        tb.tabIndex = on ? 0 : -1;
+      });
+      const gOdd = $('#grid');
+      if (gOdd) gOdd.hidden = w !== 'oddling';
+      if (gridBbik) gridBbik.hidden = w !== 'bbik';
+      if (gridSaengjon) gridSaengjon.hidden = w !== 'saengjon';
+      if (w !== 'oddling') {
+        const wrap = castGridOf(w);
+        if (wrap && wrap.dataset.rendered !== '1') renderCastGrid(w);
+      }
+      updateDexEn();
+      /* 대표 영상 아래 링크 줄도 그 세계 채널(YouTube · Instagram)로 */
+      if (typeof slots !== 'undefined' && curSlot >= 0 && slots.length) setMeta(localizeSlot(slots[curSlot]));
+    }
+
+    worldTabs.forEach((tb, i) => {
+      tb.addEventListener('click', () => setWorld(tb.dataset.worldTab));
+      tb.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        let n = i;
+        if (e.key === 'ArrowRight') n = (i + 1) % worldTabs.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + worldTabs.length) % worldTabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = worldTabs.length - 1;
+        worldTabs[n].focus();
+        setWorld(worldTabs[n].dataset.worldTab);
+      });
+    });
+
+    [gridBbik, gridSaengjon].forEach((g) => {
+      if (!g) return;
+      g.addEventListener('click', (e) => {
+        const btn = e.target.closest('.card-btn');
+        if (!btn || !btn.dataset.cast) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (!isNaN(idx)) openModal(idx, btn, btn.dataset.cast);
+      });
     });
     modal.addEventListener('click', (e) => {
       if (e.target.closest('[data-close]')) closeModal();
@@ -1294,6 +1837,26 @@
 
     function setMeta(v) {
       linksEl.innerHTML = '';
+      /* 편의점 삑삑이 · 《생존》 탭: 대표 영상 아래에 해당 세계의 YouTube · Instagram 링크 1줄 */
+      if (curWorld !== 'oddling' && CAST[curWorld]) {
+        const w = CAST[curWorld];
+        const mk = (href, label, aria) => {
+          const a = document.createElement('a');
+          a.className = 'feat-link';
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = label;
+          a.setAttribute('aria-label', aria);
+          return a;
+        };
+        linksEl.appendChild(mk(w.channel, t('linkYt'), 'YouTube · ' + w.handle));
+        const sep = document.createElement('span');
+        sep.className = 'feat-sep'; sep.textContent = '·'; sep.setAttribute('aria-hidden', 'true');
+        linksEl.appendChild(sep);
+        linksEl.appendChild(mk(w.ig, t('linkIg'), 'Instagram · ' + w.igHandle));
+        return;
+      }
       if (v.link) {
         const a = document.createElement('a');
         a.className = 'feat-link';
@@ -1457,6 +2020,11 @@
       $$('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
       $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))));
       localizeGrid();
+      ['bbik', 'saengjon'].forEach((w) => {
+        const g = castGridOf(w);
+        if (g && g.dataset.rendered === '1') renderCastGrid(w);
+      });
+      updateDexEn();
       flashSound(soundOn);
       if (curSlot >= 0 && slots.length) {
         renderChips();
@@ -1562,6 +2130,7 @@
     }
 
     bindLangUI();
+    setWorld('oddling');
     applyLang(readLang(), false);
     initFeatured();
   })();
