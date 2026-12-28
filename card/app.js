@@ -4231,6 +4231,19 @@
     return setWorld(sel.world || 'oddling', sel.char || undefined).then(function () { return true; });
   }
 
+  // 고른 칩이 가로 스트립 밖에 있으면(딥링크·세계 전환) 가운데로 보이게 스크롤 — 세로 스크롤은 건드리지 않는다
+  function centerChipIntoView(who) {
+    const strip = document.getElementById('mascot-strip');
+    if (!strip) return;
+    const chip = strip.querySelector('.mascot-chip[data-mascot="' + who + '"]');
+    if (!chip) return;
+    const sr = strip.getBoundingClientRect(), cr = chip.getBoundingClientRect();
+    if (cr.left >= sr.left - 1 && cr.right <= sr.right + 1) return;
+    const delta = (cr.left + cr.right) / 2 - (sr.left + sr.right) / 2;
+    strip.scrollLeft = clamp(strip.scrollLeft + delta, 0, Math.max(0, strip.scrollWidth - strip.clientWidth));
+    refreshStripScrolls();
+  }
+
   function setMascot(who) {
     if (!POSES[who]) return;
     const prevLabels = POSES[state.mascot].map(function (p) { return p.labelKey; }).join('|');
@@ -4242,6 +4255,7 @@
     document.querySelectorAll('.mascot-chip').forEach(function (el) {
       el.setAttribute('aria-checked', el.getAttribute('data-mascot') === who ? 'true' : 'false');
     });
+    centerChipIntoView(who);
     buildPoseChips();
     clampChar();
     dirty = true;
