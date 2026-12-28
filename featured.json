@@ -9,5 +9,83 @@
   "title": "Oddling Club — Ember's Spark-Spark Dance",
   "subtitle": "오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개",
   "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
-  "linkLabel": "More on @OddlingClub"
+  "linkLabel": "More on @OddlingClub",
+
+  "videos": [
+    {
+      "slot": 1,
+      "status": "live",
+      "type": "mp4",
+      "aspect": "16:9",
+      "src": "assets/featured_demo.mp4",
+      "webm": "assets/featured_demo.webm",
+      "poster": "assets/posters/01_ember_spark_spark.jpg",
+      "thumb": "assets/posters/01_ember_spark_spark.jpg",
+      "badge": "NEW · Watch & Dance!",
+      "title": "Oddling Club — Ember's Spark-Spark Dance",
+      "subtitle": "오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub"
+    },
+    {
+      "slot": 2,
+      "status": "live",
+      "type": "mp4",
+      "aspect": "9:16",
+      "src": "assets/videos/02_commute_snow.mp4",
+      "webm": "assets/videos/02_commute_snow.webm",
+      "poster": "assets/posters/02_commute_snow.jpg",
+      "thumb": "assets/posters/02_commute_snow.jpg",
+      "badge": "SHORTS · 17s",
+      "title": "출근길 눈싸움 — Oddlings Caught on My Snowy Morning Commute!",
+      "subtitle": "5컷 17초 · 480p",
+      "link": "https://www.youtube.com/shorts/NFsM59konp4",
+      "linkLabel": "Watch on @OddlingClub"
+    },
+    {
+      "slot": 3,
+      "status": "live",
+      "type": "mp4",
+      "aspect": "9:16",
+      "src": "assets/videos/03_duo_rain_ember.mp4",
+      "webm": "assets/videos/03_duo_rain_ember.webm",
+      "poster": "assets/posters/03_duo_rain_ember.jpg",
+      "thumb": "assets/posters/03_duo_rain_ember.jpg",
+      "badge": "RELAY DUO 1",
+      "title": "비 맞은 숯불! — Rain on the Ember! (EMBER × NIMBO)",
+      "subtitle": "Relay DUO · 11.5초 · 480p",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub"
+    },
+    {
+      "slot": 4,
+      "status": "live",
+      "type": "mp4",
+      "aspect": "9:16",
+      "src": "assets/videos/04_duo2_sticky_kiss.mp4",
+      "webm": "assets/videos/04_duo2_sticky_kiss.webm",
+      "poster": "assets/posters/04_duo2_sticky_kiss.jpg",
+      "thumb": "assets/posters/04_duo2_sticky_kiss.jpg",
+      "badge": "RELAY DUO 2",
+      "title": "딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)",
+      "subtitle": "Relay DUO · 9.6초 · 480p",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub"
+    },
+    {
+      "slot": 5,
+      "status": "live",
+      "type": "mp4",
+      "aspect": "16:9",
+      "src": "assets/videos/05_stop_that_teapot_v3.mp4",
+      "webm": "assets/videos/05_stop_that_teapot_v3.webm",
+      "poster": "assets/posters/05_stop_that_teapot_v3.jpg",
+      "thumb": "assets/posters/05_stop_that_teapot_v3.jpg",
+      "badge": "PAPER DIORAMA V3",
+      "title": "누가 찻주전자를 멈춰 줘! — Stop That Teapot! (V3)",
+      "subtitle": "2.5D 종이 디오라마 V3 · 41.8초 · 480p",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub"
+    }
+  ]
 }
