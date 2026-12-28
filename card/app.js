@@ -45,10 +45,13 @@
       auto: '✨ 자동', charLabel: '캐릭터', charSmaller: '캐릭터 작게', charBigger: '캐릭터 크게',
       flip: '↔️ 뒤집기', bgAria: '배경',
       bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
-      theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲',
+      bgNewyearAria: '배경: 2027 새해 인사',
+      theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲', theme_newyear: '2027 새해 인사',
       themeMsg_cheer: '{voc}, 힘내! 내가 응원할게!',
       themeMsg_birthday: '{voc}, 생일 축하해!',
       themeMsg_praise: '{voc}, 정말 잘했어!',
+      themeMsg_newyear: '{name}, 2027 새해 복 많이 받으세요!',
+      themeMsgBare_newyear: '2027 새해 복 많이 받으세요!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
       name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
@@ -92,10 +95,13 @@
       auto: '✨ Auto', charLabel: 'Character', charSmaller: 'Smaller character', charBigger: 'Bigger character',
       flip: '↔️ Flip', bgAria: 'Background',
       bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
-      theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest',
+      bgNewyearAria: 'Background: New Year 2027',
+      theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest', theme_newyear: 'New Year 2027',
       themeMsg_cheer: '{voc}, cheer up! I believe in you!',
       themeMsg_birthday: 'Happy birthday, {voc}!',
       themeMsg_praise: 'Great job, {voc}!',
+      themeMsg_newyear: 'Happy New Year 2027, {name}!',
+      themeMsgBare_newyear: 'Happy New Year 2027!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
       name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
@@ -139,10 +145,13 @@
       auto: '✨ Auto', charLabel: 'Personaje', charSmaller: 'Personaje más pequeño', charBigger: 'Personaje más grande',
       flip: '↔️ Girar', bgAria: 'Fondo',
       bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
-      theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico',
+      bgNewyearAria: 'Fondo: Año Nuevo 2027',
+      theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico', theme_newyear: 'Año Nuevo 2027',
       themeMsg_cheer: '¡Ánimo, {voc}! ¡Creo en ti!',
       themeMsg_birthday: '¡Feliz cumpleaños, {voc}!',
       themeMsg_praise: '¡Lo hiciste genial, {voc}!',
+      themeMsg_newyear: '¡Feliz Año Nuevo 2027, {name}!',
+      themeMsgBare_newyear: '¡Feliz Año Nuevo 2027!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
       name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
@@ -186,10 +195,13 @@
       auto: '✨ おまかせ', charLabel: 'キャラ', charSmaller: 'キャラを小さく', charBigger: 'キャラを大きく',
       flip: '↔️ 反転', bgAria: '背景',
       bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
-      theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森',
+      bgNewyearAria: '背景：2027 新年の挨拶',
+      theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森', theme_newyear: '2027 新年の挨拶',
       themeMsg_cheer: '{voc}、がんばって！応援してるよ！',
       themeMsg_birthday: '{voc}、お誕生日おめでとう！',
       themeMsg_praise: '{voc}、すごいね！',
+      themeMsg_newyear: '{name}、2027 あけましておめでとう！',
+      themeMsgBare_newyear: '2027 あけましておめでとう！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
       name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
@@ -233,10 +245,13 @@
       auto: '✨ 自动', charLabel: '角色', charSmaller: '缩小角色', charBigger: '放大角色',
       flip: '↔️ 翻转', bgAria: '背景',
       bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
-      theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林',
+      bgNewyearAria: '背景：2027 新年问候',
+      theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林', theme_newyear: '2027 新年问候',
       themeMsg_cheer: '{voc}，加油！我看好你！',
       themeMsg_birthday: '{voc}，生日快乐！',
       themeMsg_praise: '{voc}，太棒了！',
+      themeMsg_newyear: '{name}，2027 新年快乐！',
+      themeMsgBare_newyear: '2027 新年快乐！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
@@ -275,6 +290,20 @@
   function sayOf(p) { return t('ps_' + p.sayKey); }
   function themeName(key) { return t('theme_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
   function themeMsg(key) { return t('themeMsg_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
+  // 이름 없는 경우용 기본 문구 (새해 테마: '2027 새해 복 많이 받으세요!' 등)
+  function themeMsgBare(key) {
+    const k = 'themeMsgBare_' + ((THEMES[key] && THEMES[key].nameKey) || key);
+    const cur = I18N[lang] || I18N.ko;
+    if (cur[k] !== undefined) return cur[k];
+    return String(themeMsg(key)).replace(/\{name\}/g, '').replace(/^[,\s、，]+/, '');
+  }
+  // 테마 기본 인사 — {name} 템플릿(새해)은 이름을 그대로 끼워 넣고, 비면 BARE 문구로. 기존 {voc} 테마는 호격 그대로
+  function themeGreeting(key) {
+    const raw = String(themeMsg(key) || '');
+    const n = state.name.trim();
+    if (raw.indexOf('{name}') >= 0) return n ? raw.replace(/\{name\}/g, n) : themeMsgBare(key);
+    return raw.replace('{voc}', vocName(n));
+  }
   function loadSavedLang() {
     try {
       const v = window.localStorage.getItem(LANG_KEY);
@@ -334,8 +363,9 @@
     ],
   };
 
-  // 배경 세계 3종 (기본: 버섯 궁전 = birthday) — 배경 점 3개로만 전환
+  // 배경 세계 4종 (기본: 버섯 궁전 = birthday) — 배경 점 4개로만 전환
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
+  // newyear: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural:'newyear') — 클릭할 때만 적용 · alwaysGreet: 이름 비어도 기본 인사 리본 표시
   const THEMES = {
     cheer: {
       nameKey: 'cheer', bg: 'assets/bg/bg_cheer.webp',
@@ -366,6 +396,17 @@
       shapes: ['petal', 'star', 'circle', 'rect'],
       poses: [0, 1, 3, 4, 2, 5, 6, 7],
       melody: 'praise',
+    },
+    newyear: {
+      nameKey: 'newyear', bg: null, procedural: 'newyear', alwaysGreet: true, baseFill: '#0B1030',
+      ribbon: '#FFDCA6', ribbonGrad: ['#FFE8B4', '#FFB48C'], ribbonEdge: '#E08A45', ribbonStar: '#FFF6D8', ink: '#5A3320',
+      tag: '#FFE2A8', tagInk: '#6B3A16',
+      tapes: ['#F6C56B', '#F39A86'],
+      confetti: ['#FFD166', '#F26D6D', '#7FE3C4', '#F7B267', '#FFE9A8', '#E85D75'],
+      shapes: ['star', 'circle', 'rect', 'tri'],
+      poses: [4, 5, 0, 3, 1, 6, 2, 7],
+      melody: 'newyear',
+      vignette: 'rgba(5,7,26,0.40)',
     },
   };
 
@@ -490,10 +531,11 @@
 
   function ribbonText() {
     const n = state.name.trim(), m = state.message.trim();
-    if (!n && !m) return '';
+    const th = THEMES[state.theme];
+    if (!n && !m) return (th && th.alwaysGreet) ? themeGreeting(state.theme) : '';
     if (m && n) return m.indexOf(n) >= 0 ? m : joinNameMsg(n, m);
     if (m) return m;
-    return themeMsg(state.theme).replace('{voc}', vocName(n));
+    return themeGreeting(state.theme);
   }
 
   // ============================================================
@@ -513,6 +555,7 @@
   function preload() {
     const jobs = [];
     Object.keys(THEMES).forEach(function (k) {
+      if (!THEMES[k].bg) return;   // 프로시저럴 테마(newyear)는 이미지 없이 캔버스로 그린다
       jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
     });
     Object.keys(POSES).forEach(function (who) {
@@ -754,14 +797,375 @@
     ctx.restore();
   }
 
-  function drawVignette(ctx, canvas) {
+  function drawVignette(ctx, canvas, theme) {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const w = canvas.width, h = canvas.height;
     const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.72);
     g.addColorStop(0, 'rgba(60,35,15,0)');
-    g.addColorStop(1, 'rgba(60,35,15,0.20)');
+    g.addColorStop(1, (theme && theme.vignette) || 'rgba(60,35,15,0.20)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  // ============================================================
+  // 4-NY. 🎆 2027 새해 인사 — 0원 캔버스 프로시저럴 배경 (AI 생성 0 · 외부 요청 0)
+  //   미드나잇 네이비 → 인디고 → 골드 지평선 밤하늘 + 종이 질감(공예 언덕·섬유) + 금빛·로즈골드·민트 불꽃 + 별빛 입자
+  //   · 정적 부분(하늘 그라데이션·지평선 발광·은하수·종이 공예 언덕·마을 불빛·종이 섬유)은 2배 캐시에 한 번만 그리고
+  //   · 별·불꽃·불티는 tick 의 결정함수라 미리보기·PNG·12fps WebM 모두에서 같은 애니메이션이 재현된다.
+  // ============================================================
+  const NY_PAL = {
+    gold: ['#FFE3A0', '#FFC95C', '#FFF3C9', '#F7B267'],
+    rose: ['#FFC4B0', '#F59C97', '#FFE0CF', '#F6B6A2'],
+    mint: ['#A8F0DA', '#7FE3C4', '#D8FFF4', '#9BE8CF'],
+    mixed: ['#FFE3A0', '#F6B6A2', '#9BE8CF', '#FFF3C9', '#FFC95C', '#7FE3C4'],
+  };
+  // 폭죽 발사 지점 — 리본·사진·캐릭터를 가리지 않는 하늘(왼쪽 열·오른쪽 위 모서리)에만 크게 터뜨린다
+  //   phase = period - 시작프레임 → 7초(84프레임) 영상에서 0·10·20·30·40·50·60·72프레임…에 차례로 팡팡 (빈 툄 없이 이어짐)
+  const NY_BURSTS = [
+    { x: 88, y: 104, r: 116, period: 72, phase: 0, life: 42, n: 30, pal: 'gold', kind: 'ring' },
+    { x: 902, y: 150, r: 92, period: 80, phase: 70, life: 40, n: 26, pal: 'rose', kind: 'ring' },
+    { x: 70, y: 294, r: 78, period: 88, phase: 68, life: 38, n: 22, pal: 'mint', kind: 'ring' },
+    { x: 78, y: 476, r: 72, period: 96, phase: 66, life: 36, n: 20, pal: 'mixed', kind: 'willow' },
+    { x: 52, y: 196, r: 54, period: 104, phase: 64, life: 32, n: 16, pal: 'gold', kind: 'ring' },
+    { x: 938, y: 250, r: 56, period: 112, phase: 62, life: 32, n: 16, pal: 'mixed', kind: 'willow' },
+    { x: 42, y: 382, r: 52, period: 120, phase: 60, life: 30, n: 16, pal: 'mint', kind: 'ring' },
+  ];
+  (function prepNyBursts() {
+    NY_BURSTS.forEach(function (b, bi) {
+      b.parts = [];
+      for (let i = 0; i < b.n; i++) {
+        const sd = bi * 1009 + i * 97 + 7;
+        const ang = (i / b.n) * Math.PI * 2 + (hash(sd) - 0.5) * 0.55;
+        const pal = NY_PAL[b.pal];
+        b.parts.push({
+          ang: ang,
+          spd: 0.70 + hash(sd + 1) * 0.42,
+          grav: b.kind === 'willow' ? (0.55 + hash(sd + 2) * 0.45) : (0.08 + hash(sd + 2) * 0.16),
+          col: pal[i % pal.length],
+          sz: 1.9 + hash(sd + 3) * 1.6,
+          a: 0.78 + hash(sd + 4) * 0.22,
+          tw: hash(sd + 5) * Math.PI * 2,
+        });
+      }
+    });
+  })();
+  const NY_STAR_COL = ['#FFF6DC', '#FFE1A0', '#FFC9B8', '#BFF2E2'];
+  const NY_STARS = (function () {
+    const r = mulberry32(20270101), a = [];
+    for (let i = 0; i < 92; i++) {
+      a.push({ x: r() * STAGE_W, y: r() * (STAGE_H * 0.86), s: 0.7 + r() * 1.5,
+        sp: 0.05 + r() * 0.15, ph: r() * Math.PI * 2, ci: Math.floor(r() * 4), cross: r() < 0.15 });
+    }
+    return a;
+  })();
+  const NY_EMBERS = (function () {
+    const r = mulberry32(70727), a = [];
+    for (let i = 0; i < 26; i++) {
+      a.push({ x: r() * STAGE_W, y0: r() * 300, vy: 0.22 + r() * 0.45, sw: 5 + r() * 12,
+        sf: 0.03 + r() * 0.06, ph: r() * Math.PI * 2, s: 1.0 + r() * 1.6, ci: i % 3 });
+    }
+    return a;
+  })();
+  const NY_EMBER_COL = ['#FFD98A', '#FFC4B0', '#A8F0DA'];
+  const nyBackdrop = { canvas: null };   // 하늘 레이어 (그라데이션·지평선 발광·은하수·종이 섬유)
+  const nyFront = { canvas: null };      // 앞 레이어 (종이 구름·언덕 3겹·마을·나무) — 해돋이 태양·햇살 위에 덮여 지평선에 걸친다
+  const NY_SUN = { x: 74, y: 604, r: 60 };   // 🎇 새해 해돋이 — 왼쪽 아래 지평선(사진 액자 왼쪽 열)에 포근히 떠오르는 태양
+
+  // 동화책 종이 구름 — 겹치는 원들을 한 경로로 합쳐 한 번에 칠한다(겹침 얼룩 없음)
+  function nyCloud(c, x, y, w, h, fill, alpha) {
+    c.save();
+    c.globalAlpha = alpha;
+    c.fillStyle = fill;
+    c.beginPath();
+    c.ellipse(x + w * 0.5, y - h * 0.20, w * 0.50, h * 0.22, 0, 0, Math.PI * 2);
+    const puffs = [[0.20, 0.30, 0.26], [0.40, 0.50, 0.36], [0.62, 0.42, 0.32], [0.82, 0.30, 0.22]];
+    for (let i = 0; i < puffs.length; i++) {
+      const p = puffs[i];
+      c.moveTo(x + w * p[0] + h * p[2], y - h * p[1]);
+      c.arc(x + w * p[0], y - h * p[1], h * p[2], 0, Math.PI * 2);
+    }
+    c.fill();
+    // 윗면 살짝 밝은 종이 하이라이트
+    c.globalAlpha = alpha * 0.5;
+    c.fillStyle = '#FFF4DE';
+    c.beginPath();
+    c.arc(x + w * 0.40, y - h * 0.54, h * 0.25, Math.PI * 1.12, Math.PI * 1.80);
+    c.strokeStyle = '#FFF4DE'; c.lineWidth = h * 0.10; c.lineCap = 'round'; c.stroke();
+    c.arc(x + w * 0.64, y - h * 0.46, h * 0.19, Math.PI * 1.16, Math.PI * 1.82);
+    c.stroke();
+    c.restore();
+  }
+
+  function buildNyBackdrop() {
+    const c = document.createElement('canvas');
+    c.width = STAGE_W * 2; c.height = STAGE_H * 2;
+    const x = c.getContext('2d');
+    x.scale(2, 2);
+    const W = STAGE_W, H = STAGE_H;
+
+    // 1) 새벽 하늘 그라데이션 — 미드나잇 네이비 → 인디고 → 코랄 오렌지 → 골드 지평선
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#070B26');
+    sky.addColorStop(0.20, '#0E1644');
+    sky.addColorStop(0.40, '#1C2262');
+    sky.addColorStop(0.58, '#352C7A');
+    sky.addColorStop(0.72, '#6A4582');
+    sky.addColorStop(0.82, '#B0627A');
+    sky.addColorStop(0.90, '#E8835E');
+    sky.addColorStop(0.97, '#F6A85F');
+    sky.addColorStop(1, '#FBD283');
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+
+    // 2) 골드 지평선 발광 (가운데) + 해돋이 태양 자리의 새벽 발광 (왼쪽 아래)
+    const rg = x.createRadialGradient(W / 2, H + 40, 30, W / 2, H + 40, 600);
+    rg.addColorStop(0, 'rgba(255,222,146,0.90)');
+    rg.addColorStop(0.28, 'rgba(255,186,112,0.50)');
+    rg.addColorStop(0.58, 'rgba(196,116,152,0.18)');
+    rg.addColorStop(1, 'rgba(60,40,120,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    const sg = x.createRadialGradient(NY_SUN.x, NY_SUN.y, 20, NY_SUN.x, NY_SUN.y, 470);
+    sg.addColorStop(0, 'rgba(255,216,142,0.88)');
+    sg.addColorStop(0.24, 'rgba(255,172,112,0.46)');
+    sg.addColorStop(0.54, 'rgba(232,112,120,0.18)');
+    sg.addColorStop(1, 'rgba(120,80,160,0)');
+    x.fillStyle = sg; x.fillRect(0, 0, W, H);
+
+    // 3) 옅은 은하수 띄
+    x.save();
+    x.translate(W * 0.46, H * 0.30); x.rotate(-0.30);
+    const mg = x.createLinearGradient(0, -110, 0, 110);
+    mg.addColorStop(0, 'rgba(150,150,255,0)');
+    mg.addColorStop(0.5, 'rgba(180,160,255,0.09)');
+    mg.addColorStop(1, 'rgba(150,150,255,0)');
+    x.fillStyle = mg;
+    x.beginPath(); x.ellipse(0, 0, W * 0.62, 110, 0, 0, Math.PI * 2); x.fill();
+    x.restore();
+
+    // 3-1) 하늘 높이 옅은 종이 구름 조각 (뒤 레이어 · 아주 연하게)
+    nyCloud(x, 6, 268, 76, 18, '#FFE0C2', 0.30);
+    nyCloud(x, 896, 350, 64, 16, '#FFD2BC', 0.28);
+
+    // 4) 크림 종이 질감 — 따뜻한 종이 섬유 가닥 (Cream Paper Atelier 감성 유지)
+    const fr = mulberry32(424242);
+    for (let i = 0; i < 1500; i++) {
+      const fx = fr() * W, fy = fr() * H;
+      const len = 3 + fr() * 11, ang = fr() * Math.PI;
+      const light = fr() < 0.55;
+      x.strokeStyle = light ? 'rgba(255,238,205,' + (0.025 + fr() * 0.045).toFixed(3) + ')' : 'rgba(8,10,36,' + (0.04 + fr() * 0.06).toFixed(3) + ')';
+      x.lineWidth = 0.6 + fr() * 0.7;
+      x.beginPath(); x.moveTo(fx, fy); x.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len); x.stroke();
+    }
+    nyBackdrop.canvas = c;
+  }
+
+  // 앞 레이어 — 해돋이 태양과 햇살 앞에 봉인되는 종이 구름·언덕 3겹·마을·나무
+  function buildNyFront() {
+    const c = document.createElement('canvas');
+    c.width = STAGE_W * 2; c.height = STAGE_H * 2;
+    const x = c.getContext('2d');
+    x.scale(2, 2);
+    const W = STAGE_W, H = STAGE_H;
+
+    // 지평선 종이 구름 — 태양 원반 아랫부분을 부드럽게 가리며 걸린다
+    nyCloud(x, 96, 634, 132, 36, '#FFD9AE', 0.80);
+    nyCloud(x, -16, 626, 86, 27, '#F8C2A6', 0.78);
+    nyCloud(x, 864, 650, 116, 32, '#F3B79F', 0.72);
+    nyCloud(x, 186, 660, 96, 24, '#EFA994', 0.55);
+
+    // 동화책 종이 공예 언덕 3겹 (뒤→앞) + 금빛 윗면 테두리
+    function hillLayer(fill, rim, pts) {
+      x.beginPath();
+      x.moveTo(-20, H + 20); x.lineTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2;
+        x.bezierCurveTo(mx, p0[1], mx, p1[1], p1[0], p1[1]);
+      }
+      x.lineTo(W + 20, H + 20); x.closePath();
+      x.fillStyle = fill; x.fill();
+      if (rim) {
+        x.save(); x.beginPath();
+        x.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2;
+          x.bezierCurveTo(mx, p0[1], mx, p1[1], p1[0], p1[1]);
+        }
+        x.lineWidth = 2.4; x.strokeStyle = rim; x.stroke();
+        x.restore();
+      }
+    }
+    hillLayer('#332663', 'rgba(255,206,132,0.55)', [[-20, 640], [150, 612], [330, 644], [520, 606], [710, 640], [860, 608], [980, 632]]);
+    hillLayer('#1F1C58', 'rgba(255,205,130,0.42)', [[-20, 676], [180, 650], [400, 684], [640, 646], [840, 678], [980, 660]]);
+    hillLayer('#12123C', 'rgba(255,215,150,0.32)', [[-20, 706], [240, 684], [520, 712], [790, 682], [980, 704]]);
+
+    // 작은 종이 공예 마을 (지붕·벽·따뜻한 창문 불빛) — 언덕 능선 양쪽 모서리 중심
+    const houses = [
+      [104, 630, 16, 11], [124, 626, 14, 11], [142, 632, 16, 9],
+      [866, 630, 16, 11], [886, 622, 20, 13], [912, 628, 14, 11],
+      [930, 634, 16, 9], [950, 626, 14, 12],
+    ];
+    houses.forEach(function (h, hi) {
+      const hx = h[0], hy = h[1], hw = h[2], hh = h[3];
+      x.fillStyle = '#1B1A52';
+      x.fillRect(hx, hy, hw, hh);
+      x.beginPath();
+      x.moveTo(hx - 2, hy + 0.5); x.lineTo(hx + hw / 2, hy - hw * 0.42); x.lineTo(hx + hw + 2, hy + 0.5); x.closePath();
+      x.fillStyle = '#141447'; x.fill();
+      x.strokeStyle = 'rgba(255,206,132,0.40)'; x.lineWidth = 1; x.stroke();
+      x.fillStyle = (hi % 3 === 0) ? '#FFE9A8' : '#FFD07A';
+      x.fillRect(hx + hw * 0.24, hy + hh * 0.30, Math.max(2.2, hw * 0.16), Math.max(2.6, hh * 0.26));
+      if (hi % 2 === 0) x.fillRect(hx + hw * 0.58, hy + hh * 0.30, Math.max(2.2, hw * 0.16), Math.max(2.6, hh * 0.26));
+    });
+    // 작은 소나무 실루엣 몇 그루
+    [[168, 636, 9], [856, 634, 9], [968, 636, 8], [96, 638, 8]].forEach(function (tr) {
+      x.beginPath();
+      x.moveTo(tr[0], tr[1] - tr[2] * 2.1); x.lineTo(tr[0] + tr[2] * 0.8, tr[1]); x.lineTo(tr[0] - tr[2] * 0.8, tr[1]); x.closePath();
+      x.fillStyle = '#131346'; x.fill();
+      x.strokeStyle = 'rgba(255,206,132,0.28)'; x.lineWidth = 0.9; x.stroke();
+    });
+    nyFront.canvas = c;
+  }
+
+  // 🎇 2027 새해 해돋이 — 크고 포근한 황금빛·붉은 태양 + 살사 회전·반짝이는 선버스트 햇살
+  //   · tick 결정함수: 영상(12fps)에서 태양이 아주 살짝 부드럽게 떠오르고 햇살이 천천히 돌면서 반짝인다
+  function drawNySun(ctx, tick) {
+    const rise = 3 + 7 * (0.5 - 0.5 * Math.cos(tick * 0.04));   // 약 13초 주기로 0~10px 천천히 떠오름
+    const cx = NY_SUN.x, cy = NY_SUN.y - rise, r = NY_SUN.r;
+    ctx.save();
+
+    // 1) 부드러운 후광 (파스텔 골드 · 가산 합성)
+    ctx.globalCompositeOperation = 'lighter';
+    const hg = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 4.2);
+    hg.addColorStop(0, 'rgba(255,226,164,0.40)');
+    hg.addColorStop(0.32, 'rgba(255,186,124,0.20)');
+    hg.addColorStop(0.66, 'rgba(255,150,116,0.08)');
+    hg.addColorStop(1, 'rgba(255,140,110,0)');
+    ctx.fillStyle = hg;
+    ctx.beginPath(); ctx.arc(cx, cy, r * 4.2, 0, Math.PI * 2); ctx.fill();
+
+    // 2) 햇살(선버스트) — 살살 회전하며 반짝, 위쪽 하늘로 길게
+    const rays = 14;
+    const rot = tick * 0.012;
+    for (let i = 0; i < rays; i++) {
+      const a = rot + (i / rays) * Math.PI * 2;
+      const up = Math.max(0, -Math.sin(a));
+      const len = r * (1.75 + 2.5 * up + 0.55 * Math.sin(tick * 0.11 + i * 1.7));
+      const halfW = 0.050 + 0.018 * Math.sin(tick * 0.09 + i * 2.1);
+      const alpha = (0.045 + 0.115 * up) * (0.72 + 0.28 * Math.sin(tick * 0.14 + i * 1.3));
+      const rg = ctx.createRadialGradient(cx, cy, r * 0.72, cx, cy, len);
+      rg.addColorStop(0, 'rgba(255,238,190,' + (alpha * 2.1).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(255,208,150,0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a - halfW) * r * 0.78, cy + Math.sin(a - halfW) * r * 0.78);
+      ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+      ctx.lineTo(cx + Math.cos(a + halfW) * r * 0.78, cy + Math.sin(a + halfW) * r * 0.78);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 3) 태양 원반 — 파스텔 황금빛 → 붉은 주홍 (포근하고 눈부시지 않게)
+    const dg = ctx.createRadialGradient(cx - r * 0.22, cy - r * 0.26, r * 0.10, cx, cy, r * 1.04);
+    dg.addColorStop(0, '#FFF7DC');
+    dg.addColorStop(0.36, '#FFE4A2');
+    dg.addColorStop(0.70, '#FFB672');
+    dg.addColorStop(1, '#F08363');
+    ctx.fillStyle = dg;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+    // 4) 얇은 금빛 링 — 은은하게 반짝
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = 'rgba(255,248,220,' + (0.42 + 0.22 * Math.sin(tick * 0.21)).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(cx, cy, r + 5.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawNewYearBg(ctx, tick) {
+    if (!nyBackdrop.canvas) buildNyBackdrop();
+    if (!nyFront.canvas) buildNyFront();
+    ctx.save();
+    ctx.drawImage(nyBackdrop.canvas, -8, -8, STAGE_W + 16, STAGE_H + 16);
+    // 해돋이 태양·햇살 → 그 위에 종이 구름·언덕(앞 레이어)이 걸린다
+    drawNySun(ctx, tick);
+    ctx.drawImage(nyFront.canvas, -8, -8, STAGE_W + 16, STAGE_H + 16);
+
+    // 별빛 입자 (반짝)
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < NY_STARS.length; i++) {
+      const s = NY_STARS[i];
+      const tw = 0.5 + 0.5 * Math.sin(tick * s.sp + s.ph);
+      ctx.globalAlpha = 0.22 + 0.66 * tw * tw;
+      ctx.fillStyle = NY_STAR_COL[s.ci];
+      if (s.cross && tw > 0.55) {
+        drawMiniStar(ctx, s.x, s.y, s.s * (2.2 + 1.4 * tw));
+      } else {
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.s * (0.75 + 0.35 * tw), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 폭죽 — 금빛·로즈골드·민트 불꽃이 팡팡 반짝
+    for (let bi = 0; bi < NY_BURSTS.length; bi++) {
+      const b = NY_BURSTS[bi];
+      const age = ((tick + b.phase) % b.period + b.period) % b.period;
+      if (age >= b.life) continue;
+      const p = age / b.life;
+      const ease = 1 - Math.pow(1 - p, 2.6);
+      const fade = Math.pow(1 - p, 1.35);
+      if (age < 4) {
+        ctx.globalCompositeOperation = 'lighter';
+        const fl = 1 - age / 4;
+        const fr2 = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 0.9);
+        fr2.addColorStop(0, 'rgba(255,246,214,' + (0.36 * fl).toFixed(3) + ')');
+        fr2.addColorStop(0.4, 'rgba(255,220,150,' + (0.16 * fl).toFixed(3) + ')');
+        fr2.addColorStop(1, 'rgba(255,200,120,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = fr2;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+      if (age < 2) { ctx.globalCompositeOperation = 'lighter'; continue; }   // 점화 순간엔 부드러운 빛무리만
+      ctx.globalCompositeOperation = 'source-over';   // 불꽃 색을 유지 (가산 합성으로 하얗게 날아가지 않게)
+      const p2 = Math.max(0, p - 0.095);
+      const e2 = 1 - Math.pow(1 - p2, 2.6);
+      for (let k = 0; k < b.parts.length; k++) {
+        const q = b.parts[k];
+        for (let layer = 0; layer < 2; layer++) {
+          const f = layer === 0 ? 1 : 0.54;
+          const ang2 = q.ang + (layer === 0 ? 0 : 0.42);
+          const rr = b.r * q.spd * ease * f;
+          const gy = q.grav * p * p * b.r * f;
+          const px = b.x + Math.cos(ang2) * rr;
+          const py = b.y + Math.sin(ang2) * rr + gy;
+          // 꼬리 — 살짝 이전 위치
+          const rr2 = b.r * q.spd * e2 * f;
+          const g2 = q.grav * p2 * p2 * b.r * f;
+          const qx = b.x + Math.cos(ang2) * rr2, qy = b.y + Math.sin(ang2) * rr2 + g2;
+          const tw = 0.78 + 0.22 * Math.sin(tick * 0.9 + q.tw + layer);
+          const al = Math.min(1, fade * q.a * tw * (layer === 0 ? 1 : 0.82));
+          ctx.globalAlpha = al;
+          ctx.fillStyle = q.col; ctx.strokeStyle = q.col; ctx.lineWidth = q.sz * (layer === 0 ? 0.75 : 0.55);
+          ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(px, py); ctx.stroke();
+          const sz = q.sz * (layer === 0 ? 1 : 0.72) * (0.55 + 0.45 * (1 - p));
+          ctx.globalAlpha = al * 0.14;
+          ctx.beginPath(); ctx.arc(px, py, sz * 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = al;
+          ctx.beginPath(); ctx.arc(px, py, sz, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalCompositeOperation = 'lighter';
+    }
+
+    // 지평선에서 천천히 떠오르는 금빛 불티
+    for (let i = 0; i < NY_EMBERS.length; i++) {
+      const e = NY_EMBERS[i];
+      const yy = STAGE_H - 6 - ((e.y0 + tick * e.vy) % 280);
+      const xx = e.x + Math.sin(tick * e.sf + e.ph) * e.sw;
+      const lifeA = Math.max(0, Math.min(1, (yy - 440) / 150));
+      const tw = 0.55 + 0.45 * Math.sin(tick * 0.7 + e.ph);
+      ctx.globalAlpha = lifeA * tw * 0.75;
+      ctx.fillStyle = NY_EMBER_COL[e.ci];
+      ctx.beginPath(); ctx.arc(xx, yy, e.s, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
     ctx.restore();
   }
 
@@ -796,13 +1200,36 @@
     ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
     ctx.save();
     ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-    tracePolyLocal(ctx, poly, tick, 501, 1.0); ctx.fillStyle = theme.ribbon; ctx.fill();
+    tracePolyLocal(ctx, poly, tick, 501, 1.0);
+    if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
+      // 따뜻한 골드→코랄 종이 그라데이션 (새해 테마)
+      const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+      gr.addColorStop(0, theme.ribbonGrad[0]);
+      gr.addColorStop(0.5, theme.ribbonGrad[1]);
+      gr.addColorStop(1, theme.ribbonGrad[0]);
+      ctx.fillStyle = gr;
+    } else {
+      ctx.fillStyle = theme.ribbon;
+    }
+    ctx.fill();
     ctx.restore();
     tracePolyLocal(ctx, poly, tick, 501, 1.0);
     ctx.lineWidth = 2.5; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
-    ctx.fillStyle = theme.ribbonEdge;
+    // 양끝 별 + 반짝이 (ribbonStar 가 있으면 별 주변에 작은 반짝이 점도 함께)
+    const sCol = theme.ribbonStar || theme.ribbonEdge;
+    ctx.fillStyle = sCol;
     drawMiniStar(ctx, -w / 2 + fs * 0.62, 1, fs * 0.30);
     drawMiniStar(ctx, w / 2 - fs * 0.62, 1, fs * 0.30);
+    if (theme.ribbonStar) {
+      const twk = 0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1);
+      const sp = [[-w / 2 + fs * 0.27, -fs * 0.20, fs * 0.11], [-w / 2 + fs * 0.31, fs * 0.30, fs * 0.08], [-w / 2 + fs * 1.00, -fs * 0.28, fs * 0.09],
+        [w / 2 - fs * 0.27, -fs * 0.20, fs * 0.11], [w / 2 - fs * 0.31, fs * 0.30, fs * 0.08], [w / 2 - fs * 1.00, -fs * 0.28, fs * 0.09]];
+      for (let i = 0; i < sp.length; i++) {
+        ctx.globalAlpha = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.7));
+        drawMiniStar(ctx, sp[i][0], sp[i][1], sp[i][2] * (0.8 + 0.35 * twk));
+      }
+      ctx.globalAlpha = 1;
+    }
     ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
     ctx.fillText(text, 0, fs * 0.045);
@@ -922,7 +1349,7 @@
 
     const theme = THEMES[state.theme];
     const bg = images.bg[state.theme];
-    ctx.fillStyle = '#EADFCB'; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+    ctx.fillStyle = (theme && theme.baseFill) || '#EADFCB'; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
     const zoom = 1.035 + 0.016 * Math.sin(tick * 0.017);
     const panX = 9 * Math.sin(tick * 0.021 + 1.3);
@@ -933,7 +1360,13 @@
     ctx.scale(zoom, zoom);
     ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
 
-    if (bg) {
+    if (theme && theme.procedural === 'newyear') {
+      // 🎆 2027 새해 — 외부 이미지 없이 캔버스 프로시저럴 렌더링 (0원)
+      ctx.save();
+      ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
+      drawNewYearBg(ctx, tick);
+      ctx.restore();
+    } else if (bg) {
       ctx.save();
       ctx.translate(STAGE_W / 2 + bnoise(tick, 11) * 1.0, STAGE_H / 2 + bnoise(tick, 13) * 1.0);
       ctx.rotate(bnoise(tick, 17) * 0.0018);
@@ -963,7 +1396,7 @@
     ctx.restore();
 
     drawGrain(ctx, canvas, tick);
-    drawVignette(ctx, canvas);
+    drawVignette(ctx, canvas, theme);
     if (opts && opts.stamp) {
       // 꼬리표는 장면 변환(줌·팬)을 적용한 뒤의 실제 화면 좌표로 겹침을 검사한다
       const sr = tagNom ? {
@@ -1243,6 +1676,13 @@
       ['A4', .5], ['C5', .5], ['E5', .5], ['A5', .5], ['C6', .5], ['A5', .5], ['E5', 1],
       ['F4', .5], ['A4', .5], ['C5', .5], ['F5', .5], ['A5', .5], ['F5', .5], ['C5', 1],
       ['G4', .5], ['B4', .5], ['D5', .5], ['G5', .5], ['B5', .5], ['G5', .5], ['C6', 1.5],
+    ] },
+    // 🎆 새해 — 자체 작곡 새해 종소리·반짝 팡파르 (퍼블릭 도메인 멜로디 미사용)
+    newyear: { beat: 0.34, notes: [
+      ['G4', .5], ['C5', .5], ['E5', .5], ['G5', .5], ['E5', .5], ['G5', .5], ['C6', 1],
+      ['A4', .5], ['C5', .5], ['F5', .5], ['A5', .5], ['F5', .5], ['A5', .5], ['C6', 1],
+      ['B4', .5], ['D5', .5], ['G5', .5], ['B5', .5], ['G5', .5], ['B5', .5], ['D6', 1],
+      ['C6', .5], ['G5', .5], ['E5', .5], ['G5', .5], ['C6', 1.5], ['C6', .75], ['E6', .75], ['C6', 1.5],
     ] },
   };
   let ac = null, gate = null, bus = null, recDest = null;

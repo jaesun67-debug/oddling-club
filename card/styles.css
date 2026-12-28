@@ -299,9 +299,31 @@ body{
 .bg-dot[data-theme="cheer"]{background-image:url(assets/bg/bg_cheer.webp)}
 .bg-dot[data-theme="birthday"]{background-image:url(assets/bg/bg_birthday.webp)}
 .bg-dot[data-theme="praise"]{background-image:url(assets/bg/bg_praise.webp)}
+/* 🎆 4번째 테마 점 — 딥 네이비+골드 그라데이션 + 작은 불꽃 아이콘 (누를 때만 적용) */
+.bg-dot[data-theme="newyear"]{
+  background-image:radial-gradient(circle at 30% 24%, #FFF0BE 0%, #F6B05C 26%, #8B4A86 55%, #1C2A66 100%);
+  background-clip:padding-box;   /* 선택 시 투명 테두리에서도 그라데이션이 둥근 원으로 잘리게 */
+  display:grid;place-items:center;line-height:1;overflow:hidden;
+  box-shadow:0 0 0 1.5px rgba(246,200,110,.70), 0 1px 3px rgba(30,24,80,.35);
+}
+.bg-dot[data-theme="newyear"] .ny-icon{
+  display:block;width:16px;height:16px;pointer-events:none;
+  filter:drop-shadow(0 0 1.5px rgba(255,224,150,.95));
+}
+@media (min-width:980px){ .bg-dot[data-theme="newyear"] .ny-icon{width:18px;height:18px} }
+@media (prefers-reduced-motion:no-preference){
+  .bg-dot[data-theme="newyear"][aria-checked="false"]{animation:nyDotGlow 2.4s ease-in-out infinite}
+  @keyframes nyDotGlow{
+    0%,100%{box-shadow:0 0 0 1.5px rgba(246,200,110,.70), 0 0 0 0 rgba(255,206,120,0), 0 1px 3px rgba(30,24,80,.35)}
+    50%{box-shadow:0 0 0 1.5px rgba(255,220,140,.95), 0 0 0 4px rgba(255,206,120,.22), 0 1px 3px rgba(30,24,80,.35)}
+  }
+}
 .bg-dot[aria-checked="true"]{
   opacity:1;border-color:transparent;
   box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #EA8DA3;
+}
+.bg-dot[data-theme="newyear"][aria-checked="true"]{
+  box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #E8A94B;
 }
 
 /* ⑤ 출력 버튼 딱 2개 — 말랑한 엠보싱 스티커 */
