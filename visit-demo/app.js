@@ -1,4 +1,4 @@
-/* 《Visit Your Story》 시운전 체험판 — 100% 브라우저 로컬 (결제 0 · 서버 0 · 사진 업로드 0)
+/* 《Visit Your Story》 시운전 체험판 — 100% 브라우저 로컬 (서버 0 · 사진 업로드 0)
  * 12fps 온투즈 손찢음 종이 스톱모션 디오라마 라이브 미리보기
  * 외부 요청(fetch/XHR/WebSocket) 없음. 사진은 메모리에만 머물고 localStorage에도 저장하지 않음.
  */
@@ -1006,10 +1006,10 @@
         });
         detail.hidden = false;
         noteLabel.textContent = intent === 'yes'
-          ? '좋았던 점이나 생각하는 가격을 적어 주세요 (선택)'
+          ? '좋았던 점을 적어 주세요 (선택)'
           : '어떤 점이 아쉬웠는지 알려 주세요 (선택)';
         noteEl.placeholder = intent === 'yes'
-          ? '예: 아이 이름이 나오는 부분이 좋아요 / 9,900원이면 바로 살 것 같아요'
+          ? '예: 아이 이름이 나오는 부분이 좋아요'
           : '예: 사진이 더 많이 움직였으면 좋겠어요 / 영상으로 받고 싶어요';
         setStatus('선택했어요. 아래에 한마디 더 남겨 주시고 [이 기기에 저장하기]를 눌러 주세요.');
       });
@@ -1018,7 +1018,7 @@
       if (!state.survey.intent) { setStatus('먼저 위의 두 버튼 중 하나를 눌러 주세요.', true); return; }
       const rec = {
         intent: state.survey.intent, note: noteEl.value.trim().slice(0, 200),
-        price_krw: 19900, mascot: state.mascot, template: state.template,
+        mascot: state.mascot, template: state.template,
         name: state.name.trim(), message: effectiveMessage(), sample_photo: state.isSample,
         at: new Date().toISOString(), v: 1,
       };
@@ -1036,7 +1036,7 @@
         message: effectiveMessage(), at: new Date().toISOString(),
       };
       const txt = '[《Visit Your Story》 시운전 체험판 의견]\n'
-        + '· 의향: ' + (rec.intent === 'yes' ? '₩19,900에 살 의향 있음' : rec.intent === 'no' ? '아직 아쉬워요' : '(선택 안 함)') + '\n'
+        + '· 소감: ' + (rec.intent === 'yes' ? '좋아요' : rec.intent === 'no' ? '아직 아쉬워요' : '(선택 안 함)') + '\n'
         + '· 친구: ' + MASCOT_NAME[rec.mascot] + '\n'
         + '· 템플릿: ' + TEMPLATES[rec.template].name + ' (' + TEMPLATES[rec.template].kr + ')\n'
         + '· 이름: ' + (rec.name || '(비움)') + '\n'
@@ -1070,12 +1070,12 @@
           detail.hidden = false;
           noteEl.value = rec.note || '';
           noteLabel.textContent = rec.intent === 'yes'
-            ? '좋았던 점이나 생각하는 가격을 적어 주세요 (선택)'
+            ? '좋았던 점을 적어 주세요 (선택)'
             : '어떤 점이 아쉬웠는지 알려 주세요 (선택)';
           noteEl.placeholder = rec.intent === 'yes'
-            ? '예: 아이 이름이 나오는 부분이 좋아요 / 9,900원이면 바로 살 것 같아요'
+            ? '예: 아이 이름이 나오는 부분이 좋아요'
             : '예: 사진이 더 많이 움직였으면 좋겠어요 / 영상으로 받고 싶어요';
-          setStatus('이 기기에 저장해 둔 응답이 있어요: ' + (rec.intent === 'yes' ? '₩19,900에 살 의향 있음' : '아직 아쉬워요'));
+          setStatus('이 기기에 저장해 둔 응답이 있어요: ' + (rec.intent === 'yes' ? '좋아요' : '아직 아쉬워요'));
         }
       }
     } catch (e) {}
