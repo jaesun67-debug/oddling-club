@@ -161,11 +161,6 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 #stage.grabbing{cursor:grabbing}
-.stage-tag{
-  position:absolute;left:8px;bottom:8px;line-height:1.3;pointer-events:none;
-  background:rgba(255,252,246,.94);color:#6B5648;font-size:10.5px;font-weight:700;
-  padding:2px 8px;border-radius:999px;border:1.5px solid rgba(120,90,50,.16);
-}
 /* ---------- 사진 틀(액자) 플로팅 바 — 사진 틀을 톡! 누를 때만 보임 (평소 hidden = 0px)
    안에 크기(－/＋) · 회전(↺/↻) · 모양 5종 아이콘 ---------- */
 .frame-size{
@@ -439,10 +434,10 @@ textarea.txt.two-lines{padding-top:3px}
 }
 
 /* ④ 캐릭터 조절 + 배경 점 6개 */
-.row-adjust{gap:3px}
-.adjust-label{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px;margin-right:0;white-space:nowrap}
+.row-adjust{gap:2px}
+.adjust-label{font-size:10.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-.3px;margin-right:0;white-space:nowrap}
 .mini{
-  height:34px;min-width:32px;padding:0 7px;border-radius:var(--radius-mini);
+  height:34px;min-width:27px;padding:0 4px;border-radius:var(--radius-mini);
   border:1px solid #E5D8C4;background:#FAF5EC;color:#665247;
   font:inherit;font-weight:700;font-size:13px;letter-spacing:-.3px;line-height:1.2;cursor:pointer;white-space:nowrap;
   box-shadow:0 2px 0 #E8DCCB;-webkit-tap-highlight-color:transparent;
@@ -453,11 +448,11 @@ textarea.txt.two-lines{padding-top:3px}
   background:var(--pink-soft);border-color:#EDA6B5;box-shadow:inset 0 1px 2px rgba(140,60,80,.08);
   color:#8D3850;
 }
-.mini.flip{padding:0 5px;min-width:32px}
-.mini.rot{min-width:28px;padding:0 3px;font-size:15px;font-weight:800;line-height:1;letter-spacing:0}
-.bg-dots{display:flex;align-items:center;gap:3px;margin-left:auto;flex:none}
+.mini.flip{padding:0 4px;min-width:27px}
+.mini.rot{min-width:23px;padding:0 2px;font-size:15px;font-weight:800;line-height:1;letter-spacing:0}
+.bg-dots{display:flex;align-items:center;gap:2px;margin-left:auto;flex:none}
 .bg-dot{
-  width:19px;height:19px;padding:0;border-radius:50%;cursor:pointer;
+  width:18px;height:18px;padding:0;border-radius:50%;cursor:pointer;
   border:2px solid #E5D8C4;background-size:cover;background-position:center;
   opacity:.78;-webkit-tap-highlight-color:transparent;
   transition:opacity .12s ease, box-shadow .12s ease;
@@ -519,18 +514,23 @@ textarea.txt.two-lines{padding-top:3px}
 .bg-dot[data-theme="winter"][aria-checked="true"]{
   box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #7FB3E0;
 }
-/* 🖼️ 7번째 점 — 내 배경 올리기 (사진을 고르면 그 사진이 원형 썸네일로 바뀜 · 기기 안에서만 읽음) */
+/* 🖼️ 맨 앞 1번 — 내 배경 올리기 (동그라미 대신 둥근 사각형 버튼 · 사진을 고르면 그 사진이 둥근 사각형 썸네일로 바뀜 · 기기 안에서만 읽음) */
 .bg-dot.bg-upload{
-  background-image:radial-gradient(circle at 30% 24%, #FFFFFF 0%, #FFF3DE 46%, #F3D9AC 100%);
-  background-clip:padding-box;
+  width:30px;height:24px;
+  border-radius:8px;
+  border:1.5px dashed #C9963F;
+  background-image:linear-gradient(180deg,#FFFDF7 0%,#FFF1D6 100%);
+  background-size:cover;background-position:center;
   display:grid;place-items:center;line-height:1;overflow:hidden;
   color:#7a5a37;
-  box-shadow:0 0 0 1.5px rgba(214,168,96,.75), 0 1px 3px rgba(120,80,40,.25);
+  opacity:1;
+  box-shadow:0 1px 2px rgba(120,80,40,.18);
 }
-.bg-dot.bg-upload .bg-ico{ display:block; width:14px; height:14px; pointer-events:none; }
-.bg-dot.bg-upload.has-img{ background-size:cover; background-position:center; color:transparent; box-shadow:none; }
+.bg-dot.bg-upload .bg-ico{ display:block; width:17px; height:17px; pointer-events:none; }
+.bg-dot.bg-upload[aria-checked="true"]{ opacity:1; border-color:transparent; box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #E8A94B; }
+.bg-dot.bg-upload.has-img{ background-size:cover; background-position:center; color:transparent; border-color:#E5D8C4; box-shadow:0 1px 2px rgba(120,80,40,.18); }
 .bg-dot.bg-upload.has-img .bg-ico{ display:none; }
-.bg-dot.bg-upload.has-img[aria-checked="true"]{ box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #E8A94B; }
+.bg-dot.bg-upload.has-img[aria-checked="true"]{ border-color:transparent; box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #E8A94B; }
 .bg-dot.bg-upload:focus-visible{ outline:3px solid #8CC8F0; outline-offset:2px; }
 
 /* ⑤ 출력 버튼 딱 2개 — 말랑한 엠보싱 스티커 */
@@ -636,11 +636,12 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .pose-strip{flex-wrap:wrap;overflow:visible;padding:1px 1px 2px;gap:5px}
   .pose-chip{height:36px;padding:0 9px;font-size:13px}
   .mini{height:36px}
-  .mini.mini.rot{min-width:26px}
+  .mini.mini.rot{min-width:23px}
   .bg-dots{gap:2px}
-  .bg-dot{width:18px;height:18px}
+  .bg-dot{width:17px;height:17px}
   .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:11px;height:11px}
-  .bg-dot.bg-upload .bg-ico{width:13px;height:13px}
+  .bg-dot.bg-upload{width:28px;height:23px}
+  .bg-dot.bg-upload .bg-ico{width:15px;height:15px}
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
 }

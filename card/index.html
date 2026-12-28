@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229l">
+<link rel="stylesheet" href="styles.css?v=20261229m">
 </head>
 <body>
 
@@ -62,7 +62,6 @@
   <section class="stage-col" aria-label="축하 카드 미리보기" data-i18n-aria="stageSecAria">
     <div class="stage-wrap">
       <canvas id="stage" width="960" height="720" aria-label="축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요." data-i18n-aria="stageAria"></canvas>
-      <span id="sample-tag" class="stage-tag" data-i18n="sampleTag">① 사진 ② 문구·포즈 ③ 출력</span>
       <!-- 리본·이름표·말풍선을 톡 누를 때만 열리는 인라인 글씨 편집 (+ 글씨 크기 －/＋) · 리본은 ✥ 손잡이로 끌어 옮기기 -->
       <div id="inline-edit" class="inline-edit" hidden>
         <button id="inline-grip" class="inline-grip" type="button" tabindex="-1" aria-label="리본 옮기기 손잡이" data-i18n-aria="ribbonGripAria" title="끌어서 리본 옮기기" data-i18n-title="ribbonGripTitle">✥</button>
@@ -180,16 +179,16 @@
       <button id="char-rot-r" class="mini rot" type="button" aria-label="캐릭터 오른쪽으로 10도 회전" data-i18n-aria="charRotRightAria" title="오른쪽으로 10°" data-i18n-title="charRotRightTitle">↻</button>
       <button id="char-flip" class="mini flip" type="button" aria-pressed="false" aria-label="캐릭터 좌우 뒤집기" data-i18n-aria="flipAria" title="캐릭터 좌우 뒤집기" data-i18n-title="flipAria" data-i18n="flip">↔️</button>
       <div class="bg-dots" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
+        <!-- 🖼️ 맨 앞 1번 — 내 배경 올리기 (둥근 사각형 버튼 · 기기 안에서만 읽음 · 서버 전송 0건 · 고른 사진은 이 둥근 사각형 썸네일로 바뀜) -->
+        <button class="bg-dot bg-upload" type="button" role="radio" aria-checked="false" id="bg-upload-btn" data-theme="custom" title="내 배경" aria-label="내 배경" data-i18n-title="bgCustom" data-i18n-aria="bgCustom">
+          <svg class="bg-ico up-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="15.5" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="9.6" r="1.5" fill="currentColor"/><path d="M4 16.6l3.9-3.6 2.8 2.4 2.2-1.8 3.1 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.4" cy="6" r="4.2" fill="#FFFCF6" stroke="currentColor" stroke-width="1.8"/><path d="M18.4 4.1v3.8M16.5 6h3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
         <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을" data-i18n-title="theme_cheer" data-i18n-aria="bgCheerAria"></button>
         <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria"></button>
         <button class="bg-dot" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲" data-i18n-title="theme_praise" data-i18n-aria="bgPraiseAria"></button>
         <button class="bg-dot newyear" type="button" role="radio" aria-checked="true" data-theme="newyear" title="2027 새해 해돋이" aria-label="배경: 2027 새해 해돋이" data-i18n-title="theme_newyear" data-i18n-aria="bgNewyearAria"><svg class="ny-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFF4D0" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.4v4.4M12 15.2v4.4M4.4 12h4.4M15.2 12h4.4M6.6 6.6l3 3M14.4 14.4l3 3M17.4 6.6l-3 3M9.6 14.4l-3 3"/></g><circle cx="12" cy="12" r="2" fill="#FFF6D8"/><g fill="#FFD166"><circle cx="12" cy="2.4" r=".95"/><circle cx="12" cy="21.6" r=".95"/><circle cx="2.4" cy="12" r=".95"/><circle cx="21.6" cy="12" r=".95"/></g></svg></button>
         <button class="bg-dot spring" type="button" role="radio" aria-checked="false" data-theme="spring" title="벚꽃 피크닉" aria-label="배경: 벚꽃 피크닉" data-i18n-title="theme_spring" data-i18n-aria="bgSpringAria"><svg class="bg-ico sp-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="#FFFFFF"><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.2" rx="2.7" ry="3.8" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2" fill="#FFD166"/></svg></button>
         <button class="bg-dot winter" type="button" role="radio" aria-checked="false" data-theme="winter" title="겨울 눈꽃 마을" aria-label="배경: 겨울 눈꽃 마을" data-i18n-title="theme_winter" data-i18n-aria="bgWinterAria"><svg class="bg-ico sn-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></g><g fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"><path d="M9.6 4.6L12 6.4l2.4-1.8M9.6 19.4L12 17.6l2.4 1.8M3.9 11.3l2.8.5-.9-2.7M20.1 12.7l-2.8-.5.9 2.7M4 12.7l2.7-.5-.8-2.7M20 11.3l-2.7.5.8 2.7"/></g><circle cx="12" cy="12" r="2.1" fill="#FFFFFF"/></svg></button>
-        <!-- 🖼️ 7번째 점 — 내 배경 올리기 (기기 안에서만 읽음 · 서버 전송 0건 · 고른 사진은 이 원형 버튼 썸네일로 바뀜) -->
-        <button class="bg-dot bg-upload" type="button" role="radio" aria-checked="false" id="bg-upload-btn" data-theme="custom" title="내 배경" aria-label="내 배경" data-i18n-title="bgCustom" data-i18n-aria="bgCustom">
-          <svg class="bg-ico up-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="15.5" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="9.6" r="1.5" fill="currentColor"/><path d="M4 16.6l3.9-3.6 2.8 2.4 2.2-1.8 3.1 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.4" cy="6" r="4.2" fill="#FFFCF6" stroke="currentColor" stroke-width="1.8"/><path d="M18.4 4.1v3.8M16.5 6h3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-        </button>
         <input id="bg-input" type="file" accept="image/*" hidden aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
       </div>
     </div>
@@ -237,6 +236,6 @@
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261229l"></script>
+<script src="app.js?v=20261229m"></script>
 </body>
 </html>

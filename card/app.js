@@ -46,7 +46,6 @@
       charRotLeftAria: '캐릭터 왼쪽으로 10도 회전', charRotRightAria: '캐릭터 오른쪽으로 10도 회전',
       charRotLeftTitle: '왼쪽으로 10°', charRotRightTitle: '오른쪽으로 10°', flipAria: '캐릭터 좌우 뒤집기',
       nameDefault: '뽀야',
-      sampleTag: '① 사진 ② 문구·포즈 ③ 출력',
       stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본은 끌면 옮겨지고 톡 누르면 그 자리에서 두 줄까지 글씨를 고칠 수 있어요. 사진 틀을 톡 누르면 크기·회전·모양 바가 떠요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
@@ -137,7 +136,6 @@
       charRotLeftAria: 'Rotate character left 10°', charRotRightAria: 'Rotate character right 10°',
       charRotLeftTitle: 'Left 10°', charRotRightTitle: 'Right 10°', flipAria: 'Flip character left–right',
       nameDefault: 'Boya',
-      sampleTag: '① Photo ② Message & pose ③ Save',
       stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Drag the ribbon to move it, or tap it to edit up to two lines right there. Tap the photo frame to open its size, rotate and shape bar.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
@@ -228,7 +226,6 @@
       charRotLeftAria: 'Girar el personaje a la izquierda 10°', charRotRightAria: 'Girar el personaje a la derecha 10°',
       charRotLeftTitle: 'Izquierda 10°', charRotRightTitle: 'Derecha 10°', flipAria: 'Voltear el personaje',
       nameDefault: 'Boya',
-      sampleTag: '① Foto ② Mensaje y pose ③ Guardar',
       stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Arrastra la cinta para moverla o tócala para editar hasta dos líneas ahí mismo. Toca el marco de la foto para abrir la barra de tamaño, giro y forma.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
@@ -319,7 +316,6 @@
       charRotLeftAria: 'キャラを左に10度回す', charRotRightAria: 'キャラを右に10度回す',
       charRotLeftTitle: '左へ10°', charRotRightTitle: '右へ10°', flipAria: 'キャラを左右反転',
       nameDefault: 'ポヤ',
-      sampleTag: '① 写真 ② メッセージ・ポーズ ③ 保存',
       stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンはドラッグで移動、タップでその場で2行まで文字を直せます。写真の枠をタップすると大きさ・回転・形のバーが出ます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
@@ -410,7 +406,6 @@
       charRotLeftAria: '角色向左旋转10度', charRotRightAria: '角色向右旋转10度',
       charRotLeftTitle: '向左10°', charRotRightTitle: '向右10°', flipAria: '左右翻转角色',
       nameDefault: '波雅',
-      sampleTag: '① 照片 ② 文字·姿势 ③ 保存',
       stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。拖动丝带可移动，轻点可当场修改最多两行文字。轻点相框可打开大小、旋转、形状调节条。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
@@ -605,7 +600,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229l';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229m';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load)
@@ -2545,16 +2540,54 @@
     }
     const w = Math.round(tw + 54), h = Math.round(fs * 1.94);
     const pop = (!m.frozen && m.off === 0) ? 0.88 : 1;
-    const bx = clamp(m.cx - 2, w / 2 + 14, STAGE_W - w / 2 - 14);
     // v3 버그 수정: 꼬리는 말풍선 아랫변(캐릭터 쪽)으로 — 말풍선을 캐릭터 머리 위로 살짝 띄우고 꼬리 끝이 머리를 가리킨다
     const TAIL = 18;
-    const by = Math.max(m.topY - h / 2 - TAIL - 6, 150);
+    const bxMin = w / 2 + 14, bxMax = STAGE_W - w / 2 - 14;
+    const above = m.topY - h / 2 - TAIL - 6;
+    const cTop = { side: 'center', bx: clamp(m.cx - 2, bxMin, bxMax), by: 150, tailC: -25 };
+    let bx = cTop.bx, by = cTop.by, tailC = -25, side = 'center';
+    if (above >= cTop.by) {
+      by = above; // 기본: 캐릭터 머리 바로 위 — 꼬리 끝이 머리를 살짝 가리킨다
+    } else {
+      // v2026-12-29: 캐릭터가 커서(＋·핀치) 머리 위 여백이 사라지면 예전엔 y=150 으로 내려붙어 얼굴·턱·손을 덮었다
+      //   → 얼굴·손·소품을 가리지 않게 캐릭터 옆 빈 공간으로 비켜 놓는다 (리본·액자와 겹침이 적은 쪽 선택 · 꼬리는 캐릭터 쪽 끝으로)
+      const GAP = 10;
+      const rib = lastRibbon;
+      const ribRect = rib ? { x0: rib.x - rib.w / 2, x1: rib.x + rib.w / 2, y0: rib.y - rib.h / 2, y1: rib.y + rib.h / 2 } : null;
+      const fg = frameGeomNow();
+      const fc = Math.abs(Math.cos(fg.rot)), fs2 = Math.abs(Math.sin(fg.rot));
+      const fhw = (fg.halfW || fg.size / 2) * fc + (fg.halfH || fg.size / 2) * fs2;
+      const fhh = (fg.halfW || fg.size / 2) * fs2 + (fg.halfH || fg.size / 2) * fc;
+      const frameRect = { x0: fg.cx - fhw, x1: fg.cx + fhw, y0: fg.cy - fhh, y1: fg.cy + fhh };
+      const sideY = Math.max(h / 2 + 10, (ribRect ? ribRect.y1 : 0) + 8 + h / 2);
+      const cands = [
+        { side: 'left',  bx: clamp(m.cx - m.halfW - GAP - w / 2, bxMin, bxMax), by: sideY, tailC: w / 2 - 42 },
+        { side: 'right', bx: clamp(m.cx + m.halfW + GAP + w / 2, bxMin, bxMax), by: sideY, tailC: -(w / 2 - 42) },
+        cTop,
+      ];
+      const mRect = { x0: m.cx - m.halfW, x1: m.cx + m.halfW, y0: m.topY - 4, y1: m.bottomY };
+      const ovArea = function (r, o) {
+        const ox = Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0);
+        const oy = Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0);
+        return (ox > 0 && oy > 0) ? ox * oy : 0;
+      };
+      let best = cTop, bestScore = Infinity;
+      for (let i = 0; i < cands.length; i++) {
+        const c = cands[i];
+        const r = { x0: c.bx - w / 2, x1: c.bx + w / 2, y0: c.by - h / 2, y1: c.by + h / 2 };
+        const score = ovArea(r, mRect) * 1000
+          + (ribRect ? ovArea(r, ribRect) * 6 : 0)
+          + ovArea(r, frameRect) * 4;
+        if (score < bestScore - 1) { bestScore = score; best = c; }
+      }
+      bx = best.bx; by = best.by; tailC = best.tailC; side = best.side;
+    }
     ctx.translate(bx + bnoise(tick, 71) * 0.9, by + bnoise(tick, 73) * 0.9);
     ctx.rotate(BUBBLE_ROT + bnoise(tick, 79) * 0.008);
     ctx.scale(pop, pop);
     const poly = getTornPoly(w, h, 811, 4.2, 16);
     // 꼬리 삼각형 좌표 (로컬): 밑변은 말풍선 아랫변 안쪽(y=h/2-6), 꼭짓점은 아래(+y)로
-    const tbY = h / 2 - 6, tA = -42, tB = -8, tP = -28, tTip = h / 2 + TAIL;
+    const tbY = h / 2 - 6, tA = tailC - 17, tB = tailC + 17, tP = tailC - 3, tTip = h / 2 + TAIL;
     ctx.save();
     ctx.shadowColor = 'rgba(60,35,15,0.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
     ctx.beginPath(); ctx.moveTo(tA, tbY); ctx.lineTo(tB, tbY); ctx.lineTo(tP, tTip); ctx.closePath();
@@ -2576,7 +2609,7 @@
     // 말풍선 글자는 종이 조각 정중앙에 똑바로
     ctx.fillText(text, 0, -0.5);
     ctx.restore();
-    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim() };
+    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim(), side: side };
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
@@ -4725,7 +4758,6 @@
     state.photoName = (meta && meta.name) || '';
     state.isSample = !!(meta && meta.sample);
     state.photoTr = { zoom: 1, tx: 0, ty: 0 };
-    // "예시 사진" 안내는 3단계 가이드(① 사진 ② 문구·포즈 ③ 출력)로 항상 보여 둔다
     dirty = true;
   }
 
