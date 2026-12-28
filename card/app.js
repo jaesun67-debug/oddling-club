@@ -35,9 +35,10 @@
       photoBtn: '📷 사진 올리기',
       namePh: '이름', nameAria: '이름 (선택)',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
+      frameSizeLabel: '사진 틀', frameSizeAria: '사진 틀 크기', frameMinusAria: '사진 틀 작게', framePlusAria: '사진 틀 크게',
       nameDefault: '뽀야',
       sampleTag: '예시 사진',
-      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본이나 사진 이름표, 캐릭터 말풍선을 톡 누르면 그 자리에서 글씨를 바로 고칠 수 있어요.',
+      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본이나 사진 이름표, 캐릭터 말풍선을 톡 누르면 그 자리에서 글씨를 바로 고칠 수 있고, 사진 틀을 톡 누르면 크기 조절 바가 떠요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
       poseStripAria: '동작 포즈',
@@ -57,11 +58,18 @@
       themeMsgBare_spring: '오늘도 따뜻한 하루 보내요!',
       themeMsg_winter: '{name}, 따뜻한 연말 보내세요!',
       themeMsgBare_winter: '따뜻한 연말 보내세요!',
+      themeMsgBare_cheer: '힘내! 내가 응원할게!',
+      themeMsgBare_birthday: '생일 축하해!',
+      themeMsgBare_praise: '정말 잘했어!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 사진 저장 완료 — {file} ({mb} MB · 1920×1440 PNG)',
+      pngReadyInApp: '완성됐어요! 아래 사진을 꾹 눌러 저장하세요!',
+      modalGuide: '👇 사진을 꾹~ 누르면 저장·공유돼요!',
+      modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
+      modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
       errVid: '영상을 만들지 못했어요. 다시 한 번 눌러 주세요.',
@@ -96,9 +104,10 @@
       photoBtn: '📷 Add Photo',
       namePh: 'Name', nameAria: 'Name (optional)',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
+      frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
       nameDefault: 'Boya',
       sampleTag: 'Sample photo',
-      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Tap the ribbon, the photo name tag or the character\'s speech bubble to edit the text right there.',
+      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Tap the ribbon, the photo name tag or the character\'s speech bubble to edit the text right there. Tap the photo frame to open its size bar.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
       poseStripAria: 'Pose',
@@ -118,11 +127,18 @@
       themeMsgBare_spring: 'Have a lovely day!',
       themeMsg_winter: 'Warm wishes to you, {name}!',
       themeMsgBare_winter: 'Warm wishes to you!',
+      themeMsgBare_cheer: 'Cheer up! I believe in you!',
+      themeMsgBare_birthday: 'Happy birthday!',
+      themeMsgBare_praise: 'Great job!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Photo saved — {file} ({mb} MB · 1920×1440 PNG)',
+      pngReadyInApp: 'Ready! Press & hold the photo below to save it!',
+      modalGuide: '👇 Press & hold the photo to save or share!',
+      modalClose: '✕ Close', modalCloseAria: 'Close photo window',
+      modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
       errVid: 'Couldn\'t make the video. Please try again.',
@@ -157,9 +173,10 @@
       photoBtn: '📷 Subir foto',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
+      frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
       nameDefault: 'Boya',
       sampleTag: 'Foto de ejemplo',
-      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Toca la cinta, la etiqueta de nombre de la foto o el globo de texto del personaje para editar el texto ahí mismo.',
+      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Toca la cinta, la etiqueta de nombre de la foto o el globo de texto del personaje para editar el texto ahí mismo. Toca el marco de la foto para abrir la barra de tamaño.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
       poseStripAria: 'Pose',
@@ -179,11 +196,18 @@
       themeMsgBare_spring: '¡Que tengas un lindo día!',
       themeMsg_winter: '¡Felices fiestas, {name}!',
       themeMsgBare_winter: '¡Felices fiestas!',
+      themeMsgBare_cheer: '¡Ánimo! ¡Creo en ti!',
+      themeMsgBare_birthday: '¡Feliz cumpleaños!',
+      themeMsgBare_praise: '¡Lo hiciste genial!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ Foto guardada — {file} ({mb} MB · 1920×1440 PNG)',
+      pngReadyInApp: '¡Listo! Mantén pulsada la foto de abajo para guardarla.',
+      modalGuide: '👇 ¡Mantén pulsada la foto para guardarla o compartirla!',
+      modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
+      modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
       errVid: 'No se pudo crear el video. Inténtalo de nuevo.',
@@ -218,9 +242,10 @@
       photoBtn: '📷 写真を追加',
       namePh: '名前', nameAria: '名前（任意）',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
+      frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
       nameDefault: 'ポヤ',
       sampleTag: 'サンプル写真',
-      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンや写真の名前札、キャラクターの吹き出しをタップすると、その場で文字を直せます。',
+      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンや写真の名前札、キャラクターの吹き出しをタップすると、その場で文字を直せます。写真の枠をタップすると大きさ調整バーが出ます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
       poseStripAria: 'ポーズ',
@@ -240,11 +265,18 @@
       themeMsgBare_spring: '今日も素敵な一日を！',
       themeMsg_winter: '{name}、あたたかい冬を！',
       themeMsgBare_winter: 'あたたかい冬を！',
+      themeMsgBare_cheer: 'がんばって！応援してるよ！',
+      themeMsgBare_birthday: 'お誕生日おめでとう！',
+      themeMsgBare_praise: 'すごいね！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ 写真を保存しました — {file} ({mb} MB・1920×1440 PNG)',
+      pngReadyInApp: '完成しました！下の写真を長押しして保存してください！',
+      modalGuide: '👇 写真を長押しすると保存・共有できます！',
+      modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
+      modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
       errVid: '動画を作れませんでした。もう一度お試しください。',
@@ -279,9 +311,10 @@
       photoBtn: '📷 上传照片',
       namePh: '名字', nameAria: '名字（选填）',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
+      frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
       nameDefault: '波雅',
       sampleTag: '示例照片',
-      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。轻点丝带、照片名牌或角色对话气泡，就能当场改字。',
+      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。轻点丝带、照片名牌或角色对话气泡，就能当场改字。轻点相框可打开大小调节条。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
       poseStripAria: '动作姿势',
@@ -301,11 +334,18 @@
       themeMsgBare_spring: '祝你今天开心！',
       themeMsg_winter: '{name}，温暖过冬！',
       themeMsgBare_winter: '温暖过冬！',
+      themeMsgBare_cheer: '加油！我看好你！',
+      themeMsgBare_birthday: '生日快乐！',
+      themeMsgBare_praise: '太棒了！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 照片已保存 — {file} ({mb} MB · 1920×1440 PNG)',
+      pngReadyInApp: '完成啦！长按下方照片即可保存！',
+      modalGuide: '👇 长按照片即可保存或分享！',
+      modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
+      modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
       errVid: '视频生成失败，请再试一次。',
@@ -345,19 +385,13 @@
   function sayOf(p) { return t('ps_' + p.sayKey); }
   function themeName(key) { return t('theme_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
   function themeMsg(key) { return t('themeMsg_' + ((THEMES[key] && THEMES[key].nameKey) || key)); }
-  // 이름 없는 경우용 기본 문구 (새해 테마: '2027 새해 복 많이 받으세요!' 등)
+  // 이름 없는 경우용 기본 문구 (새해 테마: '2027 새해 복 많이 받으세요!' 등) — 6개 테마 모두 5개 국어로 있음
   function themeMsgBare(key) {
     const k = 'themeMsgBare_' + ((THEMES[key] && THEMES[key].nameKey) || key);
     const cur = I18N[lang] || I18N.ko;
     if (cur[k] !== undefined) return cur[k];
-    return String(themeMsg(key)).replace(/\{name\}/g, '').replace(/^[,\s、，]+/, '');
-  }
-  // 테마 기본 인사 — {name} 템플릿(새해)은 이름을 그대로 끼워 넣고, 비면 BARE 문구로. 기존 {voc} 테마는 호격 그대로
-  function themeGreeting(key) {
-    const raw = String(themeMsg(key) || '');
-    const n = state.name.trim();
-    if (raw.indexOf('{name}') >= 0) return n ? raw.replace(/\{name\}/g, n) : themeMsgBare(key);
-    return raw.replace('{voc}', vocName(n));
+    // 예비: {name}·{voc} 를 빼고 앞의 구분자만 정리
+    return String(themeMsg(key)).replace(/\{name\}/g, '').replace(/^\{voc\}[,\s、，]*/, '').replace(/\{voc\}/g, '').replace(/^[,\s、，]+/, '');
   }
   function loadSavedLang() {
     try {
@@ -605,26 +639,7 @@
     ctx.closePath();
   }
 
-  // 한국어 호격 (뽀야 → 뽀야야, 제형 → 제형아) — 한국어에서만
-  function vocative(name) {
-    const n = (name || '').trim();
-    if (!n) return '';
-    const code = n.charCodeAt(n.length - 1);
-    if (code >= 0xAC00 && code <= 0xD7A3) {
-      const jong = (code - 0xAC00) % 28;
-      return n + (jong === 0 ? '야' : '아');
-    }
-    return n;
-  }
-  // 언어별 이름 호칭: KO만 조사 야/아, 다른 언어는 이름 그대로
-  function vocName(n) { return lang === 'ko' ? vocative(n) : n; }
-  // 이름 + 메시지 자동 조합: KO '뽀야야, 메시지' · JA 'ポヤ、メッセージ' · ZH '波雅，留言' · 그 외 'Boya, message'
-  function joinNameMsg(n, m) {
-    if (lang === 'ko') return vocative(n) + ', ' + m;
-    if (lang === 'ja') return n + '、' + m;
-    if (lang === 'zh') return n + '，' + m;
-    return n + ', ' + m;
-  }
+  // (이름 호격 '아/야' 자동 조합은 없앴다 — 메시지는 입력한 그대로 리본에 표시)
 
   // ============================================================
   // 2. 상태
@@ -640,6 +655,7 @@
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
     char: { scale: 1, flip: 1, ox: 0, oy: 0 }, // 캐릭터 크기·뒤집기·위치
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
+    frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
@@ -649,13 +665,13 @@
     musicOn: false,
   };
 
+  // 리본 글씨 — 사용자가 메시지 칸(또는 리본 톡 편집)에 직접 쓴 문구를 앞에 '{name}아/야,' 를 붙이지 않고 그대로 표시.
+  //   비어 있으면 테마별 기본 인사(이름 없이, 5개 국어): newyear '2027 새해 복 많이 받으세요!' 등.
   function ribbonText() {
-    const n = state.name.trim(), m = state.message.trim();
-    const th = THEMES[state.theme];
-    if (!n && !m) return (th && th.alwaysGreet) ? themeGreeting(state.theme) : '';
-    if (m && n) return m.indexOf(n) >= 0 ? m : joinNameMsg(n, m);
+    const m = state.message.trim();
     if (m) return m;
-    return themeGreeting(state.theme);
+    const th = THEMES[state.theme];
+    return th ? themeMsgBare(state.theme) : '';
   }
 
   // ============================================================
@@ -1773,14 +1789,15 @@
   let lastRibbon = null; // 인라인 편집 터치 영역 (스테이지 좌표 · 줌/팬 전)
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
-    if (!text) { lastRibbon = null; return; } // 이름·메시지가 비어 있으면 리본 없이 깔끔하게
+    if (!text) { lastRibbon = null; return; } // 문구가 비어 있으면 리본 없이 깔끔하게
     ctx.save();
     let fs = 52 * (state.ribbonScale || 1);
     ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
     let tw = ctx.measureText(text).width;
     const maxW = 790;
     if (tw > maxW) {
-      fs = Math.max(26, Math.floor(fs * maxW / tw));
+      // 메시지 최대 40자까지 리본 폭 안에 들어오도록 (최소 18px 까지 줄임)
+      fs = Math.max(18, Math.floor(fs * maxW / tw));
       ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
       tw = ctx.measureText(text).width;
     }
@@ -2012,7 +2029,8 @@
     drawFrame(ctx, {
       cx: FRAME_GEO.cx + bnoise(tick, 23) * 1.0,
       cy: FRAME_GEO.cy + bnoise(tick, 29) * 1.0,
-      size: FRAME_GEO.size,
+      // 사진 틀 중심 기준 확대·축소 — 테이프·이름표 스티커·사진 내용물까지 함께 스케일 (미리보기·PNG·영상 공통)
+      size: FRAME_GEO.size * (state.frameScale || 1),
       rot: FRAME_GEO.rot + bnoise(tick, 33) * 0.0035,
       seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
       theme: theme, photo: state.photo, transform: state.photoTr, name: state.name,
@@ -2184,7 +2202,8 @@
     const dx = p.x - FRAME_GEO.cx, dy = p.y - FRAME_GEO.cy;
     const c = Math.cos(-FRAME_GEO.rot), s = Math.sin(-FRAME_GEO.rot);
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
-    if (Math.abs(lx) <= FRAME_GEO.size / 2 + 12 && Math.abs(ly) <= FRAME_GEO.size / 2 + 12) return 'photo';
+    const half = FRAME_GEO.size * (state.frameScale || 1) / 2 + 12;
+    if (Math.abs(lx) <= half && Math.abs(ly) <= half) return 'photo';
     if (lastMascot) {
       if (Math.abs(p.x - lastMascot.cx) <= lastMascot.halfW + 16 &&
           p.y >= lastMascot.topY - 12 && p.y <= lastMascot.bottomY + 12) return 'mascot';
@@ -2217,7 +2236,8 @@
     const v = lastView;
     return { x: (p.x - STAGE_W / 2 - v.panX) / v.zoom + STAGE_W / 2, y: (p.y - STAGE_H / 2 - v.panY) / v.zoom + STAGE_H / 2 };
   }
-  // 리본·사진 이름표·캐릭터 말풍선 터치 판정 (겹치면 위에 그려지는 말풍선 → 이름표 → 리본 순)
+  // 리본·사진 이름표·캐릭터 말풍선·사진 틀 터치 판정 (겹치면 위에 그려지는 말풍선 → 이름표 → 리본 → 사진 틀 순)
+  //   · 리본·이름표·말풍선이 우선(이름표 탭은 기존대로 이름표 글씨 편집) · 그 밖의 사진 틀 탭은 크기 조절 바
   function editTargetAt(p) {
     const q = unviewPoint(p);
     if (lastBubble) {
@@ -2235,6 +2255,11 @@
       const r = lastRibbon;
       if (Math.abs(q.x - r.x) <= r.w / 2 + 10 && Math.abs(q.y - r.y) <= r.h / 2 + 10) return 'ribbon';
     }
+    const fdx = q.x - FRAME_GEO.cx, fdy = q.y - FRAME_GEO.cy;
+    const fc = Math.cos(-FRAME_GEO.rot), fs = Math.sin(-FRAME_GEO.rot);
+    const flx = fdx * fc - fdy * fs, fly = fdx * fs + fdy * fc;
+    const fhalf = FRAME_GEO.size * (state.frameScale || 1) / 2 + 8;
+    if (Math.abs(flx) <= fhalf && Math.abs(fly) <= fhalf) return 'frame';
     return null;
   }
 
@@ -2246,7 +2271,10 @@
       if (pointers.size === 1) {
         const p0 = stagePoint(e);
         const target = hitTarget(p0);
-        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: editTargetAt(p0), moved: false,
+        const kind = editTargetAt(p0);
+        // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
+        if (kind !== 'frame') closeFrameBar();
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy } };
         if (!target) { drag = null; return; }
         drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom };
@@ -2268,8 +2296,11 @@
     });
     c.addEventListener('pointermove', function (e) {
       if (!pointers.has(e.pointerId)) {
-        // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서
-        if (pointers.size === 0) c.style.cursor = editTargetAt(stagePoint(e)) ? 'text' : '';
+        // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
+        if (pointers.size === 0) {
+          const et = editTargetAt(stagePoint(e));
+          c.style.cursor = (et && et !== 'frame') ? 'text' : '';
+        }
         return;
       }
       if (tap && tap.id === e.pointerId && !tap.moved && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= TAP_SLOP) {
@@ -2284,7 +2315,8 @@
       if (pointers.size === 1) {
         const dx = (e.clientX - prev.x) * kx, dy = (e.clientY - prev.y) * ky;
         if (drag.target === 'photo') {
-          const inner = FRAME_GEO.size - 2 * Math.max(8, FRAME_GEO.size * 0.045);
+          const fsz = FRAME_GEO.size * (state.frameScale || 1);
+          const inner = fsz - 2 * Math.max(8, fsz * 0.045);
           state.photoTr.tx += dx / inner; state.photoTr.ty += dy / inner; clampPhoto();
         } else if (drag.target === 'mascot') {
           state.char.ox += dx; state.char.oy += dy; clampChar();
@@ -2308,7 +2340,8 @@
           // 탭 순간의 미세한 손가락 흔들림이 사진·캐릭터를 살짝 옮기지 않게 원위치
           if (state.photoTr.tx !== cur.orig.tx || state.photoTr.ty !== cur.orig.ty) { state.photoTr.tx = cur.orig.tx; state.photoTr.ty = cur.orig.ty; dirty = true; }
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
-          if (cur.kind) openInline(cur.kind);
+          if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
+          else if (cur.kind) openInline(cur.kind);
         }
       }
     }
@@ -2336,7 +2369,7 @@
   //   · 리본 ↔ 하단 메시지 input · 이름표 ↔ 하단 이름 input · 말풍선 ↔ customBubble
   // ============================================================
   const INLINE_LIMITS = {
-    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 28 },
+    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 40 },
     name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 10 },
     bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
   };
@@ -2368,10 +2401,12 @@
   function setInlineValue(kind, raw) {
     const L = INLINE_LIMITS[kind];
     const val = String(raw == null ? '' : raw).slice(0, L.maxlen);
-    if (kind === 'ribbon' || kind === 'name') {
-      const f = document.getElementById(kind === 'ribbon' ? 'msg-input' : 'name-input');
-      if (kind === 'ribbon') state.message = val; else state.name = val;
+    if (kind === 'ribbon') {
+      state.message = val;
+      const f = document.getElementById('msg-input');
       if (f && f.value !== val) f.value = val;
+    } else if (kind === 'name') {
+      state.name = val; // 이름표 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만
     } else {
       state.customBubble = val;
     }
@@ -2451,9 +2486,10 @@
     if (!els.wrap || !els.input) return;
     if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
     if (inline) closeInline(false);
+    closeFrameBar(); // 사진 틀 크기 바와 글씨 편집은 동시에 열지 않는다
     inline = { kind: kind, original: inlineValueOf(kind) };
     els.input.maxLength = INLINE_LIMITS[kind].maxlen;
-    if (kind === 'ribbon') els.input.placeholder = t('msgPh');
+    if (kind === 'ribbon') els.input.placeholder = themeMsgBare(state.theme) || t('msgPh'); // 비우면 리본에 나오는 기본 인사
     else if (kind === 'name') els.input.placeholder = t('namePh');
     else els.input.placeholder = (lastMascot && !(state.customBubble || '').trim()) ? sayOf(lastMascot.pose) : '';
     els.input.setAttribute('aria-label', t(kind === 'ribbon' ? 'msgAria' : kind === 'name' ? 'nameAria' : 'bubbleAria'));
@@ -2513,6 +2549,104 @@
     }
     bindSizeBtn(els.minus, -1);
     bindSizeBtn(els.plus, 1);
+  }
+
+  // ============================================================
+  // 6-C. 사진 틀(액자) 크기 조절 — 사진 틀을 톡! 누르면 작은 크림 종이 －/＋ 플로팅 바
+  //   · 범위 0.70~1.30 (0.10 단위, 기본 1.0) · 사진 틀 중심 기준 스케일(테이프·이름표·사진 내용물 함께)
+  //   · 평소 hidden (0px 스크롤) · 바깥 탭 / Escape / 사진 틀 다시 톡 → 닫힘
+  //   · 하단 패널은 건드리지 않고 스테이지 위에만 뜨는 바 · renderScene 을 타므로 PNG·영상에도 그대로 반영
+  // ============================================================
+  const FRAME_LIMITS = { min: 0.70, max: 1.30, step: 0.10 };
+  function frameBarEls() {
+    return {
+      bar: document.getElementById('frame-size'),
+      minus: document.getElementById('frame-minus'),
+      plus: document.getElementById('frame-plus'),
+    };
+  }
+  function setFrameScale(v) {
+    const nv = Math.round(clamp(v, FRAME_LIMITS.min, FRAME_LIMITS.max) * 100) / 100;
+    if (nv === state.frameScale) return;
+    state.frameScale = nv;
+    dirty = true;
+    positionFrameBar();
+  }
+  function stepFrameScale(dir) { setFrameScale(state.frameScale + dir * FRAME_LIMITS.step); }
+  // 사진 틀 아래 가장자리 중앙에 바를 두고 스테이지 안으로 clamp (이름표 톡 편집을 가리면 오른쪽으로 비켜 줌)
+  function positionFrameBar() {
+    const els = frameBarEls();
+    const bar = els.bar;
+    if (!bar || bar.hidden) return;
+    const r = stage.canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const bw = bar.offsetWidth || 110, bh = bar.offsetHeight || 36;
+    const pad = Math.max(6, r.width * 0.02);
+    const size = FRAME_GEO.size * (state.frameScale || 1);
+    const p = stageView(FRAME_GEO.cx, FRAME_GEO.cy + size / 2);
+    let left = clamp(p.x - bw / 2, pad, Math.max(pad, r.width - bw - pad));
+    let top = clamp(p.y + 4, pad, Math.max(pad, r.height - bh - pad));
+    const t = lastPhotoTag;
+    if (t) {
+      const a = stageView(t.x, t.y), b2 = stageView(t.x + t.w, t.y + t.h);
+      const tx1 = Math.min(a.x, b2.x) - 4, tx2 = Math.max(a.x, b2.x) + 4;
+      const ty1 = Math.min(a.y, b2.y) - 4, ty2 = Math.max(a.y, b2.y) + 4;
+      if (!(left + bw < tx1 || left > tx2 || top + bh < ty1 || top > ty2)) {
+        left = clamp(tx2 + 4, pad, Math.max(pad, r.width - bw - pad));
+      }
+    }
+    bar.style.left = Math.round(left) + 'px';
+    bar.style.top = Math.round(top) + 'px';
+  }
+  function openFrameBar() {
+    const els = frameBarEls();
+    if (!els.bar) return;
+    if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
+    if (inline) closeInline(false);
+    els.bar.hidden = false;
+    positionFrameBar();
+  }
+  function closeFrameBar() {
+    const els = frameBarEls();
+    if (!els.bar || els.bar.hidden) return;
+    els.bar.hidden = true;
+  }
+  function toggleFrameBar() {
+    const els = frameBarEls();
+    if (!els.bar) return;
+    if (els.bar.hidden) openFrameBar(); else closeFrameBar();
+  }
+  function bindFrameBar() {
+    const els = frameBarEls();
+    if (!els.bar) return;
+    function bindStepBtn(btn, dir) {
+      if (!btn) return;
+      let firedAt = 0;
+      btn.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        firedAt = performance.now();
+        stepFrameScale(dir);
+      });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (performance.now() - firedAt < 600) { firedAt = 0; return; } // pointerdown 에서 이미 처리
+        stepFrameScale(dir);
+      });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindStepBtn(els.minus, -1);
+    bindStepBtn(els.plus, 1);
+    // 바 안의 누름은 바깥 탭으로 보지 않는다
+    els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    const stageCanvas = document.getElementById('stage');
+    // 바깥 탭 → 닫힘 (캔버스 안의 탭은 bindStage 의 pointerdown/up 판정에 맡김)
+    document.addEventListener('pointerdown', function (e) {
+      if (els.bar.hidden) return;
+      if (els.bar.contains(e.target)) return;
+      if (stageCanvas && e.target === stageCanvas) return;
+      closeFrameBar();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFrameBar(); });
   }
 
   // ============================================================
@@ -2701,6 +2835,9 @@
     const ariaKey = kind === 'photo' ? 'shareAriaPhoto' : (kind === 'video' ? 'shareAriaVideo' : 'shareAria');
     if (lab) lab.textContent = t(key);
     if (btn) btn.setAttribute('aria-label', t(ariaKey));
+    // 사진 결과 모달의 큰 공유 버튼 라벨도 같은 언어·같은 문구로
+    const mlab = document.getElementById('photo-modal-share-label');
+    if (mlab) mlab.textContent = t(kind === 'video' ? 'shareBtnVideo' : 'shareBtnPhoto');
   }
   function setShareReady(blob, fileName, mime) {
     if (!blob || !blob.size) return;
@@ -2710,6 +2847,9 @@
     renderShareLabel();
     const btn = document.getElementById('btn-share');
     if (btn) btn.hidden = false;
+    // 모달의 큰 공유 버튼 — toBlob 이 끝나 실제 파일이 준비됐으니 잠금 해제
+    const mshare = document.getElementById('photo-modal-share');
+    if (mshare) mshare.disabled = false;
   }
   function clearShare() {
     shareState.blob = null; shareState.name = ''; shareState.type = ''; shareState.kind = '';
@@ -2742,7 +2882,9 @@
   }
   // 파일 공유(출력 직후 큰 '📤 공유하기')가 막혀 있을 때 — 링크 복사로 폴백하지 않고 정직한 안내 문구를 즉시 보여 준다
   function shareFileBlocked() {
-    setStatus(t('shareFileBlocked'), true);
+    const msg = t('shareFileBlocked');
+    setStatus(msg, true);
+    if (photoModalOpen()) setModalStatus(msg); // 사진 모달이 열려 있으면 모달 안에도 같은 안내를 보여 준다
   }
   function shareFileFailed(err) {
     if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
@@ -2816,6 +2958,88 @@
     el.className = 'export-status' + (warn ? ' warn' : '');
   }
 
+  // ============================================================
+  // 8-A. 사진 결과 모달 — 실제 <img>(data:image/png;base64) 를 풀 스크린 크림 종이 위에
+  //   · 카톡 인앱·안드로이드 WebView 는 blob: <a download> 가 막혀 "지원하지 않는 형식" 팝업 → JS 는 저장 완료로 오표시
+  //   · 그래서 사진 출력이 끝나면 항상 모달로 실제 <img> 를 띄우고, 꾹 눌러 저장·공유하게 안내한다 (5개 국어)
+  //   · blob: 자동 다운로드는 일반 Chrome·Safari·PC 에서만 실행 (인앱에서는 건너뛴다)
+  // ============================================================
+  function isInAppBrowser() {
+    try {
+      const ua = navigator.userAgent || '';
+      // 카톡·네이버·인스타그램·페이스북·라인·틱톡 등 인앱 브라우저
+      if (/KAKAOTALK|KAKAOSTORY|NAVER|Instagram|FBAN|FBAV|FB_IAB|FB4A|Line\/|TikTok|BytedanceWebview|DaumApps|Threads/i.test(ua)) return true;
+      if (/;\s*wv\)/i.test(ua)) return true; // 일반 Android WebView (인앱 브라우저)
+      return false;
+    } catch (e) { return false; }
+  }
+  function photoModalEls() {
+    return {
+      modal: document.getElementById('photo-modal'),
+      img: document.getElementById('photo-modal-img'),
+      guide: document.getElementById('photo-modal-guide'),
+      share: document.getElementById('photo-modal-share'),
+      shareLabel: document.getElementById('photo-modal-share-label'),
+      close: document.getElementById('photo-modal-close'),
+      x: document.getElementById('photo-modal-x'),
+      status: document.getElementById('photo-modal-status'),
+    };
+  }
+  function photoModalOpen() {
+    const m = document.getElementById('photo-modal');
+    return !!(m && !m.hidden);
+  }
+  function setModalStatus(text) {
+    const s = photoModalEls().status;
+    if (!s) return;
+    s.textContent = text || '';
+    s.hidden = !text;
+  }
+  function openPhotoModal(dataUrl, fileName, inApp) {
+    const els = photoModalEls();
+    if (!els.modal || !els.img) return;
+    if (inline) closeInline(false);
+    closeFrameBar();
+    // 실제 사진 <img> — data:image/png;base64 (blob: 아님) 이라 인앱 WebView 에서도 꾹 눌러 저장·공유 가능
+    els.img.src = dataUrl;
+    els.img.alt = t('modalImgAlt');
+    if (els.guide) els.guide.textContent = t('modalGuide');
+    if (els.shareLabel) els.shareLabel.textContent = t('shareBtnPhoto');
+    if (els.share) {
+      els.share.setAttribute('aria-label', t('shareAriaPhoto'));
+      els.share.disabled = !(shareState.blob && shareState.blob.size); // toBlob 완료 전엔 잠금 (곧 풀림)
+    }
+    if (els.close) els.close.textContent = t('modalClose');
+    if (els.x) els.x.setAttribute('aria-label', t('modalCloseAria'));
+    setModalStatus('');
+    els.modal.hidden = false;
+    photoModalState.open = true;
+    photoModalState.fileName = fileName || '';
+    photoModalState.inApp = !!inApp;
+  }
+  function closePhotoModal() {
+    const els = photoModalEls();
+    if (!els.modal || els.modal.hidden) return;
+    els.modal.hidden = true;
+    if (els.img) els.img.removeAttribute('src');
+    setModalStatus('');
+    photoModalState.open = false;
+  }
+  function bindPhotoModal() {
+    const els = photoModalEls();
+    if (!els.modal) return;
+    if (els.x) els.x.addEventListener('click', closePhotoModal);
+    if (els.close) els.close.addEventListener('click', closePhotoModal);
+    if (els.share) els.share.addEventListener('click', function () {
+      if (els.share.disabled) return;
+      onShareClick();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && photoModalOpen()) closePhotoModal(); });
+    // 모달 안의 누름이 뒤 화면(프레임 바 닫힘 등)으로 새지 않게
+    els.modal.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  }
+  const photoModalState = { open: false, fileName: '', inApp: false, autoDownload: false };
+
   function exportPng() {
     if (pngBusy || videoInfo.active) return;
     pngBusy = true;
@@ -2824,19 +3048,34 @@
     c.width = EXPORT_W; c.height = EXPORT_H;
     const x = c.getContext('2d');
     renderScene(x, c, curTick(), { stamp: true });
+    const fileName = 'oddling_card_' + state.mascot + '.png';
+    const inApp = isInAppBrowser();
+    // ① 실제 <img> 용 data:image/png;base64 — 즉시 풀 스크린 모달로 띄운다
+    let dataUrl = '';
+    try { dataUrl = c.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+    if (dataUrl) openPhotoModal(dataUrl, fileName, inApp);
     c.toBlob(function (blob) {
       pngBusy = false;
-      if (!blob) { setStatus(t('errPng'), true); return; }
-      const fileName = 'oddling_card_' + state.mascot + '.png';
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = fileName;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      if (!blob) {
+        setStatus(t('errPng'), true);
+        if (photoModalOpen()) setModalStatus(t('errPng'));
+        return;
+      }
+      // ② 자동 <a download> — 일반 Chrome·Safari·PC 에서만. 인앱에서는 헛된 '지원하지 않는 형식' 팝업을 막으려고 건너뛴다.
+      photoModalState.autoDownload = !inApp;
+      if (!inApp) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
       pngInfo.lastSize = blob.size; pngInfo.lastType = blob.type;
       pngInfo.lastW = EXPORT_W; pngInfo.lastH = EXPORT_H; pngInfo.lastFileName = fileName;
       pngInfo.count++;
-      setStatus(fmt(t('pngDone'), { file: fileName, mb: (blob.size / 1048576).toFixed(1) }));
+      // ③ 정직한 상태 문구 — 인앱에서는 절대 '갤러리 저장 완료' 라고 하지 않는다
+      if (inApp) setStatus(t('pngReadyInApp'));
+      else setStatus(fmt(t('pngDone'), { file: fileName, mb: (blob.size / 1048576).toFixed(1) }));
       setShareReady(blob, fileName, 'image/png');
     }, 'image/png');
   }
@@ -3459,15 +3698,10 @@
     document.getElementById('pose-auto').addEventListener('click', function () {
       state.auto = true; syncPoseChips(); dirty = true;
     });
-    // 이름 · 메시지
-    const nameInput = document.getElementById('name-input');
+    // 메시지 (넓은 1칸 · 최대 40자) — 이름 입력칸은 없앴고, 이름표는 카드 위에서 톡! 편집
     const msgInput = document.getElementById('msg-input');
-    nameInput.addEventListener('input', function () {
-      state.name = nameInput.value.slice(0, 10); dirty = true;
-      if (inline && inline.kind === 'name') { const el = inlineEls().input; if (el.value !== state.name) el.value = state.name; }
-    });
     msgInput.addEventListener('input', function () {
-      state.message = msgInput.value.slice(0, 28); dirty = true;
+      state.message = msgInput.value.slice(0, 40); dirty = true;
       if (inline && inline.kind === 'ribbon') { const el = inlineEls().input; if (el.value !== state.message) el.value = state.message; }
     });
     // 사진
@@ -3521,13 +3755,22 @@
     });
   }
 
+  // 이름표 기본 이름(뽀야 / Boya / ポヤ / 波雅)인지 — 이름 입력칸이 없어졌으니 언어가 바뀌면 기본 이름표도 따라 번역한다
+  function isDefaultName(v) {
+    const s = String(v || '').trim();
+    if (!s) return true;
+    for (let i = 0; i < LANGS.length; i++) {
+      if ((I18N[LANGS[i]] || {}).nameDefault === s) return true;
+    }
+    return false;
+  }
+
   function applyLang(next, persist) {
     const prevLang = lang;
     const nextLang = LANGS.indexOf(next) >= 0 ? next : 'ko';
     if (inline) closeInline(false); // 언어가 바뀌면 열려 있던 인라인 편집은 확정하고 닫는다
-    const nameInput = document.getElementById('name-input');
-    const prevDefault = (I18N[prevLang] || I18N.ko).nameDefault;
-    const untouched = !!nameInput && (!nameInput.value.trim() || nameInput.value.trim() === prevDefault);
+    closeFrameBar();
+    const untouchedName = isDefaultName(state.name);
     lang = nextLang;
     document.documentElement.lang = lang;
     document.title = t('docTitle');
@@ -3537,16 +3780,14 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
     document.querySelectorAll('.mascot-chip').forEach(function (el) {
       const nm = t('name_' + el.getAttribute('data-mascot'));
       el.setAttribute('data-name', nm);
       const lab = el.querySelector('.nm');
       if (lab) lab.textContent = nm;
     });
-    if (untouched && nameInput) {
-      nameInput.value = t('nameDefault');
-      state.name = nameInput.value.slice(0, 10);
-    }
+    if (untouchedName) state.name = t('nameDefault').slice(0, 10);
     buildPoseChips();
     updateLangPill();
     renderTopShareBtn();
@@ -3599,14 +3840,16 @@
     bindUI();
     bindStage();
     bindInline();
+    bindFrameBar();
+    bindPhotoModal();
     bindLangUI();
     // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
     applyLang(loadSavedLang(), false);
-    // v2: 기본 예시 이름 = 뽀야 (index.html name-input 의 초기 value)
-    const nameInput = document.getElementById('name-input');
+    // 이름 입력칸 제거 — 사진 왼쪽 아래 이름표 스티커 기본 이름은 '뽀야'(언어별 nameDefault).
+    //   카드 위 이름표 스티커를 톡! 누르면 그 자리에서 인라인 편집(최대 10자), 사용자가 사진을 올려도 기존 이름표 유지.
+    if (!state.name) state.name = t('nameDefault').slice(0, 10);
     const msgInput = document.getElementById('msg-input');
-    if (nameInput) state.name = nameInput.value.trim().slice(0, 10);
-    if (msgInput) state.message = msgInput.value.trim().slice(0, 28);
+    if (msgInput) state.message = msgInput.value.trim().slice(0, 40);
     buildPoseChips();
     resizeStage();
     syncStripHint();
@@ -3624,9 +3867,9 @@
       });
     });
 
-    window.addEventListener('resize', function () { resizeStage(); positionInline(); });
-    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); }).observe(stage.canvas);
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', positionInline);
+    window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); }).observe(stage.canvas);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { positionInline(); positionFrameBar(); });
   }
 
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
@@ -3650,7 +3893,7 @@
         mascot: state.mascot, theme: state.theme, name: state.name, message: state.message,
         ribbonText: rt, hasRibbon: rt !== '',
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
-        ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
+        ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy,
@@ -3674,6 +3917,27 @@
     },
     detectVideo: detectWebCodecsMp4,
     get png() { return Object.assign({}, pngInfo); },
+    get photoModal() {
+      const els = photoModalEls();
+      const open = photoModalOpen();
+      const img = els.img;
+      const out = { open: open, inApp: photoModalState.inApp, autoDownload: photoModalState.autoDownload, fileName: photoModalState.fileName };
+      if (!open || !els.modal) return out;
+      const r = els.modal.getBoundingClientRect();
+      const ir = img ? img.getBoundingClientRect() : null;
+      return Object.assign(out, {
+        guide: els.guide ? els.guide.textContent : '',
+        closeLabel: els.close ? els.close.textContent : '',
+        shareLabel: els.shareLabel ? els.shareLabel.textContent : '',
+        shareDisabled: !!(els.share && els.share.disabled),
+        status: els.status ? els.status.textContent : '',
+        srcPrefix: img && img.getAttribute('src') ? img.getAttribute('src').slice(0, 22) : '',
+        imgNatural: img ? { w: img.naturalWidth, h: img.naturalHeight } : null,
+        imgRect: ir ? { x: Math.round(ir.left), y: Math.round(ir.top), w: Math.round(ir.width), h: Math.round(ir.height) } : null,
+        modalRect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
+        scrollH: document.documentElement.scrollHeight, innerH: window.innerHeight,
+      });
+    },
     get share() {
       const b = document.getElementById('btn-share');
       return { ready: !!(shareState.blob && shareState.blob.size), name: shareState.name, type: shareState.type,
@@ -3688,6 +3952,14 @@
       });
     },
     get nameSticker() { return nameTagLayout(lastMascot); },
+    get frameBar() {
+      const els = frameBarEls();
+      const open = !!(els.bar && !els.bar.hidden);
+      const base = { open: open, scale: state.frameScale, min: FRAME_LIMITS.min, max: FRAME_LIMITS.max, step: FRAME_LIMITS.step };
+      if (!open) return base;
+      const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
+      return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) } });
+    },
     get inlineEdit() {
       const els = inlineEls();
       const base = { open: !!inline, kind: inline ? inline.kind : null, ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale };

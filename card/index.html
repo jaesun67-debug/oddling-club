@@ -54,19 +54,26 @@
           <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게">＋</button>
         </span>
       </div>
+      <!-- 사진 틀(액자)을 톡! 누를 때만 보이는 작은 크림 종이 크기 조절 플로팅 바 (－ / ＋) — 평소 hidden -->
+      <div id="frame-size" class="frame-size" hidden>
+        <span class="frame-size-label" data-i18n="frameSizeLabel" aria-hidden="true">사진 틀</span>
+        <span class="inline-size" role="group" aria-label="사진 틀 크기" data-i18n-aria="frameSizeAria">
+          <button id="frame-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="사진 틀 작게" data-i18n-aria="frameMinusAria">－</button>
+          <button id="frame-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="사진 틀 크게" data-i18n-aria="framePlusAria">＋</button>
+        </span>
+      </div>
     </div>
   </section>
 
   <!-- ============ 2. 바로 밑 — 한 덩어리 조작판 ============ -->
   <section class="panel" aria-label="카드 만들기" data-i18n-aria="panelAria">
 
-    <!-- ① 캔버스 바로 아래 첫 줄 — 사진 올리기(가장 크게) · 이름 · 메시지 -->
+    <!-- ① 캔버스 바로 아래 첫 줄 — 사진 올리기(가장 크게) · 넓은 메시지 1칸 (이름 입력칸은 제거 · 이름표는 카드 위에서 톡! 편집) -->
     <div class="row row-input">
       <label class="btn photo-btn" for="photo-input"><span data-i18n="photoBtn">📷 사진 올리기</span>
         <input id="photo-input" type="file" accept="image/*" hidden>
       </label>
-      <input id="name-input" class="txt" type="text" maxlength="10" placeholder="이름" value="뽀야" autocomplete="off" aria-label="이름 (선택)" data-i18n-placeholder="namePh" data-i18n-aria="nameAria">
-      <input id="msg-input" class="txt" type="text" maxlength="28" placeholder="메시지 (선택)" autocomplete="off" aria-label="메시지 (선택)" data-i18n-placeholder="msgPh" data-i18n-aria="msgAria">
+      <input id="msg-input" class="txt" type="text" maxlength="40" placeholder="메시지 (선택)" autocomplete="off" aria-label="메시지 (선택)" data-i18n-placeholder="msgPh" data-i18n-aria="msgAria">
     </div>
 
     <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 6마리 · #1 홍미 → 피노 → 뉴엠버 → 님보 → 씰로 → 루모) -->
@@ -142,6 +149,23 @@
     </div>
   </section>
 </main>
+
+<!-- ============ 📷 사진 출력 결과 모달 — 실제 <img>(data:image/png;base64) 를 전체 화면 크림 종이 위에 ============ -->
+<!-- 인앱 WebView(카톡·네이버·인스타·페이스북) 에서는 blob: 다운로드가 막히므로, 사진을 꾹 눌러 저장·공유하는 길을 바로 보여 준다 -->
+<div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-guide" hidden>
+  <button id="photo-modal-x" class="photo-modal-x" type="button" aria-label="사진 창 닫기" data-i18n-aria="modalCloseAria">✕</button>
+  <p id="photo-modal-guide" class="photo-modal-guide" data-i18n="modalGuide">👇 사진을 꾹~ 누르면 저장·공유돼요!</p>
+  <div class="photo-modal-imgwrap">
+    <img id="photo-modal-img" class="photo-modal-img" alt="방금 만든 축하 카드 사진" data-i18n-alt="modalImgAlt" draggable="false">
+  </div>
+  <p id="photo-modal-status" class="photo-modal-status" hidden></p>
+  <div class="photo-modal-actions">
+    <button id="photo-modal-share" class="photo-modal-share" type="button" aria-label="방금 만든 사진을 카톡·친구에게 보내기" data-i18n-aria="shareAriaPhoto" disabled>
+      <span id="photo-modal-share-label">📤 사진 카톡·친구 보내기</span>
+    </button>
+    <button id="photo-modal-close" class="photo-modal-close" type="button" data-i18n="modalClose">✕ 닫기</button>
+  </div>
+</div>
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="app.js"></script>
