@@ -440,20 +440,23 @@ body{
 }
 .export-status:empty{display:none}
 .export-status.warn{color:#B4475C}
-/* 저장 직후에만 나타나는 공유 pill — 평소에는 hidden 이라 높이 0 */
+/* 저장 직후에만 나타나는 메인 공유 버튼 — 평소에는 hidden 이라 높이 0, 출력 직후엔 가로 꽉 찬 크게 */
 .share-btn{
-  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
-  height:30px;padding:0 14px;border-radius:999px;
-  border:1.5px solid #ED91A5;background:var(--pink-soft);color:#8D3850;
-  font:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.2px;line-height:1;white-space:nowrap;
+  flex:1 0 100%;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:48px;padding:0 18px;border-radius:15px;
+  border:2px solid #D9627D;
+  background:linear-gradient(180deg,#FFA0B3 0%,#F47D96 55%,#EC6985 100%);
+  color:#FFFFFF;
+  font:inherit;font-weight:900;font-size:16px;letter-spacing:-.2px;line-height:1;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(160,50,75,.30);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 #EAC1CA;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), 0 4px 0 #CE5C78, 0 9px 18px rgba(196,91,119,.28);
   animation:sharePop .22s ease both;
 }
-.share-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(140,60,80,.10)}
-@keyframes sharePop{ from{opacity:0;transform:translateY(4px) scale(.94)} to{opacity:1;transform:none} }
+.share-btn:active{transform:translateY(2px);box-shadow:inset 0 1.5px 2px rgba(150,50,80,.22), 0 2px 0 #CE5C78}
+@keyframes sharePop{ from{opacity:0;transform:translateY(6px) scale(.96)} to{opacity:1;transform:none} }
 @media (prefers-reduced-motion:reduce){ .share-btn{animation:none} }
-@media (hover:hover){ .share-btn:hover{filter:brightness(.98)} }
+@media (hover:hover){ .share-btn:hover{filter:brightness(1.03)} }
 
 button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{outline:3px solid #8CC8F0;outline-offset:2px}
 

@@ -1,5 +1,5 @@
 /* 《Visit Your Story》 통합 1화면 축하 카드 — 100% 브라우저 로컬 (서버 0 · 사진 업로드 0)
- * 한 화면: 큰 4:3 라이브 카드 위에서 사진·캐릭터를 직접 배치 → 📷 사진 출력(PNG) / 🎬 영상 출력(12fps WebM)
+ * 한 화면: 큰 4:3 라이브 카드 위에서 사진·캐릭터를 직접 배치 → 📷 사진 출력(PNG) / 🎬 영상 출력(12fps · MP4(H.264+AAC) 우선, WebM 폴백)
  * 외부 요청(fetch/XHR/WebSocket) 없음. 사진은 메모리에만 머물고 저장하지 않음.
  */
 (function () {
@@ -68,6 +68,7 @@
       vidSavedProgress: '✅ 저장 완료 · {file} ({mb} MB)',
       vidDone: '✅ 영상 저장 완료 — {file} ({dur}초 · 12fps · {ext})',
       vidUnsupported: '이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.',
+      vidWebmWarn: '⚠️ 이 기기는 MP4 미지원이라 WebM으로 저장됐어요 — 카카오톡에는 MP4가 필요해요.',
       errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
       errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
       errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
@@ -126,6 +127,7 @@
       vidSavedProgress: '✅ Saved · {file} ({mb} MB)',
       vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
       vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
+      vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — KakaoTalk needs MP4.',
       errRecStart: 'Couldn\'t start recording: {e}',
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
       errPhotoSize: 'Please choose a photo under 25 MB.',
@@ -184,6 +186,7 @@
       vidSavedProgress: '✅ Guardado · {file} ({mb} MB)',
       vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
       vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
+      vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — KakaoTalk necesita MP4.',
       errRecStart: 'No se pudo empezar a grabar: {e}',
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
       errPhotoSize: 'Usa una foto de menos de 25 MB.',
@@ -242,6 +245,7 @@
       vidSavedProgress: '✅ 保存完了 · {file} ({mb} MB)',
       vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
       vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
+      vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — KakaoTalkにはMP4が必要です。',
       errRecStart: '録画を開始できませんでした: {e}',
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
       errPhotoSize: '25MB以下の写真を選んでください。',
@@ -300,6 +304,7 @@
       vidSavedProgress: '✅ 已保存 · {file} ({mb} MB)',
       vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
       vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
+      vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — KakaoTalk需要MP4。',
       errRecStart: '无法开始录制：{e}',
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
       errPhotoSize: '请选择 25MB 以下的照片。',
@@ -2153,7 +2158,7 @@
       if (m) lastMascot = m;
       // 영상 녹화 중에는 화면 밖 전용 캔버스에 꼬리표 포함 장면을 그려 그걸 녹화한다
       // (미리보기 화면은 녹화 중에도 꼬리표 없이 깨끗)
-      if (videoInfo.active && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
+      if (videoInfo.active && videoInfo.mode === 'record' && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
     }
     requestAnimationFrame(loop);
   }
@@ -2567,32 +2572,35 @@
     } catch (e) { ac = null; return false; }
     return true;
   }
-  function tone(t, freq, dur, vel) {
-    const o1 = ac.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
-    const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2.004;
-    const o3 = ac.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 4.02;
-    const g = ac.createGain();
+  // 오르골 한 음 — 어느 AudioContext(실시간 ac / 오프라인 OfflineAudioContext)에서도 같은 음색으로 합성
+  function toneOn(ctx, dest, t, freq, dur, vel) {
+    const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+    const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2.004;
+    const o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 4.02;
+    const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(vel, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0004, t + Math.max(0.45, dur));
-    const g2 = ac.createGain(); g2.gain.value = 0.15;
-    const g3 = ac.createGain(); g3.gain.value = 0.045;
+    const g2 = ctx.createGain(); g2.gain.value = 0.15;
+    const g3 = ctx.createGain(); g3.gain.value = 0.045;
     o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
-    g.connect(bus);
+    g.connect(dest);
     const end = t + Math.max(0.45, dur) + 0.06;
     o1.start(t); o2.start(t); o3.start(t);
     o1.stop(end); o2.stop(end); o3.stop(end);
   }
-  function scheduleMelody(mel, startAt) {
+  function tone(t, freq, dur, vel) { toneOn(ac, bus, t, freq, dur, vel); }
+  function scheduleMelodyOn(ctx, dest, mel, startAt) {
     let t = startAt;
     for (let i = 0; i < mel.notes.length; i++) {
       const n = mel.notes[i][0], b = mel.notes[i][1];
       const dur = b * mel.beat;
-      tone(t, noteFreq(n) * 2, Math.max(0.5, dur * 2.1), 0.2);
+      toneOn(ctx, dest, t, noteFreq(n) * 2, Math.max(0.5, dur * 2.1), 0.2);
       t += dur;
     }
     return t - startAt;
   }
+  function scheduleMelody(mel, startAt) { return scheduleMelodyOn(ac, bus, mel, startAt); }
   function startRecAudio() {
     if (!ensureAudio()) return null;
     if (ac.state === 'suspended' && ac.resume) { try { ac.resume(); } catch (e) { /* noop */ } }
@@ -2618,24 +2626,55 @@
       } catch (e) { /* noop */ }
     }
   }
+  // 2순위 WebCodecs 경로용 — 오르골 멜로디를 OfflineAudioContext 로 7.0초 오프라인 렌더 (스피커 출력 없음)
+  function renderMelodyOffline(sampleRate, seconds) {
+    return new Promise(function (resolve, reject) {
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) { reject(new Error('OfflineAudioContext unavailable')); return; }
+      let oac;
+      try { oac = new OAC(2, Math.round(sampleRate * seconds), sampleRate); }
+      catch (e) { reject(e); return; }
+      const obus = oac.createGain(); obus.gain.value = 0.5;
+      const ogate = oac.createGain();
+      ogate.gain.setValueAtTime(1, 0);
+      obus.connect(ogate); ogate.connect(oac.destination);
+      const mel = MELODIES[THEMES[state.theme].melody] || MELODIES.birthday;
+      let t = 0.05, guard = 0;
+      while (t < seconds - 0.05 && guard < 8) { t += scheduleMelodyOn(oac, obus, mel, t) + 0.25; guard++; }
+      // 끝부분 0.12초 페이드아웃 (뚝 끊김 클릭 방지)
+      ogate.gain.setValueAtTime(1, Math.max(0, seconds - 0.12));
+      ogate.gain.linearRampToValueAtTime(0.0001, seconds);
+      let done = false;
+      const finish = function (b) { if (done) return; done = true; resolve(b); };
+      const fail = function (e) { if (done) return; done = true; reject(e); };
+      oac.oncomplete = function (ev) { finish(ev.renderedBuffer); };
+      try {
+        const p = oac.startRendering();
+        if (p && typeof p.then === 'function') p.then(finish, fail);
+      } catch (e) { fail(e); }
+    });
+  }
 
   // ============================================================
   // 8. 출력 — 📷 사진 출력(PNG 1920×1440) / 🎬 영상 출력(12fps · 7초)
   // ============================================================
   const pngInfo = { lastSize: 0, lastType: '', lastW: 0, lastH: 0, lastFileName: '', count: 0 };
   const videoInfo = { active: false, startAt: 0, elapsed: 0, progress: 0, timer: null, rec: null, chunks: [],
-    mime: '', ext: '', recSeq: null, count: 0, lastBlobSize: 0, lastMime: '', lastExt: 0,
-    lastFileName: '', lastDurationMs: 0 };
+    mime: '', ext: '', engine: '', mode: '', recSeq: null, count: 0, lastBlobSize: 0, lastMime: '', lastExt: '',
+    lastFileName: '', lastDurationMs: 0, lastEngine: '' };
   let pngBusy = false;
 
-  // 영상 녹화 전용 화면 밖 캔버스 (1280×960) — 꼬리표 포함 장면을 이 캔버스에 그려 녹화한다
-  const recSurface = { canvas: null, ctx: null };
-  function ensureRecSurface() {
-    if (!recSurface.canvas) {
+  // 영상 인코딩 전용 화면 밖 캔버스 — 꼬리표 포함 장면을 이 캔버스에 그려 녹화·인코딩한다
+  //   MP4(MediaRecorder·WebCodecs) 960×720 · WebM 폴백 1280×960 (둘 다 4:3 짝수 · yuv420p 안전)
+  const recSurface = { canvas: null, ctx: null, w: 0, h: 0 };
+  function ensureRecSurface(w, h) {
+    w = w || 1280; h = h || 960;
+    if (!recSurface.canvas || recSurface.w !== w || recSurface.h !== h) {
       const c = document.createElement('canvas');
-      c.width = 1280; c.height = 960;
+      c.width = w; c.height = h;
       recSurface.canvas = c;
       recSurface.ctx = c.getContext('2d');
+      recSurface.w = w; recSurface.h = h;
     }
     return recSurface.canvas;
   }
@@ -2768,15 +2807,93 @@
     }, 'image/png');
   }
 
-  function pickVideoMime() {
-    if (typeof MediaRecorder === 'undefined') return '';
-    const cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8',
-      'video/webm', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4'];
+  // ------------------------------------------------------------
+  // 영상 출력 3단 폴백 — MP4 우선!
+  //   1순위  MediaRecorder 네이티브 MP4(H.264+AAC)   → 실시간 7초 녹화 → oddling_card_{mascot}.mp4
+  //   2순위  WebCodecs VideoEncoder(H.264) + AudioEncoder(AAC) + 로컬 mp4-muxer → 기기 안에서 빠르게 .mp4
+  //   3순위  구형 브라우저용 WebM(MediaRecorder) → "이 기기는 MP4 미지원이라 WebM으로 저장됐어요" 안내
+  //   외부 요청 0건 · 비용 0원 — 전부 브라우저 안에서 만든다
+  //   (검증용: URL 에 ?wm=webcodecs | ?wm=rec | ?wm=webm 를 붙이면 해당 경로를 강제)
+  // ------------------------------------------------------------
+  const MP4_WC_W = 960, MP4_WC_H = 720;    // WebCodecs H.264 Baseline/Main L3.1(42001f): 60×45 MB ≤ 3600 MB, 4:3 짝수 yuv420p
+  const MP4_REC_W = 960, MP4_REC_H = 720;  // MediaRecorder 네이티브 MP4 도 960×720 (레벨 3.0/3.1 안전)
+  const WEBM_W = 1280, WEBM_H = 960;       // 최후 폴백 WebM — 기존과 같은 1280×960
+
+  function videoForceMode() {
+    let m = '';
+    try { m = (new URLSearchParams(location.search).get('wm') || '').toLowerCase(); } catch (e) { m = ''; }
+    if (m === 'wc' || m === 'webcodecs') return 'webcodecs';
+    if (m === 'rec' || m === 'mp4rec') return 'rec';
+    if (m === 'webm') return 'webm';
+    return 'auto';
+  }
+
+  // 1순위 후보 — MediaRecorder 네이티브 MP4 이되 반드시 H.264(avc1)+AAC(mp4a.40.2) 코덱이 명시된 것만.
+  //   (맨 'video/mp4' 만 지원하는 Chromium 은 VP9/Opus 로 녹화돼 카톡 호환이 아님 → 2순위 WebCodecs 로 넘긴다)
+  //   Safari 14.5+ 는 avc1.42E01E,mp4a.40.2 / avc1,mp4a.40.2 둘 다 true, Windows Chrome 도 true.
+  function pickMp4RecordMime() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    const cands = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1.42001f,mp4a.40.2',
+      'video/mp4;codecs=avc1.4d001f,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2'];
     for (let i = 0; i < cands.length; i++) {
       try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) { /* noop */ }
     }
     return '';
   }
+  function pickWebmMime() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    const cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (let i = 0; i < cands.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) { /* noop */ }
+    }
+    return '';
+  }
+  // 기존 이름 유지 (디버그 훅 supported) — MP4 우선
+  function pickVideoMime() { return pickMp4RecordMime() || pickWebmMime(); }
+
+  // 2순위 WebCodecs(+로컬 mp4-muxer) 지원 여부 — 한 번만 확인해 캐시
+  const wcCaps = { checked: false, result: null };
+  function webCodecsBaseOk() {
+    return typeof window.VideoEncoder === 'function' && typeof window.AudioEncoder === 'function' &&
+      typeof window.VideoFrame === 'function' && typeof window.AudioData === 'function' &&
+      !!(window.Mp4Muxer && typeof window.Mp4Muxer.Muxer === 'function' && typeof window.Mp4Muxer.ArrayBufferTarget === 'function');
+  }
+  function detectWebCodecsMp4() {
+    if (wcCaps.checked) return Promise.resolve(wcCaps.result);
+    wcCaps.checked = true;
+    wcCaps.result = null;
+    if (!webCodecsBaseOk()) return Promise.resolve(null);
+    const vcands = [
+      { codec: 'avc1.42001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: 2500000, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.4d001f', width: MP4_WC_W, height: MP4_WC_H, bitrate: 2500000, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.42001e', width: 720, height: 540, bitrate: 1800000, framerate: FPS, avc: { format: 'avc' } },
+      { codec: 'avc1.42E01E', width: 720, height: 540, bitrate: 1800000, framerate: FPS, avc: { format: 'avc' } }
+    ];
+    const acands = [
+      { codec: 'mp4a.40.2', sampleRate: 44100, numberOfChannels: 2, bitrate: 128000 },
+      { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 }
+    ];
+    let chain = Promise.resolve();
+    let vcfg = null, acfg = null;
+    vcands.forEach(function (c) {
+      chain = chain.then(function () {
+        if (vcfg) return;
+        return window.VideoEncoder.isConfigSupported(c).then(function (r) { if (r && r.supported) vcfg = c; }, function () { /* noop */ });
+      });
+    });
+    acands.forEach(function (c) {
+      chain = chain.then(function () {
+        if (acfg) return;
+        return window.AudioEncoder.isConfigSupported(c).then(function (r) { if (r && r.supported) acfg = c; }, function () { /* noop */ });
+      });
+    });
+    return chain.then(function () {
+      if (vcfg && acfg) wcCaps.result = { video: vcfg, audio: acfg, width: vcfg.width, height: vcfg.height, sampleRate: acfg.sampleRate };
+      return wcCaps.result;
+    }, function () { return null; });
+  }
+
+  function sleepMs(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   function buildRecSeq() {
     const list = POSES[state.mascot];
@@ -2804,21 +2921,23 @@
     }
   }
 
-  function finishVideoStop() {
-    clearInterval(videoInfo.timer); videoInfo.timer = null;
-    stopRecAudio();
-    state.rec = null;
-    videoInfo.active = false;
-    document.getElementById('progress-fill').style.width = '100%';
-    document.getElementById('btn-video').disabled = false;
-    document.getElementById('btn-png').disabled = false;
-    const blob = new Blob(videoInfo.chunks, { type: videoInfo.mime || 'video/webm' });
-    if (!blob.size) {
+  function wcProgress(p) {
+    p = clamp(p, 0, 1);
+    videoInfo.progress = p;
+    videoInfo.elapsed = VIDEO_MS * p;
+    document.getElementById('progress-fill').style.width = (p * 100).toFixed(1) + '%';
+    document.getElementById('progress-text').textContent =
+      fmt(t('vidProgress'), { t: (videoInfo.elapsed / 1000).toFixed(1), dur: (VIDEO_MS / 1000).toFixed(1), p: Math.round(p * 100) });
+  }
+
+  // 완성된 영상 Blob 을 저장(다운로드)하고 공유 버튼에 연결한다 — MP4·WebM 공용
+  function deliverVideoBlob(blob, ext, mime, engine) {
+    if (!blob || !blob.size) {
       document.getElementById('progress').hidden = true;
       setStatus(t('errVid'), true);
       return;
     }
-    const fileName = 'oddling_card_' + state.mascot + '.' + videoInfo.ext;
+    const fileName = 'oddling_card_' + state.mascot + '.' + ext;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = fileName;
@@ -2826,28 +2945,45 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
     videoInfo.count++;
     videoInfo.lastBlobSize = blob.size;
-    videoInfo.lastMime = videoInfo.mime;
+    videoInfo.lastMime = mime;
+    videoInfo.lastExt = ext;
     videoInfo.lastFileName = fileName;
+    videoInfo.lastEngine = engine || '';
     videoInfo.lastDurationMs = Math.round(performance.now() - videoInfo.startAt);
+    document.getElementById('progress-fill').style.width = '100%';
     document.getElementById('progress-text').textContent =
       fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
-    setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: videoInfo.ext.toUpperCase() }));
-    setShareReady(blob, fileName, videoInfo.ext === 'mp4' ? 'video/mp4' : 'video/webm');
+    if (ext === 'mp4') {
+      setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'MP4' }));
+    } else {
+      // 3순위 폴백 — MP4 가 안 되는 기기였다는 사실을 솔직히 알린다
+      setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'WEBM' }) + ' ' + t('vidWebmWarn'), true);
+    }
+    setShareReady(blob, fileName, ext === 'mp4' ? 'video/mp4' : 'video/webm');
     dirty = true;
   }
 
-  function exportVideo() {
-    if (videoInfo.active) return;
-    clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
-    const canvas = ensureRecSurface();
-    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-      setStatus(t('vidUnsupported'), true);
-      return;
-    }
-    const mime = pickVideoMime();
+  function finishVideoStop() {
+    clearInterval(videoInfo.timer); videoInfo.timer = null;
+    stopRecAudio();
+    state.rec = null;
+    videoInfo.active = false;
+    videoInfo.mode = '';
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('btn-video').disabled = false;
+    document.getElementById('btn-png').disabled = false;
+    const blob = new Blob(videoInfo.chunks, { type: videoInfo.mime || 'video/webm' });
+    deliverVideoBlob(blob, videoInfo.ext || 'webm', videoInfo.mime || 'video/webm', videoInfo.engine || 'mediarecorder-webm');
+  }
+
+  // 1순위(네이티브 MP4) · 3순위(WebM) 공용 — canvas.captureStream 실시간 녹화
+  function startRecVideo(mime) {
+    if (typeof MediaRecorder === 'undefined') return false;
+    const wantMp4 = /mp4/i.test(mime || '');
+    const canvas = ensureRecSurface(wantMp4 ? MP4_REC_W : WEBM_W, wantMp4 ? MP4_REC_H : WEBM_H);
+    if (!canvas || !canvas.captureStream) return false;
     let stream;
-    try { stream = canvas.captureStream(FPS); }
-    catch (e) { setStatus(fmt(t('errRecStart'), { e: e.message }), true); return; }
+    try { stream = canvas.captureStream(FPS); } catch (e) { return false; }
     const tracks = stream.getVideoTracks().slice(0, 1);
     const audio = startRecAudio();
     if (audio && audio.stream) audio.stream.getAudioTracks().forEach(function (t) { tracks.push(t); });
@@ -2859,13 +2995,23 @@
       rec = new MediaRecorder(ms, opts);
     } catch (e1) {
       try { rec = new MediaRecorder(ms); }
-      catch (e2) { stopRecAudio(); setStatus(fmt(t('errRecStart'), { e: e2.message }), true); return; }
+      catch (e2) { stopRecAudio(); return false; }
+    }
+    // 안전가드: MP4 컨테이너라도 실제 비디오 코덱이 H.264 가 아니면(vp9·vp8·av1·hevc) 1순위 실패로 보고 다음 단계로
+    //   (코덱 정보를 생략한 'video/mp4' 만 돌려주는 구형 Safari 는 통과 — Safari 는 H.264/AAC 만 녹화)
+    const actualMime = (rec.mimeType || mime || '').toLowerCase();
+    if (wantMp4 && /vp9|vp8|av01|hvc1|hev1/.test(actualMime) && !/avc1|avc3|h264/.test(actualMime)) {
+      stopRecAudio();
+      try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* noop */ }
+      return false;
     }
     videoInfo.active = true;
+    videoInfo.mode = 'record';
     videoInfo.chunks = [];
     videoInfo.rec = rec;
     videoInfo.mime = rec.mimeType || mime || 'video/webm';
-    videoInfo.ext = videoInfo.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    videoInfo.ext = videoInfo.mime.toLowerCase().indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    videoInfo.engine = videoInfo.ext === 'mp4' ? 'mediarecorder-mp4' : 'mediarecorder-webm';
     videoInfo.startAt = performance.now();
     videoInfo.elapsed = 0;
     videoInfo.progress = 0;
@@ -2886,15 +3032,227 @@
     rec.onerror = function (ev) { console.warn('[card] MediaRecorder 오류', ev && ev.error); };
     rec.onstop = finishVideoStop;
     try { rec.start(200); } catch (e) {
-      videoInfo.active = false; state.rec = null; stopRecAudio();
+      videoInfo.active = false; videoInfo.mode = ''; videoInfo.rec = null;
+      state.rec = null; stopRecAudio();
+      try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e3) { /* noop */ }
       document.getElementById('btn-video').disabled = false;
       document.getElementById('btn-png').disabled = false;
       document.getElementById('progress').hidden = true;
-      setStatus(fmt(t('errRecStart'), { e: e.message }), true);
-      return;
+      return false;
     }
     videoInfo.timer = setInterval(tickProgress, 80);
     dirty = true;
+    return true;
+  }
+
+  // 2순위 — WebCodecs + 로컬 mp4-muxer: 7초·12fps(84프레임)를 결정적으로 그려 H.264 + AAC 로 묶는다
+  function runWebCodecsMp4(cfg) {
+    return new Promise(function (resolve, reject) {
+      const w = cfg.width, h = cfg.height, sr = cfg.sampleRate;
+      const totalFrames = Math.round(VIDEO_MS / 1000 * FPS);   // 84
+      const frameUs = 1e6 / FPS;
+      const canvas = ensureRecSurface(w, h);
+      const ctx = recSurface.ctx;
+      const Mux = window.Mp4Muxer;
+
+      videoInfo.active = true;
+      videoInfo.mode = 'webcodecs';
+      videoInfo.chunks = [];
+      videoInfo.rec = null;
+      videoInfo.mime = 'video/mp4';
+      videoInfo.ext = 'mp4';
+      videoInfo.engine = 'webcodecs-mp4';
+      videoInfo.startAt = performance.now();
+      videoInfo.elapsed = 0;
+      videoInfo.progress = 0;
+      videoInfo.recSeq = buildRecSeq();
+      const startTick = curTick();
+      state.rec = { active: true, startTick: startTick, seq: videoInfo.recSeq };
+
+      document.getElementById('btn-video').disabled = true;
+      document.getElementById('btn-png').disabled = true;
+      document.getElementById('progress').hidden = false;
+      document.getElementById('progress-fill').style.width = '0%';
+      document.getElementById('progress-text').textContent =
+        fmt(t('vidProgress'), { t: '0.0', dur: (VIDEO_MS / 1000).toFixed(1), p: 0 });
+      setStatus('');
+
+      let encErr = null;
+      let target = null, muxer = null, venc = null, aenc = null;
+      // 청크는 다음 청크의 타임스탬프로 정확한 duration 을 계산해 넣는다 (chunk.duration null 안전)
+      let pendV = null, pendA = null;
+      function pushV(chunk, meta) {
+        const ts = chunk.timestamp;
+        const bytes = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(bytes);
+        if (pendV) {
+          const d = ts - pendV.ts;
+          muxer.addVideoChunkRaw(pendV.bytes, pendV.type, pendV.ts, d > 0 ? d : pendV.est, pendV.meta);
+        }
+        pendV = { bytes: bytes, type: chunk.type, ts: ts, meta: meta, est: Math.round(frameUs) };
+      }
+      function pushA(chunk, meta) {
+        const ts = chunk.timestamp;
+        const bytes = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(bytes);
+        if (pendA) {
+          const d = ts - pendA.ts;
+          muxer.addAudioChunkRaw(pendA.bytes, pendA.type, pendA.ts, d > 0 ? d : pendA.est, pendA.meta);
+        }
+        pendA = { bytes: bytes, type: chunk.type, ts: ts, meta: meta, est: Math.round(1024 * 1e6 / sr) };
+      }
+      function flushPending() {
+        if (pendV) { muxer.addVideoChunkRaw(pendV.bytes, pendV.type, pendV.ts, pendV.est, pendV.meta); pendV = null; }
+        if (pendA) { muxer.addAudioChunkRaw(pendA.bytes, pendA.type, pendA.ts, pendA.est, pendA.meta); pendA = null; }
+      }
+      function abort(err) {
+        try { if (venc && venc.state !== 'closed') venc.close(); } catch (e1) { /* noop */ }
+        try { if (aenc && aenc.state !== 'closed') aenc.close(); } catch (e2) { /* noop */ }
+        reject(err);
+      }
+
+      try {
+        target = new Mux.ArrayBufferTarget();
+        muxer = new Mux.Muxer({
+          target: target,
+          video: { codec: 'avc', width: w, height: h },
+          audio: { codec: 'aac', numberOfChannels: 2, sampleRate: sr },
+          fastStart: 'in-memory',
+          firstTimestampBehavior: 'offset'
+        });
+      } catch (e0) { reject(e0); return; }
+
+      // UI 잠금이 먼저 그려진 뒤 시작
+      setTimeout(function () {
+        (async function () {
+          try {
+            // ---- 1) 비디오: 84 프레임을 순서대로 그려 H.264 인코딩 ----
+            venc = new window.VideoEncoder({
+              output: function (chunk, meta) { try { pushV(chunk, meta); } catch (e) { encErr = e; } },
+              error: function (e) { encErr = e; }
+            });
+            venc.configure(cfg.video);
+            for (let i = 0; i < totalFrames; i++) {
+              if (encErr) throw encErr;
+              renderScene(ctx, canvas, startTick + i, { stamp: true });
+              const vf = new window.VideoFrame(canvas, { timestamp: Math.round(i * frameUs), duration: Math.round(frameUs) });
+              venc.encode(vf, { keyFrame: i === 0 || i % 12 === 0 });
+              vf.close();
+              while (venc.encodeQueueSize > 4) await sleepMs(4);
+              if (i % 2 === 1 || i === totalFrames - 1) { wcProgress(0.8 * (i + 1) / totalFrames); await sleepMs(0); }
+            }
+            await venc.flush();
+            venc.close(); venc = null;
+            if (encErr) throw encErr;
+
+            // ---- 2) 오디오: 오르골 멜로디를 OfflineAudioContext 로 렌더 → AAC 인코딩 ----
+            wcProgress(0.85);
+            const buf = await renderMelodyOffline(sr, VIDEO_MS / 1000);
+            if (!buf) throw new Error('OfflineAudioContext unavailable');
+            aenc = new window.AudioEncoder({
+              output: function (chunk, meta) { try { pushA(chunk, meta); } catch (e) { encErr = e; } },
+              error: function (e) { encErr = e; }
+            });
+            aenc.configure(cfg.audio);
+            const ch0 = buf.getChannelData(0);
+            const ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0;
+            const total = buf.length;
+            const CH = 1024;
+            for (let off = 0; off < total; off += CH) {
+              if (encErr) throw encErr;
+              const n = Math.min(CH, total - off);
+              const data = new Float32Array(n * 2);
+              data.set(ch0.subarray(off, off + n), 0);
+              data.set(ch1.subarray(off, off + n), n);
+              const ad = new window.AudioData({
+                format: 'f32-planar', sampleRate: sr, numberOfFrames: n, numberOfChannels: 2,
+                timestamp: Math.round(off * 1e6 / sr), data: data
+              });
+              aenc.encode(ad);
+              ad.close();
+              if (aenc.encodeQueueSize > 32) { while (aenc.encodeQueueSize > 8) await sleepMs(2); }
+              if (off % (CH * 20) === 0) { wcProgress(0.85 + 0.13 * (off / total)); await sleepMs(0); }
+            }
+            await aenc.flush();
+            aenc.close(); aenc = null;
+            if (encErr) throw encErr;
+
+            // ---- 3) mp4-muxer 마무리 → Blob ----
+            wcProgress(0.99);
+            document.getElementById('progress-text').textContent = t('vidFinishing');
+            flushPending();
+            muxer.finalize();
+            const blob = new Blob([target.buffer], { type: 'video/mp4' });
+            state.rec = null;
+            videoInfo.active = false;
+            videoInfo.mode = '';
+            document.getElementById('btn-video').disabled = false;
+            document.getElementById('btn-png').disabled = false;
+            deliverVideoBlob(blob, 'mp4', 'video/mp4', 'webcodecs-mp4');
+            resolve(true);
+          } catch (e) {
+            abort(e);
+          }
+        })();
+      }, 30);
+    });
+  }
+
+  function resetVideoBusy() {
+    clearInterval(videoInfo.timer); videoInfo.timer = null;
+    videoInfo.active = false; videoInfo.mode = ''; videoInfo.rec = null;
+    state.rec = null;
+    stopRecAudio();
+    document.getElementById('btn-video').disabled = false;
+    document.getElementById('btn-png').disabled = false;
+    document.getElementById('progress').hidden = true;
+  }
+
+  // 3순위 — 구형 브라우저용 WebM
+  function startWebmFallback() {
+    if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+      resetVideoBusy();
+      setStatus(t('vidUnsupported'), true);
+      return;
+    }
+    if (startRecVideo(pickWebmMime())) return;
+    resetVideoBusy();
+    setStatus(t('vidUnsupported'), true);
+  }
+
+  function beginWebCodecsVideo() {
+    // 지원 확인 동안 잠금 + 진행률 0%
+    videoInfo.active = true; videoInfo.mode = 'detect';
+    document.getElementById('btn-video').disabled = true;
+    document.getElementById('btn-png').disabled = true;
+    document.getElementById('progress').hidden = false;
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-text').textContent =
+      fmt(t('vidProgress'), { t: '0.0', dur: (VIDEO_MS / 1000).toFixed(1), p: 0 });
+    setStatus('');
+    detectWebCodecsMp4().then(function (cfg) {
+      if (!cfg) { resetVideoBusy(); startWebmFallback(); return; }
+      runWebCodecsMp4(cfg).then(function () { /* 완료 */ }, function (err) {
+        console.warn('[card] WebCodecs MP4 실패 → WebM 폴백', err);
+        resetVideoBusy();
+        startWebmFallback();
+      });
+    });
+  }
+
+  function exportVideo() {
+    if (videoInfo.active) return;
+    clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
+    const force = videoForceMode();
+    // 1순위 — MediaRecorder 네이티브 MP4 (H.264+AAC)
+    if (force === 'auto' || force === 'rec') {
+      const mp4Mime = pickMp4RecordMime();
+      if (mp4Mime && startRecVideo(mp4Mime)) return;
+    }
+    if (force === 'webm' || force === 'rec') { startWebmFallback(); return; }
+    // 2순위 — WebCodecs + mp4-muxer (미지원·실패 시 3순위 WebM 으로)
+    if (force === 'auto' || force === 'webcodecs') { beginWebCodecsVideo(); return; }
+    startWebmFallback();
   }
 
   // ============================================================
@@ -3204,10 +3562,15 @@
       return {
         active: videoInfo.active, elapsedMs: videoInfo.elapsed, progress: videoInfo.progress,
         count: videoInfo.count, lastBlobSize: videoInfo.lastBlobSize, lastMime: videoInfo.lastMime,
+        lastExt: videoInfo.lastExt, lastEngine: videoInfo.lastEngine,
         lastFileName: videoInfo.lastFileName, lastDurationMs: videoInfo.lastDurationMs,
-        latestMime: videoInfo.mime, supported: pickVideoMime(),
+        latestMime: videoInfo.mime, mode: videoInfo.mode, engine: videoInfo.engine, supported: pickVideoMime(),
+        mp4RecMime: pickMp4RecordMime(), webmMime: pickWebmMime(),
+        webCodecs: wcCaps.checked ? (wcCaps.result ? { width: wcCaps.result.width, height: wcCaps.result.height,
+          video: wcCaps.result.video.codec, audio: wcCaps.result.audio.codec, sampleRate: wcCaps.result.sampleRate } : null) : 'unchecked',
       };
     },
+    detectVideo: detectWebCodecsMp4,
     get png() { return Object.assign({}, pngInfo); },
     get share() {
       const b = document.getElementById('btn-share');
