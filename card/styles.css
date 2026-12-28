@@ -166,6 +166,35 @@ body{
   background:rgba(255,252,246,.94);color:#6B5648;font-size:10.5px;font-weight:700;
   padding:2px 8px;border-radius:999px;border:1.5px solid rgba(120,90,50,.16);
 }
+/* ---------- 인라인 글씨 편집 — 리본·이름표·말풍선을 톡 누를 때만 보임 (평소엔 숨김) ---------- */
+.inline-edit{
+  position:absolute;z-index:6;display:flex;align-items:center;gap:4px;
+  padding:3px;border-radius:14px;line-height:1.15;
+  background:#FFFDF8;border:2px solid #E2CDA6;
+  box-shadow:0 6px 16px rgba(90,60,30,.26), inset 0 1px 0 #FFFFFF;
+  transform:translate(-50%,0);
+  -webkit-tap-highlight-color:transparent;
+}
+.inline-input{
+  flex:1 1 auto;min-width:0;width:100%;height:30px;padding:0 8px;
+  border:1.5px solid #E6D6B8;border-radius:10px;background:#FFFCF4;color:#4A3527;
+  font-family:var(--font);font-size:15px;font-weight:800;letter-spacing:-.3px;
+  outline:none;-webkit-appearance:none;appearance:none;
+  box-shadow:inset 0 1px 2px rgba(128,99,65,.08);caret-color:var(--pink);
+}
+.inline-input:focus{border-color:#E39AAF;box-shadow:0 0 0 2.5px #FBE3E9}
+.inline-input::placeholder{color:#A8957F;font-weight:600;opacity:1}
+.inline-edit.for-ribbon .inline-input{font-family:var(--display);font-weight:400;letter-spacing:0}
+.inline-size{flex:none;display:inline-flex;gap:3px}
+.inline-size-btn{
+  width:26px;height:26px;padding:0;border-radius:8px;border:1.5px solid #E3D2B2;
+  background:#FFF6E2;color:#7A5B36;font:inherit;font-size:13px;font-weight:900;line-height:1;
+  display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(174,145,107,.35);
+}
+.inline-size-btn:active{transform:translateY(1px);box-shadow:none;background:#FFEFD0}
+@media (hover:hover){ .inline-size-btn:hover{background:#FFF1D6} }
 
 /* ---------- control panel ---------- */
 .panel{

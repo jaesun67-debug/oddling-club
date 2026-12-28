@@ -46,6 +46,14 @@
     <div class="stage-wrap">
       <canvas id="stage" width="960" height="720" aria-label="축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요." data-i18n-aria="stageAria"></canvas>
       <span id="sample-tag" class="stage-tag" data-i18n="sampleTag">예시 사진</span>
+      <!-- 리본·이름표·말풍선을 톡 누를 때만 열리는 인라인 글씨 편집 (+ 글씨 크기 －/＋) -->
+      <div id="inline-edit" class="inline-edit" hidden>
+        <input id="inline-input" class="inline-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기">
+        <span class="inline-size" role="group" aria-label="글씨 크기">
+          <button id="inline-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 작게">－</button>
+          <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게">＋</button>
+        </span>
+      </div>
     </div>
   </section>
 

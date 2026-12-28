@@ -34,10 +34,10 @@
       privacy: '🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.',
       photoBtn: '📷 사진 올리기',
       namePh: '이름', nameAria: '이름 (선택)',
-      msgPh: '메시지 (선택)', msgAria: '메시지 (선택)',
+      msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
       nameDefault: '뽀야',
       sampleTag: '예시 사진',
-      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요.',
+      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본이나 사진 이름표, 캐릭터 말풍선을 톡 누르면 그 자리에서 글씨를 바로 고칠 수 있어요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
       poseStripAria: '동작 포즈',
@@ -92,10 +92,10 @@
       privacy: '🔒 Your photo is never uploaded — it stays on this device.',
       photoBtn: '📷 Add Photo',
       namePh: 'Name', nameAria: 'Name (optional)',
-      msgPh: 'Message (opt.)', msgAria: 'Message (optional)',
+      msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
       nameDefault: 'Boya',
       sampleTag: 'Sample photo',
-      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize.',
+      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Tap the ribbon, the photo name tag or the character\'s speech bubble to edit the text right there.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
       poseStripAria: 'Pose',
@@ -150,10 +150,10 @@
       privacy: '🔒 Tu foto no se sube — solo se crea en este dispositivo.',
       photoBtn: '📷 Subir foto',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)',
-      msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)',
+      msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
       nameDefault: 'Boya',
       sampleTag: 'Foto de ejemplo',
-      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño.',
+      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Toca la cinta, la etiqueta de nombre de la foto o el globo de texto del personaje para editar el texto ahí mismo.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
       poseStripAria: 'Pose',
@@ -208,10 +208,10 @@
       privacy: '🔒 写真は送信されません — この端末で完結します。',
       photoBtn: '📷 写真を追加',
       namePh: '名前', nameAria: '名前（任意）',
-      msgPh: 'メッセージ', msgAria: 'メッセージ（任意）',
+      msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
       nameDefault: 'ポヤ',
       sampleTag: 'サンプル写真',
-      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。',
+      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンや写真の名前札、キャラクターの吹き出しをタップすると、その場で文字を直せます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
       poseStripAria: 'ポーズ',
@@ -266,10 +266,10 @@
       privacy: '🔒 照片不会上传 — 只在你的设备上制作。',
       photoBtn: '📷 上传照片',
       namePh: '名字', nameAria: '名字（选填）',
-      msgPh: '留言（选填）', msgAria: '留言（选填）',
+      msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
       nameDefault: '波雅',
       sampleTag: '示例照片',
-      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。',
+      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。轻点丝带、照片名牌或角色对话气泡，就能当场改字。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
       poseStripAria: '动作姿势',
@@ -624,6 +624,10 @@
     isSample: false,
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
     char: { scale: 1, flip: 1, ox: 0, oy: 0 }, // 캐릭터 크기·뒤집기·위치
+    ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
+    nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
+    bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
+    customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
     rec: null,               // 영상 녹화 중 { active, startTick, seq }
@@ -855,13 +859,16 @@
     drawTape(ctx, size * 0.34, -size * 0.465, size * 0.26, size * 0.082, 0.42, theme.tapes[1], tick, seed + 93, boilAmt);
 
     // 4) 이름표 (이름을 넣었을 때만)
+    lastPhotoTag = null;
     const nm = (opt.name || '').trim();
     if (nm) {
+      const nsc = state.nameScale || 1;
+      const tagFs = Math.round(size * 0.085 * nsc);
       ctx.save();
       ctx.translate(-size * 0.30, size * 0.445); ctx.rotate(-0.085);
-      ctx.font = '800 ' + Math.round(size * 0.085) + 'px ' + FONT_TEXT;
+      ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
       const tw = ctx.measureText(nm).width;
-      const w = Math.round(tw + size * 0.115), h = Math.round(size * 0.14);
+      const w = Math.round(tw + size * 0.115 * nsc), h = Math.round(size * 0.14 * nsc);
       const tag = getTornPoly(w, h, seed + 733, size * 0.009, Math.max(8, size * 0.04));
       ctx.save();
       ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = size * 0.022; ctx.shadowOffsetY = size * 0.012;
@@ -869,6 +876,21 @@
       ctx.restore();
       ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(nm, 0, 2);
+      // 인라인 편집 터치 영역 — 프레임 회전·이름표 회전까지 반영한 스테이지 좌표(줌/팬 전) 네 모서리
+      const c0 = Math.cos(-0.085), s0 = Math.sin(-0.085);
+      const cf = Math.cos(opt.rot), sf = Math.sin(opt.rot);
+      const hw = w / 2, hh = h / 2;
+      const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(function (q) {
+        const lx = -size * 0.30 + q[0] * c0 - q[1] * s0;
+        const ly = size * 0.445 + q[0] * s0 + q[1] * c0;
+        return [opt.cx + lx * cf - ly * sf, opt.cy + lx * sf + ly * cf];
+      });
+      let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+      for (let i = 0; i < pts.length; i++) {
+        minX = Math.min(minX, pts[i][0]); maxX = Math.max(maxX, pts[i][0]);
+        minY = Math.min(minY, pts[i][1]); maxY = Math.max(maxY, pts[i][1]);
+      }
+      lastPhotoTag = { x: minX, y: minY, w: maxX - minX, h: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, tagW: w, tagH: h, fs: tagFs };
       ctx.restore();
     }
     ctx.restore();
@@ -1733,11 +1755,12 @@
     ctx.restore();
   }
 
+  let lastRibbon = null; // 인라인 편집 터치 영역 (스테이지 좌표 · 줌/팬 전)
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
-    if (!text) return; // 이름·메시지가 비어 있으면 리본 없이 깔끔하게
+    if (!text) { lastRibbon = null; return; } // 이름·메시지가 비어 있으면 리본 없이 깔끔하게
     ctx.save();
-    let fs = 52;
+    let fs = 52 * (state.ribbonScale || 1);
     ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
     let tw = ctx.measureText(text).width;
     const maxW = 790;
@@ -1749,7 +1772,9 @@
     const w = Math.round(Math.min(920, tw + 128));
     const h = Math.round(fs * 1.9) + 8;
     const poly = getTornPoly(w, h, 501, 6.5, 22);
-    ctx.translate(STAGE_W / 2 + bnoise(tick, 53) * 1.0, 76 + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3);
+    const rx = STAGE_W / 2 + bnoise(tick, 53) * 1.0, ry = 76 + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3;
+    lastRibbon = { x: rx, y: ry, w: w, h: h, fs: fs };
+    ctx.translate(rx, ry);
     ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
     ctx.save();
     ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
@@ -1859,21 +1884,34 @@
   }
 
   let lastBubble = null;
+  let lastPhotoTag = null; // 사진 왼쪽 아래 이름표 스티커 터치 영역 (스테이지 좌표 · 줌/팬 전)
+  let lastView = { zoom: 1, panX: 0, panY: 0 }; // renderScene 이 그린 줌/팬 (터치 → 화면 좌표 환산용)
+  const BUBBLE_ROT = -0.035;
+  function bubbleText(m) {
+    const cb = (state.customBubble || '').trim();
+    return cb ? cb : sayOf(m.pose);
+  }
   function drawBubble(ctx, tick, m) {
-    if (!m) return;
-    const text = sayOf(m.pose);
+    if (!m) { lastBubble = null; return; }
+    const text = bubbleText(m);
     ctx.save();
-    const fs = 34;
+    let fs = 34 * (state.bubbleScale || 1);
     ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
-    const tw = ctx.measureText(text).width;
-    const w = Math.round(tw + 54), h = 66;
+    let tw = ctx.measureText(text).width;
+    const maxTW = STAGE_W - 28 - 54; // 말풍선이 스테이지 밖으로 나가지 않게 긴 글씨는 줄여서
+    if (tw > maxTW) {
+      fs = Math.max(18, Math.floor(fs * maxTW / tw));
+      ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+      tw = ctx.measureText(text).width;
+    }
+    const w = Math.round(tw + 54), h = Math.round(fs * 1.94);
     const pop = (!m.frozen && m.off === 0) ? 0.88 : 1;
     const bx = clamp(m.cx - 2, w / 2 + 14, STAGE_W - w / 2 - 14);
     // v3 버그 수정: 꼬리는 말풍선 아랫변(캐릭터 쪽)으로 — 말풍선을 캐릭터 머리 위로 살짝 띄우고 꼬리 끝이 머리를 가리킨다
     const TAIL = 18;
     const by = Math.max(m.topY - h / 2 - TAIL - 6, 150);
     ctx.translate(bx + bnoise(tick, 71) * 0.9, by + bnoise(tick, 73) * 0.9);
-    ctx.rotate(-0.035 + bnoise(tick, 79) * 0.008);
+    ctx.rotate(BUBBLE_ROT + bnoise(tick, 79) * 0.008);
     ctx.scale(pop, pop);
     const poly = getTornPoly(w, h, 811, 4.2, 16);
     // 꼬리 삼각형 좌표 (로컬): 밑변은 말풍선 아랫변 안쪽(y=h/2-6), 꼭짓점은 아래(+y)로
@@ -1899,7 +1937,7 @@
     // 말풍선 글자는 종이 조각 정중앙에 똑바로
     ctx.fillText(text, 0, -0.5);
     ctx.restore();
-    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text };
+    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim() };
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
@@ -1917,6 +1955,7 @@
     const zoom = 1.035 + 0.016 * Math.sin(tick * 0.017);
     const panX = 9 * Math.sin(tick * 0.021 + 1.3);
     const panY = 5 * Math.cos(tick * 0.015);
+    lastView = { zoom: zoom, panX: panX, panY: panY };
 
     ctx.save();
     ctx.translate(STAGE_W / 2 + panX, STAGE_H / 2 + panY);
@@ -2153,8 +2192,36 @@
 
   const pointers = new Map();
   let drag = null;
+  let tap = null; // 짧은 탭 판정용 (pointerdown→pointerup 이동 < 8px 이면 인라인 편집 오픈)
+  const TAP_SLOP = 8;
   function ptrList() { return Array.from(pointers.values()); }
   function pointerDist() { const a = ptrList(); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+
+  // 스테이지 좌표(줌/팬 반영 후) → 줌/팬 전 좌표
+  function unviewPoint(p) {
+    const v = lastView;
+    return { x: (p.x - STAGE_W / 2 - v.panX) / v.zoom + STAGE_W / 2, y: (p.y - STAGE_H / 2 - v.panY) / v.zoom + STAGE_H / 2 };
+  }
+  // 리본·사진 이름표·캐릭터 말풍선 터치 판정 (겹치면 위에 그려지는 말풍선 → 이름표 → 리본 순)
+  function editTargetAt(p) {
+    const q = unviewPoint(p);
+    if (lastBubble) {
+      const b = lastBubble;
+      const dx = q.x - b.x, dy = q.y - b.y;
+      const ca = Math.cos(b.rot), sa = Math.sin(b.rot);
+      const lx = dx * ca + dy * sa, ly = -dx * sa + dy * ca;
+      if (Math.abs(lx) <= b.w / 2 + 8 && Math.abs(ly) <= b.h / 2 + 8) return 'bubble';
+    }
+    if (lastPhotoTag) {
+      const t = lastPhotoTag;
+      if (q.x >= t.x - 12 && q.x <= t.x + t.w + 12 && q.y >= t.y - 12 && q.y <= t.y + t.h + 12) return 'name';
+    }
+    if (lastRibbon) {
+      const r = lastRibbon;
+      if (Math.abs(q.x - r.x) <= r.w / 2 + 10 && Math.abs(q.y - r.y) <= r.h / 2 + 10) return 'ribbon';
+    }
+    return null;
+  }
 
   function bindStage() {
     const c = stage.canvas;
@@ -2162,11 +2229,16 @@
       try { c.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
-        const target = hitTarget(stagePoint(e));
+        const p0 = stagePoint(e);
+        const target = hitTarget(p0);
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: editTargetAt(p0), moved: false,
+          orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy } };
         if (!target) { drag = null; return; }
         drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom };
         c.classList.add('grabbing');
+        c.style.cursor = '';
       } else if (pointers.size === 2) {
+        tap = null;
         const a = ptrList();
         const mid = { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 };
         const r = c.getBoundingClientRect();
@@ -2180,7 +2252,15 @@
       }
     });
     c.addEventListener('pointermove', function (e) {
-      if (!pointers.has(e.pointerId)) return;
+      if (!pointers.has(e.pointerId)) {
+        // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서
+        if (pointers.size === 0) c.style.cursor = editTargetAt(stagePoint(e)) ? 'text' : '';
+        return;
+      }
+      if (tap && tap.id === e.pointerId && !tap.moved && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= TAP_SLOP) {
+        tap.moved = true;
+        c.style.cursor = '';
+      }
       const prev = pointers.get(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (!drag || !drag.target) return;
@@ -2202,12 +2282,24 @@
       }
     });
     function endPointer(e) {
+      const isTap = !!(tap && tap.id === e.pointerId && !tap.moved && e.type === 'pointerup');
       pointers.delete(e.pointerId);
       if (drag) drag.pinchStart = 0;
       if (pointers.size === 0) { drag = null; c.classList.remove('grabbing'); }
+      if (tap && tap.id === e.pointerId) {
+        const cur = tap;
+        tap = null;
+        if (isTap && pointers.size === 0) {
+          // 탭 순간의 미세한 손가락 흔들림이 사진·캐릭터를 살짝 옮기지 않게 원위치
+          if (state.photoTr.tx !== cur.orig.tx || state.photoTr.ty !== cur.orig.ty) { state.photoTr.tx = cur.orig.tx; state.photoTr.ty = cur.orig.ty; dirty = true; }
+          if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
+          if (cur.kind) openInline(cur.kind);
+        }
+      }
     }
     c.addEventListener('pointerup', endPointer);
     c.addEventListener('pointercancel', endPointer);
+    c.addEventListener('pointerleave', function () { if (pointers.size === 0) c.style.cursor = ''; });
     c.addEventListener('wheel', function (e) {
       e.preventDefault();
       const z = Math.exp(-e.deltaY * 0.0013);
@@ -2216,10 +2308,196 @@
       else setPhotoZoom(state.photoTr.zoom * z);
     }, { passive: false });
     c.addEventListener('dblclick', function (e) {
+      if (inline) return;
       const t = hitTarget(stagePoint(e));
       if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
       else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; clampChar(); dirty = true; }
     });
+  }
+
+  // ============================================================
+  // 6-B. 리본·사진 이름표·말풍선을 톡! → 그 자리 인라인 글씨 편집
+  //   · 하단 패널은 그대로 (버튼 추가 0) — 열려 있을 때만 입력창 + 작은 －/＋ 글씨 크기 버튼
+  //   · 리본 ↔ 하단 메시지 input · 이름표 ↔ 하단 이름 input · 말풍선 ↔ customBubble
+  // ============================================================
+  const INLINE_LIMITS = {
+    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 28 },
+    name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 10 },
+    bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
+  };
+  let inline = null; // { kind: 'ribbon' | 'name' | 'bubble', original: '' }
+  function inlineEls() {
+    return {
+      wrap: document.getElementById('inline-edit'),
+      input: document.getElementById('inline-input'),
+      minus: document.getElementById('inline-minus'),
+      plus: document.getElementById('inline-plus'),
+    };
+  }
+  function scaleOf(kind) {
+    return kind === 'ribbon' ? state.ribbonScale : kind === 'name' ? state.nameScale : state.bubbleScale;
+  }
+  function scaleField(kind, v) {
+    const L = INLINE_LIMITS[kind];
+    const nv = Math.round(clamp(v, L.min, L.max) * 100) / 100;
+    if (kind === 'ribbon') state.ribbonScale = nv;
+    else if (kind === 'name') state.nameScale = nv;
+    else state.bubbleScale = nv;
+    dirty = true;
+    if (inline && inline.kind === kind) positionInline();
+  }
+  function stepInlineScale(kind, dir) { scaleField(kind, scaleOf(kind) + dir * INLINE_LIMITS[kind].step); }
+  function inlineValueOf(kind) {
+    return kind === 'ribbon' ? state.message : kind === 'name' ? state.name : state.customBubble;
+  }
+  function setInlineValue(kind, raw) {
+    const L = INLINE_LIMITS[kind];
+    const val = String(raw == null ? '' : raw).slice(0, L.maxlen);
+    if (kind === 'ribbon' || kind === 'name') {
+      const f = document.getElementById(kind === 'ribbon' ? 'msg-input' : 'name-input');
+      if (kind === 'ribbon') state.message = val; else state.name = val;
+      if (f && f.value !== val) f.value = val;
+    } else {
+      state.customBubble = val;
+    }
+    dirty = true;
+    if (inline && inline.kind === kind) { const el = inlineEls().input; if (el && el.value !== val) el.value = val; }
+  }
+  // 스테이지(줌/팬 전) 좌표 → 캔버스 표시용 CSS 좌표 (stage-wrap 기준)
+  function stageView(x, y) {
+    const r = stage.canvas.getBoundingClientRect();
+    const k = r.width / STAGE_W, v = lastView;
+    return {
+      x: (STAGE_W / 2 + v.panX + v.zoom * (x - STAGE_W / 2)) * k,
+      y: (STAGE_H / 2 + v.panY + v.zoom * (y - STAGE_H / 2)) * k,
+      k: k, zoom: v.zoom, w: r.width, h: r.height,
+    };
+  }
+  function positionInline() {
+    if (!inline) return;
+    const els = inlineEls();
+    const wrap = els.wrap, input = els.input;
+    const r = stage.canvas.getBoundingClientRect();
+    if (!r.width || !wrap || !input) return;
+    const pad = Math.max(6, r.width * 0.02);
+    const maxW = Math.max(150, r.width - pad * 2);
+    const gap = Math.max(4, r.height * 0.02);
+    let width, left, top, cssFs;
+    wrap.style.top = '0px';
+    if (inline.kind === 'bubble' && lastBubble) {
+      // 말풍선 바로 위에 (말풍선 중심을 덮으며) — 꼬리·머리는 가리지 않게
+      const b = lastBubble;
+      const c = stageView(b.x, b.y);
+      width = Math.round(Math.min(maxW, Math.max(200, b.w * c.k * c.zoom + 12, r.width * 0.56)));
+      cssFs = clamp(b.fs * c.k * c.zoom * 0.58, 12, 24);
+      wrap.style.width = width + 'px';
+      left = clamp(c.x, width / 2 + pad, r.width - width / 2 - pad);
+      const hgt = wrap.offsetHeight || 40;
+      top = clamp(c.y - hgt / 2, 2, Math.max(2, r.height - hgt - 2));
+    } else if (inline.kind === 'name' && lastPhotoTag) {
+      // 사진 이름표 바로 위에 — 자리가 좁으면 이름표 아래로
+      const t = lastPhotoTag;
+      const a = stageView(t.x, t.y), b2 = stageView(t.x + t.w, t.y + t.h);
+      const bLeft = Math.min(a.x, b2.x), bRight = Math.max(a.x, b2.x);
+      const bTop = Math.min(a.y, b2.y), bBot = Math.max(a.y, b2.y);
+      width = Math.round(Math.min(maxW, Math.max(236, (bRight - bLeft) + 130)));
+      cssFs = clamp(t.fs * a.k * a.zoom * 0.62, 12, 22);
+      wrap.style.width = width + 'px';
+      left = clamp((bLeft + bRight) / 2, width / 2 + pad, r.width - width / 2 - pad);
+      const hgt = wrap.offsetHeight || 40;
+      top = bTop - hgt - gap;
+      if (top < 2) top = bBot + gap;
+      top = clamp(top, 2, Math.max(2, r.height - hgt - 2));
+    } else {
+      // 리본 자리에 그대로
+      const rb = lastRibbon;
+      const c = rb ? stageView(rb.x, rb.y) : { x: r.width / 2, y: 76 * r.width / STAGE_W, k: r.width / STAGE_W, zoom: 1 };
+      width = Math.round(Math.min(maxW, Math.max(200, (rb ? rb.w * c.k * c.zoom + 20 : 0), r.width * 0.56)));
+      cssFs = clamp((rb ? rb.fs : 52) * c.k * c.zoom * 0.6, 12, 26);
+      wrap.style.width = width + 'px';
+      left = clamp(c.x, width / 2 + pad, r.width - width / 2 - pad);
+      const hgt = wrap.offsetHeight || 40;
+      top = clamp(c.y - hgt / 2, 2, Math.max(2, r.height - hgt - 2));
+    }
+    // 편집 중 －/＋ 를 연달아 눌러도 버튼 자리가 움직이지 않게 폭은 열 당시 값 유지 (캔버스 폭이 바꿔는 회전 시에만 재계산)
+    if (inline.width == null || inline.stageW !== r.width) {
+      inline.width = width; inline.stageW = r.width;
+    }
+    width = Math.min(width, inline.width);
+    wrap.style.width = width + 'px';
+    wrap.style.left = Math.round(left) + 'px';
+    wrap.style.top = Math.round(top) + 'px';
+    input.style.fontSize = cssFs.toFixed(1) + 'px';
+  }
+  function openInline(kind) {
+    if (!INLINE_LIMITS[kind]) return;
+    if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
+    const els = inlineEls();
+    if (!els.wrap || !els.input) return;
+    if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
+    if (inline) closeInline(false);
+    inline = { kind: kind, original: inlineValueOf(kind) };
+    els.input.maxLength = INLINE_LIMITS[kind].maxlen;
+    if (kind === 'ribbon') els.input.placeholder = t('msgPh');
+    else if (kind === 'name') els.input.placeholder = t('namePh');
+    else els.input.placeholder = (lastMascot && !(state.customBubble || '').trim()) ? sayOf(lastMascot.pose) : '';
+    els.input.setAttribute('aria-label', t(kind === 'ribbon' ? 'msgAria' : kind === 'name' ? 'nameAria' : 'bubbleAria'));
+    els.input.value = inlineValueOf(kind);
+    els.wrap.hidden = false;
+    els.wrap.setAttribute('data-kind', kind);
+    els.wrap.classList.remove('for-ribbon', 'for-name', 'for-bubble');
+    els.wrap.classList.add('for-' + kind);
+    positionInline();
+    try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); }
+    try { els.input.select(); } catch (e2) { /* noop */ }
+  }
+  function closeInline(cancel) {
+    if (!inline) return;
+    const cur = inline;
+    inline = null;
+    if (cancel) setInlineValue(cur.kind, cur.original);
+    const els = inlineEls();
+    if (els.wrap) els.wrap.hidden = true;
+    if (els.input && document.activeElement === els.input) els.input.blur();
+    dirty = true;
+  }
+  function bindInline() {
+    const els = inlineEls();
+    if (!els.wrap || !els.input) return;
+    els.input.addEventListener('input', function () {
+      if (!inline) return;
+      const L = INLINE_LIMITS[inline.kind];
+      const v = els.input.value.slice(0, L.maxlen);
+      if (els.input.value !== v) els.input.value = v;
+      setInlineValue(inline.kind, v);
+    });
+    els.input.addEventListener('keydown', function (e) {
+      if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
+      if (e.key === 'Enter') { e.preventDefault(); closeInline(false); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeInline(true); }
+    });
+    els.input.addEventListener('blur', function () { closeInline(false); });
+    // 입력창 바깥(종이 테두리·버튼)을 눌러도 포커스가 빠지지 않게
+    els.wrap.addEventListener('pointerdown', function (e) {
+      if (e.target !== els.input) e.preventDefault();
+    });
+    function bindSizeBtn(btn, dir) {
+      if (!btn) return;
+      let firedAt = 0;
+      btn.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        firedAt = performance.now();
+        if (inline) stepInlineScale(inline.kind, dir);
+      });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (performance.now() - firedAt < 600) { firedAt = 0; return; } // pointerdown 에서 이미 처리
+        if (inline) stepInlineScale(inline.kind, dir);
+      });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindSizeBtn(els.minus, -1);
+    bindSizeBtn(els.plus, 1);
   }
 
   // ============================================================
@@ -2726,8 +3004,14 @@
     // 이름 · 메시지
     const nameInput = document.getElementById('name-input');
     const msgInput = document.getElementById('msg-input');
-    nameInput.addEventListener('input', function () { state.name = nameInput.value.slice(0, 10); dirty = true; });
-    msgInput.addEventListener('input', function () { state.message = msgInput.value.slice(0, 28); dirty = true; });
+    nameInput.addEventListener('input', function () {
+      state.name = nameInput.value.slice(0, 10); dirty = true;
+      if (inline && inline.kind === 'name') { const el = inlineEls().input; if (el.value !== state.name) el.value = state.name; }
+    });
+    msgInput.addEventListener('input', function () {
+      state.message = msgInput.value.slice(0, 28); dirty = true;
+      if (inline && inline.kind === 'ribbon') { const el = inlineEls().input; if (el.value !== state.message) el.value = state.message; }
+    });
     // 사진
     const photoInput = document.getElementById('photo-input');
     photoInput.addEventListener('change', function () {
@@ -2782,6 +3066,7 @@
   function applyLang(next, persist) {
     const prevLang = lang;
     const nextLang = LANGS.indexOf(next) >= 0 ? next : 'ko';
+    if (inline) closeInline(false); // 언어가 바뀌면 열려 있던 인라인 편집은 확정하고 닫는다
     const nameInput = document.getElementById('name-input');
     const prevDefault = (I18N[prevLang] || I18N.ko).nameDefault;
     const untouched = !!nameInput && (!nameInput.value.trim() || nameInput.value.trim() === prevDefault);
@@ -2854,6 +3139,7 @@
     stage.ctx = stage.canvas.getContext('2d');
     bindUI();
     bindStage();
+    bindInline();
     bindLangUI();
     // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
     applyLang(loadSavedLang(), false);
@@ -2879,8 +3165,9 @@
       });
     });
 
-    window.addEventListener('resize', resizeStage);
-    if (window.ResizeObserver) new ResizeObserver(resizeStage).observe(stage.canvas);
+    window.addEventListener('resize', function () { resizeStage(); positionInline(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); }).observe(stage.canvas);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', positionInline);
   }
 
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
@@ -2903,6 +3190,8 @@
       return {
         mascot: state.mascot, theme: state.theme, name: state.name, message: state.message,
         ribbonText: rt, hasRibbon: rt !== '',
+        customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
+        ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy,
@@ -2934,6 +3223,18 @@
       });
     },
     get nameSticker() { return nameTagLayout(lastMascot); },
+    get inlineEdit() {
+      const els = inlineEls();
+      const base = { open: !!inline, kind: inline ? inline.kind : null, ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale };
+      if (!inline || !els.wrap || !els.input) return base;
+      const r = els.wrap.getBoundingClientRect();
+      const s = stage.canvas.getBoundingClientRect();
+      return Object.assign(base, {
+        value: els.input.value, maxLength: els.input.maxLength, focused: document.activeElement === els.input,
+        rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
+        stage: { w: Math.round(s.width), h: Math.round(s.height) },
+      });
+    },
     get poseDwell() { return { base: POSE_DWELL_FRAMES, fps: FPS, secondsPerPose: +(POSE_DWELL_FRAMES / FPS).toFixed(2) }; },
     get mascotBox() {
       if (!lastMascot) return null;
