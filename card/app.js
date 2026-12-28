@@ -3234,7 +3234,7 @@
   }
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
-  const SHARE_URL = 'https://jaesun67-debug.github.io/oddling-club/card/';
+  const SHARE_URL = 'https://oddlingclub.com/card/';
   const shareState = { blob: null, name: '', type: '', kind: '' };
   // 출력 직후 큰 공유 버튼 라벨 — 방금 만든 파일 종류에 맞게 (사진: '📤 사진 카톡·친구 보내기' / 영상: '📤 영상 카톡·친구 보내기')
   function renderShareLabel() {
