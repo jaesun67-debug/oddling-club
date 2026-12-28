@@ -80,10 +80,18 @@ body{
 .brand-text{display:flex;flex-direction:column;line-height:1.12}
 .brand-text strong{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:-.3px;color:#493C36}
 .brand-text small{font-size:10px;color:var(--ink-soft);font-weight:600;letter-spacing:.2px}
-.badge-demo{
-  flex:none;background:#FFF8E9;border:1.5px dashed #D9BF8D;color:#75562D;
-  font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;
+/* ---------- 상단 공유 pill (📤 공유 → ✓ 복사됨) — ← 홈 pill 과 짝 ---------- */
+.top-share-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:25px;padding:0 10px;border-radius:999px;border:1.5px solid #ED91A5;background:var(--pink-soft);color:#8D3850;
+  font:inherit;font-size:11px;font-weight:800;letter-spacing:-.1px;line-height:1;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(220,150,165,.45);
+  transition:transform .12s ease, filter .12s ease, box-shadow .12s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
 }
+.top-share-btn:active{transform:translateY(1px);box-shadow:none}
+.top-share-btn.is-copied{border-color:#8FC7B1;background:var(--mint-soft);color:#2F6B55;box-shadow:0 1px 0 rgba(121,189,164,.4)}
+@media (hover:hover){ .top-share-btn:hover{filter:brightness(.98)} }
 /* ---------- 언어 전환 pill (🌐 KO ▾) — 상단 우측 ---------- */
 .top-right{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
 .lang-pick{position:relative;flex:none}
@@ -430,6 +438,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 @media (min-width:980px){
   .topbar-inner{padding:6px 18px}
   .lang-btn{height:28px;font-size:12px;padding:0 10px}
+  .top-share-btn{height:28px;font-size:12px;padding:0 12px}
   .lang-menu{min-width:120px}
   .lang-opt{font-size:13px;padding:7px 10px}
   .brand-mark{width:32px;height:32px}

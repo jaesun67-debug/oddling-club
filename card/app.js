@@ -30,7 +30,6 @@
       docTitle: '《Visit Your Story》 축하 카드 — 사진 · 영상 출력',
       metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(PNG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택',
-      badge: '🧪 미리보기',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       privacy: '🔒 사진은 서버로 전송되지 않아요 — 이 기기 안에서만 만들어집니다.',
       photoBtn: '📷 사진 올리기',
@@ -79,6 +78,9 @@
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✅ 링크 복사됨!',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
+      topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
+      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음',
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!',
     },
@@ -86,7 +88,6 @@
       docTitle: 'Visit Your Story — Celebration Card · Photo & Video',
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (PNG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language',
-      badge: '🧪 Preview',
       homeLink: 'Home', homeAria: 'Home — back to main page',
       privacy: '🔒 Your photo is never uploaded — it stays on this device.',
       photoBtn: '📷 Add Photo',
@@ -135,6 +136,9 @@
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✅ Link copied!',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
+      topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
+      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh',
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!',
     },
@@ -142,7 +146,6 @@
       docTitle: 'Visit Your Story — Tarjeta de felicitación · Foto y video',
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (PNG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma',
-      badge: '🧪 Vista previa',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
       privacy: '🔒 Tu foto no se sube — solo se crea en este dispositivo.',
       photoBtn: '📷 Subir foto',
@@ -191,6 +194,9 @@
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✅ ¡Enlace copiado!',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
+      topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
+      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada',
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!',
     },
@@ -198,7 +204,6 @@
       docTitle: '《Visit Your Story》お祝いカード — 写真・動画を保存',
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（PNG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語',
-      badge: '🧪 プレビュー',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
       privacy: '🔒 写真は送信されません — この端末で完結します。',
       photoBtn: '📷 写真を追加',
@@ -247,6 +252,9 @@
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✅ リンクをコピーしました！',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
+      topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
+      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い',
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！',
     },
@@ -254,7 +262,6 @@
       docTitle: '《Visit Your Story》祝福卡片 — 照片·视频导出',
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（PNG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言',
-      badge: '🧪 预览',
       homeLink: '首页', homeAria: '首页 — 返回主页',
       privacy: '🔒 照片不会上传 — 只在你的设备上制作。',
       photoBtn: '📷 上传照片',
@@ -303,6 +310,9 @@
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✅ 链接已复制！',
       shareFail: '链接复制失败，请长按地址手动复制。',
+      topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
+      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑',
       ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！',
     },
@@ -2413,6 +2423,41 @@
     shareFailed(null);   // 공유 API 미지원 → 링크 복사 + "링크 복사됨!"
   }
 
+  // 상단 📤 공유 버튼 — 페이지 링크를 OS 공유 시트(navigator.share)로 보내거나, 미지원·데스크톱에서는 클립보드에 복사 + 2초간 '✓ 복사됨'
+  let topShareCopied = false;
+  let topShareTimer = 0;
+  function topShareUrl() { return location.href.split('#')[0]; }
+  function renderTopShareBtn() {
+    const btn = document.getElementById('top-share-btn');
+    if (!btn) return;
+    const lab = document.getElementById('top-share-label');
+    if (lab) lab.textContent = topShareCopied ? t('topCopied') : t('topShare');
+    btn.classList.toggle('is-copied', topShareCopied);
+    btn.setAttribute('aria-label', t('topShareAria'));
+  }
+  function flashTopShareCopied() {
+    topShareCopied = true;
+    renderTopShareBtn();
+    clearTimeout(topShareTimer);
+    topShareTimer = setTimeout(function () { topShareCopied = false; renderTopShareBtn(); }, 2000);
+  }
+  function copyTopShareUrl() {
+    copyText(topShareUrl()).then(flashTopShareCopied, function () { setStatus(t('shareFail'), true); });
+  }
+  function onTopShareClick() {
+    const payload = { title: t('topShareTitle'), text: t('topShareText'), url: topShareUrl() };
+    if (navigator.share) {
+      try {
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
+          copyTopShareUrl();
+        });
+        return;
+      } catch (e) { /* 공유 호출 자체가 막힌 환경 → 링크 복사 */ }
+    }
+    copyTopShareUrl();
+  }
+
   function setStatus(text, warn) {
     const el = document.getElementById('export-status');
     if (!el) return;
@@ -2715,6 +2760,9 @@
     // 저장 직후 공유하기
     const shareBtn = document.getElementById('btn-share');
     if (shareBtn) shareBtn.addEventListener('click', onShareClick);
+    // 상단 📤 공유 버튼 (페이지 링크 공유 / 복사)
+    const topShareBtn = document.getElementById('top-share-btn');
+    if (topShareBtn) topShareBtn.addEventListener('click', onTopShareClick);
   }
 
   // ============================================================
@@ -2758,6 +2806,7 @@
     }
     buildPoseChips();
     updateLangPill();
+    renderTopShareBtn();
     // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
     if (prevLang !== lang) setStatus('');
     if (persist !== false) saveLang(lang);
