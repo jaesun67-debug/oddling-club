@@ -19,12 +19,14 @@ oddling12_gallery_site/
     ├── featured_demo.webm     # 같은 영상의 VP9/Opus 폴백 4.8MB (오픈소스 Chromium·Firefox용 · mp4를 읽는 브라우저는 받지 않음)
     ├── featured_poster.jpg    # 대표 영상 포스터 1280×720 · 168KB (오프닝 V3 로고 정착 프레임 t=1.95s · 로드 전·모션 최소화 설정 시 정지컷)
     ├── cards/001~012.jpg      # 4:5 (600×750) 웹 최적화 카드 썸네일 · 각 62~113KB
-    └── wallpapers/001~012.jpg # 9:16 (1080×1920) 고화질 배경화면 · 각 326~428KB
+    ├── cards/013.jpg          # #013 HONGMI (홍미) — 2027 정미년 붉은 아기 양 · 도감 맨 1번 칸 (600×750)
+    ├── wallpapers/001~012.jpg # 9:16 (1080×1920) 고화질 배경화면 · 각 326~428KB
+    ├── wallpapers/013.jpg     # #013 HONGMI — 2027 새해 해돋이 + 한복 세배 컷아웃 (1080×1920, 상세 모달용)
                                #   하단에 "© RIO STUDIO · Personal Use Only" 워터마크 각인
 ```
 
 - 모든 이미지는 `downloads/…` 원본을 **읽기만 해서** 새로 생성한 사본입니다. 원본 파일은 수정하지 않았습니다.
-- 카드·배경화면 파일명은 도감 번호(`001`~`012`)와 1:1 대응합니다.
+- 카드·배경화면 파일명은 도감 번호(`001`~`013`)와 1:1 대응합니다.
 - `cards/001.jpg`는 2026-12-28 **뉴엠버(v2.0 「CINDER CROWN」)** 정본으로 교체됐습니다. 대외 표기는 그대로 **`#001 EMBER`**. (아래 로스터 표 참고)
 
 ## 대표 영상 — Featured Showcase (`featured.json` 1줄 교체)
@@ -74,10 +76,11 @@ oddling12_gallery_site/
 - 처음 화면 밖으로 스크롤되면 일시정지, 다시 보이면 이어 재생(IntersectionObserver).
 - `featured.json`을 `fetch(…, {cache:'no-store'})`로 읽는다 — `file://`로 열면 못 읽어 같은 내용의 인라인 기본값(`FEATURED_FALLBACK`)으로 동작한다. GitHub Pages(`https`)에서는 정상 적용.
 
-## 로스터 (#001~#012)
+## 로스터 (#001~#013 · 도감은 #013 HONGMI가 맨 1번)
 
 | 번호 | 이름 | 한글 | 원본 |
 |---|---|---|---|
+| #013 | HONGMI | 홍미 | 카드 `assets/cards/013.jpg` ← `downloads/oddling_2027_red_sheep_0won/01_RED_SHEEP_CANON_FRONT_STUDIO.png` (720×720 → 4:5 크롭 600×750) · 배경화면 `wallpapers/013.jpg` ← 같은 폴더 `02_RED_SHEEP_HANBOK_SEBAE.png` 컷아웃 + 2027 새해 해돋이 합성(`work/oddling_home_hongmi_0won/build_hongmi_assets.py`) · 도감 맨 첫 번째 칸 · 2027 정미년 붉은 아기 양 |
 | #001 | EMBER | 엠버 | 카드 `assets/cards/001.jpg` ← `downloads/ember_v2_official_sheet_0won/01_FRONT_CANON_V2.png` (뉴엠버 v2.0 「CINDER CROWN」 · 864×1152 → 4:5 크롭 600×750) · 배경화면 `wallpapers/001.jpg`는 기존 v1 원본(`downloads/ember_phone_wallpaper_0won/EMBER_LOCKSCREEN_BRIGHT_STONEMALLOW_9x16.png`) 그대로 |
 | #002 | NIMBO | 님보 | `downloads/ember_weird_friends_0won/03_RAINCLOUD_PANGOLIN.png` |
 | #003 | SEALO | 씰로 | `downloads/top3_mascots_0won/01_WAX_SEAL_SNAIL_M1.png` |
@@ -95,7 +98,7 @@ oddling12_gallery_site/
 
 - **맨 위 대표 영상 (Featured Showcase)** — `featured.json`이 정하는 1개 영상(기본: 오프닝 V3 + 종이오림 댄스 V4 · 새 EMBER 완편, 16:9 23.58s 무음 루프) + 배지 `NEW · Watch & Dance!` + 제목 + `More on @OddlingClub` 링크. 자세한 교체법은 위 「대표 영상」 절.
 - **랜덤 셔플** — 페이지를 열 때마다 Fisher–Yates로 12장 카드 순서를 완전히 섞고, 상단 `Shuffle` 버튼으로 다시 섞을 수 있습니다.
-- **도감 모달** — 카드 클릭 → 고화질 9:16 미리보기 · `#번호` · 영문/한글 이름 · 한 줄 결함/매력(영·한) · 이전/다음(키보드 ←/→, 모바일 스와이프).
+- **도감 모달** — 카드 클릭 → 고화질 9:16 미리보기 · `#번호` · 영문/한글 이름 · 한 줄 결함/매력(영·한) · `📸 이 친구와 사진 찍기` 버튼(`./card/`로 이동, 5개 국어) · 이전/다음(키보드 ←/→, 모바일 스와이프).
 - **① Download Wallpaper (Free · 9:16)** — `assets/wallpapers/{id}.jpg` 다운로드, 이 기기 다운로드 횟수 `localStorage` 데모 카운터.
 - **② Stickers / Emoji Pack** — `Coming Soon` 슬롯(비활성).
 - **③ Print Your Size (Poster / Frame / Sticker)** — POD 연결 자리(마플샵 · Printful · Redbubble 연동 예정 안내) + 관심 클릭 로컬 집계.

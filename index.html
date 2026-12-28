@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121614">
   <title>이상한 나라의 친구들 — Oddling Club</title>
-  <meta name="description" content="이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 12마리 친구들, 그리고 캐릭터와 사진 찍기.">
+  <meta name="description" content="이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 13마리 친구들, 그리고 캐릭터와 사진 찍기.">
   <meta property="og:title" content="이상한 나라의 친구들 — Oddling Club">
-  <meta property="og:description" content="캐릭터 영상과 12마리 친구들. 캐릭터와 사진 찍기.">
+  <meta property="og:description" content="캐릭터 영상과 13마리 친구들. 캐릭터와 사진 찍기.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/hero.jpg">
   <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
@@ -23,7 +23,7 @@
     /* ============================================================
        이상한 나라의 친구들 · Oddling Club — clean home preview
        Dark forest + cream · local only (no external requests)
-       Order: logo + featured video → 12 characters → photo CTA → footer
+       Order: logo + featured video → 13 characters (1st = HONGMI #013) → photo CTA → footer
        ============================================================ */
     :root{
       --bg:#0a120d;
@@ -443,6 +443,18 @@
     .m-rule{ height:1px; border:0; background:var(--line); width:100%; margin:4px 0; }
     .m-tag-kr{ margin:0; font-size:16px; line-height:1.6; font-weight:600; color:var(--cream); word-break:keep-all; }
     .m-tag-en{ margin:0; font-size:13.5px; line-height:1.7; color:var(--muted); word-break:keep-all; }
+    .m-cta{
+      align-self:flex-start; display:inline-flex; align-items:center; gap:8px; margin-top:10px;
+      padding:11px 18px; border-radius:999px; text-decoration:none; white-space:nowrap;
+      background:linear-gradient(180deg, #f9d28d, #eca94f); color:#231607;
+      font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
+      box-shadow:0 12px 30px -12px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.5);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .m-cta:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(240,178,90,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+    .m-cta:active{ transform:scale(.98); }
+    .m-cta:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+    .m-cta .emo{ font-size:1.1em; line-height:1; }
     .m-dots{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .m-dot{ width:5px; height:5px; border-radius:50%; background:rgba(245,238,223,.18); transition:all .2s ease; }
     .m-dot.on{ width:18px; border-radius:999px; background:var(--acc, var(--gold)); }
@@ -540,7 +552,7 @@
       </div>
     </section>
 
-    <!-- ============ 2. Character dex — 12 friends ============ -->
+    <!-- ============ 2. Character dex — 13 friends (1st = HONGMI #013, 2027 정미년 붉은 아기 양) ============ -->
     <section class="dex" id="dex" aria-labelledby="dex-title">
       <div class="dex-head">
         <div class="dex-title">
@@ -551,10 +563,23 @@
       </div>
 
       <div class="grid" id="grid">
+        <article class="card" data-id="013">
+          <button class="card-btn" type="button" data-id="013" aria-haspopup="dialog" aria-label="No.013 HONGMI 홍미 — 자세히 보기">
+            <div class="card-media">
+              <img src="assets/cards/013.jpg" alt="Oddling #013 HONGMI 홍미 — 2027 정미년 붉은 아기 양 · 복을 가져다줘요" width="600" height="750" loading="eager" fetchpriority="high" decoding="async">
+              <span class="card-num">#013</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">HONGMI <span class="card-kr">홍미</span></h3>
+              <p class="card-line">2027 정미년 붉은 아기 양 · 복을 가져다줘요</p>
+            </div>
+          </button>
+        </article>
+
         <article class="card" data-id="001">
           <button class="card-btn" type="button" data-id="001" aria-haspopup="dialog" aria-label="No.001 EMBER 엠버 — 자세히 보기">
             <div class="card-media">
-              <img src="assets/cards/001.jpg" alt="Oddling #001 EMBER 엠버 — 꺼지지 않는 꼬리 숯불 아기 삵" width="600" height="750" loading="eager" fetchpriority="high" decoding="async">
+              <img src="assets/cards/001.jpg" alt="Oddling #001 EMBER 엠버 — 꺼지지 않는 꼬리 숯불 아기 삵" width="600" height="750" loading="eager" decoding="async">
               <span class="card-num">#001</span>
             </div>
             <div class="card-body">
@@ -747,7 +772,7 @@
         <button class="m-nav m-next" id="m-next" type="button" aria-label="다음 친구" data-i18n-aria="next">
           <svg aria-hidden="true"><use href="#i-chev-right"/></svg>
         </button>
-        <span class="m-count" id="m-count" aria-hidden="true">1 / 12</span>
+        <span class="m-count" id="m-count" aria-hidden="true">1 / 13</span>
       </div>
       <div class="m-info">
         <p class="m-eyebrow"><span id="m-num">#001</span> · ODDLING</p>
@@ -755,6 +780,7 @@
         <hr class="m-rule">
         <p class="m-tag-kr" id="m-tag-kr"></p>
         <p class="m-tag-en" id="m-tag-en"></p>
+        <a class="m-cta" id="m-cta" href="./card/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="mCta">이 친구와 사진 찍기</span></a>
         <div class="m-dots" id="m-dots" aria-hidden="true"></div>
       </div>
     </section>
@@ -769,9 +795,17 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     /* =====================================================================
-       1. CHARACTER DEX (001 ~ 012) — data for the detail modal
+       1. CHARACTER DEX (HONGMI #013 first, then 001 ~ 012) — data for the detail modal
        ===================================================================== */
     const ODDLINGS = [
+      { id:'013', name:'HONGMI', accent:'#e85a52', wallpaper:'assets/wallpapers/013.jpg',
+        loc: {
+          ko: { kr:'홍미', line:'2027 정미년 붉은 아기 양 · 복을 가져다줘요', long:'2027 정미년(丁未年) 새해를 맞아 태어난 붉은 아기 양. 나선형 황금 뿔과 딸기빛 양털로 새해 복을 가득 안고 찾아와요.' },
+          en: { kr:'', line:'2027 Red Baby Sheep · Brings New Year luck', long:'A red baby sheep born for the 2027 Year of the Sheep — spiral golden horns and strawberry-pink wool, here to bring you luck in the new year.' },
+          es: { kr:'', line:'Ovejita Roja 2027 · Trae buena suerte', long:'Una ovejita roja nacida para el Año de la Oveja 2027: cuernos dorados en espiral y lana color fresa que trae buena suerte en el año nuevo.' },
+          ja: { kr:'ホンミ', line:'2027年 ひつじ年の赤い子羊・福を運びます', long:'2027年・ひつじ年のために生まれた赤い子羊。らせんの金の角とイチゴ色の羊毛で、新年の福を運んできます。' },
+          zh: { kr:'红美', line:'2027年 红羊宝宝 · 带来新年好运', long:'为2027羊年诞生的红色小羊宝宝。螺旋金角配上草莓色羊毛，把新年的好运送给你。' }
+        } },
       { id:'001', name:'EMBER', accent:'#f6a44b', wallpaper:'assets/wallpapers/001.jpg',
         loc: {
           ko: { kr:'엠버', line:'꺼지지 않는 꼬리 숯불 아기 삵', long:'꺼지지 않는 꼬리 숯불 아기 삵' },
@@ -883,13 +917,13 @@
     const I18N = {
       ko: {
         docTitle: '이상한 나라의 친구들 — Oddling Club',
-        metaDesc: '이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 12마리 친구들, 그리고 캐릭터와 사진 찍기.',
+        metaDesc: '이상한 나라의 친구들 — Oddling Club. 캐릭터 영상과 13마리 친구들, 그리고 캐릭터와 사진 찍기.',
         brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
         cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동',
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
-        cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구',
+        cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구', mCta: '이 친구와 사진 찍기',
         footerInquiry: '고화질·맞춤 제작 문의:',
         soonLabel: '곧 공개', soonSub: '새 영상이 준비 중이에요',
         chipAriaSoon: '{n}번 — {name} 곧 공개', chipAriaLive: '{n}번 — {title}',
@@ -903,13 +937,13 @@
       },
       en: {
         docTitle: 'Oddlings in Wonderland — Oddling Club',
-        metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 12 friends, and take a photo with a character.',
+        metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 13 friends, and take a photo with a character.',
         brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
         cta: 'Take a Photo', ctaAria: 'Take a photo with a character',
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
-        cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend',
+        cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend', mCta: 'Take a photo with this friend',
         footerInquiry: 'HD & custom requests:',
         soonLabel: 'Coming soon', soonSub: 'A new video is on the way',
         chipAriaSoon: '{n} — {name} coming soon', chipAriaLive: '{n} — {title}',
@@ -923,13 +957,13 @@
       },
       es: {
         docTitle: 'Amigos del País de las Maravillas — Oddling Club',
-        metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 12 amigos y foto con tu personaje.',
+        metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 13 amigos y foto con tu personaje.',
         brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
         cta: 'Foto con personaje', ctaAria: 'Foto con personaje',
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
-        cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo',
+        cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo', mCta: 'Foto con este amigo',
         footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
         soonLabel: 'Próximamente', soonSub: 'Un video nuevo está en camino',
         chipAriaSoon: '{n} — {name} próximamente', chipAriaLive: '{n} — {title}',
@@ -943,13 +977,13 @@
       },
       ja: {
         docTitle: 'ふしぎな国の友だち — Oddling Club',
-        metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と12人の友だち、キャラクターと写真を撮ろう。',
+        metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と13人の友だち、キャラクターと写真を撮ろう。',
         brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
         cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る',
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
-        cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち',
+        cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち', mCta: 'この友だちと写真を撮る',
         footerInquiry: '高画質・オーダーメイドのご相談：',
         soonLabel: '近日公開', soonSub: '新しい動画を準備中です',
         chipAriaSoon: '{n}番 — {name} 近日公開', chipAriaLive: '{n}番 — {title}',
@@ -963,13 +997,13 @@
       },
       zh: {
         docTitle: '奇幻王国的小伙伴 — Oddling Club',
-        metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、12位朋友，还能和角色合影。',
+        metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、13位朋友，还能和角色合影。',
         brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
         cta: '和角色合影', ctaAria: '和角色合影',
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',
-        cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友',
+        cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友', mCta: '和这位朋友合影',
         footerInquiry: '高清·定制咨询：',
         soonLabel: '即将上线', soonSub: '新视频正在准备中',
         chipAriaSoon: '第 {n} 个 — {name} 即将上线', chipAriaLive: '第 {n} 个 — {title}',
