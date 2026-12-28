@@ -73,12 +73,14 @@
       errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
       errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
       errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
-      shareBtn: '📤 공유하기', shareAria: '방금 만든 카드 공유하기',
+      shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
+      shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기',
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✅ 링크 복사됨!',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
+      shareFileBlocked: '이 화면에선 파일 직접 공유가 막혀 있어요. 우측 ⋮ → 다른 브라우저(크롬)로 열거나, 저장된 사진·영상을 갤러리에서 카톡으로 보내 주세요!',
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
       topShareTitle: 'Oddling Club — 《Visit Your Story》',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
@@ -132,12 +134,14 @@
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
       errPhotoSize: 'Please choose a photo under 25 MB.',
       errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
-      shareBtn: '📤 Share', shareAria: 'Share the card you just made',
+      shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
+      shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✅ Link copied!',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
+      shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery to KakaoTalk!',
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
       topShareTitle: 'Oddling Club — 《Visit Your Story》',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
@@ -191,12 +195,14 @@
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
       errPhotoSize: 'Usa una foto de menos de 25 MB.',
       errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
-      shareBtn: '📤 Compartir', shareAria: 'Compartir la tarjeta que acabas de crear',
+      shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
+      shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✅ ¡Enlace copiado!',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
+      shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería a KakaoTalk.',
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
       topShareTitle: 'Oddling Club — 《Visit Your Story》',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
@@ -250,12 +256,14 @@
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
       errPhotoSize: '25MB以下の写真を選んでください。',
       errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
-      shareBtn: '📤 シェア', shareAria: '作ったばかりのカードをシェア',
+      shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
+      shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✅ リンクをコピーしました！',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
+      shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからカカオトークで送ってください！',
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
       topShareTitle: 'Oddling Club — 《Visit Your Story》',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
@@ -309,12 +317,14 @@
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
       errPhotoSize: '请选择 25MB 以下的照片。',
       errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
-      shareBtn: '📤 分享', shareAria: '分享刚做好的卡片',
+      shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
+      shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友',
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✅ 链接已复制！',
       shareFail: '链接复制失败，请长按地址手动复制。',
+      shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 KakaoTalk！',
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
       topShareTitle: 'Oddling Club — 《Visit Your Story》',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
@@ -2681,16 +2691,29 @@
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
   const SHARE_URL = 'https://jaesun67-debug.github.io/oddling-club/card/';
-  const shareState = { blob: null, name: '', type: '' };
+  const shareState = { blob: null, name: '', type: '', kind: '' };
+  // 출력 직후 큰 공유 버튼 라벨 — 방금 만든 파일 종류에 맞게 (사진: '📤 사진 카톡·친구 보내기' / 영상: '📤 영상 카톡·친구 보내기')
+  function renderShareLabel() {
+    const btn = document.getElementById('btn-share');
+    const lab = document.getElementById('share-btn-label');
+    const kind = shareState.kind;
+    const key = kind === 'photo' ? 'shareBtnPhoto' : (kind === 'video' ? 'shareBtnVideo' : 'shareBtn');
+    const ariaKey = kind === 'photo' ? 'shareAriaPhoto' : (kind === 'video' ? 'shareAriaVideo' : 'shareAria');
+    if (lab) lab.textContent = t(key);
+    if (btn) btn.setAttribute('aria-label', t(ariaKey));
+  }
   function setShareReady(blob, fileName, mime) {
     if (!blob || !blob.size) return;
     shareState.blob = blob; shareState.name = fileName;
     shareState.type = String(mime || blob.type || '').split(';')[0] || 'application/octet-stream';
+    shareState.kind = /^image\//.test(shareState.type) ? 'photo' : (/^video\//.test(shareState.type) ? 'video' : '');
+    renderShareLabel();
     const btn = document.getElementById('btn-share');
     if (btn) btn.hidden = false;
   }
   function clearShare() {
-    shareState.blob = null; shareState.name = ''; shareState.type = '';
+    shareState.blob = null; shareState.name = ''; shareState.type = ''; shareState.kind = '';
+    renderShareLabel();
     const btn = document.getElementById('btn-share');
     if (btn) btn.hidden = true;
   }
@@ -2717,27 +2740,38 @@
     copyText(SHARE_URL).then(function () { setStatus(t('linkCopied')); },
       function () { setStatus(t('shareFail'), true); });
   }
+  // 파일 공유(출력 직후 큰 '📤 공유하기')가 막혀 있을 때 — 링크 복사로 폴백하지 않고 정직한 안내 문구를 즉시 보여 준다
+  function shareFileBlocked() {
+    setStatus(t('shareFileBlocked'), true);
+  }
+  function shareFileFailed(err) {
+    if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
+    console.warn('[card] 파일 공유 실패', err && (err.name + ': ' + err.message));
+    shareFileBlocked();
+  }
   function onShareClick() {
+    // 출력 직후 큰 '📤 공유하기' — 방금 만든 파일(사진 PNG · 영상 MP4/WebM)을 OS 공유 시트로 보낸다.
+    //   카톡 인앱 브라우저 등에서 파일 공유가 막혀 있어도 절대 링크 복사('복사됨')로 속이지 않고 안내 문구를 띄운다.
+    const blob = shareState.blob;
+    if (!blob || !blob.size) { shareFileBlocked(); return; }
     const title = t('shareTitle');
     const text = t('shareText');
-    const blob = shareState.blob;
-    if (blob && blob.size && typeof File === 'function') {
-      let file = null;
-      try { file = new File([blob], shareState.name || 'oddling_card', { type: shareState.type }); } catch (e) { file = null; }
-      if (file && navigator.canShare && navigator.share) {
-        let canFiles = false;
-        try { canFiles = !!navigator.canShare({ files: [file] }); } catch (e) { canFiles = false; }
-        if (canFiles) {
-          navigator.share({ files: [file], title: title, text: text + '\n' + SHARE_URL }).catch(shareFailed);
-          return;
-        }
-      }
+    let file = null;
+    if (typeof File === 'function') {
+      try { file = new File([blob], shareState.name || 'oddling_card', { type: shareState.type || 'application/octet-stream' }); } catch (e) { file = null; }
     }
-    if (navigator.share) {
-      navigator.share({ title: title, text: text, url: SHARE_URL }).catch(shareFailed);
-      return;
+    if (!file || typeof navigator.share !== 'function') { shareFileBlocked(); return; }
+    let canFiles = false;
+    if (typeof navigator.canShare === 'function') {
+      try { canFiles = !!navigator.canShare({ files: [file] }); } catch (e) { canFiles = false; }
+    } else {
+      canFiles = true;   // canShare 가 없는 구현 — 한 번 시도해 보고 실패하면 안내 문구로
     }
-    shareFailed(null);   // 공유 API 미지원 → 링크 복사 + "링크 복사됨!"
+    if (!canFiles) { shareFileBlocked(); return; }
+    try {
+      const p = navigator.share({ files: [file], title: title, text: text + '\n' + SHARE_URL });
+      if (p && typeof p.catch === 'function') p.catch(shareFileFailed);
+    } catch (e) { shareFileFailed(e); }
   }
 
   // 상단 📤 공유 버튼 — 페이지 링크를 OS 공유 시트(navigator.share)로 보내거나, 미지원·데스크톱에서는 클립보드에 복사 + 2초간 '✓ 복사됨'
@@ -2895,6 +2929,40 @@
 
   function sleepMs(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  // AAC 인코더가 isConfigSupported 로는 '지원'이라 해도 실제 인코딩이 실패하는 기기가 있다
+  //   (예: Media Foundation AAC 가 없는 Windows). 2순위를 시작하기 전에 1프레임만 조용히 인코딩해 보고
+  //   실패하면 3순위 WebM 으로 바로 내려간다.
+  const aacProbe = { checked: false, ok: false };
+  function probeAacEncoder(acfg) {
+    if (aacProbe.checked) return Promise.resolve(aacProbe.ok);
+    aacProbe.checked = true;
+    aacProbe.ok = false;
+    return new Promise(function (resolve) {
+      let done = false, enc = null;
+      const finish = function (ok) {
+        if (done) return; done = true;
+        aacProbe.ok = !!ok;
+        try { if (enc && enc.state !== 'closed') enc.close(); } catch (e) { /* noop */ }
+        resolve(aacProbe.ok);
+      };
+      const timer = setTimeout(function () { finish(false); }, 2500);
+      try {
+        enc = new window.AudioEncoder({
+          output: function () { /* 결과는 쓰지 않는다 */ },
+          error: function () { clearTimeout(timer); finish(false); }
+        });
+        enc.configure(acfg);
+        const sr = acfg.sampleRate, n = 1024;
+        const data = new Float32Array(n * 2);
+        for (let i = 0; i < n; i++) { const v = Math.sin(2 * Math.PI * 440 * i / sr) * 0.2; data[i] = v; data[n + i] = v; }
+        const ad = new window.AudioData({ format: 'f32-planar', sampleRate: sr, numberOfFrames: n, numberOfChannels: 2, timestamp: 0, data: data });
+        enc.encode(ad);
+        ad.close();
+        enc.flush().then(function () { clearTimeout(timer); finish(true); }, function () { clearTimeout(timer); finish(false); });
+      } catch (e) { clearTimeout(timer); finish(false); }
+    });
+  }
+
   function buildRecSeq() {
     const list = POSES[state.mascot];
     let start;
@@ -2973,6 +3041,11 @@
     document.getElementById('btn-video').disabled = false;
     document.getElementById('btn-png').disabled = false;
     const blob = new Blob(videoInfo.chunks, { type: videoInfo.mime || 'video/webm' });
+    if (!blob.size && videoInfo.engine === 'mediarecorder-mp4') {
+      // 1순위 네이티브 MP4 가 빈 파일 → 2순위 WebCodecs / 3순위 WebM 으로 이어간다
+      continueAfterRecMp4Fail();
+      return;
+    }
     deliverVideoBlob(blob, videoInfo.ext || 'webm', videoInfo.mime || 'video/webm', videoInfo.engine || 'mediarecorder-webm');
   }
 
@@ -3029,7 +3102,14 @@
     renderScene(recSurface.ctx, recSurface.canvas, curTick(), { stamp: true });
 
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
-    rec.onerror = function (ev) { console.warn('[card] MediaRecorder 오류', ev && ev.error); };
+    rec.onerror = function (ev) {
+      console.warn('[card] MediaRecorder 오류', ev && ev.error);
+      // 1순위(네이티브 MP4)가 내부 오류로 실패하면(예: Windows Chrome 의 MediaRecorder MP4+AAC) 2순위 WebCodecs 로 자동 전환
+      if (videoInfo.engine === 'mediarecorder-mp4' && videoInfo.mode === 'record') {
+        rec.ondataavailable = null; rec.onerror = null; rec.onstop = null;
+        continueAfterRecMp4Fail();
+      }
+    };
     rec.onstop = finishVideoStop;
     try { rec.start(200); } catch (e) {
       videoInfo.active = false; videoInfo.mode = ''; videoInfo.rec = null;
@@ -3200,12 +3280,24 @@
 
   function resetVideoBusy() {
     clearInterval(videoInfo.timer); videoInfo.timer = null;
-    videoInfo.active = false; videoInfo.mode = ''; videoInfo.rec = null;
+    videoInfo.active = false; videoInfo.mode = ''; videoInfo.rec = null; videoInfo.engine = '';
     state.rec = null;
     stopRecAudio();
     document.getElementById('btn-video').disabled = false;
     document.getElementById('btn-png').disabled = false;
     document.getElementById('progress').hidden = true;
+  }
+
+  // 1순위 MediaRecorder MP4 가 오류/빈 파일로 실패했을 때 — 2순위 WebCodecs → 3순위 WebM 으로 이어간다
+  function continueAfterRecMp4Fail() {
+    clearInterval(videoInfo.timer); videoInfo.timer = null;
+    const r = videoInfo.rec;
+    videoInfo.rec = null;
+    try { if (r && r.state !== 'inactive') { r.onstop = null; r.stop(); } } catch (e) { /* noop */ }
+    resetVideoBusy();
+    const force = videoForceMode();
+    if (force === 'auto' || force === 'webcodecs') beginWebCodecsVideo();
+    else startWebmFallback();
   }
 
   // 3순위 — 구형 브라우저용 WebM
@@ -3232,10 +3324,18 @@
     setStatus('');
     detectWebCodecsMp4().then(function (cfg) {
       if (!cfg) { resetVideoBusy(); startWebmFallback(); return; }
-      runWebCodecsMp4(cfg).then(function () { /* 완료 */ }, function (err) {
-        console.warn('[card] WebCodecs MP4 실패 → WebM 폴백', err);
-        resetVideoBusy();
-        startWebmFallback();
+      probeAacEncoder(cfg.audio).then(function (aacOk) {
+        if (!aacOk) {
+          console.warn('[card] AAC 인코더 사용 불가 → WebM 폴백');
+          resetVideoBusy();
+          startWebmFallback();
+          return;
+        }
+        runWebCodecsMp4(cfg).then(function () { /* 완료 */ }, function (err) {
+          console.warn('[card] WebCodecs MP4 실패 → WebM 폴백', err);
+          resetVideoBusy();
+          startWebmFallback();
+        });
       });
     });
   }
@@ -3450,6 +3550,7 @@
     buildPoseChips();
     updateLangPill();
     renderTopShareBtn();
+    renderShareLabel();
     // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
     if (prevLang !== lang) setStatus('');
     if (persist !== false) saveLang(lang);
@@ -3568,6 +3669,7 @@
         mp4RecMime: pickMp4RecordMime(), webmMime: pickWebmMime(),
         webCodecs: wcCaps.checked ? (wcCaps.result ? { width: wcCaps.result.width, height: wcCaps.result.height,
           video: wcCaps.result.video.codec, audio: wcCaps.result.audio.codec, sampleRate: wcCaps.result.sampleRate } : null) : 'unchecked',
+        aacProbe: aacProbe.checked ? aacProbe.ok : 'unchecked',
       };
     },
     detectVideo: detectWebCodecsMp4,
@@ -3575,7 +3677,7 @@
     get share() {
       const b = document.getElementById('btn-share');
       return { ready: !!(shareState.blob && shareState.blob.size), name: shareState.name, type: shareState.type,
-        visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
+        kind: shareState.kind, visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
