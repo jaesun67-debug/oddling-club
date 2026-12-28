@@ -27,7 +27,7 @@
   const LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', ja: '日本語', zh: '中文' };
   const I18N = {
     ko: {
-      docTitle: 'Oddling Club — Snap & Say Hi!',
+      docTitle: '캐릭터와 사진 찍기 — 이상한 나라의 친구들',
       metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(PNG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
@@ -38,13 +38,13 @@
       frameSizeLabel: '사진 틀', frameSizeAria: '사진 틀 크기', frameMinusAria: '사진 틀 작게', framePlusAria: '사진 틀 크게',
       frameRotAria: '사진 틀 회전', frameRotLeftAria: '사진 틀 왼쪽으로 10도 회전', frameRotRightAria: '사진 틀 오른쪽으로 10도 회전',
       frameRotLeftTitle: '왼쪽으로 10°', frameRotRightTitle: '오른쪽으로 10°',
-      frameShapesAria: '사진 틀 모양', shape_torn: '찢은 종이', shape_circle: '동그라미', shape_heart: '하트', shape_star: '별', shape_polaroid: '폴라로이드',
+      frameShapesAria: '사진 틀 모양', shape_torn: '찢은 종이', shape_circle: '동그라미', shape_heart: '하트', shape_star: '별', shape_polaroid: '폴라로이드', shape_gold: '금테 액자', shape_wood: '나무 액자', shape_stamp: '우표 테두리', shape_film: '필름 스트립', shape_cloud: '뭉게구름',
       ribbonGripAria: '리본 옮기기 손잡이', ribbonGripTitle: '끌어서 리본 옮기기',
       mascotPrevAria: '이전 캐릭터', mascotNextAria: '다음 캐릭터', posePrevAria: '이전 포즈', poseNextAria: '다음 포즈',
       charRotLeftAria: '캐릭터 왼쪽으로 10도 회전', charRotRightAria: '캐릭터 오른쪽으로 10도 회전',
       charRotLeftTitle: '왼쪽으로 10°', charRotRightTitle: '오른쪽으로 10°', flipAria: '캐릭터 좌우 뒤집기',
       nameDefault: '뽀야',
-      sampleTag: '예시 사진',
+      sampleTag: '① 사진 ② 문구·포즈 ③ 출력',
       stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본은 끌면 옮겨지고 톡 누르면 그 자리에서 두 줄까지 글씨를 고칠 수 있어요. 사진 틀을 톡 누르면 크기·회전·모양 바가 떠요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
@@ -70,11 +70,13 @@
       themeMsgBare_praise: '정말 잘했어!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
       worldTabsAria: '세계 고르기', world_oddling: '친구들', world_bbik: '삑삑이', world_saengjon: '생존', world_fairy: '동화',
+      worldMore: '더 보기 ▾', worldLess: '접기 ▴', privacyPolicy: '개인정보처리방침', termsOfUse: '이용약관',
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '뽀야', name_parksajang: '박사장', name_jinsang: '진상 아저씨', name_truckbot: '트럭 로봇',
       name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
-      ps_bbik: '삑! 어서 오세요!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
+      ps_bbik: '삑! 어서 오세요!',
+      ps_jinsang: '너 2027년 술 마시지 마!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!',
@@ -111,7 +113,7 @@
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!',
     },
     en: {
-      docTitle: 'Oddling Club — Snap & Say Hi!',
+      docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (PNG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language',
       homeLink: 'Home', homeAria: 'Home — back to main page',
@@ -122,13 +124,13 @@
       frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
       frameRotAria: 'Rotate photo frame', frameRotLeftAria: 'Rotate photo frame left 10°', frameRotRightAria: 'Rotate photo frame right 10°',
       frameRotLeftTitle: 'Left 10°', frameRotRightTitle: 'Right 10°',
-      frameShapesAria: 'Photo frame shape', shape_torn: 'Torn paper', shape_circle: 'Circle', shape_heart: 'Heart', shape_star: 'Star', shape_polaroid: 'Polaroid',
+      frameShapesAria: 'Photo frame shape', shape_torn: 'Torn paper', shape_circle: 'Circle', shape_heart: 'Heart', shape_star: 'Star', shape_polaroid: 'Polaroid', shape_gold: 'Gold frame', shape_wood: 'Wood frame', shape_stamp: 'Stamp border', shape_film: 'Film strip', shape_cloud: 'Fluffy cloud',
       ribbonGripAria: 'Move ribbon handle', ribbonGripTitle: 'Drag to move the ribbon',
       mascotPrevAria: 'Previous character', mascotNextAria: 'Next character', posePrevAria: 'Previous pose', poseNextAria: 'Next pose',
       charRotLeftAria: 'Rotate character left 10°', charRotRightAria: 'Rotate character right 10°',
       charRotLeftTitle: 'Left 10°', charRotRightTitle: 'Right 10°', flipAria: 'Flip character left–right',
       nameDefault: 'Boya',
-      sampleTag: 'Sample photo',
+      sampleTag: '① Photo ② Message & pose ③ Save',
       stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Drag the ribbon to move it, or tap it to edit up to two lines right there. Tap the photo frame to open its size, rotate and shape bar.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
@@ -154,11 +156,13 @@
       themeMsgBare_praise: 'Great job!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
       worldTabsAria: 'Choose a world', world_oddling: 'Friends', world_bbik: 'BBik-bbik-i', world_saengjon: 'Survival', world_fairy: 'Fairy Tales',
+      worldMore: 'More ▾', worldLess: 'Less ▴', privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
-      ps_bbik: 'Beep! Welcome!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
+      ps_bbik: 'Beep! Welcome!',
+      ps_jinsang: 'No drinking in 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
@@ -195,7 +199,7 @@
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!',
     },
     es: {
-      docTitle: 'Oddling Club — Snap & Say Hi!',
+      docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (PNG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
@@ -206,13 +210,13 @@
       frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
       frameRotAria: 'Girar el marco', frameRotLeftAria: 'Girar el marco a la izquierda 10°', frameRotRightAria: 'Girar el marco a la derecha 10°',
       frameRotLeftTitle: 'Izquierda 10°', frameRotRightTitle: 'Derecha 10°',
-      frameShapesAria: 'Forma del marco', shape_torn: 'Papel rasgado', shape_circle: 'Círculo', shape_heart: 'Corazón', shape_star: 'Estrella', shape_polaroid: 'Polaroid',
+      frameShapesAria: 'Forma del marco', shape_torn: 'Papel rasgado', shape_circle: 'Círculo', shape_heart: 'Corazón', shape_star: 'Estrella', shape_polaroid: 'Polaroid', shape_gold: 'Marco dorado', shape_wood: 'Marco de madera', shape_stamp: 'Sello postal', shape_film: 'Tira de película', shape_cloud: 'Nube esponjosa',
       ribbonGripAria: 'Asa para mover la cinta', ribbonGripTitle: 'Arrastra para mover la cinta',
       mascotPrevAria: 'Personaje anterior', mascotNextAria: 'Personaje siguiente', posePrevAria: 'Pose anterior', poseNextAria: 'Pose siguiente',
       charRotLeftAria: 'Girar el personaje a la izquierda 10°', charRotRightAria: 'Girar el personaje a la derecha 10°',
       charRotLeftTitle: 'Izquierda 10°', charRotRightTitle: 'Derecha 10°', flipAria: 'Voltear el personaje',
       nameDefault: 'Boya',
-      sampleTag: 'Foto de ejemplo',
+      sampleTag: '① Foto ② Mensaje y pose ③ Guardar',
       stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Arrastra la cinta para moverla o tócala para editar hasta dos líneas ahí mismo. Toca el marco de la foto para abrir la barra de tamaño, giro y forma.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
@@ -238,11 +242,13 @@
       themeMsgBare_praise: '¡Lo hiciste genial!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
       worldTabsAria: 'Elige un mundo', world_oddling: 'Amigos', world_bbik: 'BBik-bbik-i', world_saengjon: 'Supervivencia', world_fairy: 'Cuentos',
+      worldMore: 'Más ▾', worldLess: 'Menos ▴', privacyPolicy: 'Privacidad', termsOfUse: 'Términos de uso',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
-      ps_bbik: '¡Bip! ¡Bienvenido!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
+      ps_bbik: '¡Bip! ¡Bienvenido!',
+      ps_jinsang: '¡Sin alcohol en 2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
@@ -279,7 +285,7 @@
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!',
     },
     ja: {
-      docTitle: 'Oddling Club — Snap & Say Hi!',
+      docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（PNG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
@@ -290,13 +296,13 @@
       frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
       frameRotAria: '写真の枠を回す', frameRotLeftAria: '写真の枠を左に10度回す', frameRotRightAria: '写真の枠を右に10度回す',
       frameRotLeftTitle: '左へ10°', frameRotRightTitle: '右へ10°',
-      frameShapesAria: '写真の枠の形', shape_torn: '破れた紙', shape_circle: '丸', shape_heart: 'ハート', shape_star: '星', shape_polaroid: 'ポラロイド',
+      frameShapesAria: '写真の枠の形', shape_torn: '破れた紙', shape_circle: '丸', shape_heart: 'ハート', shape_star: '星', shape_polaroid: 'ポラロイド', shape_gold: '金の額縁', shape_wood: '木の額縁', shape_stamp: '切手の縁', shape_film: 'フィルムストリップ', shape_cloud: 'ふわふわ雲',
       ribbonGripAria: 'リボンを動かすつまみ', ribbonGripTitle: 'ドラッグしてリボンを動かす',
       mascotPrevAria: '前のキャラクター', mascotNextAria: '次のキャラクター', posePrevAria: '前のポーズ', poseNextAria: '次のポーズ',
       charRotLeftAria: 'キャラを左に10度回す', charRotRightAria: 'キャラを右に10度回す',
       charRotLeftTitle: '左へ10°', charRotRightTitle: '右へ10°', flipAria: 'キャラを左右反転',
       nameDefault: 'ポヤ',
-      sampleTag: 'サンプル写真',
+      sampleTag: '① 写真 ② メッセージ・ポーズ ③ 保存',
       stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンはドラッグで移動、タップでその場で2行まで文字を直せます。写真の枠をタップすると大きさ・回転・形のバーが出ます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
@@ -322,11 +328,13 @@
       themeMsgBare_praise: 'すごいね！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
       worldTabsAria: '世界を選ぶ', world_oddling: '友だち', world_bbik: 'BBik-bbik-i', world_saengjon: 'サバイバル', world_fairy: '童話',
+      worldMore: 'もっと ▾', worldLess: '閉じる ▴', privacyPolicy: 'プライバシーポリシー', termsOfUse: '利用規約',
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん', name_truckbot: 'トラックロボ',
       name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
-      ps_bbik: 'ピッ！いらっしゃいませ！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
+      ps_bbik: 'ピッ！いらっしゃいませ！',
+      ps_jinsang: '2027年はお酒禁止！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
@@ -363,7 +371,7 @@
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！',
     },
     zh: {
-      docTitle: 'Oddling Club — Snap & Say Hi!',
+      docTitle: '和角色合影 — 奇幻王国的小伙伴',
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（PNG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言',
       homeLink: '首页', homeAria: '首页 — 返回主页',
@@ -374,13 +382,13 @@
       frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
       frameRotAria: '旋转相框', frameRotLeftAria: '相框向左旋转10度', frameRotRightAria: '相框向右旋转10度',
       frameRotLeftTitle: '向左10°', frameRotRightTitle: '向右10°',
-      frameShapesAria: '相框形状', shape_torn: '撕边纸', shape_circle: '圆形', shape_heart: '爱心', shape_star: '星星', shape_polaroid: '拍立得',
+      frameShapesAria: '相框形状', shape_torn: '撕边纸', shape_circle: '圆形', shape_heart: '爱心', shape_star: '星星', shape_polaroid: '拍立得', shape_gold: '金色相框', shape_wood: '木质相框', shape_stamp: '邮票边框', shape_film: '胶片条', shape_cloud: '蓬松云朵',
       ribbonGripAria: '移动丝带手柄', ribbonGripTitle: '拖动以移动丝带',
       mascotPrevAria: '上一个角色', mascotNextAria: '下一个角色', posePrevAria: '上一个姿势', poseNextAria: '下一个姿势',
       charRotLeftAria: '角色向左旋转10度', charRotRightAria: '角色向右旋转10度',
       charRotLeftTitle: '向左10°', charRotRightTitle: '向右10°', flipAria: '左右翻转角色',
       nameDefault: '波雅',
-      sampleTag: '示例照片',
+      sampleTag: '① 照片 ② 文字·姿势 ③ 保存',
       stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。拖动丝带可移动，轻点可当场修改最多两行文字。轻点相框可打开大小、旋转、形状调节条。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
@@ -406,11 +414,13 @@
       themeMsgBare_praise: '太棒了！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       worldTabsAria: '选择世界', world_oddling: '小伙伴们', world_bbik: 'BBik-bbik-i', world_saengjon: '生存', world_fairy: '童话',
+      worldMore: '更多 ▾', worldLess: '收起 ▴', privacyPolicy: '隐私政策', termsOfUse: '使用条款',
       name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
-      ps_bbik: '哔！欢迎光临！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
+      ps_bbik: '哔！欢迎光临！',
+      ps_jinsang: '2027年不许喝酒！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
@@ -574,7 +584,7 @@
       faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp' },
     },
     bbik: {
-      say: 'bbik', dir: 'assets/worlds/bbik/',
+      say: 'bbik', dir: 'assets/worlds/bbik/', v: '20261229g',
       order: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang', 'truckbot'],
       poses: {
         bbik:       { bbox: [134, 20, 305, 432] },
@@ -582,7 +592,7 @@
         cheolkeok:  { bbox: [144, 20, 296, 432] },
         boya:       { bbox: [61, 20, 378, 432] },
         parksajang: { bbox: [143, 20, 297, 432] },
-        jinsang:    { bbox: [97, 20, 342, 432] },
+        jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
         truckbot:   { bbox: [68, 20, 372, 432] },
       },
     },
@@ -597,13 +607,13 @@
       },
     },
     fairy: {
-      say: 'fairy', dir: 'assets/worlds/fairy/',
+      say: 'fairy', dir: 'assets/worlds/fairy/', v: '20261229g',
       order: ['alice', 'rabbit', 'red', 'pinocchio'],
       poses: {
-        alice:     { bbox: [121, 20, 318, 432] },
-        rabbit:    { bbox: [75, 20, 365, 432] },
-        red:       { bbox: [99, 20, 340, 432] },
-        pinocchio: { bbox: [104, 20, 336, 432] },
+        alice:     { bbox: [120, 20, 320, 432] },
+        rabbit:    { bbox: [75, 20, 364, 432] },
+        red:       { bbox: [76, 20, 364, 432] },
+        pinocchio: { bbox: [103, 20, 336, 432] },
       },
     },
   };
@@ -615,9 +625,9 @@
     W.order.forEach(function (key) {
       WORLD_OF[key] = w;
       W.poses[key].code = 'CUT';
-      W.poses[key].src = W.dir + key + '.webp';
-      W.poses[key].face = W.dir + key + '_face.webp';
-      POSES[key] = [{ code: 'CUT', labelKey: 'stand', sayKey: W.say, hold: 7, hop: 5, sway: 1.4, bbox: W.poses[key].bbox }];
+      W.poses[key].src = W.dir + key + '.webp' + (W.v ? '?v=' + W.v : '');
+      W.poses[key].face = W.dir + key + '_face.webp' + (W.v ? '?v=' + W.v : '');
+      POSES[key] = [{ code: 'CUT', labelKey: 'stand', sayKey: W.poses[key].say || W.say, hold: 7, hop: 5, sway: 1.4, bbox: W.poses[key].bbox }];
       AUTO_SEQ[key] = [0];
     });
   });
@@ -1022,16 +1032,21 @@
   }
 
   // ============================================================
-  // 4-A-1. 사진 틀 모양 5종 — 순수 Canvas2D 다각형 (추가 이미지 0 · ₩0)
+  // 4-A-1. 사진 틀 모양 10종 — 순수 Canvas2D 다각형 (추가 이미지 0 · 0KB · ₩0)
   //   torn(손찢음 종이·기본) · circle(동그라미) · heart(하트) · star(별) · polaroid(아래 여백 넓은 흰 액자)
+  //   + gold(금테 액자) · wood(나무 액자) · stamp(우표 테두리) · film(필름 스트립) · cloud(뭉게구름)
   // ============================================================
-  const FRAME_SHAPES = ['torn', 'circle', 'heart', 'star', 'polaroid'];
+  const FRAME_SHAPES = ['torn', 'circle', 'heart', 'star', 'polaroid', 'gold', 'wood', 'stamp', 'film', 'cloud'];
+  const FRAME_SKINS = ['gold', 'wood', 'stamp', 'film', 'cloud'];
   const shapeGeoCache = new Map();
   function frameShapeLayout(shape, size) {
     if (shape === 'polaroid') return { halfW: size / 2, halfH: size * 0.59, tag: { x: 0, y: size * 0.471, rot: -0.035 } };
     if (shape === 'circle') return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.27, y: size * 0.395, rot: -0.085 } };
     if (shape === 'heart') return { halfW: size / 2, halfH: size * 0.452, tag: { x: 0, y: size * 0.33, rot: -0.045 } };
     if (shape === 'star') return { halfW: size / 2, halfH: size * 0.476, tag: { x: 0, y: size * 0.30, rot: -0.06 } };
+    if (shape === 'gold' || shape === 'wood' || shape === 'film') return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.27, y: size * 0.43, rot: -0.08 } };
+    if (shape === 'stamp') return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.25, y: size * 0.40, rot: -0.075 } };
+    if (shape === 'cloud') return { halfW: size / 2, halfH: size * 0.42, tag: { x: -size * 0.24, y: size * 0.335, rot: -0.07 } };
     return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.30, y: size * 0.445, rot: -0.085 } };
   }
   function scalePoly(poly, f) {
@@ -1077,6 +1092,50 @@
   function rectPoly(cx, cy, w, h, per) {
     return subdividePoly([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], per || 1);
   }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  // 우표 테두리 — 네 변에 반원 톱니 천공이 안쪽으로 파인 우표 실루엣 (닫힌 다각형)
+  function stampPoly(size, teeth) {
+    const h = size / 2, n = teeth || 7, step = size / n, r = step / 2, pts = [];
+    function edge(x0, y0, x1, y1, nx, ny) {
+      const len = Math.hypot(x1 - x0, y1 - y0) || 1, tx = (x1 - x0) / len, ty = (y1 - y0) / len;
+      for (let i = 0; i < n; i++) {
+        const cx = x0 + (x1 - x0) * ((i + 0.5) / n), cy = y0 + (y1 - y0) * ((i + 0.5) / n);
+        for (let k = 0; k <= 6; k++) {
+          const a = Math.PI + (k / 6) * Math.PI;
+          pts.push([cx + tx * Math.cos(a) * r - nx * Math.sin(a) * r, cy + ty * Math.cos(a) * r - ny * Math.sin(a) * r]);
+        }
+      }
+    }
+    edge(-h, -h, h, -h, 0, 1);   // top (left → right, 안쪽은 +y)
+    edge(h, -h, h, h, -1, 0);    // right
+    edge(h, h, -h, h, 0, -1);    // bottom
+    edge(-h, h, -h, -h, 1, 0);   // left
+    return pts;
+  }
+  // 뭉게구름 — 여러 원의 합집합 윤곽을 방사형으로 샘플링해 0.5size × 0.42size 에 맞춘 폭신한 다각형
+  function cloudPoly(size) {
+    const C = [[0, 0.03, 0.33], [-0.25, -0.09, 0.20], [0.02, -0.20, 0.21], [0.27, -0.05, 0.19], [-0.33, 0.10, 0.16], [0.34, 0.10, 0.16], [-0.10, 0.19, 0.20], [0.14, 0.20, 0.21]];
+    const n = 96, raw = []; let maxX = 1e-6, maxY = 1e-6;
+    for (let i = 0; i < n; i++) {
+      const th = (i / n) * Math.PI * 2, dx = Math.cos(th), dy = Math.sin(th);
+      let best = 0;
+      for (let j = 0; j < C.length; j++) {
+        const cx = C[j][0], cy = C[j][1], r = C[j][2];
+        const b = dx * cx + dy * cy, disc = b * b - (cx * cx + cy * cy - r * r);
+        if (disc >= 0) { const tt = b + Math.sqrt(disc); if (tt > best) best = tt; }
+      }
+      raw.push([dx * best, dy * best]);
+      maxX = Math.max(maxX, Math.abs(dx * best)); maxY = Math.max(maxY, Math.abs(dy * best));
+    }
+    return raw.map(function (p) { return [p[0] / maxX * size * 0.5, p[1] / maxY * size * 0.42]; });
+  }
   function getFrameShapeGeo(shape, size, seed) {
     const key = shape + '|' + Math.round(size * 10) + '|' + seed;
     let G = shapeGeoCache.get(key);
@@ -1118,11 +1177,41 @@
         tapes: [[-size * 0.335, -H / 2 + size * 0.012, size * 0.25, size * 0.078, -0.46], [size * 0.335, -H / 2 + size * 0.012, size * 0.25, size * 0.078, 0.46]],
         tag: L.tag, phScale: 0.9,
       };
+    } else if (shape === 'gold' || shape === 'wood' || shape === 'film') {
+      const ins = size * (shape === 'gold' ? 0.068 : (shape === 'wood' ? 0.082 : 0.105));
+      const innerSize = Math.round(size - 2 * ins);
+      G = {
+        outer: rectPoly(0, 0, size, size, 10), inner: rectPoly(0, 0, innerSize, innerSize, 6),
+        photo: { cy: 0, w: innerSize, h: innerSize },
+        tapes: null,
+        paper: shape === 'gold' ? '#c9953e' : (shape === 'wood' ? '#a0683a' : '#232931'),
+        outerStroke: shape === 'film' ? 'rgba(0,0,0,0.65)' : 'rgba(84,52,18,0.9)',
+        innerStroke: shape === 'film' ? 'rgba(255,255,255,0.22)' : 'rgba(40,20,6,0.32)',
+        tag: L.tag, phScale: 0.86,
+      };
+    } else if (shape === 'stamp') {
+      const innerSize = Math.round(size * 0.78);
+      G = {
+        outer: stampPoly(size, 7), inner: rectPoly(0, 0, innerSize, innerSize, 6),
+        photo: { cy: 0, w: innerSize, h: innerSize },
+        tapes: null,
+        paper: '#fbf4e2', outerStroke: 'rgba(178,150,104,0.9)', innerStroke: 'rgba(150,118,74,0.35)',
+        tag: L.tag, phScale: 0.82,
+      };
+    } else if (shape === 'cloud') {
+      const outer = cloudPoly(size), f = 0.86;
+      G = {
+        outer: outer, inner: scalePoly(outer, f),
+        photo: { cy: 0, w: size * f * 0.86, h: size * f * 0.80 },
+        tapes: [[-size * 0.30, -size * 0.33, size * 0.25, size * 0.078, -0.58], [size * 0.30, -size * 0.33, size * 0.25, size * 0.078, 0.58]],
+        paper: '#f7fbff', outerStroke: 'rgba(150,184,224,0.95)', innerStroke: 'rgba(110,146,190,0.35)',
+        tag: L.tag, phScale: 0.64,
+      };
     } else {
       const innerSize = Math.round(size - 2 * inset);
       G = {
-        outer: getTornPoly(Math.round(size), Math.round(size), seed, size * 0.014, Math.max(10, size * 0.05)),
-        inner: getTornPoly(innerSize, innerSize, seed + 17, size * 0.013, Math.max(10, size * 0.05)),
+        outer: getTornPoly(Math.round(size), Math.round(size), seed, size * 0.019, Math.max(10, size * 0.05)),
+        inner: getTornPoly(innerSize, innerSize, seed + 17, size * 0.017, Math.max(10, size * 0.05)),
         photo: { cy: 0, w: innerSize, h: innerSize },
         tapes: [[-size * 0.34, -size * 0.465, size * 0.26, size * 0.082, -0.42], [size * 0.34, -size * 0.465, size * 0.26, size * 0.082, 0.42]],
         tag: L.tag, phScale: 0.9,
@@ -1132,28 +1221,111 @@
     return G;
   }
 
-  // 사진 틀(액자) 본체 — 모양 5종 · 회전 · 크기 · 이동 모두 opt 로 받는다 (미리보기 · PNG · 영상 공용)
+  // 새 모양 스킨 5종 — 금테 · 나무 · 우표 · 필름 · 뭉게구름 (순수 Canvas2D · 이미지 0)
+  function drawFrameSkin(ctx, shape, size, G, tick, seed, boilAmt) {
+    const h = size / 2;
+    if (shape === 'gold') {
+      const g = ctx.createLinearGradient(-h, -h, h, h);
+      g.addColorStop(0, '#ffeab0'); g.addColorStop(0.22, '#e3b355'); g.addColorStop(0.48, '#fbe197'); g.addColorStop(0.74, '#b8832f'); g.addColorStop(1, '#8c5b19');
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(86,54,14,0.92)'; ctx.lineWidth = Math.max(1.5, size * 0.008); ctx.stroke();
+      tracePolyLocal(ctx, scalePoly(G.outer, 0.925), tick, seed, boilAmt); ctx.strokeStyle = 'rgba(86,54,14,0.55)'; ctx.lineWidth = Math.max(1.5, size * 0.011); ctx.stroke();
+      tracePolyLocal(ctx, scalePoly(G.outer, 0.958), tick, seed, boilAmt); ctx.strokeStyle = 'rgba(255,244,205,0.72)'; ctx.lineWidth = Math.max(1, size * 0.005); ctx.stroke();
+      // 모서리 장식 — 다이아몬드 + 하이라이트
+      const c = h * 0.862, d = size * 0.034;
+      for (let sx = -1; sx <= 1; sx += 2) for (let sy = -1; sy <= 1; sy += 2) {
+        ctx.save(); ctx.translate(sx * c, sy * c); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = 'rgba(104,66,18,0.92)'; ctx.fillRect(-d, -d, d * 2, d * 2);
+        ctx.fillStyle = 'rgba(255,238,180,0.88)'; ctx.fillRect(-d * 0.55, -d * 0.55, d * 1.1, d * 1.1);
+        ctx.restore();
+      }
+      return;
+    }
+    if (shape === 'wood') {
+      const g = ctx.createLinearGradient(-h, -h, h, h);
+      g.addColorStop(0, '#d8a468'); g.addColorStop(0.33, '#b07540'); g.addColorStop(0.66, '#c18850'); g.addColorStop(1, '#7c4a22');
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.fillStyle = g; ctx.fill();
+      // 따뜻한 원목 나뭇결
+      ctx.save(); tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.clip();
+      for (let i = 0; i < 20; i++) {
+        const y0 = -h + (i + 0.5) * size / 20, amp = size * 0.012, k = 2.1 + (i % 3) * 0.55;
+        ctx.beginPath();
+        for (let x = -h; x <= h; x += size / 36) {
+          const yy = y0 + Math.sin((x / size) * Math.PI * k + i * 1.6) * amp;
+          if (x === -h) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.strokeStyle = i % 2 ? 'rgba(60,30,10,0.20)' : 'rgba(255,224,176,0.15)';
+        ctx.lineWidth = Math.max(1, size * (0.004 + (i % 3) * 0.0022)); ctx.stroke();
+      }
+      ctx.restore();
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.strokeStyle = 'rgba(68,38,12,0.88)'; ctx.lineWidth = Math.max(1.5, size * 0.009); ctx.stroke();
+      tracePolyLocal(ctx, scalePoly(G.outer, 0.93), tick, seed, boilAmt); ctx.strokeStyle = 'rgba(255,228,186,0.30)'; ctx.lineWidth = Math.max(1, size * 0.007); ctx.stroke();
+      // 안쪽 음영 — 사진 클립 바로 바깥에 두꺼운 어두운 테
+      tracePolyLocal(ctx, G.inner, tick, seed + 17, boilAmt); ctx.strokeStyle = 'rgba(30,14,4,0.38)'; ctx.lineWidth = Math.max(2, size * 0.034); ctx.stroke();
+      return;
+    }
+    if (shape === 'stamp') {
+      const g = ctx.createLinearGradient(0, -h, 0, h);
+      g.addColorStop(0, '#fffdf4'); g.addColorStop(1, '#f5ead0');
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(178,150,104,0.9)'; ctx.lineWidth = Math.max(1.2, size * 0.006); ctx.stroke();
+      ctx.save(); ctx.setLineDash([size * 0.022, size * 0.016]);
+      tracePolyLocal(ctx, scalePoly(G.inner, 1.06), tick, seed + 17, boilAmt); ctx.strokeStyle = 'rgba(170,138,90,0.55)'; ctx.lineWidth = Math.max(1, size * 0.006); ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    if (shape === 'film') {
+      const g = ctx.createLinearGradient(0, -h, 0, h);
+      g.addColorStop(0, '#343c47'); g.addColorStop(0.5, '#232931'); g.addColorStop(1, '#12161b');
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.65)'; ctx.lineWidth = Math.max(1.5, size * 0.008); ctx.stroke();
+      // 스프로켓 구멍 — 좌우 세로줄 + 상하 가로줄
+      const n = 7, step = size / n, off = h - size * 0.052;
+      ctx.fillStyle = '#f5f0e2';
+      for (let i = 0; i < n; i++) {
+        const c = -h + (i + 0.5) * step;
+        roundRectPath(ctx, -off - size * 0.021, c - size * 0.028, size * 0.042, size * 0.056, size * 0.008); ctx.fill();
+        roundRectPath(ctx, off - size * 0.021, c - size * 0.028, size * 0.042, size * 0.056, size * 0.008); ctx.fill();
+        roundRectPath(ctx, c - size * 0.028, -off - size * 0.021, size * 0.056, size * 0.042, size * 0.008); ctx.fill();
+        roundRectPath(ctx, c - size * 0.028, off - size * 0.021, size * 0.056, size * 0.042, size * 0.008); ctx.fill();
+      }
+      return;
+    }
+    if (shape === 'cloud') {
+      const g = ctx.createLinearGradient(0, -size * 0.42, 0, size * 0.42);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#f4f9ff'); g.addColorStop(1, '#c9def6');
+      tracePolyLocal(ctx, G.outer, tick, seed, boilAmt); ctx.fillStyle = g; ctx.fill();
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(150,184,224,0.95)'; ctx.lineWidth = Math.max(1.5, size * 0.009); ctx.stroke();
+      tracePolyLocal(ctx, scalePoly(G.outer, 0.93), tick, seed, boilAmt); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(1, size * 0.008); ctx.stroke();
+      return;
+    }
+  }
+
+  // 사진 틀(액자) 본체 — 모양 10종 · 회전 · 크기 · 이동 모두 opt 로 받는다 (미리보기 · PNG · 영상 공용)
   function drawFrame(ctx, opt) {
     const size = opt.size, seed = opt.seed, boilAmt = opt.boilAmt || 0, tick = opt.tick || 0;
     const theme = opt.theme;
     const shape = FRAME_SHAPES.indexOf(opt.shape) >= 0 ? opt.shape : 'torn';
     const G = getFrameShapeGeo(shape, size, seed);
-    const paperCol = shape === 'polaroid' ? '#FFFDFA' : PAPER;
+    const paperCol = G.paper || (shape === 'polaroid' ? '#FFFDFA' : PAPER);
+    const tornSh = shape === 'torn';
 
     ctx.save();
     ctx.translate(opt.cx, opt.cy);
     ctx.rotate(opt.rot);
 
-    // 1) 종이 (그림자 + 채움 + 테두리)
+    // 1) 종이 (그림자 + 채움 + 테두리) — 손찢음(torn)은 결·그림자를 살짝 더 또렷하게
     ctx.save();
-    ctx.shadowColor = 'rgba(72,44,26,0.36)';
-    ctx.shadowBlur = size * 0.06; ctx.shadowOffsetY = size * 0.028; ctx.shadowOffsetX = size * 0.006;
+    ctx.shadowColor = tornSh ? 'rgba(64,38,20,0.46)' : 'rgba(72,44,26,0.36)';
+    ctx.shadowBlur = size * (tornSh ? 0.078 : 0.06); ctx.shadowOffsetY = size * (tornSh ? 0.034 : 0.028); ctx.shadowOffsetX = size * 0.006;
     tracePolyLocal(ctx, G.outer, tick, seed, boilAmt);
     ctx.fillStyle = paperCol; ctx.fill();
     ctx.restore();
     tracePolyLocal(ctx, G.outer, tick, seed, boilAmt);
-    ctx.lineWidth = Math.max(1.5, size * 0.007);
-    ctx.strokeStyle = shape === 'polaroid' ? 'rgba(199,180,150,0.9)' : 'rgba(208,190,160,0.95)'; ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, size * (tornSh ? 0.0095 : 0.007));
+    ctx.strokeStyle = G.outerStroke || (shape === 'polaroid' ? 'rgba(199,180,150,0.9)' : (tornSh ? 'rgba(176,152,116,0.98)' : 'rgba(208,190,160,0.95)')); ctx.stroke();
+    if (FRAME_SKINS.indexOf(shape) >= 0) drawFrameSkin(ctx, shape, size, G, tick, seed, boilAmt);
 
     // 2) 사진 (안쪽 모양 클립)
     ctx.save();
@@ -1176,11 +1348,13 @@
     }
     ctx.restore();
     tracePolyLocal(ctx, G.inner, tick, seed + 17, boilAmt);
-    ctx.lineWidth = Math.max(2, size * 0.011); ctx.strokeStyle = shape === 'polaroid' ? 'rgba(120,96,66,0.16)' : 'rgba(82,52,26,0.20)'; ctx.stroke();
+    ctx.lineWidth = Math.max(2, size * 0.011); ctx.strokeStyle = G.innerStroke || (shape === 'polaroid' ? 'rgba(120,96,66,0.16)' : 'rgba(82,52,26,0.20)'); ctx.stroke();
 
-    // 3) 마스킹 테이프 두 조각 — 모양마다 어울리는 자리·각도
-    drawTape(ctx, G.tapes[0][0], G.tapes[0][1], G.tapes[0][2], G.tapes[0][3], G.tapes[0][4], theme.tapes[0], tick, seed + 91, boilAmt);
-    drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
+    // 3) 마스킹 테이프 두 조각 — 모양마다 어울리는 자리·각도 (액자·우표·필름은 테이프 없음)
+    if (G.tapes) {
+      drawTape(ctx, G.tapes[0][0], G.tapes[0][1], G.tapes[0][2], G.tapes[0][3], G.tapes[0][4], theme.tapes[0], tick, seed + 91, boilAmt);
+      drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
+    }
 
     // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리
     lastPhotoTag = null;
@@ -2597,6 +2771,16 @@
     document.querySelectorAll('.shape-btn').forEach(function (el) {
       el.setAttribute('aria-checked', el.getAttribute('data-shape') === shape ? 'true' : 'false');
     });
+    // 고른 모양 버튼이 가로 스트립 밖에 있으면 스트립만 가로로 스크롤해 보이게 (세로 스크롤 0)
+    const strip = document.querySelector('.frame-shapes');
+    const btn = document.querySelector('.shape-btn[data-shape="' + shape + '"]');
+    if (strip && btn && strip.scrollWidth > strip.clientWidth + 1) {
+      const br = btn.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+      if (br.left < sr.left + 2 || br.right > sr.right - 2) {
+        const delta = (br.left + br.right) / 2 - (sr.left + sr.right) / 2;
+        strip.scrollLeft = Math.max(0, strip.scrollLeft + delta);
+      }
+    }
     clampFramePos(); dirty = true; positionFrameBar();
   }
 
@@ -4161,7 +4345,22 @@
   // ============================================================
   // 9. UI 연결
   // ============================================================
-  // ---- 세계 탭(친구들 · 삑삑이 · 생존 · 동화) + 세계별 캐릭터 칩 ----
+  // ---- 세계 탭(친구들 · 동화 기본 + 더 보기 ▾ → 삑삑이 · 생존) + 세계별 캐릭터 칩 ----
+  // 4세계 탭 접기 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침)
+  const EXTRA_WORLDS = ['bbik', 'saengjon'];
+  let moreOpen = false;
+  function setMoreOpen(open) {
+    moreOpen = !!open;
+    const box = document.getElementById('world-more');
+    const btn = document.getElementById('world-more-btn');
+    if (box) box.hidden = !moreOpen;
+    if (btn) {
+      btn.setAttribute('aria-expanded', moreOpen ? 'true' : 'false');
+      btn.setAttribute('data-i18n', moreOpen ? 'worldLess' : 'worldMore');
+      btn.textContent = t(moreOpen ? 'worldLess' : 'worldMore');
+    }
+    if (!moreOpen && state.world && EXTRA_WORLDS.indexOf(state.world) >= 0) setWorld('oddling');
+  }
   function worldKeysOf(world) { const W = WORLDS[world]; return W.chars || W.order; }
   function mascotFaceSrc(world, key) { return world === 'oddling' ? WORLDS.oddling.faces[key] : WORLDS[world].poses[key].face; }
   function renderMascotChips(world) {
@@ -4193,6 +4392,7 @@
   // 세계를 바꾼다 — 탭 표시 + 그 세계 칩 + (기억한 캐릭터 || 첫 캐릭터) + 스프라이트 lazy load
   function setWorld(world, charKey) {
     if (WORLD_KEYS.indexOf(world) < 0) world = 'oddling';
+    if (EXTRA_WORLDS.indexOf(world) >= 0 && !moreOpen) setMoreOpen(true);
     const changed = state.world !== world;
     state.world = world;
     document.querySelectorAll('.world-tab').forEach(function (el) {
@@ -4306,8 +4506,7 @@
     state.photoName = (meta && meta.name) || '';
     state.isSample = !!(meta && meta.sample);
     state.photoTr = { zoom: 1, tx: 0, ty: 0 };
-    const tag = document.getElementById('sample-tag');
-    if (tag) tag.hidden = !state.isSample;
+    // "예시 사진" 안내는 3단계 가이드(① 사진 ② 문구·포즈 ③ 출력)로 항상 보여 둔다
     dirty = true;
   }
 
@@ -4408,10 +4607,13 @@
       const chip = e.target && e.target.closest ? e.target.closest('.mascot-chip') : null;
       if (chip) setMascot(chip.getAttribute('data-mascot'));
     });
-    // 세계 탭 (친구들 · 삑삑이 · 생존 · 동화)
+    // 세계 탭 (기본: 친구들 · 동화)
     document.querySelectorAll('.world-tab').forEach(function (el) {
       el.addEventListener('click', function () { setWorld(el.getAttribute('data-world')); });
     });
+    // 더 보기 ▾ — 삑삑이 · 생존 탭 펼치기/접기
+    const moreBtn = document.getElementById('world-more-btn');
+    if (moreBtn) moreBtn.addEventListener('click', function () { setMoreOpen(!moreOpen); });
     // 가로 스크롤 바(캐릭터·포즈) — 휠·‹/› 버튼·마우스 드래그
     bindStripScroll(document.getElementById('mascot-wrap'), document.getElementById('mascot-strip'),
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));

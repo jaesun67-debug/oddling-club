@@ -145,8 +145,8 @@ body{
 @media (max-width:979px){
   /* 세로가 짧은 휴대폰에서도 한 화면 유지: 남는 높이에 맞춰 캔버스가 조금 줄어든다 */
   .stage-col{
-    width:min(100%, calc((100vh - 435px) * 4 / 3));
-    width:min(100%, max(240px, calc((100dvh - 435px) * 4 / 3)));
+    width:min(100%, calc((100vh - 455px) * 4 / 3));
+    width:min(100%, max(240px, calc((100dvh - 455px) * 4 / 3)));
     margin-left:auto;margin-right:auto;
   }
 }
@@ -179,7 +179,14 @@ body{
 .frame-size-label{font-size:11px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;pointer-events:none}
 .bar-sep{flex:none;width:1.5px;height:18px;border-radius:2px;background:#E9D9BB}
 .frame-rot{flex:none}
-.frame-shapes{flex:none;display:inline-flex;align-items:center;gap:2px}
+.frame-shapes{flex:none;display:inline-flex;align-items:center;gap:2px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.frame-shapes::-webkit-scrollbar{display:none}
+/* 모바일: 모양 10종은 한 줄 가로 슬라이드 — 바가 캔버스 밖으로 나가지 않아 세로 스크롤 0 */
+@media (max-width:979px){
+  .frame-size{max-width:calc(100% - 8px);gap:3px;padding:3px 4px 3px 6px}
+  .frame-size-label{display:none}
+  .frame-shapes{max-width:128px}
+}
 .shape-btn{
   flex:none;width:24px;height:24px;padding:0;border-radius:7px;
   border:1.5px solid transparent;background:transparent;color:#7A5B36;
@@ -294,6 +301,25 @@ textarea.txt.two-lines{padding-top:3px}
 .panel[data-world="bbik"] .world-tab[aria-selected="true"]{background:#E4F7F1;border-color:#56d8c6;color:#0f5a54}
 .panel[data-world="saengjon"] .world-tab[aria-selected="true"]{background:#101c30;border-color:#5fe3ff;color:#9bedff}
 .panel[data-world="fairy"] .world-tab[aria-selected="true"]{background:#FBF3FF;border-color:#b391e6;color:#5a3a8c}
+/* 4세계 탭 접기 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 */
+.world-more{display:inline-flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto}
+.world-more[hidden]{display:none}
+.world-more-btn{
+  flex:0 0 auto;height:27px;padding:0 7px;border-radius:999px;
+  border:1.5px dashed #DCCDB4;background:transparent;color:#8A7560;
+  font:inherit;font-weight:800;font-size:11px;letter-spacing:-.3px;line-height:1.1;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.world-more-btn:active{transform:translateY(1px)}
+@media (hover:hover){ .world-more-btn:hover{background:#FFFCF6;color:#5B4636} }
+/* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
+.card-foot{
+  flex:none;display:flex;justify-content:center;align-items:center;gap:5px;
+  padding:1px 8px calc(3px + env(safe-area-inset-bottom,0px));
+  font-size:10.5px;font-weight:700;color:#9B8871;letter-spacing:-.2px;line-height:1.2;
+}
+.card-foot a{color:#8A6A44;text-decoration:none}
+.card-foot a:hover{text-decoration:underline}
 
 /* ② 캐릭터 얼굴 칩 — 가로 스와이프 (다음 칩이 살짝 보이게) */
 .mascot-wrap{position:relative;min-width:0}
@@ -568,7 +594,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
     flex-direction:row;align-items:flex-start;justify-content:center;gap:18px;
     padding:12px 18px 12px;
   }
-  .stage-col{flex:1 1 auto;min-width:0;width:auto;max-width:calc((100dvh - 116px) * 4 / 3)}
+  .stage-col{flex:1 1 auto;min-width:0;width:auto;max-width:calc((100dvh - 136px) * 4 / 3)}
   .panel{flex:0 0 356px;width:356px;padding:14px 14px 10px;gap:10px}
   .photo-btn{height:48px;font-size:14px;padding:0 13px}
   .txt{height:46px;font-size:16px}
