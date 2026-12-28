@@ -166,16 +166,31 @@ body{
   background:rgba(255,252,246,.94);color:#6B5648;font-size:10.5px;font-weight:700;
   padding:2px 8px;border-radius:999px;border:1.5px solid rgba(120,90,50,.16);
 }
-/* ---------- 사진 틀(액자) 크기 조절 플로팅 바 — 사진 틀을 톡! 누를 때만 보임 (평소 hidden = 0px) ---------- */
+/* ---------- 사진 틀(액자) 플로팅 바 — 사진 틀을 톡! 누를 때만 보임 (평소 hidden = 0px)
+   안에 크기(－/＋) · 회전(↺/↻) · 모양 5종 아이콘 ---------- */
 .frame-size{
   position:absolute;z-index:6;left:0;top:0;
-  display:flex;align-items:center;gap:5px;
-  padding:3px 4px 3px 10px;border-radius:14px;line-height:1.15;
+  display:flex;align-items:center;gap:4px;
+  padding:3px 4px 3px 8px;border-radius:14px;line-height:1.15;
   background:#FFFDF8;border:2px solid #E2CDA6;
   box-shadow:0 6px 16px rgba(90,60,30,.26), inset 0 1px 0 #FFFFFF;
   white-space:nowrap;-webkit-tap-highlight-color:transparent;
 }
 .frame-size-label{font-size:11px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;pointer-events:none}
+.bar-sep{flex:none;width:1.5px;height:18px;border-radius:2px;background:#E9D9BB}
+.frame-rot{flex:none}
+.frame-shapes{flex:none;display:inline-flex;align-items:center;gap:2px}
+.shape-btn{
+  flex:none;width:24px;height:24px;padding:0;border-radius:7px;
+  border:1.5px solid transparent;background:transparent;color:#7A5B36;
+  display:grid;place-items:center;cursor:pointer;line-height:1;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease, background-color .1s ease, border-color .1s ease;
+}
+.shape-btn svg{display:block;width:15px;height:15px;pointer-events:none}
+.shape-btn[aria-checked="true"]{background:#FFE7C2;border-color:#E2B96A;color:#8A4F1D;box-shadow:inset 0 1px 0 #FFF8E6}
+.shape-btn:active{transform:translateY(1px)}
+@media (hover:hover){ .shape-btn:hover{background:#FFF1D6} .shape-btn[aria-checked="true"]:hover{background:#FFE7C2} }
 
 /* ---------- 인라인 글씨 편집 — 리본·이름표·말풍선을 톡 누를 때만 보임 (평소엔 숨김) ---------- */
 .inline-edit{
@@ -186,8 +201,19 @@ body{
   transform:translate(-50%,0);
   -webkit-tap-highlight-color:transparent;
 }
+/* 리본 편집 바 왼쪽 ✥ 손잡이 — 끌면 리본 자리 이동 (리본 편집 중에만 보임) */
+.inline-grip{
+  display:none;flex:none;width:22px;height:30px;padding:0;border-radius:9px;
+  border:1.5px solid #E3D2B2;background:#FFF6E2;color:#8A6A44;
+  font:inherit;font-size:13px;font-weight:900;line-height:1;place-items:center;
+  cursor:grab;touch-action:none;box-shadow:0 1px 0 rgba(174,145,107,.35);
+  -webkit-tap-highlight-color:transparent;
+}
+.inline-edit.for-ribbon .inline-grip{display:grid}
+.inline-grip:active{cursor:grabbing;background:#FFEFD0}
 .inline-input{
-  flex:1 1 auto;min-width:0;width:100%;height:30px;padding:0 8px;
+  flex:1 1 auto;min-width:0;width:100%;height:30px;padding:3px 8px;
+  resize:none;overflow:hidden;line-height:1.3;
   border:1.5px solid #E6D6B8;border-radius:10px;background:#FFFCF4;color:#4A3527;
   font-family:var(--font);font-size:15px;font-weight:800;letter-spacing:-.3px;
   outline:none;-webkit-appearance:none;appearance:none;
@@ -233,12 +259,15 @@ body{
 }
 .btn:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(40,90,70,.10), 0 1px 0 #A9CEBC}
 .txt{
-  width:100%;min-width:0;height:44px;font:inherit;font-size:15px;font-weight:500;
+  width:100%;min-width:0;height:46px;font:inherit;font-size:14.5px;font-weight:500;
   letter-spacing:-.4px;padding:0 8px;border-radius:var(--radius-input);
   border:2px solid #E9DECB;background:#FFFCF6;color:var(--ink);
   box-shadow:var(--shadow-input);
   outline:none;-webkit-appearance:none;appearance:none;
 }
+/* 메시지 1칸은 textarea — 엔터로 둘째 줄까지 (2줄일 때는 위 여백을 줄여 두 줄이 다 보이게) */
+textarea.txt{display:block;padding:12px 8px 0;line-height:1.22;resize:none;overflow:hidden}
+textarea.txt.two-lines{padding-top:3px}
 .txt:focus{border-color:#79B89F;box-shadow:0 0 0 3px #E0F2E9}
 .txt::placeholder{color:#88776A;font-weight:500;font-size:13.5px}
 
@@ -259,15 +288,31 @@ body{
   pointer-events:none;border-radius:0 16px 16px 0;transition:opacity .15s ease;
 }
 .mascot-wrap.at-end::after{opacity:0}
-.strip-arrow{
-  position:absolute;right:4px;top:50%;transform:translateY(-50%);
+/* 가로 칩 바(캐릭터·포즈) 좌우 화살표 — 스크롤 가능할 때만 (JS 가 hidden 을 푼다) · PC 휠/드래그 스크롤과 짝 */
+.strip-nav{
+  position:absolute;right:2px;top:50%;transform:translateY(-50%);z-index:4;
   width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
   background:#FDE8ED;border:1.5px solid #ED91A5;color:#8D3850;
-  font-weight:900;font-size:15px;line-height:1;padding-bottom:2px;
-  box-shadow:0 2px 4px rgba(120,80,40,.16);pointer-events:none;
-  transition:opacity .15s ease;
+  font:inherit;font-weight:900;font-size:16px;line-height:1;padding:0 0 2px;
+  box-shadow:0 2px 4px rgba(120,80,40,.18);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
-.mascot-wrap.at-end .strip-arrow{opacity:0}
+.strip-nav.prev{left:2px;right:auto}
+.strip-nav:disabled{opacity:.3;cursor:default}
+.strip-nav:not(:disabled):active{transform:translateY(-50%) scale(.94)}
+@media (hover:hover){ .strip-nav:not(:disabled):hover{background:#FFDCE6} }
+.mascot-wrap.scrollable .mascot-strip{padding-left:26px;scroll-padding-left:26px}
+.pose-wrap{position:relative;min-width:0}
+.pose-wrap.scrollable .pose-strip{padding-left:26px;padding-right:26px;scroll-padding-left:26px}
+.mascot-wrap.dragging .mascot-strip,.pose-wrap.dragging .pose-strip,.mascot-wrap.scrolling .mascot-strip,.pose-wrap.scrolling .pose-strip{scroll-snap-type:none}
+/* PC(마우스)는 휠·‹/›·드래그 목표 자리에 정확히 멈추도록 스냅 없이 — 터치 스와이프만 스냅 유지 */
+@media (hover:hover) and (pointer:fine){
+  .mascot-strip,.pose-strip{scroll-snap-type:none}
+}
+.mascot-wrap.dragging .mascot-strip,.pose-wrap.dragging .pose-strip{cursor:grabbing}
+.mascot-wrap.dragging,.pose-wrap.dragging{-webkit-user-select:none;user-select:none}
+.mascot-wrap.dragging .mascot-chip,.pose-wrap.dragging .pose-chip{cursor:grabbing}
+.mascot-strip img{-webkit-user-drag:none;user-drag:none}
 .mascot-chip{
   flex:none;display:inline-flex;align-items:center;gap:5px;height:44px;
   padding:3px 12px 3px 4px;border-radius:999px;
@@ -324,10 +369,10 @@ body{
 }
 
 /* ④ 캐릭터 조절 + 배경 점 6개 */
-.row-adjust{gap:4px}
-.adjust-label{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px;margin-right:1px;white-space:nowrap}
+.row-adjust{gap:3px}
+.adjust-label{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:-.2px;margin-right:0;white-space:nowrap}
 .mini{
-  height:34px;min-width:35px;padding:0 9px;border-radius:var(--radius-mini);
+  height:34px;min-width:32px;padding:0 7px;border-radius:var(--radius-mini);
   border:1px solid #E5D8C4;background:#FAF5EC;color:#665247;
   font:inherit;font-weight:700;font-size:13px;letter-spacing:-.3px;line-height:1.2;cursor:pointer;white-space:nowrap;
   box-shadow:0 2px 0 #E8DCCB;-webkit-tap-highlight-color:transparent;
@@ -338,10 +383,11 @@ body{
   background:var(--pink-soft);border-color:#EDA6B5;box-shadow:inset 0 1px 2px rgba(140,60,80,.08);
   color:#8D3850;
 }
-.mini.flip{padding:0 6px}
-.bg-dots{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.mini.flip{padding:0 5px;min-width:32px}
+.mini.rot{min-width:28px;padding:0 3px;font-size:15px;font-weight:800;line-height:1;letter-spacing:0}
+.bg-dots{display:flex;align-items:center;gap:3px;margin-left:auto;flex:none}
 .bg-dot{
-  width:21px;height:21px;padding:0;border-radius:50%;cursor:pointer;
+  width:19px;height:19px;padding:0;border-radius:50%;cursor:pointer;
   border:2px solid #E5D8C4;background-size:cover;background-position:center;
   opacity:.78;-webkit-tap-highlight-color:transparent;
   transition:opacity .12s ease, box-shadow .12s ease;
@@ -357,10 +403,10 @@ body{
   box-shadow:0 0 0 1.5px rgba(246,200,110,.70), 0 1px 3px rgba(30,24,80,.35);
 }
 .bg-dot[data-theme="newyear"] .ny-icon{
-  display:block;width:16px;height:16px;pointer-events:none;
+  display:block;width:13px;height:13px;pointer-events:none;
   filter:drop-shadow(0 0 1.5px rgba(255,224,150,.95));
 }
-@media (min-width:980px){ .bg-dot[data-theme="newyear"] .ny-icon{width:18px;height:18px} }
+@media (min-width:980px){ .bg-dot[data-theme="newyear"] .ny-icon{width:13px;height:13px} }
 @media (prefers-reduced-motion:no-preference){
   .bg-dot[data-theme="newyear"][aria-checked="false"]{animation:nyDotGlow 2.4s ease-in-out infinite}
   @keyframes nyDotGlow{
@@ -383,7 +429,7 @@ body{
   box-shadow:0 0 0 1.5px rgba(244,164,188,.75), 0 1px 3px rgba(180,90,110,.28);
 }
 .bg-dot[data-theme="spring"] .bg-ico{
-  display:block;width:14px;height:14px;pointer-events:none;
+  display:block;width:12px;height:12px;pointer-events:none;
   filter:drop-shadow(0 1px 1px rgba(190,90,110,.40));
 }
 .bg-dot[data-theme="spring"][aria-checked="true"]{
@@ -397,7 +443,7 @@ body{
   box-shadow:0 0 0 1.5px rgba(132,186,228,.85), 0 1px 3px rgba(60,110,150,.28);
 }
 .bg-dot[data-theme="winter"] .bg-ico{
-  display:block;width:14px;height:14px;pointer-events:none;
+  display:block;width:12px;height:12px;pointer-events:none;
   filter:drop-shadow(0 1px 1px rgba(64,116,160,.50));
 }
 .bg-dot[data-theme="winter"][aria-checked="true"]{
@@ -498,6 +544,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .panel{flex:0 0 356px;width:356px;padding:14px 14px 10px;gap:10px}
   .photo-btn{height:48px;font-size:14px;padding:0 13px}
   .txt{height:46px;font-size:16px}
+  textarea.txt{font-size:15px;padding-top:12px}
+  textarea.txt.two-lines{padding-top:3px}
   .row-input{grid-template-columns:auto minmax(0,1fr)}
   .mascot-chip{height:44px;font-size:14px}
   .mascot-chip .face{width:34px;height:34px}
@@ -505,7 +553,10 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .pose-strip{flex-wrap:wrap;overflow:visible;padding:1px 1px 2px;gap:5px}
   .pose-chip{height:36px;padding:0 9px;font-size:13px}
   .mini{height:36px}
-  .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:15px;height:15px}
+  .mini.mini.rot{min-width:26px}
+  .bg-dots{gap:2px}
+  .bg-dot{width:18px;height:18px}
+  .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:11px;height:11px}
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
 }

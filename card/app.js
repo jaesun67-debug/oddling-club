@@ -27,7 +27,7 @@
   const LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', ja: '日本語', zh: '中文' };
   const I18N = {
     ko: {
-      docTitle: '《Visit Your Story》 축하 카드 — 사진 · 영상 출력',
+      docTitle: 'Oddling Club — Snap & Say Hi!',
       metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(PNG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
@@ -36,14 +36,21 @@
       namePh: '이름', nameAria: '이름 (선택)',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
       frameSizeLabel: '사진 틀', frameSizeAria: '사진 틀 크기', frameMinusAria: '사진 틀 작게', framePlusAria: '사진 틀 크게',
+      frameRotAria: '사진 틀 회전', frameRotLeftAria: '사진 틀 왼쪽으로 10도 회전', frameRotRightAria: '사진 틀 오른쪽으로 10도 회전',
+      frameRotLeftTitle: '왼쪽으로 10°', frameRotRightTitle: '오른쪽으로 10°',
+      frameShapesAria: '사진 틀 모양', shape_torn: '찢은 종이', shape_circle: '동그라미', shape_heart: '하트', shape_star: '별', shape_polaroid: '폴라로이드',
+      ribbonGripAria: '리본 옮기기 손잡이', ribbonGripTitle: '끌어서 리본 옮기기',
+      mascotPrevAria: '이전 캐릭터', mascotNextAria: '다음 캐릭터', posePrevAria: '이전 포즈', poseNextAria: '다음 포즈',
+      charRotLeftAria: '캐릭터 왼쪽으로 10도 회전', charRotRightAria: '캐릭터 오른쪽으로 10도 회전',
+      charRotLeftTitle: '왼쪽으로 10°', charRotRightTitle: '오른쪽으로 10°', flipAria: '캐릭터 좌우 뒤집기',
       nameDefault: '뽀야',
       sampleTag: '예시 사진',
-      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본이나 사진 이름표, 캐릭터 말풍선을 톡 누르면 그 자리에서 글씨를 바로 고칠 수 있고, 사진 틀을 톡 누르면 크기 조절 바가 떠요.',
+      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본은 끌면 옮겨지고 톡 누르면 그 자리에서 두 줄까지 글씨를 고칠 수 있어요. 사진 틀을 톡 누르면 크기·회전·모양 바가 떠요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
       poseStripAria: '동작 포즈',
       auto: '✨ 자동', charLabel: '캐릭터', charSmaller: '캐릭터 작게', charBigger: '캐릭터 크게',
-      flip: '↔️ 뒤집기', bgAria: '배경',
+      flip: '↔️', bgAria: '배경',
       bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
       bgNewyearAria: '배경: 2027 새해 해돋이',
       bgSpringAria: '배경: 벚꽃 피크닉', bgWinterAria: '배경: 겨울 눈꽃 마을',
@@ -84,19 +91,19 @@
       shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
       shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기',
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
-      shareTitle: 'Oddling Club — Visit Your Story',
+      shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✅ 링크 복사됨!',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
       shareFileBlocked: '이 화면에선 파일 직접 공유가 막혀 있어요. 우측 ⋮ → 다른 브라우저(크롬)로 열거나, 저장된 사진·영상을 갤러리에서 카톡으로 보내 주세요!',
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
-      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음',
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!',
     },
     en: {
-      docTitle: 'Visit Your Story — Celebration Card · Photo & Video',
+      docTitle: 'Oddling Club — Snap & Say Hi!',
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (PNG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language',
       homeLink: 'Home', homeAria: 'Home — back to main page',
@@ -105,14 +112,21 @@
       namePh: 'Name', nameAria: 'Name (optional)',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
       frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
+      frameRotAria: 'Rotate photo frame', frameRotLeftAria: 'Rotate photo frame left 10°', frameRotRightAria: 'Rotate photo frame right 10°',
+      frameRotLeftTitle: 'Left 10°', frameRotRightTitle: 'Right 10°',
+      frameShapesAria: 'Photo frame shape', shape_torn: 'Torn paper', shape_circle: 'Circle', shape_heart: 'Heart', shape_star: 'Star', shape_polaroid: 'Polaroid',
+      ribbonGripAria: 'Move ribbon handle', ribbonGripTitle: 'Drag to move the ribbon',
+      mascotPrevAria: 'Previous character', mascotNextAria: 'Next character', posePrevAria: 'Previous pose', poseNextAria: 'Next pose',
+      charRotLeftAria: 'Rotate character left 10°', charRotRightAria: 'Rotate character right 10°',
+      charRotLeftTitle: 'Left 10°', charRotRightTitle: 'Right 10°', flipAria: 'Flip character left–right',
       nameDefault: 'Boya',
       sampleTag: 'Sample photo',
-      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Tap the ribbon, the photo name tag or the character\'s speech bubble to edit the text right there. Tap the photo frame to open its size bar.',
+      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Drag the ribbon to move it, or tap it to edit up to two lines right there. Tap the photo frame to open its size, rotate and shape bar.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
       poseStripAria: 'Pose',
       auto: '✨ Auto', charLabel: 'Character', charSmaller: 'Smaller character', charBigger: 'Bigger character',
-      flip: '↔️ Flip', bgAria: 'Background',
+      flip: '↔️', bgAria: 'Background',
       bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
       bgNewyearAria: 'Background: New Year 2027 Sunrise',
       bgSpringAria: 'Background: Cherry Blossom Picnic', bgWinterAria: 'Background: Snowflake Village',
@@ -153,19 +167,19 @@
       shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
       shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
-      shareTitle: 'Oddling Club — Visit Your Story',
+      shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✅ Link copied!',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
       shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery to KakaoTalk!',
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
-      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh',
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!',
     },
     es: {
-      docTitle: 'Visit Your Story — Tarjeta de felicitación · Foto y video',
+      docTitle: 'Oddling Club — Snap & Say Hi!',
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (PNG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
@@ -174,14 +188,21 @@
       namePh: 'Nombre', nameAria: 'Nombre (opcional)',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
       frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
+      frameRotAria: 'Girar el marco', frameRotLeftAria: 'Girar el marco a la izquierda 10°', frameRotRightAria: 'Girar el marco a la derecha 10°',
+      frameRotLeftTitle: 'Izquierda 10°', frameRotRightTitle: 'Derecha 10°',
+      frameShapesAria: 'Forma del marco', shape_torn: 'Papel rasgado', shape_circle: 'Círculo', shape_heart: 'Corazón', shape_star: 'Estrella', shape_polaroid: 'Polaroid',
+      ribbonGripAria: 'Asa para mover la cinta', ribbonGripTitle: 'Arrastra para mover la cinta',
+      mascotPrevAria: 'Personaje anterior', mascotNextAria: 'Personaje siguiente', posePrevAria: 'Pose anterior', poseNextAria: 'Pose siguiente',
+      charRotLeftAria: 'Girar el personaje a la izquierda 10°', charRotRightAria: 'Girar el personaje a la derecha 10°',
+      charRotLeftTitle: 'Izquierda 10°', charRotRightTitle: 'Derecha 10°', flipAria: 'Voltear el personaje',
       nameDefault: 'Boya',
       sampleTag: 'Foto de ejemplo',
-      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Toca la cinta, la etiqueta de nombre de la foto o el globo de texto del personaje para editar el texto ahí mismo. Toca el marco de la foto para abrir la barra de tamaño.',
+      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Arrastra la cinta para moverla o tócala para editar hasta dos líneas ahí mismo. Toca el marco de la foto para abrir la barra de tamaño, giro y forma.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
       poseStripAria: 'Pose',
       auto: '✨ Auto', charLabel: 'Personaje', charSmaller: 'Personaje más pequeño', charBigger: 'Personaje más grande',
-      flip: '↔️ Girar', bgAria: 'Fondo',
+      flip: '↔️', bgAria: 'Fondo',
       bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
       bgNewyearAria: 'Fondo: Amanecer de Año Nuevo 2027',
       bgSpringAria: 'Fondo: Pícnic de Cerezos en Flor', bgWinterAria: 'Fondo: Aldea de Copos de Nieve',
@@ -222,19 +243,19 @@
       shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
       shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
-      shareTitle: 'Oddling Club — Visit Your Story',
+      shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✅ ¡Enlace copiado!',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
       shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería a KakaoTalk.',
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
-      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada',
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!',
     },
     ja: {
-      docTitle: '《Visit Your Story》お祝いカード — 写真・動画を保存',
+      docTitle: 'Oddling Club — Snap & Say Hi!',
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（PNG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
@@ -243,14 +264,21 @@
       namePh: '名前', nameAria: '名前（任意）',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
       frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
+      frameRotAria: '写真の枠を回す', frameRotLeftAria: '写真の枠を左に10度回す', frameRotRightAria: '写真の枠を右に10度回す',
+      frameRotLeftTitle: '左へ10°', frameRotRightTitle: '右へ10°',
+      frameShapesAria: '写真の枠の形', shape_torn: '破れた紙', shape_circle: '丸', shape_heart: 'ハート', shape_star: '星', shape_polaroid: 'ポラロイド',
+      ribbonGripAria: 'リボンを動かすつまみ', ribbonGripTitle: 'ドラッグしてリボンを動かす',
+      mascotPrevAria: '前のキャラクター', mascotNextAria: '次のキャラクター', posePrevAria: '前のポーズ', poseNextAria: '次のポーズ',
+      charRotLeftAria: 'キャラを左に10度回す', charRotRightAria: 'キャラを右に10度回す',
+      charRotLeftTitle: '左へ10°', charRotRightTitle: '右へ10°', flipAria: 'キャラを左右反転',
       nameDefault: 'ポヤ',
       sampleTag: 'サンプル写真',
-      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンや写真の名前札、キャラクターの吹き出しをタップすると、その場で文字を直せます。写真の枠をタップすると大きさ調整バーが出ます。',
+      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンはドラッグで移動、タップでその場で2行まで文字を直せます。写真の枠をタップすると大きさ・回転・形のバーが出ます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
       poseStripAria: 'ポーズ',
       auto: '✨ おまかせ', charLabel: 'キャラ', charSmaller: 'キャラを小さく', charBigger: 'キャラを大きく',
-      flip: '↔️ 反転', bgAria: '背景',
+      flip: '↔️', bgAria: '背景',
       bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
       bgNewyearAria: '背景：2027 初日の出',
       bgSpringAria: '背景：さくらのピクニック', bgWinterAria: '背景：雪の結晶の村',
@@ -291,19 +319,19 @@
       shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
       shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
-      shareTitle: 'Oddling Club — Visit Your Story',
+      shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✅ リンクをコピーしました！',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
       shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからカカオトークで送ってください！',
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
-      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い',
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！',
     },
     zh: {
-      docTitle: '《Visit Your Story》祝福卡片 — 照片·视频导出',
+      docTitle: 'Oddling Club — Snap & Say Hi!',
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（PNG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言',
       homeLink: '首页', homeAria: '首页 — 返回主页',
@@ -312,14 +340,21 @@
       namePh: '名字', nameAria: '名字（选填）',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
       frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
+      frameRotAria: '旋转相框', frameRotLeftAria: '相框向左旋转10度', frameRotRightAria: '相框向右旋转10度',
+      frameRotLeftTitle: '向左10°', frameRotRightTitle: '向右10°',
+      frameShapesAria: '相框形状', shape_torn: '撕边纸', shape_circle: '圆形', shape_heart: '爱心', shape_star: '星星', shape_polaroid: '拍立得',
+      ribbonGripAria: '移动丝带手柄', ribbonGripTitle: '拖动以移动丝带',
+      mascotPrevAria: '上一个角色', mascotNextAria: '下一个角色', posePrevAria: '上一个姿势', poseNextAria: '下一个姿势',
+      charRotLeftAria: '角色向左旋转10度', charRotRightAria: '角色向右旋转10度',
+      charRotLeftTitle: '向左10°', charRotRightTitle: '向右10°', flipAria: '左右翻转角色',
       nameDefault: '波雅',
       sampleTag: '示例照片',
-      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。轻点丝带、照片名牌或角色对话气泡，就能当场改字。轻点相框可打开大小调节条。',
+      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。拖动丝带可移动，轻点可当场修改最多两行文字。轻点相框可打开大小、旋转、形状调节条。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
       poseStripAria: '动作姿势',
       auto: '✨ 自动', charLabel: '角色', charSmaller: '缩小角色', charBigger: '放大角色',
-      flip: '↔️ 翻转', bgAria: '背景',
+      flip: '↔️', bgAria: '背景',
       bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
       bgNewyearAria: '背景：2027 新年日出',
       bgSpringAria: '背景：樱花野餐', bgWinterAria: '背景：雪花小村',
@@ -360,13 +395,13 @@
       shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
       shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友',
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
-      shareTitle: 'Oddling Club — Visit Your Story',
+      shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✅ 链接已复制！',
       shareFail: '链接复制失败，请长按地址手动复制。',
       shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 KakaoTalk！',
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
-      topShareTitle: 'Oddling Club — 《Visit Your Story》',
+      topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑',
       ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！',
@@ -563,6 +598,11 @@
   // 캔버스 기본 배치 (960×720 논리 좌표)
   const FRAME_GEO = { cx: 356, cy: 396, size: 400, rot: -0.058, seed: 77 };
   const MASCOT_GEO = { mx: 716, groundY: 628, draw: 392 };
+  // 회전 스텝 (±10° · 정수 걸음으로 세어 한도에서 돌아와도 정확히 0 으로 복귀) · 한도
+  const FRAME_ROT_STEP = Math.PI / 18;
+  const FRAME_ROT_STEPS_MAX = 18; // ±180°
+  const CHAR_ROT_STEP = Math.PI / 18;
+  const CHAR_ROT_STEPS_MAX = 4;   // ±40°
 
   // ============================================================
   // 1. 작은 유틸들
@@ -653,9 +693,14 @@
     photoName: '',
     isSample: false,
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
-    char: { scale: 1, flip: 1, ox: 0, oy: 0 }, // 캐릭터 크기·뒤집기·위치
+    char: { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°)
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
+    ribbonOx: 0,             // 리본 이동 (960×720 좌표 · 리본을 끌면 옮겨짐 · 기본 자리 기준 상대)
+    ribbonOy: 0,
     frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
+    frameRot: 0,             // 사진 틀 회전 (라디안 = frameRotSteps × ±10° · FRAME_GEO.rot 기준 상대 · ±180°)
+    frameRotSteps: 0,
+    frameShape: 'torn',      // 사진 틀 모양 5종: torn | circle | heart | star | polaroid
     frameOx: 0,              // 사진 틀(액자) 전체 이동 — 사진 틀 바가 열린 상태에서 프레임을 끌면 테이프·액자·이름표·사진 통째로 이동 (960×720 좌표)
     frameOy: 0,
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
@@ -669,11 +714,27 @@
 
   // 리본 글씨 — 사용자가 메시지 칸(또는 리본 톡 편집)에 직접 쓴 문구를 앞에 '{name}아/야,' 를 붙이지 않고 그대로 표시.
   //   비어 있으면 테마별 기본 인사(이름 없이, 5개 국어): newyear '2027 새해 복 많이 받으세요!' 등.
+  //   · 최대 2줄(엔터로 줄바꿈) · 줄바꿈을 뺀 글자 수 40자까지 — normalizeRibbon 이 항상 이 규칙으로 다듬는다.
   function ribbonText() {
-    const m = state.message.trim();
-    if (m) return m;
+    const m = String(state.message || '').replace(/\r/g, '');
+    if (m.trim()) return m;
     const th = THEMES[state.theme];
     return th ? themeMsgBare(state.theme) : '';
+  }
+  function normalizeRibbon(raw) {
+    const s = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n');
+    const lines = s.split('\n').slice(0, 2); // 최대 2줄
+    let out = '', count = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (i > 0) out += '\n';
+      const ln = lines[i];
+      for (let j = 0; j < ln.length; j++) {
+        if (count >= 40) break; // 줄바꿈 제외 40자까지
+        out += ln[j]; count++;
+      }
+      if (count >= 40) break;
+    }
+    return out;
   }
 
   // ============================================================
@@ -842,34 +903,146 @@
     ctx.restore();
   }
 
-  // #F8F4EC 손찢음 크림색 종이 액자
+  // ============================================================
+  // 4-A-1. 사진 틀 모양 5종 — 순수 Canvas2D 다각형 (추가 이미지 0 · ₩0)
+  //   torn(손찢음 종이·기본) · circle(동그라미) · heart(하트) · star(별) · polaroid(아래 여백 넓은 흰 액자)
+  // ============================================================
+  const FRAME_SHAPES = ['torn', 'circle', 'heart', 'star', 'polaroid'];
+  const shapeGeoCache = new Map();
+  function frameShapeLayout(shape, size) {
+    if (shape === 'polaroid') return { halfW: size / 2, halfH: size * 0.59, tag: { x: 0, y: size * 0.471, rot: -0.035 } };
+    if (shape === 'circle') return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.27, y: size * 0.395, rot: -0.085 } };
+    if (shape === 'heart') return { halfW: size / 2, halfH: size * 0.452, tag: { x: 0, y: size * 0.33, rot: -0.045 } };
+    if (shape === 'star') return { halfW: size / 2, halfH: size * 0.476, tag: { x: 0, y: size * 0.30, rot: -0.06 } };
+    return { halfW: size / 2, halfH: size / 2, tag: { x: -size * 0.30, y: size * 0.445, rot: -0.085 } };
+  }
+  function scalePoly(poly, f) {
+    const out = new Array(poly.length);
+    for (let i = 0; i < poly.length; i++) out[i] = [poly[i][0] * f, poly[i][1] * f];
+    return out;
+  }
+  function subdividePoly(poly, per) {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      for (let k = 0; k < per; k++) {
+        const u = k / per;
+        out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+      }
+    }
+    return out;
+  }
+  function circlePoly(r, n) {
+    const out = [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2; out.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    return out;
+  }
+  function heartPoly(size) {
+    const out = [], n = 80, sc = size / 32;
+    for (let i = 0; i < n; i++) {
+      const t = i / n * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      out.push([x * sc, (y - 2.5384) * sc]);
+    }
+    return out;
+  }
+  function starPoly(size) {
+    const R = size / 1.9021, cy = 0.0955 * R, out = [];
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const rad = i % 2 === 0 ? R : R * 0.46;
+      out.push([Math.cos(a) * rad, Math.sin(a) * rad + cy]);
+    }
+    return subdividePoly(out, 3);
+  }
+  function rectPoly(cx, cy, w, h, per) {
+    return subdividePoly([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], per || 1);
+  }
+  function getFrameShapeGeo(shape, size, seed) {
+    const key = shape + '|' + Math.round(size * 10) + '|' + seed;
+    let G = shapeGeoCache.get(key);
+    if (G) return G;
+    const inset = Math.max(8, size * 0.045);
+    const L = frameShapeLayout(shape, size);
+    if (shape === 'circle') {
+      const r = size / 2, ri = Math.max(8, r - inset);
+      G = {
+        outer: circlePoly(r, 72), inner: circlePoly(ri, 72),
+        photo: { cy: 0, w: ri * 2, h: ri * 2 },
+        tapes: [[-size * 0.30, -size * 0.40, size * 0.25, size * 0.078, -0.64], [size * 0.30, -size * 0.40, size * 0.25, size * 0.078, 0.64]],
+        tag: L.tag, phScale: 0.76,
+      };
+    } else if (shape === 'heart') {
+      const outer = heartPoly(size);
+      const f = Math.max(0.2, 1 - inset / (size / 2));
+      G = {
+        outer: outer, inner: scalePoly(outer, f),
+        photo: { cy: 0, w: f * size, h: f * 0.9039 * size },
+        tapes: [[-size * 0.235, -size * 0.265, size * 0.25, size * 0.078, -0.58], [size * 0.235, -size * 0.265, size * 0.25, size * 0.078, 0.58]],
+        tag: L.tag, phScale: 0.62,
+      };
+    } else if (shape === 'star') {
+      const outer = starPoly(size);
+      const R = size / 1.9021, f = Math.max(0.2, 1 - inset / R);
+      G = {
+        outer: outer, inner: scalePoly(outer, f),
+        photo: { cy: 0, w: f * size, h: f * 0.9513 * size },
+        tapes: [[-size * 0.25, -size * 0.294, size * 0.25, size * 0.078, -0.62], [size * 0.25, -size * 0.294, size * 0.25, size * 0.078, 0.62]],
+        tag: L.tag, phScale: 0.54,
+      };
+    } else if (shape === 'polaroid') {
+      const W = size, H = size * 1.18, m = size * 0.058;
+      const pw = W - 2 * m, py = -H / 2 + m + pw / 2;
+      G = {
+        outer: rectPoly(0, 0, W, H, 7), inner: rectPoly(0, py, pw, pw, 5),
+        photo: { cy: py, w: pw, h: pw },
+        tapes: [[-size * 0.335, -H / 2 + size * 0.012, size * 0.25, size * 0.078, -0.46], [size * 0.335, -H / 2 + size * 0.012, size * 0.25, size * 0.078, 0.46]],
+        tag: L.tag, phScale: 0.9,
+      };
+    } else {
+      const innerSize = Math.round(size - 2 * inset);
+      G = {
+        outer: getTornPoly(Math.round(size), Math.round(size), seed, size * 0.014, Math.max(10, size * 0.05)),
+        inner: getTornPoly(innerSize, innerSize, seed + 17, size * 0.013, Math.max(10, size * 0.05)),
+        photo: { cy: 0, w: innerSize, h: innerSize },
+        tapes: [[-size * 0.34, -size * 0.465, size * 0.26, size * 0.082, -0.42], [size * 0.34, -size * 0.465, size * 0.26, size * 0.082, 0.42]],
+        tag: L.tag, phScale: 0.9,
+      };
+    }
+    shapeGeoCache.set(key, G);
+    return G;
+  }
+
+  // 사진 틀(액자) 본체 — 모양 5종 · 회전 · 크기 · 이동 모두 opt 로 받는다 (미리보기 · PNG · 영상 공용)
   function drawFrame(ctx, opt) {
     const size = opt.size, seed = opt.seed, boilAmt = opt.boilAmt || 0, tick = opt.tick || 0;
     const theme = opt.theme;
-    const inset = Math.max(8, size * 0.045);
-    const outer = getTornPoly(Math.round(size), Math.round(size), seed, size * 0.014, Math.max(10, size * 0.05));
-    const innerSize = Math.round(size - 2 * inset);
-    const inner = getTornPoly(innerSize, innerSize, seed + 17, size * 0.013, Math.max(10, size * 0.05));
+    const shape = FRAME_SHAPES.indexOf(opt.shape) >= 0 ? opt.shape : 'torn';
+    const G = getFrameShapeGeo(shape, size, seed);
+    const paperCol = shape === 'polaroid' ? '#FFFDFA' : PAPER;
 
     ctx.save();
     ctx.translate(opt.cx, opt.cy);
     ctx.rotate(opt.rot);
 
-    // 1) 크림색 종이 (그림자)
+    // 1) 종이 (그림자 + 채움 + 테두리)
     ctx.save();
     ctx.shadowColor = 'rgba(72,44,26,0.36)';
     ctx.shadowBlur = size * 0.06; ctx.shadowOffsetY = size * 0.028; ctx.shadowOffsetX = size * 0.006;
-    tracePolyLocal(ctx, outer, tick, seed, boilAmt);
-    ctx.fillStyle = PAPER; ctx.fill();
+    tracePolyLocal(ctx, G.outer, tick, seed, boilAmt);
+    ctx.fillStyle = paperCol; ctx.fill();
     ctx.restore();
-    tracePolyLocal(ctx, outer, tick, seed, boilAmt);
-    ctx.lineWidth = Math.max(1.5, size * 0.007); ctx.strokeStyle = 'rgba(208,190,160,0.95)'; ctx.stroke();
+    tracePolyLocal(ctx, G.outer, tick, seed, boilAmt);
+    ctx.lineWidth = Math.max(1.5, size * 0.007);
+    ctx.strokeStyle = shape === 'polaroid' ? 'rgba(199,180,150,0.9)' : 'rgba(208,190,160,0.95)'; ctx.stroke();
 
-    // 2) 사진 (안쪽 손찢음 클립)
+    // 2) 사진 (안쪽 모양 클립)
     ctx.save();
-    tracePolyLocal(ctx, inner, tick, seed + 17, boilAmt);
+    tracePolyLocal(ctx, G.inner, tick, seed + 17, boilAmt);
     ctx.clip();
-    const iw = innerSize, ih = innerSize;
+    ctx.translate(0, G.photo.cy);
+    const iw = G.photo.w, ih = G.photo.h;
     const photo = opt.photo;
     if (photo && photo.naturalWidth) {
       const tr = opt.transform || { zoom: 1, tx: 0, ty: 0 };
@@ -881,24 +1054,25 @@
       g.addColorStop(0, 'rgba(40,25,10,0.12)'); g.addColorStop(0.16, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,25,10,0.07)');
       ctx.fillStyle = g; ctx.fillRect(-iw, -ih, iw * 2, ih * 2);
     } else {
-      drawPhotoPlaceholder(ctx, iw * 0.9);
+      drawPhotoPlaceholder(ctx, Math.min(iw, ih) * G.phScale);
     }
     ctx.restore();
-    tracePolyLocal(ctx, inner, tick, seed + 17, boilAmt);
-    ctx.lineWidth = Math.max(2, size * 0.011); ctx.strokeStyle = 'rgba(82,52,26,0.20)'; ctx.stroke();
+    tracePolyLocal(ctx, G.inner, tick, seed + 17, boilAmt);
+    ctx.lineWidth = Math.max(2, size * 0.011); ctx.strokeStyle = shape === 'polaroid' ? 'rgba(120,96,66,0.16)' : 'rgba(82,52,26,0.20)'; ctx.stroke();
 
-    // 3) 마스킹 테이프 두 조각
-    drawTape(ctx, -size * 0.34, -size * 0.465, size * 0.26, size * 0.082, -0.42, theme.tapes[0], tick, seed + 91, boilAmt);
-    drawTape(ctx, size * 0.34, -size * 0.465, size * 0.26, size * 0.082, 0.42, theme.tapes[1], tick, seed + 93, boilAmt);
+    // 3) 마스킹 테이프 두 조각 — 모양마다 어울리는 자리·각도
+    drawTape(ctx, G.tapes[0][0], G.tapes[0][1], G.tapes[0][2], G.tapes[0][3], G.tapes[0][4], theme.tapes[0], tick, seed + 91, boilAmt);
+    drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
 
-    // 4) 이름표 (이름을 넣었을 때만)
+    // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리
     lastPhotoTag = null;
     const nm = (opt.name || '').trim();
     if (nm) {
       const nsc = state.nameScale || 1;
       const tagFs = Math.round(size * 0.085 * nsc);
+      const tg = G.tag;
       ctx.save();
-      ctx.translate(-size * 0.30, size * 0.445); ctx.rotate(-0.085);
+      ctx.translate(tg.x, tg.y); ctx.rotate(tg.rot);
       ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
       const tw = ctx.measureText(nm).width;
       const w = Math.round(tw + size * 0.115 * nsc), h = Math.round(size * 0.14 * nsc);
@@ -909,14 +1083,14 @@
       ctx.restore();
       ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(nm, 0, 2);
-      // 인라인 편집 터치 영역 — 프레임 회전·이름표 회전까지 반영한 스테이지 좌표(줌/팬 전) 네 모서리
-      const c0 = Math.cos(-0.085), s0 = Math.sin(-0.085);
+      // 인라인 편집 터치 영역 — 프레임 회전·이름표 회전·모양별 자리까지 반영한 스테이지 좌표(줌/팬 전) 네 모서리
+      const c0 = Math.cos(tg.rot), s0 = Math.sin(tg.rot);
       const cf = Math.cos(opt.rot), sf = Math.sin(opt.rot);
       const hw = w / 2, hh = h / 2;
       const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(function (q) {
-        const lx = -size * 0.30 + q[0] * c0 - q[1] * s0;
-        const ly = size * 0.445 + q[0] * s0 + q[1] * c0;
-        return [opt.cx + lx * cf - ly * sf, opt.cy + lx * sf + ly * cf];
+        const lx0 = tg.x + q[0] * c0 - q[1] * s0;
+        const ly0 = tg.y + q[0] * s0 + q[1] * c0;
+        return [opt.cx + lx0 * cf - ly0 * sf, opt.cy + lx0 * sf + ly0 * cf];
       });
       let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
       for (let i = 0; i < pts.length; i++) {
@@ -1788,26 +1962,55 @@
     ctx.restore();
   }
 
-  let lastRibbon = null; // 인라인 편집 터치 영역 (스테이지 좌표 · 줌/팬 전)
+  let lastRibbon = null; // 인라인 편집·드래그 터치 영역 (스테이지 좌표 · 줌/팬 전)
+  // 리본 기본 중심 y — 한 줄일 때 윗변이 76 기준 자리에 머물도록 두 줄이 되어도 윗변을 고정
+  function ribbonBaseY(fs, h) {
+    return 76 - (Math.round(fs * 1.9) + 8) / 2 + h / 2;
+  }
+  // 리본 이동(ribbonOx/ribbonOy)을 캔버스 안으로 clamp — 드래그·렌더 공용
+  function clampRibbon() {
+    const r = lastRibbon;
+    const w = r ? r.w : 400, h = r ? r.h : 100, fs = r ? r.fs : 52;
+    const baseY = ribbonBaseY(fs, h);
+    const cx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
+    const cy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
+    state.ribbonOx = cx - STAGE_W / 2;
+    state.ribbonOy = cy - baseY;
+    return { cx: cx, cy: cy };
+  }
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
     if (!text) { lastRibbon = null; return; } // 문구가 비어 있으면 리본 없이 깔끔하게
+    // 최대 2줄(엔터 줄바꿈) — 끝의 빈 둘째 줄은 접는다
+    let lines = text.replace(/\r/g, '').split('\n').slice(0, 2);
+    while (lines.length > 1 && !lines[lines.length - 1].trim()) lines.pop();
+    if (!lines.length) lines = [text];
     ctx.save();
     let fs = 52 * (state.ribbonScale || 1);
-    ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
-    let tw = ctx.measureText(text).width;
+    const fontStr = function (s) { return '400 ' + s + 'px ' + FONT_DISPLAY; };
+    ctx.font = fontStr(fs);
+    let tw = 0;
+    for (let i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     const maxW = 790;
     if (tw > maxW) {
       // 메시지 최대 40자까지 리본 폭 안에 들어오도록 (최소 18px 까지 줄임)
       fs = Math.max(18, Math.floor(fs * maxW / tw));
-      ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
-      tw = ctx.measureText(text).width;
+      ctx.font = fontStr(fs);
+      tw = 0;
+      for (let i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     }
+    const nLines = lines.length;
+    const lineH = fs * 1.42;
     const w = Math.round(Math.min(920, tw + 128));
-    const h = Math.round(fs * 1.9) + 8;
+    const h = Math.round(fs * 1.9 + (nLines - 1) * lineH) + 8;
     const poly = getTornPoly(w, h, 501, 6.5, 22);
-    const rx = STAGE_W / 2 + bnoise(tick, 53) * 1.0, ry = 76 + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3;
-    lastRibbon = { x: rx, y: ry, w: w, h: h, fs: fs };
+    // 리본 드래그 이동(ribbonOx/ribbonOy) + 캔버스 밖으로 나가지 않게 clamp
+    const baseY = ribbonBaseY(fs, h);
+    const ccx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
+    const ccy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
+    state.ribbonOx = ccx - STAGE_W / 2; state.ribbonOy = ccy - baseY;
+    const rx = ccx + bnoise(tick, 53) * 1.0, ry = ccy + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3;
+    lastRibbon = { x: rx, y: ry, w: w, h: h, fs: fs, lines: nLines, ox: state.ribbonOx, oy: state.ribbonOy, text: text };
     ctx.translate(rx, ry);
     ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
     ctx.save();
@@ -1843,8 +2046,10 @@
       ctx.globalAlpha = 1;
     }
     ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '400 ' + fs + 'px ' + FONT_DISPLAY;
-    ctx.fillText(text, 0, fs * 0.045);
+    ctx.font = fontStr(fs);
+    for (let i = 0; i < nLines; i++) {
+      ctx.fillText(lines[i], 0, (i - (nLines - 1) / 2) * lineH + fs * 0.045);
+    }
     ctx.restore();
   }
 
@@ -1888,7 +2093,7 @@
     const pose = sel.pose;
     const img = poseImg(state.mascot, pose.code);
     const DRAW = MASCOT_GEO.draw, K = DRAW / 440;
-    const ch = state.char, sc = ch.scale, flip = ch.flip;
+    const ch = state.char, sc = ch.scale, flip = ch.flip, crot = ch.rot || 0;
     const mx = MASCOT_GEO.mx + ch.ox, groundY = MASCOT_GEO.groundY + ch.oy;
     const bob = Math.sin(tick * 0.46 + 0.4);
     const hop = -(0.35 + Math.abs(bob)) * pose.hop * (sel.frozen ? 0.5 : 1);
@@ -1899,6 +2104,7 @@
 
     ctx.save();
     ctx.translate(mx + bx, groundY + hop + by);
+    ctx.rotate(crot);              // 캐릭터 회전 (↺/↻ ±10° — 발꿈치 기준 · 뒤집어도 화면 기준으로 한 방향)
     ctx.rotate(sway + br);
     ctx.scale(flip * sc, sc);
     if (img) {
@@ -1908,12 +2114,22 @@
     ctx.restore();
 
     const bh = (pose.bbox[3] - pose.bbox[1]) * K * sc;
-    const halfW = ((pose.bbox[2] - pose.bbox[0]) / 2) * K * sc;
+    const halfW0 = Math.max(90, ((pose.bbox[2] - pose.bbox[0]) / 2) * K * sc);
+    // 회전 후 화면에서 차지하는 사각형(AABB) — 말풍선·히트 판정·이름표·꼬리표가 회전한 캐릭터를 감싸도록
+    const cs = Math.cos(crot), sn = Math.sin(crot);
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    const corners = [[-halfW0, -bh], [halfW0, -bh], [halfW0, 0], [-halfW0, 0]];
+    for (let i = 0; i < corners.length; i++) {
+      const rx = corners[i][0] * cs - corners[i][1] * sn;
+      const ry = corners[i][0] * sn + corners[i][1] * cs;
+      if (rx < minX) minX = rx; if (rx > maxX) maxX = rx;
+      if (ry < minY) minY = ry; if (ry > maxY) maxY = ry;
+    }
     return {
       pose: pose, idx: sel.idx, off: sel.off, frozen: sel.frozen,
-      mx: mx, cx: mx, groundY: groundY, topY: groundY + hop - bh,
-      halfW: Math.max(90, halfW), bottomY: groundY + 12, tick: tick,
-      shadowBottom: groundY + 10 + Math.max(14, 26 * sc),
+      mx: mx, cx: mx, groundY: groundY, topY: groundY + hop + minY,
+      halfW: Math.max(90, Math.max(-minX, maxX)), bottomY: Math.max(groundY + hop + maxY, groundY + 12), tick: tick,
+      shadowBottom: groundY + 10 + Math.max(14, 26 * sc), rot: crot,
     };
   }
 
@@ -2033,7 +2249,8 @@
       cy: FRAME_GEO.cy + state.frameOy + bnoise(tick, 29) * 1.0,
       // 사진 틀 중심 기준 확대·축소 — 테이프·이름표 스티커·사진 내용물까지 함께 스케일 (미리보기·PNG·영상 공통)
       size: FRAME_GEO.size * (state.frameScale || 1),
-      rot: FRAME_GEO.rot + bnoise(tick, 33) * 0.0035,
+      rot: FRAME_GEO.rot + (state.frameRot || 0) + bnoise(tick, 33) * 0.0035,
+      shape: state.frameShape,
       seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
       theme: theme, photo: state.photo, transform: state.photoTr, name: state.name,
     });
@@ -2186,6 +2403,8 @@
       lastTick = t; dirty = false;
       const m = renderScene(stage.ctx, stage.canvas, t);
       if (m) lastMascot = m;
+      // 리본이 한 줄↔두 줄로 높이가 바뀌면 리본 편집 바가 새 자리로 따라간다
+      if (inline && inline.kind === 'ribbon' && lastRibbon && inline.rh !== lastRibbon.h) { inline.rh = lastRibbon.h; positionInline(); }
       // 영상 녹화 중에는 화면 밖 전용 캔버스에 꼬리표 포함 장면을 그려 그걸 녹화한다
       // (미리보기 화면은 녹화 중에도 꼬리표 없이 깨끗)
       if (videoInfo.active && videoInfo.mode === 'record' && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
@@ -2200,14 +2419,22 @@
     const r = stage.canvas.getBoundingClientRect();
     return { x: (e.clientX - r.left) * STAGE_W / r.width, y: (e.clientY - r.top) * STAGE_H / r.height };
   }
+  // 지금 사진 틀의 중심·크기·회전·모양별 반영 폭 (hit 판정 · 바 위치 · 드래그 공용)
+  function frameGeomNow() {
+    const size = FRAME_GEO.size * (state.frameScale || 1);
+    const rot = FRAME_GEO.rot + (state.frameRot || 0);
+    const L = frameShapeLayout(state.frameShape, size);
+    return { cx: FRAME_GEO.cx + state.frameOx, cy: FRAME_GEO.cy + state.frameOy, size: size, rot: rot, halfW: L.halfW, halfH: L.halfH };
+  }
   function hitTarget(p) {
-    const dx = p.x - (FRAME_GEO.cx + state.frameOx), dy = p.y - (FRAME_GEO.cy + state.frameOy);
-    const c = Math.cos(-FRAME_GEO.rot), s = Math.sin(-FRAME_GEO.rot);
+    const g = frameGeomNow();
+    const dx = p.x - g.cx, dy = p.y - g.cy;
+    const c = Math.cos(-g.rot), s = Math.sin(-g.rot);
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
     // 엄지 터치 친화 여유 — 사진 틀 크기 바가 열려 있을 때는 +22 (가장자리·테이프·이름표를 살짝 스쳐도 'photo') ,
     // 닫혀 있을 때는 기존 +12 그대로 (캐릭터 hit 영역을 더 먹지 않게)
-    const half = FRAME_GEO.size * (state.frameScale || 1) / 2 + (frameBarOpen() ? 22 : 12);
-    if (Math.abs(lx) <= half && Math.abs(ly) <= half) return 'photo';
+    const margin = frameBarOpen() ? 22 : 12;
+    if (Math.abs(lx) <= g.halfW + margin && Math.abs(ly) <= g.halfH + margin) return 'photo';
     if (lastMascot) {
       if (Math.abs(p.x - lastMascot.cx) <= lastMascot.halfW + 16 &&
           p.y >= lastMascot.topY - 12 && p.y <= lastMascot.bottomY + 12) return 'mascot';
@@ -2227,6 +2454,33 @@
     state.char.oy = clamp(MASCOT_GEO.groundY + state.char.oy, 430, 712) - MASCOT_GEO.groundY;
   }
   function setCharScale(s) { state.char.scale = clamp(s, 0.55, 1.6); clampChar(); dirty = true; }
+  // 캐릭터 회전 (↺/↻ ±10° 스텝 · ±40° 한도 · 발꿈치 기준) — 정수 걸음(rotSteps)으로 세어 정확히 0 으로 돌아온다
+  function setCharRotSteps(n) {
+    const nv = clamp(n, -CHAR_ROT_STEPS_MAX, CHAR_ROT_STEPS_MAX);
+    if (nv === state.char.rotSteps) return;
+    state.char.rotSteps = nv;
+    state.char.rot = Math.round(nv * CHAR_ROT_STEP * 1e6) / 1e6;
+    dirty = true;
+  }
+  function stepCharRot(dir) { setCharRotSteps((state.char.rotSteps || 0) + dir); }
+  // 사진 틀 회전 (↺/↻ ±10° 스텝 · ±180° 한도 · FRAME_GEO.rot 기준 상대)
+  function setFrameRotSteps(n) {
+    const nv = clamp(n, -FRAME_ROT_STEPS_MAX, FRAME_ROT_STEPS_MAX);
+    if (nv === state.frameRotSteps) return;
+    state.frameRotSteps = nv;
+    state.frameRot = Math.round(nv * FRAME_ROT_STEP * 1e6) / 1e6;
+    dirty = true; positionFrameBar();
+  }
+  function stepFrameRot(dir) { setFrameRotSteps((state.frameRotSteps || 0) + dir); }
+  // 사진 틀 모양 5종 전환 (torn · circle · heart · star · polaroid)
+  function setFrameShape(shape) {
+    if (FRAME_SHAPES.indexOf(shape) < 0 || state.frameShape === shape) return;
+    state.frameShape = shape;
+    document.querySelectorAll('.shape-btn').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-shape') === shape ? 'true' : 'false');
+    });
+    clampFramePos(); dirty = true; positionFrameBar();
+  }
 
   const pointers = new Map();
   let drag = null;
@@ -2259,11 +2513,11 @@
       const r = lastRibbon;
       if (Math.abs(q.x - r.x) <= r.w / 2 + 10 && Math.abs(q.y - r.y) <= r.h / 2 + 10) return 'ribbon';
     }
-    const fdx = q.x - (FRAME_GEO.cx + state.frameOx), fdy = q.y - (FRAME_GEO.cy + state.frameOy);
-    const fc = Math.cos(-FRAME_GEO.rot), fs = Math.sin(-FRAME_GEO.rot);
+    const fg = frameGeomNow();
+    const fdx = q.x - fg.cx, fdy = q.y - fg.cy;
+    const fc = Math.cos(-fg.rot), fs = Math.sin(-fg.rot);
     const flx = fdx * fc - fdy * fs, fly = fdx * fs + fdy * fc;
-    const fhalf = FRAME_GEO.size * (state.frameScale || 1) / 2 + 8;
-    if (Math.abs(flx) <= fhalf && Math.abs(fly) <= fhalf) return 'frame';
+    if (Math.abs(flx) <= fg.halfW + 8 && Math.abs(fly) <= fg.halfH + 8) return 'frame';
     return null;
   }
 
@@ -2275,16 +2529,18 @@
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         const p0 = stagePoint(e);
-        const target = hitTarget(p0);
+        let target = hitTarget(p0);
         const kind = editTargetAt(p0);
         const wasBarOpen = frameBarOpen();
         // 바가 열려 있을 때 프레임/이름표/테이프 위 어디든 잡고 끌면 프레임 전체 이동 (짧은 탭일 때만 pointerup 에서 이름표 편집·바 닫기)
-        const frameGrab = wasBarOpen && target === 'photo';
+        // 리본은 톡(<8px) = 글씨 편집 · 끌면(≥8px) = 리본 자리 이동
+        const frameGrab = wasBarOpen && target === 'photo' && kind !== 'ribbon';
+        if (kind === 'ribbon') target = 'ribbon';
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
         if (kind !== 'frame' && !frameGrab) closeFrameBar();
         tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
-            fox: state.frameOx, foy: state.frameOy } };
+            fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy } };
         if (!target) { drag = null; return; }
         // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
         drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
@@ -2311,7 +2567,7 @@
         // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
         if (pointers.size === 0) {
           const et = editTargetAt(stagePoint(e));
-          c.style.cursor = (et && et !== 'frame') ? 'text' : (et === 'frame' && frameBarOpen() ? 'move' : '');
+          c.style.cursor = et === 'ribbon' ? 'move' : ((et && et !== 'frame') ? 'text' : (et === 'frame' && frameBarOpen() ? 'move' : ''));
         }
         return;
       }
@@ -2338,6 +2594,9 @@
           }
         } else if (drag.target === 'mascot') {
           state.char.ox += dx; state.char.oy += dy; clampChar();
+        } else if (drag.target === 'ribbon') {
+          // 리본을 끌어 옮긴다 (짧은 탭이면 pointerup 에서 기존처럼 글씨 편집 열림)
+          state.ribbonOx += dx; state.ribbonOy += dy; clampRibbon();
         }
         dirty = true;
       } else if (pointers.size === 2 && drag.pinchStart > 0) {
@@ -2360,6 +2619,7 @@
           if (state.photoTr.tx !== cur.orig.tx || state.photoTr.ty !== cur.orig.ty) { state.photoTr.tx = cur.orig.tx; state.photoTr.ty = cur.orig.ty; dirty = true; }
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
+          if (state.ribbonOx !== cur.orig.rox || state.ribbonOy !== cur.orig.roy) { state.ribbonOx = cur.orig.rox; state.ribbonOy = cur.orig.roy; clampRibbon(); dirty = true; }
           if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
         }
@@ -2382,7 +2642,7 @@
       if (inline) return;
       const t = hitTarget(stagePoint(e));
       if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
-      else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; clampChar(); dirty = true; }
+      else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; state.char.rot = 0; state.char.rotSteps = 0; clampChar(); dirty = true; }
     });
   }
 
@@ -2403,6 +2663,7 @@
       input: document.getElementById('inline-input'),
       minus: document.getElementById('inline-minus'),
       plus: document.getElementById('inline-plus'),
+      grip: document.getElementById('inline-grip'),
     };
   }
   function scaleOf(kind) {
@@ -2421,13 +2682,21 @@
   function inlineValueOf(kind) {
     return kind === 'ribbon' ? state.message : kind === 'name' ? state.name : state.customBubble;
   }
+  // 하단 넓은 메시지 1칸(textarea)을 state.message 와 동기화 (2줄이면 위 여백을 줄여 두 줄이 다 보이게)
+  function syncMsgField(val) {
+    const f = document.getElementById('msg-input');
+    if (!f) return;
+    if (f.value !== val) f.value = val;
+    const two = val.indexOf('\n') >= 0;
+    f.classList.toggle('two-lines', two);
+    f.style.paddingTop = two ? '3px' : '';
+  }
   function setInlineValue(kind, raw) {
     const L = INLINE_LIMITS[kind];
-    const val = String(raw == null ? '' : raw).slice(0, L.maxlen);
+    const val = kind === 'ribbon' ? normalizeRibbon(raw) : String(raw == null ? '' : raw).slice(0, L.maxlen);
     if (kind === 'ribbon') {
       state.message = val;
-      const f = document.getElementById('msg-input');
-      if (f && f.value !== val) f.value = val;
+      syncMsgField(val);
     } else if (kind === 'name') {
       state.name = val; // 이름표 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만
     } else {
@@ -2435,6 +2704,15 @@
     }
     dirty = true;
     if (inline && inline.kind === kind) { const el = inlineEls().input; if (el && el.value !== val) el.value = val; }
+  }
+  // 인라인 글씨 입력칸 높이 — 리본이 두 줄이 되면 textarea 도 두 줄 높이로
+  function sizeInlineInput() {
+    const els = inlineEls();
+    if (!inline || !els.input) return;
+    const n = inline.kind === 'ribbon' ? Math.max(1, Math.min(2, els.input.value.split('\n').length)) : 1;
+    const fs = parseFloat(els.input.style.fontSize) || 15;
+    els.input.rows = n;
+    els.input.style.height = Math.max(30, Math.round(fs * 1.3 * n + 10)) + 'px';
   }
   // 스테이지(줌/팬 전) 좌표 → 캔버스 표시용 CSS 좌표 (stage-wrap 기준)
   function stageView(x, y) {
@@ -2457,6 +2735,7 @@
     const gap = Math.max(4, r.height * 0.02);
     let width, left, top, cssFs;
     wrap.style.top = '0px';
+    const prep = function () { input.style.fontSize = cssFs.toFixed(1) + 'px'; sizeInlineInput(); };
     if (inline.kind === 'bubble' && lastBubble) {
       // 말풍선 바로 위에 (말풍선 중심을 덮으며) — 꼬리·머리는 가리지 않게
       const b = lastBubble;
@@ -2465,6 +2744,7 @@
       cssFs = clamp(b.fs * c.k * c.zoom * 0.58, 12, 24);
       wrap.style.width = width + 'px';
       left = clamp(c.x, width / 2 + pad, r.width - width / 2 - pad);
+      prep();
       const hgt = wrap.offsetHeight || 40;
       top = clamp(c.y - hgt / 2, 2, Math.max(2, r.height - hgt - 2));
     } else if (inline.kind === 'name' && lastPhotoTag) {
@@ -2477,18 +2757,20 @@
       cssFs = clamp(t.fs * a.k * a.zoom * 0.62, 12, 22);
       wrap.style.width = width + 'px';
       left = clamp((bLeft + bRight) / 2, width / 2 + pad, r.width - width / 2 - pad);
+      prep();
       const hgt = wrap.offsetHeight || 40;
       top = bTop - hgt - gap;
       if (top < 2) top = bBot + gap;
       top = clamp(top, 2, Math.max(2, r.height - hgt - 2));
     } else {
-      // 리본 자리에 그대로
+      // 리본 자리에 그대로 (2줄이면 +48 — 왼쪽 옮김 손잡이 자리 포함)
       const rb = lastRibbon;
       const c = rb ? stageView(rb.x, rb.y) : { x: r.width / 2, y: 76 * r.width / STAGE_W, k: r.width / STAGE_W, zoom: 1 };
-      width = Math.round(Math.min(maxW, Math.max(200, (rb ? rb.w * c.k * c.zoom + 20 : 0), r.width * 0.56)));
+      width = Math.round(Math.min(maxW, Math.max(200, (rb ? rb.w * c.k * c.zoom + 48 : 0), r.width * 0.56)));
       cssFs = clamp((rb ? rb.fs : 52) * c.k * c.zoom * 0.6, 12, 26);
       wrap.style.width = width + 'px';
       left = clamp(c.x, width / 2 + pad, r.width - width / 2 - pad);
+      prep();
       const hgt = wrap.offsetHeight || 40;
       top = clamp(c.y - hgt / 2, 2, Math.max(2, r.height - hgt - 2));
     }
@@ -2500,7 +2782,6 @@
     wrap.style.width = width + 'px';
     wrap.style.left = Math.round(left) + 'px';
     wrap.style.top = Math.round(top) + 'px';
-    input.style.fontSize = cssFs.toFixed(1) + 'px';
   }
   function openInline(kind) {
     if (!INLINE_LIMITS[kind]) return;
@@ -2510,8 +2791,10 @@
     if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
     if (inline) closeInline(false);
     closeFrameBar(); // 사진 틀 크기 바와 글씨 편집은 동시에 열지 않는다
-    inline = { kind: kind, original: inlineValueOf(kind) };
-    els.input.maxLength = INLINE_LIMITS[kind].maxlen;
+    inline = { kind: kind, original: inlineValueOf(kind), rh: null };
+    if (kind === 'ribbon') els.input.removeAttribute('maxlength'); // 리본은 줄바꿈 제외 40자·2줄 규칙을 normalizeRibbon 이 다듬는다
+    else els.input.setAttribute('maxlength', String(INLINE_LIMITS[kind].maxlen));
+    els.input.setAttribute('enterkeyhint', kind === 'ribbon' ? 'enter' : 'done');
     if (kind === 'ribbon') els.input.placeholder = themeMsgBare(state.theme) || t('msgPh'); // 비우면 리본에 나오는 기본 인사
     else if (kind === 'name') els.input.placeholder = t('namePh');
     else els.input.placeholder = (lastMascot && !(state.customBubble || '').trim()) ? sayOf(lastMascot.pose) : '';
@@ -2522,6 +2805,7 @@
     els.wrap.classList.remove('for-ribbon', 'for-name', 'for-bubble');
     els.wrap.classList.add('for-' + kind);
     positionInline();
+    if (kind === 'ribbon' && lastRibbon) inline.rh = lastRibbon.h;
     try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); }
     try { els.input.select(); } catch (e2) { /* noop */ }
   }
@@ -2540,15 +2824,47 @@
     if (!els.wrap || !els.input) return;
     els.input.addEventListener('input', function () {
       if (!inline) return;
-      const L = INLINE_LIMITS[inline.kind];
-      const v = els.input.value.slice(0, L.maxlen);
-      if (els.input.value !== v) els.input.value = v;
-      setInlineValue(inline.kind, v);
+      const kind = inline.kind;
+      if (kind === 'ribbon') {
+        // 리본: textarea 최대 2줄·40자(줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
+        const raw = els.input.value;
+        const norm = normalizeRibbon(raw);
+        if (raw !== norm) {
+          const pos = Math.min(els.input.selectionStart == null ? norm.length : els.input.selectionStart, norm.length);
+          els.input.value = norm;
+          try { els.input.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+        }
+        setInlineValue('ribbon', norm);
+        sizeInlineInput();
+        positionInline();
+      } else {
+        const L = INLINE_LIMITS[kind];
+        const v = els.input.value.replace(/[\r\n]+/g, ' ').slice(0, L.maxlen);
+        if (els.input.value !== v) els.input.value = v;
+        setInlineValue(kind, v);
+      }
     });
     els.input.addEventListener('keydown', function (e) {
       if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
-      if (e.key === 'Enter') { e.preventDefault(); closeInline(false); }
-      else if (e.key === 'Escape') { e.preventDefault(); closeInline(true); }
+      if (e.key === 'Enter') {
+        if (inline && inline.kind === 'ribbon') {
+          // 엔터 = 둘째 줄 (이미 두 줄이면 닫기)
+          const v = els.input.value;
+          if ((v.match(/\n/g) || []).length >= 1) { e.preventDefault(); closeInline(false); return; }
+          e.preventDefault();
+          const s = els.input.selectionStart == null ? v.length : els.input.selectionStart;
+          const en = els.input.selectionEnd == null ? s : els.input.selectionEnd;
+          const val = normalizeRibbon(v.slice(0, s) + '\n' + v.slice(en));
+          els.input.value = val;
+          const pos = Math.min(s + 1, val.length);
+          try { els.input.setSelectionRange(pos, pos); } catch (e2) { /* noop */ }
+          setInlineValue('ribbon', val);
+          sizeInlineInput();
+          positionInline();
+          return;
+        }
+        e.preventDefault(); closeInline(false);
+      } else if (e.key === 'Escape') { e.preventDefault(); closeInline(true); }
     });
     els.input.addEventListener('blur', function () { closeInline(false); });
     // 입력창 바깥(종이 테두리·버튼)을 눌러도 포커스가 빠지지 않게
@@ -2557,21 +2873,52 @@
     });
     function bindSizeBtn(btn, dir) {
       if (!btn) return;
-      let firedAt = 0;
+      // pointerdown 에서 바로 처리 · click 은 키보드 Enter(detail 0)만 — 바가 웅촉일 때 다른 버튼에 떨어진 click 무시
       btn.addEventListener('pointerdown', function (e) {
         e.preventDefault(); e.stopPropagation();
-        firedAt = performance.now();
         if (inline) stepInlineScale(inline.kind, dir);
       });
       btn.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
-        if (performance.now() - firedAt < 600) { firedAt = 0; return; } // pointerdown 에서 이미 처리
-        if (inline) stepInlineScale(inline.kind, dir);
+        if (e.detail === 0 && inline) stepInlineScale(inline.kind, dir);
       });
       btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
     }
     bindSizeBtn(els.minus, -1);
     bindSizeBtn(els.plus, 1);
+    // 리본 편집 바 왼쪽 ✥ 손잡이를 끌면 편집 중에도 리본 자리가 따라 움직인다
+    const grip = els.grip;
+    if (grip) {
+      let gd = null;
+      grip.addEventListener('pointerdown', function (e) {
+        if (!inline || inline.kind !== 'ribbon') return;
+        e.preventDefault(); e.stopPropagation();
+        gd = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        try { grip.setPointerCapture(e.pointerId); } catch (e2) { /* noop */ }
+      });
+      grip.addEventListener('pointermove', function (e) {
+        if (!gd || e.pointerId !== gd.id) return;
+        e.preventDefault();
+        const r = stage.canvas.getBoundingClientRect();
+        if (!r.width) return;
+        const kx = (STAGE_W / r.width) / (lastView.zoom || 1), ky = (STAGE_H / r.height) / (lastView.zoom || 1);
+        const dx = (e.clientX - gd.x) * kx, dy = (e.clientY - gd.y) * ky;
+        gd.x = e.clientX; gd.y = e.clientY;
+        state.ribbonOx += dx; state.ribbonOy += dy;
+        const c = clampRibbon();
+        if (lastRibbon) { lastRibbon.x = c.cx; lastRibbon.y = c.cy; }
+        dirty = true;
+        positionInline();
+      });
+      const endGrip = function (e) {
+        if (!gd || e.pointerId !== gd.id) return;
+        gd = null;
+        try { grip.releasePointerCapture(e.pointerId); } catch (e2) { /* noop */ }
+      };
+      grip.addEventListener('pointerup', endGrip);
+      grip.addEventListener('pointercancel', endGrip);
+      grip.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
   }
 
   // ============================================================
@@ -2598,6 +2945,8 @@
       bar: document.getElementById('frame-size'),
       minus: document.getElementById('frame-minus'),
       plus: document.getElementById('frame-plus'),
+      rotL: document.getElementById('frame-rot-l'),
+      rotR: document.getElementById('frame-rot-r'),
     };
   }
   function setFrameScale(v) {
@@ -2618,8 +2967,10 @@
     if (!r.width) return;
     const bw = bar.offsetWidth || 110, bh = bar.offsetHeight || 36;
     const pad = Math.max(6, r.width * 0.02);
-    const size = FRAME_GEO.size * (state.frameScale || 1);
-    const p = stageView(FRAME_GEO.cx + state.frameOx, FRAME_GEO.cy + state.frameOy + size / 2);
+    // 사진 틀 아랫쪽 중앙(모양별 halfH 반영 · 화면 기준 세로) — 회전을 눌러도 바가 좌우로 튀지 않아 연달아 눌러도 안전
+    const g = frameGeomNow();
+    const L = frameShapeLayout(state.frameShape, g.size);
+    const p = stageView(g.cx, g.cy + L.halfH);
     let left = clamp(p.x - bw / 2, pad, Math.max(pad, r.width - bw - pad));
     let top = clamp(p.y + 4, pad, Math.max(pad, r.height - bh - pad));
     const t = lastPhotoTag;
@@ -2657,21 +3008,43 @@
     if (!els.bar) return;
     function bindStepBtn(btn, dir) {
       if (!btn) return;
-      let firedAt = 0;
+      // pointerdown 에서 바로 처리 · click 은 키보드 Enter(detail 0)만 — 바 이동 중 다른 버튼에 떨어진 click 무시
       btn.addEventListener('pointerdown', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        firedAt = performance.now();
-        stepFrameScale(dir);
+        e.preventDefault(); e.stopPropagation(); stepFrameScale(dir);
       });
       btn.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
-        if (performance.now() - firedAt < 600) { firedAt = 0; return; } // pointerdown 에서 이미 처리
-        stepFrameScale(dir);
+        if (e.detail === 0) stepFrameScale(dir);
       });
       btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
     }
     bindStepBtn(els.minus, -1);
     bindStepBtn(els.plus, 1);
+    // 회전 ↺/↻ — 누르는 순간 바로 ±10° 스텝
+    function bindRotBtn(btn, dir) {
+      if (!btn) return;
+      btn.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation(); stepFrameRot(dir);
+      });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.detail === 0) stepFrameRot(dir);
+      });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindRotBtn(els.rotL, -1);
+    bindRotBtn(els.rotR, 1);
+    // 모양 5종 (torn · circle · heart · star · polaroid) — 이 버튼에서 시작된 탭만
+    document.querySelectorAll('.shape-btn').forEach(function (btn) {
+      let pdAt = 0;
+      btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); pdAt = performance.now(); });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        const started = pdAt && performance.now() - pdAt < 900;
+        pdAt = 0;
+        if (e.detail === 0 || started) setFrameShape(btn.getAttribute('data-shape'));
+      });
+    });
     // 바 안의 누름은 바깥 탭으로 보지 않는다
     els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     const stageCanvas = document.getElementById('stage');
@@ -3711,6 +4084,7 @@
       strip.appendChild(b);
     });
     syncPoseChips();
+    refreshStripScrolls(); // 포즈 칩 수가 바뀌면 가로 스크롤 가능 여부·화살표도 다시 판정
   }
   function setPhoto(img, meta) {
     state.photo = img;
@@ -3722,23 +4096,94 @@
     dirty = true;
   }
 
-  function syncStripHint() {
-    const wrap = document.getElementById('mascot-wrap');
-    const strip = document.getElementById('mascot-strip');
-    if (!wrap || !strip) return;
-    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-    wrap.classList.toggle('at-end', atEnd);
-  }
-  function bindHorizWheel(strip) {
-    if (!strip) return;
+  // ============================================================
+  // 8-B. 가로 칩 바(캐릭터·포즈) — PC 마우스 휠→가로 스크롤 · ‹/› 버튼 · 드래그 스크롤
+  //   · 스크롤할 것이 있을 때만 양끝 화살표 노출 · 양쪽 끝에서는 각각 비활성
+  //   · 터치 스와이프는 브라우저 기본 그대로
+  // ============================================================
+  const stripScrollers = [];
+  function refreshStripScrolls() { for (let i = 0; i < stripScrollers.length; i++) stripScrollers[i].update(); }
+  function syncStripHint() { refreshStripScrolls(); }
+  function bindStripScroll(wrap, strip, prevBtn, nextBtn) {
+    if (!wrap || !strip) return null;
+    let target = null, raf = 0, animating = false;
+    function maxScroll() { return Math.max(0, strip.scrollWidth - strip.clientWidth); }
+    function scrollable() { return maxScroll() > 1; }
+    function update() {
+      const can = scrollable();
+      const end = strip.scrollLeft >= maxScroll() - 4;
+      wrap.classList.toggle('scrollable', can);
+      wrap.classList.toggle('at-end', !can || end);
+      wrap.classList.toggle('at-start', strip.scrollLeft <= 2);
+      if (prevBtn) { prevBtn.hidden = !can; prevBtn.disabled = !can || strip.scrollLeft <= 2; }
+      if (nextBtn) { nextBtn.hidden = !can; nextBtn.disabled = !can || end; }
+    }
+    function finishAnim() {
+      target = null; animating = false; raf = 0;
+      wrap.classList.remove('scrolling');
+      update();
+    }
+    function tick() {
+      raf = 0;
+      if (target == null) { finishAnim(); return; }
+      const cur = strip.scrollLeft, d = target - cur;
+      if (Math.abs(d) < 1.2) { strip.scrollLeft = target; finishAnim(); return; }
+      strip.scrollLeft = cur + d * 0.30; // 부드럽게 목표까지 감속 (scroll-snap 은 끔)
+      update();
+      // 브라우저 픽셀 반올림으로 더 진행하지 못하면 목표 자리로 맞추고 종료
+      if (Math.abs(strip.scrollLeft - cur) < 0.05) { strip.scrollLeft = target; finishAnim(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function smoothTo(x) {
+      target = clamp(x, 0, maxScroll());
+      if (!animating) { animating = true; wrap.classList.add('scrolling'); raf = requestAnimationFrame(tick); }
+    }
+    function stopAnim() { if (raf) cancelAnimationFrame(raf); finishAnim(); }
+    // 세로 휠 → 가로 scrollLeft 부드럽게 (가로 휠·트랙패드도 그대로)
     strip.addEventListener('wheel', function (e) {
-      if (strip.scrollWidth <= strip.clientWidth + 1) return;
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const atStart = strip.scrollLeft <= 0, atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
-      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
-      strip.scrollLeft += e.deltaY;
+      if (!scrollable() || e.ctrlKey || e.metaKey) return;
+      let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!d) return;
+      if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= strip.clientWidth;
       e.preventDefault();
+      smoothTo((target != null ? target : strip.scrollLeft) + d);
     }, { passive: false });
+    strip.addEventListener('scroll', function () { if (!animating) target = null; update(); }, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); smoothTo(strip.scrollLeft - Math.max(96, strip.clientWidth * 0.7)); });
+    if (nextBtn) nextBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); smoothTo(strip.scrollLeft + Math.max(96, strip.clientWidth * 0.7)); });
+    // 마우스 드래그 스크롤 (칩을 끌어 옮기듯이 · 드래그 뒤 클릭은 무시)
+    let md = null, suppressUntil = 0;
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !scrollable()) return;
+      md = { id: e.pointerId, x: e.clientX, left: strip.scrollLeft, moved: false };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!md || e.pointerId !== md.id) return;
+      const dx = e.clientX - md.x;
+      if (!md.moved) {
+        if (Math.abs(dx) < 5) return;
+        md.moved = true; stopAnim(); wrap.classList.add('dragging');
+      }
+      e.preventDefault();
+      strip.scrollLeft = clamp(md.left - dx, 0, maxScroll());
+      update();
+    });
+    function endDrag(e) {
+      if (!md || e.pointerId !== md.id) return;
+      if (md.moved) suppressUntil = performance.now() + 120;
+      md = null; wrap.classList.remove('dragging');
+      if (!animating) update();
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    strip.addEventListener('click', function (e) { if (performance.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+    strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { update(); }).observe(strip);
+    window.addEventListener('resize', update);
+    update();
+    const api = { update: update, smoothTo: smoothTo, strip: strip };
+    stripScrollers.push(api);
+    return api;
   }
 
   function bindUI() {
@@ -3746,11 +4191,11 @@
     document.querySelectorAll('.mascot-chip').forEach(function (el) {
       el.addEventListener('click', function () { setMascot(el.getAttribute('data-mascot')); });
     });
-    const mStrip = document.getElementById('mascot-strip');
-    if (mStrip) mStrip.addEventListener('scroll', syncStripHint, { passive: true });
-    window.addEventListener('resize', syncStripHint);
-    bindHorizWheel(document.getElementById('mascot-strip'));
-    bindHorizWheel(document.getElementById('pose-strip'));
+    // 가로 스크롤 바(캐릭터·포즈) — 휠·‹/› 버튼·마우스 드래그
+    bindStripScroll(document.getElementById('mascot-wrap'), document.getElementById('mascot-strip'),
+      document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
+    bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
+      document.getElementById('pose-prev'), document.getElementById('pose-next'));
     // 배경 점
     document.querySelectorAll('.bg-dot').forEach(function (el) {
       el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
@@ -3759,11 +4204,24 @@
     document.getElementById('pose-auto').addEventListener('click', function () {
       state.auto = true; syncPoseChips(); dirty = true;
     });
-    // 메시지 (넓은 1칸 · 최대 40자) — 이름 입력칸은 없앴고, 이름표는 카드 위에서 톡! 편집
+    // 메시지 (넓은 1칸 · textarea · 최대 2줄·40자) — 이름 입력칸은 없앴고, 이름표는 카드 위에서 톡! 편집
     const msgInput = document.getElementById('msg-input');
     msgInput.addEventListener('input', function () {
-      state.message = msgInput.value.slice(0, 40); dirty = true;
-      if (inline && inline.kind === 'ribbon') { const el = inlineEls().input; if (el.value !== state.message) el.value = state.message; }
+      const norm = normalizeRibbon(msgInput.value);
+      if (msgInput.value !== norm) {
+        const pos = Math.min(msgInput.selectionStart == null ? norm.length : msgInput.selectionStart, norm.length);
+        msgInput.value = norm;
+        try { msgInput.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+      }
+      state.message = norm; dirty = true;
+      const two = norm.indexOf('\n') >= 0;
+      msgInput.classList.toggle('two-lines', two);
+      msgInput.style.paddingTop = two ? '3px' : '';
+      if (inline && inline.kind === 'ribbon') { const el = inlineEls().input; if (el.value !== norm) el.value = norm; sizeInlineInput(); }
+    });
+    msgInput.addEventListener('keydown', function (e) {
+      if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
+      if (e.key === 'Enter' && ((msgInput.value.match(/\n/g) || []).length >= 1)) e.preventDefault(); // 최대 2줄
     });
     // 사진
     const photoInput = document.getElementById('photo-input');
@@ -3785,6 +4243,9 @@
     // 캐릭터 조절
     document.getElementById('char-minus').addEventListener('click', function () { setCharScale(state.char.scale / 1.12); });
     document.getElementById('char-plus').addEventListener('click', function () { setCharScale(state.char.scale * 1.12); });
+    // 캐릭터 회전 ↺/↻ (±10° 스텝)
+    document.getElementById('char-rot-l').addEventListener('click', function () { stepCharRot(-1); });
+    document.getElementById('char-rot-r').addEventListener('click', function () { stepCharRot(1); });
     const flipBtn = document.getElementById('char-flip');
     flipBtn.addEventListener('click', function () {
       state.char.flip = -state.char.flip;
@@ -3956,9 +4417,12 @@
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
         frameOx: state.frameOx, frameOy: state.frameOy,
+        frameRot: state.frameRot, frameShape: state.frameShape,
+        ribbonOx: state.ribbonOx, ribbonOy: state.ribbonOy, ribbonLines: lastRibbon ? lastRibbon.lines : 0,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         auto: state.auto, poseIdx: state.poseIdx,
-        flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy,
+        flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy, charRot: state.char.rot, charRotSteps: state.char.rotSteps,
+        frameRotSteps: state.frameRotSteps,
         photoZoom: state.photoTr.zoom, photoTx: state.photoTr.tx, photoTy: state.photoTr.ty,
         recordingLock: !!(state.rec && state.rec.active), musicOn: state.musicOn,
         audioState: ac ? ac.state : 'none',
@@ -4008,6 +4472,8 @@
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
+    get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
+    get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },
     get themes() {
       return Object.keys(THEMES).map(function (k) {
         return { key: k, name: themeName(k), greeting: themeMsg(k), bare: themeMsgBare(k),
@@ -4019,6 +4485,7 @@
       const els = frameBarEls();
       const open = !!(els.bar && !els.bar.hidden);
       const base = { open: open, scale: state.frameScale, min: FRAME_LIMITS.min, max: FRAME_LIMITS.max, step: FRAME_LIMITS.step,
+        rot: state.frameRot, rotStep: FRAME_ROT_STEP, shape: state.frameShape,
         ox: Math.round(state.frameOx * 10) / 10, oy: Math.round(state.frameOy * 10) / 10,
         cx: Math.round((FRAME_GEO.cx + state.frameOx) * 10) / 10, cy: Math.round((FRAME_GEO.cy + state.frameOy) * 10) / 10,
         size: Math.round(FRAME_GEO.size * state.frameScale) };
@@ -4034,6 +4501,8 @@
       const s = stage.canvas.getBoundingClientRect();
       return Object.assign(base, {
         value: els.input.value, maxLength: els.input.maxLength, focused: document.activeElement === els.input,
+        textarea: els.input.tagName === 'TEXTAREA', lines: els.input.value.split('\n').length,
+        inputH: Math.round(els.input.getBoundingClientRect().height),
         rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
         stage: { w: Math.round(s.width), h: Math.round(s.height) },
       });
@@ -4042,7 +4511,7 @@
     get mascotBox() {
       if (!lastMascot) return null;
       const m = lastMascot;
-      return { cx: m.cx, halfW: m.halfW, topY: m.topY, bottomY: m.bottomY, shadowBottom: m.shadowBottom };
+      return { cx: m.cx, halfW: m.halfW, topY: m.topY, bottomY: m.bottomY, shadowBottom: m.shadowBottom, rot: m.rot || 0 };
     },
     // 고정 tick 한 장면을 그려 해시 (이름·메시지·포즈·뒤집기 반영을 결정적으로 비교)
     renderHash: function (tick) {
