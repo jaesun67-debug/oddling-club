@@ -65,6 +65,7 @@
       errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
       errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
       shareBtn: '📤 공유하기', shareAria: '방금 만든 카드 공유하기',
+      tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
       linkCopied: '✅ 링크 복사됨!',
@@ -111,6 +112,7 @@
       errPhotoSize: 'Please choose a photo under 25 MB.',
       errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
       shareBtn: '📤 Share', shareAria: 'Share the card you just made',
+      tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
       linkCopied: '✅ Link copied!',
@@ -157,6 +159,7 @@
       errPhotoSize: 'Usa una foto de menos de 25 MB.',
       errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
       shareBtn: '📤 Compartir', shareAria: 'Compartir la tarjeta que acabas de crear',
+      tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
       linkCopied: '✅ ¡Enlace copiado!',
@@ -203,6 +206,7 @@
       errPhotoSize: '25MB以下の写真を選んでください。',
       errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
       shareBtn: '📤 シェア', shareAria: '作ったばかりのカードをシェア',
+      tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
       linkCopied: '✅ リンクをコピーしました！',
@@ -249,6 +253,7 @@
       errPhotoSize: '请选择 25MB 以下的照片。',
       errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
       shareBtn: '📤 分享', shareAria: '分享刚做好的卡片',
+      tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       shareTitle: 'Oddling Club — Visit Your Story',
       shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
       linkCopied: '✅ 链接已复制！',
@@ -805,6 +810,10 @@
   }
 
   // 지금 tick에서 어느 포즈인지 (자동 순환 / 고른 포즈 고정 / 영상 녹화 순환)
+  // 포즈 전환 간격: 한 포즈당 약 1.8초(22프레임, 꽃받침/4시점 첫 포즈는 24프레임 = 2.0초)
+  //   → 7초 영상에 3~4개 포즈가 여유롭게 보인다 (미리보기·WebM 공통)
+  const POSE_DWELL_FRAMES = 22;
+  function holdFrames(p) { return POSE_DWELL_FRAMES + (p.hold >= 7 ? 2 : 0); }
   function poseForTick(tick) {
     const list = POSES[state.mascot];
     let seq, tt;
@@ -824,11 +833,11 @@
       return { idx: idx, pose: list[idx], off: tick, frozen: true };
     }
     let cycle = 0;
-    for (let i = 0; i < seq.length; i++) cycle += list[seq[i]].hold;
+    for (let i = 0; i < seq.length; i++) cycle += holdFrames(list[seq[i]]);
     const ct = ((tt % cycle) + cycle) % cycle;
     let acc = 0;
     for (let i = 0; i < seq.length; i++) {
-      const h = list[seq[i]].hold;
+      const h = holdFrames(list[seq[i]]);
       if (ct < acc + h) return { idx: seq[i], pose: list[seq[i]], off: ct - acc, frozen: false };
       acc += h;
     }
@@ -949,13 +958,72 @@
 
     const m = drawMascot(ctx, tick);
     drawBubble(ctx, tick, m);
+    const tagNom = drawNameSticker(ctx, tick, m, theme);
 
     ctx.restore();
 
     drawGrain(ctx, canvas, tick);
     drawVignette(ctx, canvas);
-    if (opts && opts.stamp) drawStamp(ctx, m, canvas);
+    if (opts && opts.stamp) {
+      // 꼬리표는 장면 변환(줌·팬)을 적용한 뒤의 실제 화면 좌표로 겹침을 검사한다
+      const sr = tagNom ? {
+        x: STAGE_W / 2 + panX + zoom * (tagNom.x - STAGE_W / 2),
+        y: STAGE_H / 2 + panY + zoom * (tagNom.y - STAGE_H / 2),
+        w: tagNom.w * zoom, h: tagNom.h * zoom,
+      } : null;
+      drawStamp(ctx, m, canvas, sr);
+    }
     return m;
+  }
+
+  // ============================================================
+  // 4-A. 캐릭터 이름표 스티커 — 캐릭터 발밑 하단 중앙 (미리보기·PNG·WebM 모두)
+  //   · 사진 왼쪽 아래 '뽀야' 이름표와 짝을 이루는 손찢음 종이 스티커(테마 색)
+  //   · 얼굴·손·사진 액자·우하단 Oddling Club 꼬리표와 겹치지 않는 안전 위치
+  // ============================================================
+  const TAG_FS = 34, TAG_H = 50, TAG_PADX = 24;
+  const tagMetrics = {};
+  function nameTagText() {
+    const k = 'tag_' + state.mascot;
+    const v = t(k);
+    if (v && v !== k) return v;
+    return t('name_' + state.mascot);
+  }
+  function nameTagWidth(text) {
+    const ck = lang + '|' + text;
+    if (!tagMetrics[ck]) {
+      const probe = document.createElement('canvas').getContext('2d');
+      probe.font = '800 ' + TAG_FS + 'px ' + FONT_TEXT;
+      tagMetrics[ck] = Math.ceil(probe.measureText(text).width + TAG_PADX * 2);
+    }
+    return tagMetrics[ck];
+  }
+  function nameTagLayout(m) {
+    const text = nameTagText();
+    const w = nameTagWidth(text), h = TAG_H;
+    const cx0 = m ? m.cx : MASCOT_GEO.mx;
+    const gY = m ? m.groundY : MASCOT_GEO.groundY;
+    const cx = clamp(cx0, 10 + w / 2, STAGE_W - 10 - w / 2);
+    const cy = Math.min(gY + 2, STAGE_H - 10 - h / 2);
+    return { x: cx - w / 2, y: cy - h / 2, w: w, h: h, cx: cx, cy: cy, text: text };
+  }
+  function drawNameSticker(ctx, tick, m, theme) {
+    const L = nameTagLayout(m);
+    ctx.save();
+    ctx.translate(L.cx + bnoise(tick, 131) * 0.8, L.cy + bnoise(tick, 137) * 0.8);
+    ctx.rotate(-0.028 + bnoise(tick, 139) * 0.006);
+    const poly = getTornPoly(L.w, L.h, 977, 3.0, 14);
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 5;
+    tracePolyLocal(ctx, poly, tick, 977, 0.7); ctx.fillStyle = theme.tag; ctx.fill();
+    ctx.restore();
+    tracePolyLocal(ctx, poly, tick, 977, 0.7);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.stroke();
+    ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + TAG_FS + 'px ' + FONT_TEXT;
+    ctx.fillText(L.text, 0, 1.5);
+    ctx.restore();
+    return L;
   }
 
   // ============================================================
@@ -965,9 +1033,9 @@
   //     (좌하단에는 사진 액자 아래 여백이 있어 겹칠 일이 없다)
   // ============================================================
   const STAMP_TEXT = '🐾 Oddling Club · @OddlingClub';
-  const STAMP_FS = 12.5, STAMP_H = 26, STAMP_PADX = 11, STAMP_MARGIN = 12;
+  const STAMP_FS = 11.5, STAMP_H = 24, STAMP_PADX = 10, STAMP_MARGIN = 8;
   let lastStamp = null, stampW = 0;
-  function stampLayout(m) {
+  function stampLayout(m, sr) {
     if (!stampW) {
       const probe = document.createElement('canvas').getContext('2d');
       probe.font = '800 ' + STAMP_FS + 'px ' + FONT_TEXT;
@@ -980,14 +1048,16 @@
       if (!m) return false;
       const x0 = m.cx - m.halfW - 4, x1 = m.cx + m.halfW + 4;
       const y0 = m.topY - 4, y1 = Math.max(m.bottomY, m.shadowBottom || 0) + 6;
-      return r.x < x1 && r.x + r.w > x0 && r.y < y1 && r.y + r.h > y0;
+      if (r.x < x1 && r.x + r.w > x0 && r.y < y1 && r.y + r.h > y0) return true;
+      if (sr && r.x < sr.x + sr.w + 6 && r.x + r.w > sr.x - 6 && r.y < sr.y + sr.h + 6 && r.y + r.h > sr.y - 6) return true;
+      return false;
     };
     let side = 'br', r = br;
     if (hitsMascot(br) && !hitsMascot(bl)) { side = 'bl'; r = bl; }
     return { x: r.x, y: r.y, w: r.w, h: r.h, side: side };
   }
-  function drawStamp(ctx, m, canvas) {
-    const r = stampLayout(m);
+  function drawStamp(ctx, m, canvas, sr) {
+    const r = stampLayout(m, sr);
     lastStamp = { x: r.x, y: r.y, w: r.w, h: r.h, side: r.side,
       canvasW: canvas ? canvas.width : 0, canvasH: canvas ? canvas.height : 0 };
     ctx.save();
@@ -1788,6 +1858,8 @@
         visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
+    get nameSticker() { return nameTagLayout(lastMascot); },
+    get poseDwell() { return { base: POSE_DWELL_FRAMES, fps: FPS, secondsPerPose: +(POSE_DWELL_FRAMES / FPS).toFixed(2) }; },
     get mascotBox() {
       if (!lastMascot) return null;
       const m = lastMascot;
