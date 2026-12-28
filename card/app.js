@@ -46,12 +46,18 @@
       flip: '↔️ 뒤집기', bgAria: '배경',
       bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
       bgNewyearAria: '배경: 2027 새해 인사',
+      bgSpringAria: '배경: 벚꽃 피크닉', bgWinterAria: '배경: 겨울 눈꽃 마을',
       theme_cheer: '무지개 마을', theme_birthday: '버섯 궁전', theme_praise: '마법의 숲', theme_newyear: '2027 새해 인사',
+      theme_spring: '벚꽃 피크닉', theme_winter: '겨울 눈꽃 마을',
       themeMsg_cheer: '{voc}, 힘내! 내가 응원할게!',
       themeMsg_birthday: '{voc}, 생일 축하해!',
       themeMsg_praise: '{voc}, 정말 잘했어!',
       themeMsg_newyear: '{name}, 2027 새해 복 많이 받으세요!',
       themeMsgBare_newyear: '2027 새해 복 많이 받으세요!',
+      themeMsg_spring: '{name}, 오늘도 따뜻한 하루 보내요!',
+      themeMsgBare_spring: '오늘도 따뜻한 하루 보내요!',
+      themeMsg_winter: '{name}, 따뜻한 연말 보내세요!',
+      themeMsgBare_winter: '따뜻한 연말 보내세요!',
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
       name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
@@ -96,12 +102,18 @@
       flip: '↔️ Flip', bgAria: 'Background',
       bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
       bgNewyearAria: 'Background: New Year 2027',
+      bgSpringAria: 'Background: Cherry Blossom Picnic', bgWinterAria: 'Background: Snowflake Village',
       theme_cheer: 'Rainbow Village', theme_birthday: 'Mushroom Palace', theme_praise: 'Magic Forest', theme_newyear: 'New Year 2027',
+      theme_spring: 'Cherry Blossom Picnic', theme_winter: 'Snowflake Village',
       themeMsg_cheer: '{voc}, cheer up! I believe in you!',
       themeMsg_birthday: 'Happy birthday, {voc}!',
       themeMsg_praise: 'Great job, {voc}!',
       themeMsg_newyear: 'Happy New Year 2027, {name}!',
       themeMsgBare_newyear: 'Happy New Year 2027!',
+      themeMsg_spring: 'Have a lovely day, {name}!',
+      themeMsgBare_spring: 'Have a lovely day!',
+      themeMsg_winter: 'Warm wishes to you, {name}!',
+      themeMsgBare_winter: 'Warm wishes to you!',
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
       name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
@@ -146,12 +158,18 @@
       flip: '↔️ Girar', bgAria: 'Fondo',
       bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
       bgNewyearAria: 'Fondo: Año Nuevo 2027',
+      bgSpringAria: 'Fondo: Pícnic de Cerezos en Flor', bgWinterAria: 'Fondo: Aldea de Copos de Nieve',
       theme_cheer: 'Aldea Arcoíris', theme_birthday: 'Palacio de Champiñones', theme_praise: 'Bosque Mágico', theme_newyear: 'Año Nuevo 2027',
+      theme_spring: 'Pícnic de Cerezos en Flor', theme_winter: 'Aldea de Copos de Nieve',
       themeMsg_cheer: '¡Ánimo, {voc}! ¡Creo en ti!',
       themeMsg_birthday: '¡Feliz cumpleaños, {voc}!',
       themeMsg_praise: '¡Lo hiciste genial, {voc}!',
       themeMsg_newyear: '¡Feliz Año Nuevo 2027, {name}!',
       themeMsgBare_newyear: '¡Feliz Año Nuevo 2027!',
+      themeMsg_spring: '¡Que tengas un lindo día, {name}!',
+      themeMsgBare_spring: '¡Que tengas un lindo día!',
+      themeMsg_winter: '¡Felices fiestas, {name}!',
+      themeMsgBare_winter: '¡Felices fiestas!',
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
       name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
@@ -196,12 +214,18 @@
       flip: '↔️ 反転', bgAria: '背景',
       bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
       bgNewyearAria: '背景：2027 新年の挨拶',
+      bgSpringAria: '背景：さくらのピクニック', bgWinterAria: '背景：雪の結晶の村',
       theme_cheer: 'にじの村', theme_birthday: 'きのこのお城', theme_praise: '魔法の森', theme_newyear: '2027 新年の挨拶',
+      theme_spring: 'さくらのピクニック', theme_winter: '雪の結晶の村',
       themeMsg_cheer: '{voc}、がんばって！応援してるよ！',
       themeMsg_birthday: '{voc}、お誕生日おめでとう！',
       themeMsg_praise: '{voc}、すごいね！',
       themeMsg_newyear: '{name}、2027 あけましておめでとう！',
       themeMsgBare_newyear: '2027 あけましておめでとう！',
+      themeMsg_spring: '{name}、今日も素敵な一日を！',
+      themeMsgBare_spring: '今日も素敵な一日を！',
+      themeMsg_winter: '{name}、あたたかい冬を！',
+      themeMsgBare_winter: 'あたたかい冬を！',
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
       name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
@@ -246,12 +270,18 @@
       flip: '↔️ 翻转', bgAria: '背景',
       bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
       bgNewyearAria: '背景：2027 新年问候',
+      bgSpringAria: '背景：樱花野餐', bgWinterAria: '背景：雪花小村',
       theme_cheer: '彩虹小村', theme_birthday: '蘑菇宫殿', theme_praise: '魔法森林', theme_newyear: '2027 新年问候',
+      theme_spring: '樱花野餐', theme_winter: '雪花小村',
       themeMsg_cheer: '{voc}，加油！我看好你！',
       themeMsg_birthday: '{voc}，生日快乐！',
       themeMsg_praise: '{voc}，太棒了！',
       themeMsg_newyear: '{name}，2027 新年快乐！',
       themeMsgBare_newyear: '2027 新年快乐！',
+      themeMsg_spring: '{name}，祝你今天开心！',
+      themeMsgBare_spring: '祝你今天开心！',
+      themeMsg_winter: '{name}，温暖过冬！',
+      themeMsgBare_winter: '温暖过冬！',
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
@@ -363,9 +393,9 @@
     ],
   };
 
-  // 배경 세계 4종 (기본: 버섯 궁전 = birthday) — 배경 점 4개로만 전환
+  // 배경 세계 6종 (기본: 버섯 궁전 = birthday) — 배경 점 6개로만 전환
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
-  // newyear: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural:'newyear') — 클릭할 때만 적용 · alwaysGreet: 이름 비어도 기본 인사 리본 표시
+  // newyear·spring·winter: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural) — alwaysGreet: 이름이 비어도 기본 인사 리본 표시
   const THEMES = {
     cheer: {
       nameKey: 'cheer', bg: 'assets/bg/bg_cheer.webp',
@@ -407,6 +437,30 @@
       poses: [4, 5, 0, 3, 1, 6, 2, 7],
       melody: 'newyear',
       vignette: 'rgba(5,7,26,0.40)',
+    },
+    // 🌸 5번째 배경 — 따뜻한 살구·베이비핑크 봄 하늘 + 종이 언덕·꽃밭·벚꽃나무 + 흩날리는 벚꽃잎 (프로시저럴 0원)
+    spring: {
+      nameKey: 'spring', bg: null, procedural: 'spring', alwaysGreet: true, baseFill: '#FFE3E2',
+      ribbon: '#FFE6EC', ribbonGrad: ['#FFF3F5', '#FFD3DF'], ribbonEdge: '#EFA0B8', ribbonStar: '#FFF8E2', ink: '#6B3A4A',
+      tag: '#FFE1CE', tagInk: '#7C4034',
+      tapes: ['#F7B7C8', '#BFE3B0'],
+      confetti: ['#FFD3DF', '#FFC0D2', '#FFE8EE', '#FFF2D8', '#FFD9C6', '#FFFFFF'],
+      shapes: ['petal', 'petal', 'circle', 'star'],
+      poses: [0, 1, 3, 6, 4, 5, 2, 7],
+      melody: 'spring',
+      vignette: 'rgba(150,80,90,0.15)',
+    },
+    // ❄️ 6번째 배경 — 포근한 연하늘·페일 민트 겨울 하늘 + 눈 덮인 종이 언덕·소나무·따뜻한 노란 창문 오두막 + 내리는 눈송이 (프로시저럴 0원)
+    winter: {
+      nameKey: 'winter', bg: null, procedural: 'winter', alwaysGreet: true, baseFill: '#D6EAF7',
+      ribbon: '#E6F2FD', ribbonGrad: ['#F5FBFF', '#D5E8FA'], ribbonEdge: '#8DB9E0', ribbonStar: '#FFFFFF', ink: '#35506B',
+      tag: '#DCEFFA', tagInk: '#2E5273',
+      tapes: ['#8FC6E8', '#F6C56B'],
+      confetti: ['#FFFFFF', '#EAF6FF', '#D6ECFA', '#FFE9C8', '#C9E6F5', '#F7FCFF'],
+      shapes: ['flake', 'circle', 'circle', 'star'],
+      poses: [0, 3, 4, 1, 5, 6, 2, 7],
+      melody: 'winter',
+      vignette: 'rgba(30,70,110,0.16)',
     },
   };
 
@@ -594,6 +648,20 @@
       ctx.fill(); ctx.stroke();
     } else if (shape === 'ribbon') {
       rr(ctx, -s * 0.62, -s * 0.18, s * 1.24, s * 0.36, s * 0.06); ctx.fill(); ctx.stroke();
+    } else if (shape === 'flake') {
+      // 종이 눈송이 — 6갈래 가지 + 잔가지 (채움 대신 획으로)
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.3, s * 0.085); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const R = s * 0.46;
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ca * R, sa * R); ctx.stroke();
+        const bx = ca * R * 0.60, by = sa * R * 0.60;
+        ctx.beginPath();
+        ctx.moveTo(bx + Math.cos(a + 0.95) * R * 0.30, by + Math.sin(a + 0.95) * R * 0.30);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a - 0.95) * R * 0.30, by + Math.sin(a - 0.95) * R * 0.30);
+        ctx.stroke();
+      }
     } else if (shape === 'petal') {
       ctx.beginPath(); ctx.ellipse(0, 0, s * 0.52, s * 0.27, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else {
@@ -1180,6 +1248,444 @@
     ctx.closePath(); ctx.fill();
   }
 
+  // ============================================================
+  // 4-SP. 🌸 봄 벚꽃 피크닉 — 0원 캔버스 프로시저럴 배경 (AI 생성 0 · 외부 요청 0)
+  //   살구 → 베이비핑크 봄 하늘 + 종이 구름 + 블러시·새싹 종이 언덕 3겹 + 꽃밭 + 벚꽃나무 + 살랑 흩날리는 벚꽃잎
+  //   · 정적 부분(하늘·구름·언덕·꽃밭·나무·종이 섬유)은 2배 캐시에 한 번만 그리고
+  //   · 벚꽃잎 흩날림은 tick의 결정함수라 미리보기·PNG·12fps WebM 모두에서 같은 애니메이션이 재현된다.
+  // ============================================================
+  function paperHillLayer(c, H, fill, rim, rimW, pts) {
+    c.beginPath();
+    c.moveTo(-20, H + 20); c.lineTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2;
+      c.bezierCurveTo(mx, p0[1], mx, p1[1], p1[0], p1[1]);
+    }
+    c.lineTo(STAGE_W + 20, H + 20); c.closePath();
+    c.fillStyle = fill; c.fill();
+    if (rim) {
+      c.save(); c.beginPath();
+      c.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2;
+        c.bezierCurveTo(mx, p0[1], mx, p1[1], p1[0], p1[1]);
+      }
+      c.lineWidth = rimW || 2.4; c.strokeStyle = rim; c.stroke();
+      c.restore();
+    }
+  }
+
+  // 동화책 종이 섬유 질감 (Cream Paper Atelier) — 밝은 섬유 + 어두운 섬유 가닥
+  function paperFibers(c, W, H, seed, n, lightRGB, darkRGB) {
+    const r = mulberry32(seed);
+    for (let i = 0; i < n; i++) {
+      const fx = r() * W, fy = r() * H;
+      const len = 3 + r() * 11, ang = r() * Math.PI;
+      const light = r() < 0.56;
+      const col = light ? lightRGB : darkRGB;
+      c.strokeStyle = 'rgba(' + col + ',' + (light ? (0.05 + r() * 0.07) : (0.035 + r() * 0.055)).toFixed(3) + ')';
+      c.lineWidth = 0.6 + r() * 0.7;
+      c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len); c.stroke();
+    }
+  }
+
+  // 🌸 종이 벚꽃잎 — 밑동이 둥글고 끝에 작은 홈(노치)이 파인 한 장
+  function drawSakuraPetal(ctx, s, col, veinCol) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.bezierCurveTo(s * 0.80, -s * 0.60, s * 0.66, s * 0.44, s * 0.20, s * 0.94);
+    ctx.lineTo(0, s * 0.70);
+    ctx.lineTo(-s * 0.20, s * 0.94);
+    ctx.bezierCurveTo(-s * 0.66, s * 0.44, -s * 0.80, -s * 0.60, 0, -s);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = veinCol || 'rgba(226,132,160,0.42)';
+    ctx.lineWidth = Math.max(0.6, s * 0.09); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.58); ctx.lineTo(0, s * 0.42); ctx.stroke();
+  }
+
+  // 작은 종이 꽃 (5장 꽃잎 + 꽃술) — 봄 꽃밭
+  function drawPaperFlower(c, x, y, r, col, core) {
+    c.fillStyle = col;
+    for (let i = 0; i < 5; i++) {
+      const a = i * Math.PI * 2 / 5 - Math.PI / 2;
+      c.beginPath(); c.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.78, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = core || '#FFE38A';
+    c.beginPath(); c.arc(x, y, r * 0.62, 0, Math.PI * 2); c.fill();
+  }
+
+  // 종이 공예 벚꽃나무 — 자갉색 즄기 + 겹겹 둥근 분홍 꽃송이
+  function drawSakuraTree(c, tx, baseY, s) {
+    c.save();
+    // 즄기
+    c.fillStyle = '#A97462';
+    c.beginPath();
+    c.moveTo(tx - 6 * s, baseY);
+    c.quadraticCurveTo(tx - 3 * s, baseY - 26 * s, tx - 4 * s, baseY - 58 * s);
+    c.lineTo(tx + 4 * s, baseY - 58 * s);
+    c.quadraticCurveTo(tx + 3 * s, baseY - 26 * s, tx + 7 * s, baseY);
+    c.closePath(); c.fill();
+    // 가지
+    c.strokeStyle = '#A97462'; c.lineWidth = 3.2 * s; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(tx, baseY - 50 * s); c.lineTo(tx - 20 * s, baseY - 72 * s); c.stroke();
+    c.beginPath(); c.moveTo(tx, baseY - 50 * s); c.lineTo(tx + 19 * s, baseY - 74 * s); c.stroke();
+    // 꽃송이 (뒤 → 앞)
+    const blobs = [
+      [-26, -80, 20, '#F9B9CB'], [24, -82, 19, '#F9B9CB'], [0, -94, 23, '#FFD0DD'],
+      [-14, -66, 16, '#FFD9E3'], [15, -68, 16, '#FFD9E3'], [-34, -64, 15, '#FFC9D8'],
+      [33, -66, 14, '#FFC9D8'], [0, -78, 17, '#FFE2E9'],
+    ];
+    for (let i = 0; i < blobs.length; i++) {
+      const b = blobs[i];
+      c.fillStyle = b[3];
+      c.beginPath(); c.arc(tx + b[0] * s, baseY + b[1] * s, b[2] * s, 0, Math.PI * 2); c.fill();
+    }
+    // 꽃송이 하이라이트 점
+    c.fillStyle = 'rgba(255,255,255,0.72)';
+    [[-18, -88, 3.2], [8, -100, 2.8], [22, -86, 2.4], [-4, -78, 2.2], [30, -70, 2.0], [-28, -72, 2.0]].forEach(function (d) {
+      c.beginPath(); c.arc(tx + d[0] * s, baseY + d[1] * s, d[2] * s, 0, Math.PI * 2); c.fill();
+    });
+    c.restore();
+  }
+
+  const SP_PETAL_COL = ['#FFC2D6', '#FFA9C4', '#FFE0E9', '#FF9DBB', '#FFEADF', '#FFFFFF'];
+  const SP_PETALS = (function () {
+    const r = mulberry32(30303), a = [];
+    for (let i = 0; i < 38; i++) {
+      a.push({
+        x: r() * STAGE_W, y0: r() * (STAGE_H + 80),
+        vy: 0.72 + r() * 1.12, vx: -0.28 + r() * 0.56,
+        sw: 9 + r() * 18, sf: 0.022 + r() * 0.034, ph: r() * Math.PI * 2,
+        s: 5.8 + r() * 5.2, rot: r() * Math.PI * 2, rv: (r() - 0.5) * 0.07, rs: 0.05 + r() * 0.075,
+        a: 0.82 + r() * 0.18, ci: i % 6,
+      });
+    }
+    return a;
+  })();
+  const spBackdrop = { canvas: null };
+
+  function buildSpringBackdrop() {
+    const c = document.createElement('canvas');
+    c.width = STAGE_W * 2; c.height = STAGE_H * 2;
+    const x = c.getContext('2d');
+    x.scale(2, 2);
+    const W = STAGE_W, H = STAGE_H;
+
+    // 1) 따뜻한 살구 → 베이비핑크 → 크림 봄 하늘
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#FFD9B8');
+    sky.addColorStop(0.26, '#FFD6C8');
+    sky.addColorStop(0.54, '#FFE0DE');
+    sky.addColorStop(0.80, '#FFEFE6');
+    sky.addColorStop(1, '#FFF7EE');
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+
+    // 2) 오른쪽 위 봄 햇살 글로우 + 포근한 해
+    const sun = { x: 862, y: 204, r: 38 };
+    const hg = x.createRadialGradient(sun.x, sun.y, 10, sun.x, sun.y, 270);
+    hg.addColorStop(0, 'rgba(255,248,222,0.95)');
+    hg.addColorStop(0.22, 'rgba(255,234,194,0.56)');
+    hg.addColorStop(0.58, 'rgba(255,216,182,0.20)');
+    hg.addColorStop(1, 'rgba(255,214,180,0)');
+    x.fillStyle = hg; x.fillRect(0, 0, W, H);
+    const dg = x.createRadialGradient(sun.x - 11, sun.y - 11, 4, sun.x, sun.y, sun.r);
+    dg.addColorStop(0, '#FFFEF2'); dg.addColorStop(0.58, '#FFF1C6'); dg.addColorStop(1, '#FFE0A2');
+    x.fillStyle = dg; x.beginPath(); x.arc(sun.x, sun.y, sun.r, 0, Math.PI * 2); x.fill();
+
+    // 3) 종이 구름
+    nyCloud(x, 14, 240, 98, 24, '#FFFDF8', 0.90);
+    nyCloud(x, 616, 180, 76, 17, '#FFFFFF', 0.80);
+    nyCloud(x, 880, 318, 72, 18, '#FFF9F4', 0.74);
+    nyCloud(x, 40, 356, 58, 14, '#FFFFFF', 0.62);
+
+    // 4) 종이 언덕 3겹 — 멀리 블러시 핑크 언덕 → 연두 새싹 언덕 → 앞쪽 풀밭 언덕
+    paperHillLayer(x, H, '#F8CDD9', 'rgba(255,255,255,0.66)', 2.4, [[-20, 598], [130, 564], [300, 598], [470, 560], [660, 596], [830, 564], [980, 588]]);
+    paperHillLayer(x, H, '#D6E9BF', 'rgba(255,255,255,0.72)', 2.4, [[-20, 642], [160, 614], [360, 648], [560, 612], [760, 648], [900, 616], [980, 636]]);
+    paperHillLayer(x, H, '#BBE0A8', 'rgba(255,255,255,0.62)', 2.2, [[-20, 682], [220, 658], [470, 690], [720, 654], [980, 684]]);
+
+    // 5) 앞쪽 풀밭 위 종이 꽃밭 + 풀숱
+    const fr = mulberry32(515151);
+    for (let i = 0; i < 34; i++) {
+      const gx = fr() * W, gy = 694 + fr() * 20, gh = 6 + fr() * 7;
+      x.strokeStyle = 'rgba(112,166,92,0.55)'; x.lineWidth = 1.4; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx - 3, gy - gh); x.moveTo(gx, gy); x.lineTo(gx, gy - gh * 1.25); x.moveTo(gx, gy); x.lineTo(gx + 3.4, gy - gh * 0.9); x.stroke();
+    }
+    const fcols = ['#FFFFFF', '#FFE4EC', '#FFC9DA', '#FFF2BC', '#FFD7E1'];
+    for (let i = 0; i < 30; i++) {
+      const fx2 = 20 + fr() * (W - 40), fy2 = 668 + fr() * 46;
+      const col = fcols[Math.floor(fr() * fcols.length)];
+      drawPaperFlower(x, fx2, fy2, 2.6 + fr() * 2.1, col, fr() < 0.5 ? '#FFE38A' : '#FFC4D4');
+    }
+    // 풀밭에 떨어진 벚꽃잎 몇 장
+    for (let i = 0; i < 22; i++) {
+      x.save();
+      x.translate(fr() * W, 662 + fr() * 52); x.rotate(fr() * Math.PI);
+      x.globalAlpha = 0.8;
+      drawSakuraPetal(x, 4 + fr() * 2.2, SP_PETAL_COL[i % 5]);
+      x.restore();
+    }
+
+    // 6) 양쪽 모서리 종이 공예 벚꽃나무
+    drawSakuraTree(x, 40, 672, 1.0);
+    drawSakuraTree(x, 940, 666, 0.86);
+
+    // 7) 크림 종이 섬유 질감
+    paperFibers(x, W, H, 424243, 1400, '255,246,228', '120,72,84');
+    spBackdrop.canvas = c;
+  }
+
+  function drawSpringBg(ctx, tick) {
+    if (!spBackdrop.canvas) buildSpringBackdrop();
+    ctx.save();
+    ctx.drawImage(spBackdrop.canvas, -8, -8, STAGE_W + 16, STAGE_H + 16);
+
+    // 살랑살랑 흩날리는 벚꽃잎 (배경 레이어 — 액자·캐릭터 뒤)
+    const spanW = STAGE_W + 90, spanH = STAGE_H + 90;
+    for (let i = 0; i < SP_PETALS.length; i++) {
+      const p = SP_PETALS[i];
+      const yy = ((p.y0 + tick * p.vy) % spanH + spanH) % spanH - 45;
+      const xx = ((p.x + tick * p.vx + Math.sin(tick * p.sf + p.ph) * p.sw) % spanW + spanW) % spanW - 45;
+      const fold = 0.42 + 0.58 * Math.abs(Math.cos(tick * p.rs + p.ph));   // 종이 꽃잎이 뒤집히며 접히는 느낌
+      ctx.save();
+      ctx.translate(xx, yy);
+      ctx.rotate(p.rot + tick * p.rv + Math.sin(tick * p.sf + p.ph) * 0.35);
+      ctx.scale(fold, 1);
+      ctx.globalAlpha = p.a;
+      drawSakuraPetal(ctx, p.s, SP_PETAL_COL[p.ci]);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // ============================================================
+  // 4-WN. ❄️ 겨울 눈꽃 마을 — 0원 캔버스 프로시저럴 배경 (AI 생성 0 · 외부 요청 0)
+  //   포근한 연하늘 → 페일 민트 겨울 하늘 + 종이 구름 + 눈 덮인 종이 언덕 3겹 + 소나무 + 따뜻한 노란 창문 오두막
+  //   + 사뿐사뿐 내리는 종이 눈송이 (tick 결정함수)
+  // ============================================================
+  function drawPaperPine(c, px, baseY, h, body, snow) {
+    c.save();
+    // 즄기
+    c.fillStyle = '#8B6A58';
+    c.fillRect(px - Math.max(2, h * 0.035), baseY - h * 0.12, Math.max(4, h * 0.07), h * 0.13);
+    // 가지 3단 (아래 → 위)
+    const tiers = [
+      { y: baseY - h * 0.06, top: baseY - h * 0.52, hw: h * 0.34, col: body },
+      { y: baseY - h * 0.34, top: baseY - h * 0.76, hw: h * 0.27, col: body },
+      { y: baseY - h * 0.58, top: baseY - h, hw: h * 0.20, col: body },
+    ];
+    for (let i = 0; i < tiers.length; i++) {
+      const t = tiers[i];
+      c.beginPath(); c.moveTo(px, t.top); c.lineTo(px + t.hw, t.y); c.lineTo(px - t.hw, t.y); c.closePath();
+      c.fillStyle = t.col; c.fill();
+      c.strokeStyle = 'rgba(46,88,90,0.28)'; c.lineWidth = 1.1; c.stroke();
+      if (snow) {
+        // 눈 얹힌 가지 — 윗변 두 곳에 하얀 눈
+        c.save();
+        c.strokeStyle = snow; c.lineWidth = Math.max(2.6, h * 0.075); c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(px - t.hw * 0.78, t.y - h * 0.035); c.lineTo(px, t.top + h * 0.055); c.lineTo(px + t.hw * 0.78, t.y - h * 0.035);
+        c.stroke();
+        c.restore();
+      }
+    }
+    c.restore();
+  }
+
+  // 따뜻한 노란 창문 오두막 (종이 공예)
+  function drawCabin(c, cx, baseY, s) {
+    const w = 74 * s, wallH = 38 * s, roofH = 32 * s;
+    const x0 = cx - w / 2, wallTop = baseY - wallH, peakY = wallTop - roofH;
+    c.save();
+    // 바닥 눈더미
+    c.fillStyle = '#FFFFFF';
+    c.beginPath(); c.ellipse(cx, baseY + 2 * s, w * 0.68, 7 * s, 0, 0, Math.PI * 2); c.fill();
+    // 굴뚝
+    const chx = x0 + w * 0.72, chW = 9 * s, chTop = wallTop - roofH * 0.70;
+    c.fillStyle = '#8E6552'; c.fillRect(chx, chTop, chW, wallTop - chTop);
+    c.fillStyle = '#FFFFFF'; rr(c, chx - 1.5 * s, chTop - 3 * s, chW + 3 * s, 5 * s, 2.5 * s); c.fill();
+    // 연기 (포근한 종이 구름 3덩이 — 정적)
+    c.fillStyle = 'rgba(255,255,255,0.72)';
+    c.beginPath(); c.arc(chx + chW * 0.5 + 4 * s, chTop - 12 * s, 5.2 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(chx + chW * 0.5 + 9 * s, chTop - 24 * s, 6.4 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(chx + chW * 0.5 + 16 * s, chTop - 36 * s, 4.6 * s, 0, Math.PI * 2); c.fill();
+    // 벽
+    c.fillStyle = '#C99173'; c.fillRect(x0, wallTop, w, wallH);
+    c.strokeStyle = 'rgba(122,74,52,0.30)'; c.lineWidth = 1 * s;
+    for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(x0 + (w * i / 4), wallTop + 2 * s); c.lineTo(x0 + (w * i / 4), baseY); c.stroke(); }
+    // 지붕
+    c.beginPath(); c.moveTo(x0 - 7 * s, wallTop + 1 * s); c.lineTo(cx, peakY); c.lineTo(x0 + w + 7 * s, wallTop + 1 * s); c.closePath();
+    c.fillStyle = '#8B5E4E'; c.fill();
+    // 지붕 위 눈
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = 5.4 * s; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(x0 - 4 * s, wallTop - 1.4 * s); c.lineTo(cx, peakY + 1.2 * s); c.lineTo(x0 + w + 4 * s, wallTop - 1.4 * s); c.stroke();
+    c.beginPath(); c.moveTo(x0 + w + 2 * s, wallTop + 2.4 * s); c.lineTo(x0 + w + 8 * s, wallTop + 3.2 * s); c.stroke();   // 처마에 걸린 눈
+    c.beginPath(); c.moveTo(x0 - 2 * s, wallTop + 2.4 * s); c.lineTo(x0 - 8 * s, wallTop + 3.2 * s); c.stroke();
+    // 문
+    c.fillStyle = '#7C5546'; rr(c, cx - 7 * s, baseY - 24 * s, 14 * s, 24 * s, 2.4 * s); c.fill();
+    c.fillStyle = '#FFE9A8'; c.beginPath(); c.arc(cx + 3.4 * s, baseY - 12.5 * s, 1.4 * s, 0, Math.PI * 2); c.fill();
+    // 창문 2개 — 따뜻한 노란 불빛
+    const wins = [[x0 + w * 0.13, wallTop + 8 * s, 15 * s, 13 * s], [x0 + w * 0.67, wallTop + 8 * s, 15 * s, 13 * s]];
+    for (let i = 0; i < wins.length; i++) {
+      const wd = wins[i];
+      const gl = c.createRadialGradient(wd[0] + wd[2] / 2, wd[1] + wd[3] / 2, 2, wd[0] + wd[2] / 2, wd[1] + wd[3] / 2, 40 * s);
+      gl.addColorStop(0, 'rgba(255,214,120,0.62)'); gl.addColorStop(0.5, 'rgba(255,206,110,0.22)'); gl.addColorStop(1, 'rgba(255,206,110,0)');
+      c.fillStyle = gl; c.beginPath(); c.arc(wd[0] + wd[2] / 2, wd[1] + wd[3] / 2, 40 * s, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FFE27E'; rr(c, wd[0], wd[1], wd[2], wd[3], 2.2 * s); c.fill();
+      c.fillStyle = '#FFF6CE'; rr(c, wd[0] + 2 * s, wd[1] + 2 * s, wd[2] - 4 * s, wd[3] - 4 * s, 1.4 * s); c.fill();
+      c.strokeStyle = '#9B6B52'; c.lineWidth = 1.4 * s;
+      c.beginPath(); c.moveTo(wd[0] + wd[2] / 2, wd[1]); c.lineTo(wd[0] + wd[2] / 2, wd[1] + wd[3]); c.moveTo(wd[0], wd[1] + wd[3] / 2); c.lineTo(wd[0] + wd[2], wd[1] + wd[3] / 2); c.stroke();
+      rr(c, wd[0], wd[1], wd[2], wd[3], 2.2 * s); c.stroke();
+    }
+    c.restore();
+  }
+
+  // 종이 눈사람 (작은 마을 친구) — 하얀 두 원 + 파란 목도리 + 주황 당근 코
+  function drawPaperSnowman(c, sx, baseY, s) {
+    c.save();
+    c.fillStyle = 'rgba(120,160,200,0.22)';
+    c.beginPath(); c.ellipse(sx, baseY, 15 * s, 4.5 * s, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#FFFFFF';
+    c.beginPath(); c.arc(sx, baseY - 13 * s, 14 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sx, baseY - 33 * s, 9.6 * s, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(150,190,225,0.55)'; c.lineWidth = 1.4 * s;
+    c.beginPath(); c.arc(sx, baseY - 13 * s, 14 * s, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(sx, baseY - 33 * s, 9.6 * s, 0, Math.PI * 2); c.stroke();
+    // 목도리
+    c.strokeStyle = '#6FA8D8'; c.lineWidth = 4.6 * s; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(sx - 9 * s, baseY - 25 * s); c.lineTo(sx + 9 * s, baseY - 25 * s); c.stroke();
+    c.beginPath(); c.moveTo(sx + 7 * s, baseY - 24 * s); c.lineTo(sx + 9 * s, baseY - 14 * s); c.stroke();
+    // 눈·코·단추
+    c.fillStyle = '#4B5A6B';
+    c.beginPath(); c.arc(sx - 3.4 * s, baseY - 35 * s, 1.25 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sx + 3.6 * s, baseY - 35 * s, 1.25 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sx, baseY - 13 * s, 1.4 * s, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sx, baseY - 20 * s, 1.4 * s, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#F5A25D';
+    c.beginPath(); c.moveTo(sx, baseY - 31.5 * s); c.lineTo(sx + 8.5 * s, baseY - 29.5 * s); c.lineTo(sx, baseY - 28.5 * s); c.closePath(); c.fill();
+    c.restore();
+  }
+
+  // 종이 눈송이 — 6갈래 가지 + 잔가지
+  function drawPaperFlake(ctx, R, col) {
+    ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(1.2, R * 0.24);
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ca * R, sa * R); ctx.stroke();
+      const bx = ca * R * 0.62, by = sa * R * 0.62;
+      ctx.beginPath();
+      ctx.moveTo(bx + Math.cos(a + 0.95) * R * 0.34, by + Math.sin(a + 0.95) * R * 0.34);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(bx + Math.cos(a - 0.95) * R * 0.34, by + Math.sin(a - 0.95) * R * 0.34);
+      ctx.stroke();
+    }
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(1.1, R * 0.20), 0, Math.PI * 2); ctx.fill();
+  }
+
+  const WN_FLAKE_COL = ['#FFFFFF', '#F4FBFF', '#FFFFFF', '#EAF6FF', '#FFFFFF', '#DCEFFC'];
+  const WN_FLAKES = (function () {
+    const r = mulberry32(60606), a = [];
+    for (let i = 0; i < 46; i++) {
+      const big = i < 15;
+      a.push({
+        x: r() * STAGE_W, y0: r() * (STAGE_H + 70),
+        vy: big ? (0.46 + r() * 0.42) : (0.52 + r() * 0.62), vx: -0.14 + r() * 0.30,
+        sw: 10 + r() * 20, sf: 0.016 + r() * 0.028, ph: r() * Math.PI * 2,
+        s: big ? (7.0 + r() * 4.0) : (2.0 + r() * 1.9), big: big,
+        rot: r() * Math.PI * 2, rv: (r() - 0.5) * 0.02,
+        a: big ? (0.86 + r() * 0.14) : (0.70 + r() * 0.28), ci: i % 6,
+      });
+    }
+    return a;
+  })();
+  const wnBackdrop = { canvas: null };
+
+  function buildWinterBackdrop() {
+    const c = document.createElement('canvas');
+    c.width = STAGE_W * 2; c.height = STAGE_H * 2;
+    const x = c.getContext('2d');
+    x.scale(2, 2);
+    const W = STAGE_W, H = STAGE_H;
+
+    // 1) 연하늘 → 페일 민트 → 크림 지평선 겨울 하늘
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#B4D8F1');
+    sky.addColorStop(0.26, '#C9E6F7');
+    sky.addColorStop(0.54, '#DCF1F1');
+    sky.addColorStop(0.78, '#EEF7F1');
+    sky.addColorStop(0.92, '#FFF6E6');
+    sky.addColorStop(1, '#FFEFD9');
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+
+    // 2) 낮게 뜬 겨울 해 — 크림빛 글로우
+    const sun = { x: 862, y: 204, r: 32 };
+    const hg = x.createRadialGradient(sun.x, sun.y, 8, sun.x, sun.y, 250);
+    hg.addColorStop(0, 'rgba(255,250,232,0.92)');
+    hg.addColorStop(0.24, 'rgba(255,240,206,0.46)');
+    hg.addColorStop(0.6, 'rgba(255,232,200,0.16)');
+    hg.addColorStop(1, 'rgba(255,232,200,0)');
+    x.fillStyle = hg; x.fillRect(0, 0, W, H);
+    const dg = x.createRadialGradient(sun.x - 9, sun.y - 9, 3, sun.x, sun.y, sun.r);
+    dg.addColorStop(0, '#FFFEF6'); dg.addColorStop(0.6, '#FFF6DC'); dg.addColorStop(1, '#FFE9BE');
+    x.fillStyle = dg; x.beginPath(); x.arc(sun.x, sun.y, sun.r, 0, Math.PI * 2); x.fill();
+
+    // 3) 종이 구름
+    nyCloud(x, 14, 240, 98, 24, '#FFFFFF', 0.94);
+    nyCloud(x, 612, 180, 80, 18, '#FFFFFF', 0.88);
+    nyCloud(x, 878, 318, 74, 18, '#F5FBFF', 0.82);
+    nyCloud(x, 42, 356, 60, 14, '#FFFFFF', 0.72);
+
+    // 4) 눈 덮인 종이 언덕 3겹
+    paperHillLayer(x, H, '#D9EAF7', 'rgba(255,255,255,0.92)', 2.6, [[-20, 596], [150, 560], [320, 596], [500, 558], [690, 594], [850, 562], [980, 588]]);
+    paperHillLayer(x, H, '#F1F9FE', 'rgba(255,255,255,0.96)', 2.6, [[-20, 640], [180, 612], [400, 646], [630, 608], [830, 644], [980, 626]]);
+    paperHillLayer(x, H, '#FFFFFF', 'rgba(150,192,226,0.55)', 2.2, [[-20, 680], [240, 656], [500, 688], [760, 650], [980, 682]]);
+
+    // 5) 소나무 종이 공예 (눈 얹힌 가지) — 왼쪽·오른쪽 모서리와 능선
+    drawPaperPine(x, 128, 668, 74, '#4F8F88', '#FFFFFF');
+    drawPaperPine(x, 152, 676, 52, '#5C9E95', '#FFFFFF');
+    drawPaperPine(x, 914, 668, 80, '#4F8F88', '#FFFFFF');
+    drawPaperPine(x, 948, 676, 58, '#5C9E95', '#FFFFFF');
+    drawPaperPine(x, 884, 650, 40, '#5F9F9A', '#FFFFFF');
+
+    // 6) 따뜻한 노란 창문 오두막 (왼쪽 아래) + 작은 눈사람 (오른쪽 아래)
+    drawCabin(x, 62, 656, 1.0);
+    drawPaperSnowman(x, 900, 664, 1.0);
+
+    // 7) 크림 종이 섬유 질감
+    paperFibers(x, W, H, 424244, 1400, '255,255,250', '60,96,130');
+    wnBackdrop.canvas = c;
+  }
+
+  function drawWinterBg(ctx, tick) {
+    if (!wnBackdrop.canvas) buildWinterBackdrop();
+    ctx.save();
+    ctx.drawImage(wnBackdrop.canvas, -8, -8, STAGE_W + 16, STAGE_H + 16);
+
+    // 사뿐사뿐 내리는 종이 눈송이 (배경 레이어 — 액자·캐릭터 뒤)
+    const spanW = STAGE_W + 80, spanH = STAGE_H + 80;
+    for (let i = 0; i < WN_FLAKES.length; i++) {
+      const p = WN_FLAKES[i];
+      const yy = ((p.y0 + tick * p.vy) % spanH + spanH) % spanH - 40;
+      const xx = ((p.x + tick * p.vx + Math.sin(tick * p.sf + p.ph) * p.sw) % spanW + spanW) % spanW - 40;
+      const tw = 0.82 + 0.18 * Math.sin(tick * p.sf * 2.3 + p.ph);
+      ctx.save();
+      ctx.translate(xx, yy);
+      ctx.globalAlpha = p.a * tw;
+      ctx.shadowColor = 'rgba(70,116,158,0.42)'; ctx.shadowBlur = p.big ? 3 : 2; ctx.shadowOffsetY = 1;
+      if (p.big) {
+        ctx.rotate(p.rot + tick * p.rv);
+        drawPaperFlake(ctx, p.s, WN_FLAKE_COL[p.ci]);
+      } else {
+        ctx.fillStyle = WN_FLAKE_COL[p.ci];
+        ctx.beginPath(); ctx.arc(0, 0, p.s, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
     if (!text) return; // 이름·메시지가 비어 있으면 리본 없이 깔끔하게
@@ -1305,6 +1811,7 @@
     };
   }
 
+  let lastBubble = null;
   function drawBubble(ctx, tick, m) {
     if (!m) return;
     const text = sayOf(m.pose);
@@ -1315,15 +1822,18 @@
     const w = Math.round(tw + 54), h = 66;
     const pop = (!m.frozen && m.off === 0) ? 0.88 : 1;
     const bx = clamp(m.cx - 2, w / 2 + 14, STAGE_W - w / 2 - 14);
-    const by = Math.max(m.topY - 26, 150);
+    // v3 버그 수정: 꼬리는 말풍선 아랫변(캐릭터 쪽)으로 — 말풍선을 캐릭터 머리 위로 살짝 띄우고 꼬리 끝이 머리를 가리킨다
+    const TAIL = 18;
+    const by = Math.max(m.topY - h / 2 - TAIL - 6, 150);
     ctx.translate(bx + bnoise(tick, 71) * 0.9, by + bnoise(tick, 73) * 0.9);
     ctx.rotate(-0.035 + bnoise(tick, 79) * 0.008);
     ctx.scale(pop, pop);
     const poly = getTornPoly(w, h, 811, 4.2, 16);
+    // 꼬리 삼각형 좌표 (로컬): 밑변은 말풍선 아랫변 안쪽(y=h/2-6), 꼭짓점은 아래(+y)로
+    const tbY = h / 2 - 6, tA = -42, tB = -8, tP = -28, tTip = h / 2 + TAIL;
     ctx.save();
     ctx.shadowColor = 'rgba(60,35,15,0.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
-    ctx.beginPath();
-    ctx.moveTo(-36, -h + 8); ctx.lineTo(-6, -h + 8); ctx.lineTo(-30, 20); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(tA, tbY); ctx.lineTo(tB, tbY); ctx.lineTo(tP, tTip); ctx.closePath();
     ctx.fillStyle = '#FFFDF8'; ctx.fill();
     ctx.restore();
     ctx.save();
@@ -1332,11 +1842,17 @@
     ctx.restore();
     tracePolyLocal(ctx, poly, tick, 811, 0.9);
     ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.stroke();
+    // 꼬리를 다시 채워 밑변 이음선을 지우고 두 빗변만 테두리로 잇는다
+    ctx.beginPath(); ctx.moveTo(tA, tbY); ctx.lineTo(tB, tbY); ctx.lineTo(tP, tTip); ctx.closePath();
+    ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(tA, tbY + 0.6); ctx.lineTo(tP, tTip); ctx.lineTo(tB, tbY + 0.6);
+    ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.lineJoin = 'round'; ctx.stroke();
     ctx.fillStyle = '#5A4034'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
-    // v2 버그 수정: 말풍선 텍스트를 위쪽(-h/2+3)이 아니라 종이 조각 정중앙에 놓는다
+    // 말풍선 글자는 종이 조각 정중앙에 똑바로
     ctx.fillText(text, 0, -0.5);
     ctx.restore();
+    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text };
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
@@ -1365,6 +1881,18 @@
       ctx.save();
       ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
       drawNewYearBg(ctx, tick);
+      ctx.restore();
+    } else if (theme && theme.procedural === 'spring') {
+      // 🌸 봄 벚꽃 피크닉 — 0원 프로시저럴 배경
+      ctx.save();
+      ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
+      drawSpringBg(ctx, tick);
+      ctx.restore();
+    } else if (theme && theme.procedural === 'winter') {
+      // ❄️ 겨울 눈꽃 마을 — 0원 프로시저럴 배경
+      ctx.save();
+      ctx.translate(bnoise(tick, 11) * 0.8, bnoise(tick, 13) * 0.8);
+      drawWinterBg(ctx, tick);
       ctx.restore();
     } else if (bg) {
       ctx.save();
@@ -1683,6 +2211,20 @@
       ['A4', .5], ['C5', .5], ['F5', .5], ['A5', .5], ['F5', .5], ['A5', .5], ['C6', 1],
       ['B4', .5], ['D5', .5], ['G5', .5], ['B5', .5], ['G5', .5], ['B5', .5], ['D6', 1],
       ['C6', .5], ['G5', .5], ['E5', .5], ['G5', .5], ['C6', 1.5], ['C6', .75], ['E6', .75], ['C6', 1.5],
+    ] },
+    // 🌸 봄 벚꽃 — 자체 작곡 가벼운 생오르골 아르페지오 (C 메이저 펜타토닉)
+    spring: { beat: 0.36, notes: [
+      ['E5', .5], ['G5', .5], ['C6', .5], ['B5', .5], ['G5', .5], ['E5', 1],
+      ['D5', .5], ['G5', .5], ['B5', .5], ['A5', .5], ['G5', .5], ['D5', 1],
+      ['C5', .5], ['E5', .5], ['A5', .5], ['G5', .5], ['E5', .5], ['C5', 1],
+      ['F5', .5], ['A5', .5], ['C6', .5], ['B5', .5], ['A5', .5], ['G5', .5], ['C6', 1.5],
+    ] },
+    // ❄️ 겨울 — 자체 작곡 포근한 생오르골 자장가 (F 메이저)
+    winter: { beat: 0.42, notes: [
+      ['F5', .75], ['E5', .25], ['D5', .5], ['C5', .5], ['A4', .5], ['C5', 1.5],
+      ['D5', .5], ['F5', .5], ['A5', .5], ['G5', .5], ['F5', 1],
+      ['E5', .5], ['G5', .5], ['C6', .5], ['A5', .5], ['G5', .5], ['E5', 1],
+      ['F5', .5], ['A5', .5], ['C6', .5], ['A5', .5], ['G5', .5], ['F5', 1.5],
     ] },
   };
   let ac = null, gate = null, bus = null, recDest = null;
@@ -2298,6 +2840,13 @@
         visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
+    get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
+    get themes() {
+      return Object.keys(THEMES).map(function (k) {
+        return { key: k, name: themeName(k), greeting: themeMsg(k), bare: themeMsgBare(k),
+          procedural: THEMES[k].procedural || null, hasBgImage: !!THEMES[k].bg, melody: THEMES[k].melody };
+      });
+    },
     get nameSticker() { return nameTagLayout(lastMascot); },
     get poseDwell() { return { base: POSE_DWELL_FRAMES, fps: FPS, secondsPerPose: +(POSE_DWELL_FRAMES / FPS).toFixed(2) }; },
     get mascotBox() {
