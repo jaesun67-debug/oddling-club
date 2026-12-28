@@ -7,24 +7,78 @@ GitHub Pages에 그대로 올릴 수 있는 **정적** 인터랙티브 갤러리
 ```
 oddling12_gallery_site/
 ├── index.html                 # 단일 페이지 (HTML + CSS + JS 인라인)
+├── featured.json              # ★ 맨 위 대표 영상 1개 파일 설정 (여기만 고치면 교체)
 ├── README.md                  # 이 문서
+├── preview_hero_pc.jpg        # 로컬 미리보기 스크린샷 1280×800 (사장님 검수용)
+├── preview_hero_mobile.jpg    # 로컬 미리보기 스크린샷 390×844
 └── assets/
     ├── icon.jpg               # 512×512 브랜드 아이콘 (ODDLING_CLUB_ICON_1x1.png 리사이즈)
     ├── hero.jpg               # 1200×675 헤더 배경 (ODDLING_CLUB_BANNER_16x9.png 리사이즈)
     ├── visit_sample.jpg       # 360×250 Visit Your Spot 샘플 결과 컷 (블러 처리한 베란다 벤치에서 잘라 상단 배경 추가 블러)
-    ├── cards/001~012.jpg      # 4:5 (600×750) 웹 최적화 카드 썸네일 · 각 80~113KB
+    ├── featured_demo.mp4      # 대표 영상(웹 경량) · H.264/AAC 1280×720 23.58s 4.9MB (원본: downloads/oddling_v4_full_with_opening_0won/ODDLING_SPARK_V4_OPENING_16x9_23S.mp4 · 오프닝 V3 + 종이오림 댄스)
+    ├── featured_demo.webm     # 같은 영상의 VP9/Opus 폴백 4.8MB (오픈소스 Chromium·Firefox용 · mp4를 읽는 브라우저는 받지 않음)
+    ├── featured_poster.jpg    # 대표 영상 포스터 1280×720 · 168KB (오프닝 V3 로고 정착 프레임 t=1.95s · 로드 전·모션 최소화 설정 시 정지컷)
+    ├── cards/001~012.jpg      # 4:5 (600×750) 웹 최적화 카드 썸네일 · 각 62~113KB
     └── wallpapers/001~012.jpg # 9:16 (1080×1920) 고화질 배경화면 · 각 326~428KB
                                #   하단에 "© RIO STUDIO · Personal Use Only" 워터마크 각인
 ```
 
 - 모든 이미지는 `downloads/…` 원본을 **읽기만 해서** 새로 생성한 사본입니다. 원본 파일은 수정하지 않았습니다.
 - 카드·배경화면 파일명은 도감 번호(`001`~`012`)와 1:1 대응합니다.
+- `cards/001.jpg`는 2026-12-28 **뉴엠버(v2.0 「CINDER CROWN」)** 정본으로 교체됐습니다. 대외 표기는 그대로 **`#001 EMBER`**. (아래 로스터 표 참고)
+
+## 대표 영상 — Featured Showcase (`featured.json` 1줄 교체)
+
+페이지 맨 위 정중앙에 `16:9`(또는 `9:16`) 반응형 플레이어 · 배지 · 제목 · 링크가 뜹니다. **영상을 바꿀 때는 `featured.json`만 고치면 됩니다** (HTML·JS 수정 불필요).
+
+```json
+{
+  "type": "mp4",
+  "src": "assets/featured_demo.mp4",
+  "webm": "assets/featured_demo.webm",
+  "youtube": "Jn2IU7pMn3U",
+  "poster": "assets/featured_poster.jpg",
+  "aspect": "auto",
+  "badge": "NEW · Watch & Dance!",
+  "title": "Oddling Club — Ember's Spark-Spark Dance",
+  "subtitle": "오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개",
+  "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+  "linkLabel": "More on @OddlingClub"
+}
+```
+
+| 필드 | 설명 |
+|---|---|
+| `type` | `"mp4"`(경량 Web/MP4 플레이어) 또는 `"youtube"`(YouTube 임베드) |
+| `src` | mp4일 때 영상 경로 (`"assets/....mp4"`) |
+| `webm` | (선택) 같은 영상의 WebM 폴백. `mp4 → webm` 순서의 `<source>`로 넣어 오픈소스 Chromium·Firefox도 재생 |
+| `youtube` | youtube일 때 영상 ID(`Jn2IU7pMn3U`) 또는 URL(`https://www.youtube.com/shorts/...`) |
+| `poster` | (선택) 로드 전·모션 최소화 시 보여 줄 정지컷 |
+| `aspect` | `"auto"`(mp4 실측 비율로 16:9/9:16 자동) · `"16:9"` · `"9:16"` |
+| `badge` / `title` / `subtitle` | 배지 문구 · 제목 · 부제 (빈 문자열이면 숨김) |
+| `link` / `linkLabel` | 하단 링크 버튼 URL · 문구 |
+| `soundLabel` | (선택) 소리 꺼짐 상태 버튼 문구 (기본 `Tap for sound`) |
+| `enabled` | `false`면 대표 영상 영역 숨김 |
+
+**교체 예시**
+
+- YouTube `#8` `EMBER × NIMBO` 듀오(`Jn2IU7pMn3U`)로 바꾸기 → `"type": "youtube"` 한 단어만 변경 (이미 `youtube` 필드에 ID가 들어 있음)
+- `오프닝 V3`(16:9, 2.6s) mp4를 쓰려면 `"type": "mp4"`, `"src": "assets/오프닝파일.mp4"`, `"webm": ""`
+- 9:16 쇼츠는 `"aspect": "9:16"` (또는 mp4면 `"auto"`로 실측 감지)
+
+**동작**
+
+- mp4: **무음 자동재생 · 루프 · `playsinline`**(iOS·Android 인라인 재생) · 우하단 **`Tap for sound`** 버튼을 누르면 소리 ON(다시 누르면 음소거) · 자동재생이 막힌 브라우저에서는 **`Tap to play`** 오버레이가 대신 뜬다.
+- youtube: `youtube-nocookie.com/embed/{id}` · `autoplay=1&mute=1&loop=1&playlist={id}&controls=0`으로 시작하고, `Tap for sound`를 누르면 `mute=0&controls=1`로 다시 붙어 소리와 컨트롤이 켜진다.
+- `prefers-reduced-motion`(모션 최소화)이면 자동재생하지 않고 포스터 + `Tap to play` 버튼만 보여 준다.
+- 처음 화면 밖으로 스크롤되면 일시정지, 다시 보이면 이어 재생(IntersectionObserver).
+- `featured.json`을 `fetch(…, {cache:'no-store'})`로 읽는다 — `file://`로 열면 못 읽어 같은 내용의 인라인 기본값(`FEATURED_FALLBACK`)으로 동작한다. GitHub Pages(`https`)에서는 정상 적용.
 
 ## 로스터 (#001~#012)
 
 | 번호 | 이름 | 한글 | 원본 |
 |---|---|---|---|
-| #001 | EMBER | 엠버 | `downloads/ember_phone_wallpaper_0won/EMBER_LOCKSCREEN_BRIGHT_STONEMALLOW_9x16.png` |
+| #001 | EMBER | 엠버 | 카드 `assets/cards/001.jpg` ← `downloads/ember_v2_official_sheet_0won/01_FRONT_CANON_V2.png` (뉴엠버 v2.0 「CINDER CROWN」 · 864×1152 → 4:5 크롭 600×750) · 배경화면 `wallpapers/001.jpg`는 기존 v1 원본(`downloads/ember_phone_wallpaper_0won/EMBER_LOCKSCREEN_BRIGHT_STONEMALLOW_9x16.png`) 그대로 |
 | #002 | NIMBO | 님보 | `downloads/ember_weird_friends_0won/03_RAINCLOUD_PANGOLIN.png` |
 | #003 | SEALO | 씰로 | `downloads/top3_mascots_0won/01_WAX_SEAL_SNAIL_M1.png` |
 | #004 | PINO | 피노 | `downloads/top3_mascots_0won/02_MUSICBOX_HEDGEHOG_C1.png` |
@@ -39,6 +93,7 @@ oddling12_gallery_site/
 
 ## 동작 (전부 클라이언트 사이드 · 데모)
 
+- **맨 위 대표 영상 (Featured Showcase)** — `featured.json`이 정하는 1개 영상(기본: 오프닝 V3 + 종이오림 댄스 V4 · 새 EMBER 완편, 16:9 23.58s 무음 루프) + 배지 `NEW · Watch & Dance!` + 제목 + `More on @OddlingClub` 링크. 자세한 교체법은 위 「대표 영상」 절.
 - **랜덤 셔플** — 페이지를 열 때마다 Fisher–Yates로 12장 카드 순서를 완전히 섞고, 상단 `Shuffle` 버튼으로 다시 섞을 수 있습니다.
 - **도감 모달** — 카드 클릭 → 고화질 9:16 미리보기 · `#번호` · 영문/한글 이름 · 한 줄 결함/매력(영·한) · 이전/다음(키보드 ←/→, 모바일 스와이프).
 - **① Download Wallpaper (Free · 9:16)** — `assets/wallpapers/{id}.jpg` 다운로드, 이 기기 다운로드 횟수 `localStorage` 데모 카운터.

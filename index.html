@@ -209,6 +209,101 @@
     .hero-meta li{ display:flex; align-items:center; gap:7px; }
     .hero-meta li::before{ content:""; width:4px; height:4px; border-radius:50%; background: var(--gold); }
 
+    /* ---------------- Featured Showcase (맨 위 정중앙 대표 영상 · data: featured.json) ---------------- */
+    .featured{
+      position: relative;
+      padding: clamp(24px, 4.6vw, 42px) 0 clamp(22px, 4vw, 36px);
+      background:
+        radial-gradient(760px 360px at 50% -4%, rgba(240,178,90,.17), transparent 68%),
+        radial-gradient(620px 340px at 86% 30%, rgba(127,178,122,.10), transparent 70%),
+        linear-gradient(180deg, #0b150f 0%, #0a130e 100%);
+      border-bottom: 1px solid rgba(245,238,223,.07);
+      overflow: hidden;
+    }
+    .featured[hidden]{ display:none; }
+    .feat-wrap{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .feat-kicker{
+      display:inline-flex; align-items:center; gap:10px; margin:0 0 10px;
+      font-size:11px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color: var(--gold);
+    }
+    .feat-kicker::before, .feat-kicker::after{ content:""; width:22px; height:1px; background: linear-gradient(90deg, transparent, rgba(240,178,90,.75)); }
+    .feat-kicker::after{ transform: scaleX(-1); }
+    .feat-badge{
+      display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; padding: 7px 15px 7px 12px; border-radius:999px;
+      font-size:12.5px; font-weight:800; letter-spacing:.05em; color:#2a1a08; white-space:nowrap;
+      background: linear-gradient(180deg, #f9d48f, #eaa54f);
+      box-shadow: 0 10px 26px -10px rgba(233,162,77,.65), inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    .feat-badge[hidden]{ display:none; }
+    .feat-badge::before{
+      content:""; width:8px; height:8px; border-radius:50%; background:#b2300f; flex-shrink:0;
+      box-shadow: 0 0 0 0 rgba(178,48,15,.55); animation: featPulse 1.8s ease-out infinite;
+    }
+    @keyframes featPulse{
+      0%{ box-shadow: 0 0 0 0 rgba(178,48,15,.55); }
+      70%{ box-shadow: 0 0 0 9px rgba(178,48,15,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(178,48,15,0); }
+    }
+    .feat-stage{
+      position: relative; width:100%; margin:0 auto; aspect-ratio: 16 / 9;
+      /* 16:9 · 화면 높이가 낮은 노트북(1280×800 등)에서도 배지·제목·링크까지 첫 화면에 들어오게 높이 반영 */
+      max-width: min(860px, max(520px, calc((100vh - 440px) * 16 / 9)));
+      border-radius: clamp(18px, 3vw, 26px); overflow:hidden; background:#050a07; isolation:isolate;
+      box-shadow: 0 34px 80px -34px rgba(0,0,0,.92), 0 0 0 1px rgba(245,238,223,.15), 0 0 0 6px rgba(240,178,90,.08);
+    }
+    .feat-stage.is-9x16{ aspect-ratio: 9 / 16; max-width: min(100%, 352px, max(200px, calc((100vh - 450px) * 9 / 16))); }
+    .feat-stage video, .feat-stage iframe{
+      position:absolute; inset:0; width:100%; height:100%; display:block; border:0; background:#050a07;
+    }
+    .feat-stage video{ object-fit: cover; }
+    .feat-sound{
+      position:absolute; right: clamp(10px, 2.2vw, 16px); bottom: clamp(10px, 2.2vw, 16px); z-index:3;
+      display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 12px; border-radius:999px;
+      border:1px solid rgba(245,238,223,.32); background: rgba(6,11,8,.62); color:#fbf5e7;
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      font: inherit; font-size:12.5px; font-weight:700; letter-spacing:.02em; white-space:nowrap; cursor:pointer;
+      transition: background .2s ease, border-color .2s ease, transform .15s ease, color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .feat-sound:hover{ background: rgba(20,33,26,.84); border-color: rgba(240,178,90,.65); }
+    .feat-sound:active{ transform: scale(.96); }
+    .feat-sound[aria-pressed="true"]{ background: linear-gradient(180deg, #f8cd85, #e9a24d); color:#231607; border-color: rgba(255,224,168,.9); }
+    .feat-sound svg{ width:16px; height:16px; flex-shrink:0; }
+    .feat-sound:focus-visible, .feat-play:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    .feat-play{
+      position:absolute; inset:0; z-index:2; width:100%; height:100%; padding:0; border:0; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; background: rgba(5,10,7,.36); color:#fff;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .feat-play[hidden]{ display:none; }
+    .feat-play span{
+      display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 22px; border-radius:999px;
+      background: linear-gradient(180deg, #f8cd85, #e9a24d); color:#231607; font-weight:800; font-size:14.5px;
+      box-shadow: 0 14px 34px -10px rgba(233,162,77,.7), inset 0 1px 0 rgba(255,255,255,.45);
+    }
+    .feat-play svg{ width:18px; height:18px; }
+    .feat-title{
+      margin: clamp(14px, 2.2vw, 20px) 0 6px; max-width: 30ch;
+      font-family: var(--font-display); font-weight:600; font-size: clamp(21px, 3.6vw, 31px); line-height:1.12; letter-spacing:-.01em;
+      color:#fbf6ea; text-wrap: balance;
+    }
+    .feat-title[hidden], .feat-sub[hidden]{ display:none; }
+    .feat-sub{ margin:0; max-width: 56ch; font-size: clamp(12.5px, 2.6vw, 14.5px); line-height:1.6; color:#a9b6a6; word-break: keep-all; }
+    .feat-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top: 14px; }
+    .feat-links:empty{ display:none; }
+    .feat-link{
+      display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border-radius:999px; text-decoration:none;
+      font-size:12.5px; font-weight:700; letter-spacing:.02em; color: var(--cream);
+      background: rgba(12,20,15,.62); border:1px solid rgba(245,238,223,.22);
+      transition: background .2s ease, border-color .2s ease, transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .feat-link:hover{ background: rgba(245,238,223,.12); border-color: rgba(240,178,90,.55); }
+    .feat-link:active{ transform: scale(.97); }
+    .feat-link svg{ width:15px; height:15px; flex-shrink:0; }
+    .feat-link svg:first-child{ color:#ff6259; }
+    .feat-link svg:last-child{ color:#c9b891; }
+
     /* ---------------- Deck ---------------- */
     .deck{ padding: clamp(32px, 6vw, 56px) 0 8px; scroll-margin-top: 68px; }
     .deck-top{
@@ -1172,6 +1267,15 @@
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
       <path d="M6 6l12 12M18 6 6 18"/>
     </symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.5a7.8 7.8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 5h5v5"/><path d="M19 5 11 13"/><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"/>
+    </symbol> 
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/>
     </symbol>
@@ -1229,6 +1333,27 @@
   </header>
 
   <main>
+    <!-- ============ Featured Showcase (맨 위 정중앙 대표 영상 · 내용은 featured.json 1개 파일에서 주입) ============ -->
+    <section class="featured" id="featured" aria-label="Featured Showcase" hidden>
+      <div class="wrap feat-wrap">
+        <p class="feat-kicker">Featured Showcase</p>
+        <p class="feat-badge" id="feat-badge">NEW · Watch &amp; Dance!</p>
+        <div class="feat-stage" id="feat-stage" role="region" aria-label="Featured video">
+          <!-- player (video 또는 youtube iframe) injected by JS from featured.json -->
+          <button class="feat-play" id="feat-play" type="button" hidden>
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Tap to play</span>
+          </button>
+          <button class="feat-sound" id="feat-sound" type="button" aria-pressed="false" aria-label="Tap for sound">
+            <svg aria-hidden="true"><use id="feat-sound-ico" href="#i-sound-off"/></svg>
+            <span id="feat-sound-txt">Tap for sound</span>
+          </button>
+        </div>
+        <p class="feat-title" id="feat-title"></p>
+        <p class="feat-sub" id="feat-sub"></p>
+        <div class="feat-links" id="feat-links"></div>
+      </div>
+    </section>
+
     <!-- ============ Hero ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
@@ -3427,7 +3552,164 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLegalBarSpace);
     fitLegalBarSpace();
 
+    /* ---------------- Featured Showcase (맨 위 정중앙 대표 영상 · featured.json 1줄 교체) ----------------
+       대표 영상 교체 = featured.json 만 수정 (이 코드는 그대로):
+         · type:"mp4"     → "src": "assets/....mp4" (선택 "webm": 오픈소스 브라우저 폴백)
+         · type:"youtube" → "youtube": "영상ID 또는 URL"
+         · aspect:"auto" | "16:9" | "9:16" · badge / title / subtitle / link / linkLabel / poster
+       무음 자동재생 루프 + 우하단 소리 버튼(탭하면 소리 ON) · 모션 최소화 설정이면 자동재생 안 함
+       ------------------------------------------------------------------------------------------- */
+    const FEATURED_FALLBACK = {
+      type:'mp4', src:'assets/featured_demo.mp4', webm:'assets/featured_demo.webm', youtube:'Jn2IU7pMn3U', poster:'assets/featured_poster.jpg', aspect:'auto',
+      badge:'NEW · Watch & Dance!', title:"Oddling Club — Ember's Spark-Spark Dance",
+      subtitle:'오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개',
+      link:'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel:'More on @OddlingClub'
+    };
+    function featuredYouTubeId(v) {
+      const s = String(v || '').trim();
+      if (!s) return '';
+      const m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : '';
+    }
+    async function initFeatured() {
+      const sec = $('#featured');
+      if (!sec) return;
+      let cfg = FEATURED_FALLBACK;
+      try {
+        const res = await fetch('featured.json', { cache: 'no-store' });
+        if (res.ok) cfg = Object.assign({}, FEATURED_FALLBACK, await res.json());
+      } catch (err) { /* file:// 또는 오프라인 → 인라인 기본값(featured.json과 동일) 사용 */ }
+      if (!cfg || cfg.enabled === false) return;
+
+      const stage    = $('#feat-stage');
+      const badge    = $('#feat-badge');
+      const titleEl  = $('#feat-title');
+      const subEl    = $('#feat-sub');
+      const linksEl  = $('#feat-links');
+      const soundBtn = $('#feat-sound');
+      const soundTxt = $('#feat-sound-txt');
+      const soundIco = $('#feat-sound-ico');
+      const playBtn  = $('#feat-play');
+
+      if (cfg.badge) { badge.textContent = cfg.badge; } else { badge.hidden = true; }
+      titleEl.textContent = cfg.title || ''; titleEl.hidden = !cfg.title;
+      subEl.textContent = cfg.subtitle || ''; subEl.hidden = !cfg.subtitle;
+      if (cfg.link) {
+        const a = document.createElement('a');
+        a.className = 'feat-link'; a.href = cfg.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.innerHTML = '<svg aria-hidden="true"><use href="#i-play"/></svg><span></span><svg aria-hidden="true"><use href="#i-external"/></svg>';
+        a.querySelector('span').textContent = cfg.linkLabel || 'Watch on YouTube';
+        linksEl.appendChild(a);
+      }
+
+      const aspect = String(cfg.aspect || 'auto').toLowerCase();
+      const applyAspect = (vertical) => stage.classList.toggle('is-9x16', !!vertical);
+      applyAspect(aspect === '9:16' || aspect === '9x16' || aspect === '9/16');
+
+      const soundLabelOff = cfg.soundLabel || 'Tap for sound';
+      const flashSound = (on) => {
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', on ? 'Sound on — tap to mute' : 'Tap for sound');
+        soundIco.setAttribute('href', on ? '#i-sound-on' : '#i-sound-off');
+        soundTxt.textContent = on ? 'Sound On' : soundLabelOff;
+      };
+
+      const type = String(cfg.type || 'mp4').toLowerCase();
+
+      if (type === 'youtube') {
+        const id = featuredYouTubeId(cfg.youtube || cfg.src);
+        if (!id) { sec.hidden = true; return; }
+        const origin = location.protocol.indexOf('http') === 0 ? '&origin=' + encodeURIComponent(location.origin) : '';
+        const q = '?autoplay=1&loop=1&playlist=' + id + '&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1' + origin;
+        let muted = true;
+        const makeFrame = (withSound) => {
+          const f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + id + q + (withSound ? '&mute=0&controls=1' : '&mute=1&controls=0');
+          f.title = cfg.title || 'Oddling Club featured video';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          return f;
+        };
+        let frame = makeFrame(false);
+        stage.insertBefore(frame, playBtn);
+        playBtn.hidden = true;
+        soundBtn.addEventListener('click', () => {
+          muted = !muted;
+          const fresh = makeFrame(!muted);      // 탭(사용자 제스처) → 소리 켬 + 컨트롤 표시
+          stage.replaceChild(fresh, frame);
+          frame = fresh;
+          flashSound(!muted);
+        });
+        flashSound(false);
+        if (cfg.title) stage.setAttribute('aria-label', cfg.title);
+        sec.hidden = false;
+        return;
+      }
+
+      /* ---- type: mp4 — 경량 Web/MP4 플레이어 ---- */
+      const src = cfg.src || cfg.mp4;
+      if (!src) { sec.hidden = true; return; }
+      const video = document.createElement('video');
+      video.muted = true; video.defaultMuted = true;
+      video.loop = true; video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.preload = 'auto';
+      video.autoplay = false;               // 직접 play() 호출 (모션 최소화 설정 존중)
+      if (cfg.poster) video.poster = cfg.poster;
+      video.setAttribute('aria-label', cfg.title || 'Oddling Club featured video');
+      // <source> 순서: mp4(H.264/AAC — iOS·Safari·Chrome·Android) → webm(VP9/Opus — 오픈소스 Chromium·Firefox 폴백, 선택 시에만 받음)
+      [src, cfg.webm].forEach(u => {
+        if (!u) return;
+        const s = document.createElement('source');
+        s.src = u;
+        s.type = /\.webm(\?|$)/i.test(u) ? 'video/webm' : 'video/mp4';
+        video.appendChild(s);
+      });
+      stage.insertBefore(video, playBtn);
+
+      video.addEventListener('loadedmetadata', () => {
+        if (aspect === 'auto' && video.videoWidth && video.videoHeight) applyAspect(video.videoHeight > video.videoWidth);
+      });
+      video.addEventListener('playing', () => { playBtn.hidden = true; });
+      video.addEventListener('error', () => { toast('Featured video could not be loaded.'); });
+
+      let soundOn = false;
+      let resumedByView = false;
+      const startVideo = () => {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { playBtn.hidden = false; });
+      };
+      playBtn.addEventListener('click', () => { resumedByView = false; startVideo(); });
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        video.muted = !soundOn;
+        if (video.paused) { resumedByView = false; startVideo(); }
+        flashSound(soundOn);
+      });
+      flashSound(false);
+
+      if (reduceMotion.matches) {
+        playBtn.hidden = false;             // 모션 최소화: 자동재생 없이 포스터 + 재생 버튼
+      } else {
+        startVideo();
+        if (typeof IntersectionObserver === 'function') {
+          new IntersectionObserver(entries => {
+            entries.forEach(en => {
+              if (en.isIntersecting) {
+                if (resumedByView) { resumedByView = false; video.play().catch(() => { playBtn.hidden = false; }); }
+              } else if (!video.paused) { resumedByView = true; video.pause(); }
+            });
+          }, { threshold: 0.08 }).observe(stage);
+        }
+      }
+      sec.hidden = false;
+    }
+
     /* ---------------- Init ---------------- */
+    initFeatured();
     ODDLINGS.forEach(o => {
       const card = grid.querySelector('.card[data-id="' + o.id + '"]');
       if (card) setAccent(card, o.accent);
