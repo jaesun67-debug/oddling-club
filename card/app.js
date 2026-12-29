@@ -147,7 +147,7 @@
       tag_rio: '리오', tag_roy: '로이', tag_ember_v1: '엠버', tag_ash: '애쉬',
       tag_alice: '앨리스', tag_rabbit: '흰토끼', tag_red: '빨간모자', tag_pinocchio: '피노키오',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
-      shareText: '우리 아이랑 캐릭터가 같이 찍은 카드예요! 여기서 무료로 만들어 보세요 👇',
+      shareText: '귀여운 사진 찍어서 보내 보세요! 👇',
       linkCopied: '✓ 링크 복사됨! 카톡·문자에 붙여넣기',
       shareFail: '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
       shareFileBlocked: '이 화면에선 파일 직접 공유가 막혀 있어요. 우측 ⋮ → 다른 브라우저(크롬)로 열거나, 저장된 사진·영상을 갤러리에서 카톡으로 보내 주세요!',
@@ -241,7 +241,7 @@
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICE', tag_rabbit: 'WHITE RABBIT', tag_red: 'LITTLE RED', tag_pinocchio: 'PINOCCHIO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
-      shareText: 'A card made with my kid and an Oddling friend! Make yours for free here 👇',
+      shareText: 'Snap a cute photo & send it! 👇',
       linkCopied: '✓ Link copied! Paste it into KakaoTalk or a text',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
       shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery to KakaoTalk!',
@@ -335,7 +335,7 @@
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICIA', tag_rabbit: 'CONEJO BLANCO', tag_red: 'CAPERUCITA', tag_pinocchio: 'PINOCHO',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
-      shareText: '¡Una tarjeta con mi peque y un amigo Oddling! Crea la tuya gratis aquí 👇',
+      shareText: '¡Haz una foto linda y envíala! 👇',
       linkCopied: '✓ ¡Enlace copiado! Pégalo en KakaoTalk o en un mensaje',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
       shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería a KakaoTalk.',
@@ -429,7 +429,7 @@
       tag_rio: 'リオ', tag_roy: 'ロイ', tag_ember_v1: 'エンバー', tag_ash: 'アッシュ',
       tag_alice: 'アリス', tag_rabbit: '白うさぎ', tag_red: '赤ずきん', tag_pinocchio: 'ピノキオ',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
-      shareText: 'うちの子とキャラクターが一緒に写ったカードだよ！ここで無料で作ってみてね 👇',
+      shareText: 'かわいい写真を撮って送ってみて！ 👇',
       linkCopied: '✓ リンクをコピーしました！カカオトーク・メッセージに貼り付けてね',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
       shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからカカオトークで送ってください！',
@@ -523,7 +523,7 @@
       tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
       tag_alice: '爱丽丝', tag_rabbit: '白兔', tag_red: '小红帽', tag_pinocchio: '匹诺曹',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
-      shareText: '这是我家孩子和角色一起拍的卡片！在这里免费做一张吧 👇',
+      shareText: '拍张可爱照片发给朋友吧！ 👇',
       linkCopied: '✓ 链接已复制！粘贴到 KakaoTalk 或短信里',
       shareFail: '链接复制失败，请长按地址手动复制。',
       shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 KakaoTalk！',
@@ -655,7 +655,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229n';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229o';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
