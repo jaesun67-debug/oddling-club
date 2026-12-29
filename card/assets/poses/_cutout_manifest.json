@@ -9,12 +9,12 @@
     "label": "정면",
     "file": "assets/poses/nimbo_n1.webp",
     "bbox": [
-     96,
-     39,
-     346,
-     432
+     95,
+     45,
+     344,
+     429
     ],
-    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src": "downloads/oddling_nimbo_clean_0won/nimbo_front_cut.png",
     "src_box": [
      111,
      89,
@@ -27,12 +27,12 @@
     "label": "옆모습",
     "file": "assets/poses/nimbo_n2.webp",
     "bbox": [
-     31,
-     35,
-     408,
-     433
+     30,
+     46,
+     405,
+     430
     ],
-    "src": "downloads/nimbo_character_sheet_0won/NIMBO_OFFICIAL_SHEET.png",
+    "src": "downloads/oddling_nimbo_clean_0won/nimbo_side_cut.png",
     "src_box": [
      459,
      94,
@@ -76,7 +76,8 @@
      1084
     ]
    }
-  ]
+  ],
+  "note": "2026-12-29 al: N1·N2 깨끗 누끼 교체 (코 흰점 0) · 얼굴 220 재크롭"
  },
  "sealo": {
   "label": "씰로",

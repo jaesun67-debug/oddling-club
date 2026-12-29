@@ -615,7 +615,7 @@ textarea.txt.two-lines{padding-top:3px}
 /* ---------- ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!) ----------
  *   · position:fixed 로 .panel 과 정확히 같은 사각형을 덮는다 (JS positionStickerDrawer 가 left/top/width/height 를 맞춤)
  *   · 열려 있는 동안 .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 그대로 · 세로 스크롤 0px
- *   · [머리 ✨ 스티커 · n/8 · ✕] [스티커 칩 4×2] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료] */
+ *   · [머리 ✨ 스티커 · n/8 · ✕] [스티커 칩 1페이지 4×2(8) · 2페이지 4×3(12)] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료] */
 .sticker-drawer{
   position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
   display:flex;flex-direction:column;justify-content:center;gap:5px;
@@ -628,7 +628,7 @@ body.sticker-drawer-open{overflow:hidden}
 body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
 .sticker-title{font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap}
-/* ✨ 2페이지 전환 — 머리 줄 안에 ‹ ● ○ › (0px 세로 증가 · 4×2 한 화면 유지) */
+/* ✨ 2페이지 전환 — 머리 줄 안에 ‹ ● ○ › (0px 세로 증가 · 페이지 1 = 4×2 · 페이지 2 = 4×3 한 화면) */
 .sticker-pager{margin-left:auto;display:inline-flex;align-items:center;gap:2px;flex:none}
 .sticker-page-btn{width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#6B4A3A;font:inherit;font-size:14px;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-page-btn:disabled{opacity:.3;cursor:default;box-shadow:none}
@@ -641,10 +641,10 @@ body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-close:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
-/* 좌우 스와이프 2페이지 — 스크롤 컨테이너 높이 = 칩 2줄 그대로 (0px 증가) · 페이지당 4×2 8종 */
+/* 좌우 스와이프 2페이지 — 스크롤 컨테이너 높이 = 2페이지 3줄에 맞춤 (서랍 안에 0px 넘침 · 2026-12-29 al) · 페이지 1 = 4×2(8종) · 페이지 2 = 4×3(12종 · 20종) */
 .sticker-pages{flex:none;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 .sticker-pages::-webkit-scrollbar{display:none}
-.sticker-chips{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0;scroll-snap-align:start;scroll-snap-stop:always}
+.sticker-chips{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0;align-content:start;scroll-snap-align:start;scroll-snap-stop:always}
 .sticker-chip{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-width:0;height:54px;padding:2px 2px 3px;border-radius:13px;

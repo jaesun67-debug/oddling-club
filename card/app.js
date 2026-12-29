@@ -163,6 +163,11 @@
       stickerDelete: '🗑️ 삭제', stickerDeleteAria: '선택한 스티커 삭제', stickerDone: '✓ 완료', stickerDoneAria: '스티커 붙이기 끝내고 조작판으로 돌아가기',
       st_crown: '왕관', st_shades: '선글라스', st_heart: '하트', st_star: '별', st_bok: '복', st_flower: '꽃', st_bow: '리본', st_sparkle: '반짝이',
       st_party: '폭죽', st_clover: '네잎클로버', st_cake: '케이크', st_gift: '선물', st_money: '돈주머니', st_fire: '불꽃', st_thumb: '엄지척', st_kiss: '뽀뽀',
+      // ===== 20261229al: ✨ 미니 스티커 20종 (+팡파레 · 트럼펫 · 풍선 · 트로피 · 순수 Canvas2D) =====
+      st_party_popper: '팡파레',
+      st_trumpet: '트럼펫',
+      st_balloon: '풍선',
+      st_trophy: '트로피',
       stickerPagerAria: '스티커 페이지', stickerPrevAria: '이전 스티커 페이지', stickerNextAria: '다음 스티커 페이지', stickerPage1Aria: '1페이지', stickerPage2Aria: '2페이지', stickerChips2Aria: '스티커 고르기 — 다음 페이지',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
@@ -247,6 +252,27 @@
       themeMsgBare_cafe: '따뜻한 커피 한 잔의 여유!',
       themeMsg_party: '{name}, 오늘은 신나게 파티해요!',
       themeMsgBare_party: '오늘은 신나게 파티해요!',
+      // ===== 20261229al: 특이·고퀄 일러스트 배경 5종 (구름 기차 · 달나라 · 케이크성 · 눈밭 온천 · 오락실) =====
+      bgCloudtrainAria: '배경: 구름 기차',
+      bgMoonAria: '배경: 달나라',
+      bgCakeAria: '배경: 케이크성',
+      bgOnsenAria: '배경: 눈밭 온천',
+      bgArcadeAria: '배경: 오락실',
+      theme_cloudtrain: '구름 기차',
+      theme_moon: '달나라',
+      theme_cake: '케이크성',
+      theme_onsen: '눈밭 온천',
+      theme_arcade: '오락실',
+      themeMsg_cloudtrain: '{name}, 구름 기차 타고 좋은 꿈 꾸세요!',
+      themeMsg_moon: '{name}, 달나라에서 반짝이는 하루 보내요!',
+      themeMsg_cake: '{name}, 달콤한 케이크성에서 행복한 하루!',
+      themeMsg_onsen: '{name}, 눈밭 온천에서 따뜻하게 쉬어 가요!',
+      themeMsg_arcade: '{name}, 오늘은 신나게 놀러 가요!',
+      themeMsgBare_cloudtrain: '구름 기차 타고 좋은 꿈 꾸세요!',
+      themeMsgBare_moon: '달나라에서 반짝이는 하루 보내요!',
+      themeMsgBare_cake: '달콤한 케이크성에서 행복한 하루!',
+      themeMsgBare_onsen: '눈밭 온천에서 따뜻하게 쉬어 가요!',
+      themeMsgBare_arcade: '오늘은 신나게 놀러 가요!',
       name_boya7: '뽀야',
       name_babyember: '아기 엠버',
       tag_boya7: '뽀야',
@@ -314,6 +340,25 @@
       ps_ul_p1: '너 앞에서만 왜 자꾸 마음이 꼬이지?', ps_ul_p2: '흥, 몰라!',
       pl_lt_p1: '포옹', pl_lt_p2: '인사',
       ps_lt_p1: '네 하루에 도착한 제일 다정한 안부야.', ps_lt_p2: '고마워!',
+      // ===== 20261229al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 추가) =====
+      name_neppaka: '넵파카', tag_neppaka: '넵파카',
+      name_mashu: '마슈', tag_mashu: '마슈',
+      name_maedeupdam: '매듭담', tag_maedeupdam: '매듭담',
+      name_naeiljjin: '내일찐', tag_naeiljjin: '내일찐',
+      name_pista: '피스타', tag_pista: '피스타',
+      name_kkosundeok: '꼬순덕', tag_kkosundeok: '꼬순덕',
+      pl_np_p1: '넵!', pl_np_p2: '꾸벅',
+      ps_np_p1: '넵! (뭔 말인지 모름)', ps_np_p2: '넵!! (일단 깊은 꾸벅)',
+      pl_ms_p1: '반눈', pl_ms_p2: '녹아내림',
+      ps_ms_p1: '너한테 칭찬 들으니까 살살 녹아버렸어.', ps_ms_p2: '으응… 살살 다 녹아버렸어~',
+      pl_md_p1: '인연', pl_md_p2: '인사',
+      ps_md_p1: '좋은 인연 오래오래 이어가요.', ps_md_p2: '좋은 인연, 오래오래~',
+      pl_nj_p1: '뻔뻔', pl_nj_p2: '윙크',
+      ps_nj_p1: '다이어트는 내일의 내가', ps_nj_p2: '내일부터 진짜 한다!',
+      pl_pi_p1: '한 입', pl_pi_p2: '폴짝',
+      ps_pi_p1: '기분 안 좋을 땐 딱 한 입만큼 쉬어가자.', ps_pi_p2: '잠깐 한 입만!',
+      pl_ks_p1: '볍씨', pl_ks_p2: '점프',
+      ps_ks_p1: '작은 복도 모으면 큰 행복!', ps_ks_p2: '복 받아 가세요!',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
@@ -406,6 +451,11 @@
       stickerDelete: '🗑️ Delete', stickerDeleteAria: 'Delete the selected sticker', stickerDone: '✓ Done', stickerDoneAria: 'Finish stickers and go back to the panel',
       st_crown: 'Crown', st_shades: 'Shades', st_heart: 'Heart', st_star: 'Star', st_bok: 'Fortune', st_flower: 'Flower', st_bow: 'Bow', st_sparkle: 'Sparkle',
       st_party: 'Party', st_clover: 'Clover', st_cake: 'Cake', st_gift: 'Gift', st_money: 'Money', st_fire: 'Fire', st_thumb: 'Thumbs Up', st_kiss: 'Kiss',
+      // ===== 20261229al: ✨ 미니 스티커 20종 (+팡파레 · 트럼펫 · 풍선 · 트로피 · 순수 Canvas2D) =====
+      st_party_popper: 'Popper',
+      st_trumpet: 'Trumpet',
+      st_balloon: 'Balloon',
+      st_trophy: 'Trophy',
       stickerPagerAria: 'Sticker pages', stickerPrevAria: 'Previous sticker page', stickerNextAria: 'Next sticker page', stickerPage1Aria: 'Page 1', stickerPage2Aria: 'Page 2', stickerChips2Aria: 'Choose a sticker — next page',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
@@ -489,6 +539,27 @@
       themeMsgBare_cafe: 'Enjoy a warm cup of coffee!',
       themeMsg_party: '{name}, let\'s party tonight!',
       themeMsgBare_party: 'Let\'s party tonight!',
+      // ===== 20261229al: 특이·고퀄 일러스트 배경 5종 (구름 기차 · 달나라 · 케이크성 · 눈밭 온천 · 오락실) =====
+      bgCloudtrainAria: 'Background: Cloud Train',
+      bgMoonAria: 'Background: Moonland',
+      bgCakeAria: 'Background: Cake Castle',
+      bgOnsenAria: 'Background: Snowy Hot Spring',
+      bgArcadeAria: 'Background: Arcade',
+      theme_cloudtrain: 'Cloud Train',
+      theme_moon: 'Moonland',
+      theme_cake: 'Cake Castle',
+      theme_onsen: 'Snowy Hot Spring',
+      theme_arcade: 'Arcade',
+      themeMsg_cloudtrain: '{name}, hop on the cloud train and dream sweet!',
+      themeMsg_moon: '{name}, have a sparkling day on the Moon!',
+      themeMsg_cake: '{name}, have a sweet day at Cake Castle!',
+      themeMsg_onsen: '{name}, warm up at the snowy hot spring!',
+      themeMsg_arcade: '{name}, let\'s play at the arcade today!',
+      themeMsgBare_cloudtrain: 'Hop on the cloud train and dream sweet!',
+      themeMsgBare_moon: 'Have a sparkling day on the Moon!',
+      themeMsgBare_cake: 'Have a sweet day at Cake Castle!',
+      themeMsgBare_onsen: 'Warm up at the snowy hot spring!',
+      themeMsgBare_arcade: 'Let\'s play at the arcade today!',
       name_boya7: 'BOYA',
       name_babyember: 'Baby Ember',
       tag_boya7: 'BOYA',
@@ -556,6 +627,25 @@
       ps_ul_p1: 'Why does my heart keep tangling only in front of you?', ps_ul_p2: 'Hmph, whatever!',
       pl_lt_p1: 'Hug', pl_lt_p2: 'Hello',
       ps_lt_p1: 'The sweetest hello that reached your day.', ps_lt_p2: 'Thank you!',
+      // ===== 20261229al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 추가) =====
+      name_neppaka: 'Neppaka', tag_neppaka: 'NEPPAKA',
+      name_mashu: 'Mashu', tag_mashu: 'MASHU',
+      name_maedeupdam: 'Maedeupdam', tag_maedeupdam: 'MAEDEUPDAM',
+      name_naeiljjin: 'Naeiljjin', tag_naeiljjin: 'NAEILJJIN',
+      name_pista: 'Pista', tag_pista: 'PISTA',
+      name_kkosundeok: 'Kkosundeok', tag_kkosundeok: 'KKOSUNDEOK',
+      pl_np_p1: 'Yep!', pl_np_p2: 'Deep Bow',
+      ps_np_p1: 'Yep! (No idea what you said)', ps_np_p2: 'Yep!! (Bowing deeply first)',
+      pl_ms_p1: 'Half-Lidded', pl_ms_p2: 'Melted',
+      ps_ms_p1: 'Hearing your praise made me melt all over.', ps_ms_p2: 'Mmm… I melted away completely~',
+      pl_md_p1: 'Bond', pl_md_p2: 'Greeting',
+      ps_md_p1: 'May our good bond last long and strong.', ps_md_p2: 'Good bond, long and lasting~',
+      pl_nj_p1: 'Smug', pl_nj_p2: 'Wink',
+      ps_nj_p1: 'Dieting is Tomorrow-Me\'s job', ps_nj_p2: 'Starting for real tomorrow!',
+      pl_pi_p1: 'One Bite', pl_pi_p2: 'Jump',
+      ps_pi_p1: 'When you feel down, take just a one-bite break.', ps_pi_p2: 'Just one quick bite!',
+      pl_ks_p1: 'Grain', pl_ks_p2: 'Jump',
+      ps_ks_p1: 'Little bits of luck add up to big happiness!', ps_ks_p2: 'Take some luck with you!',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
@@ -648,6 +738,11 @@
       stickerDelete: '🗑️ Borrar', stickerDeleteAria: 'Borrar el sticker seleccionado', stickerDone: '✓ Listo', stickerDoneAria: 'Terminar de pegar stickers y volver al panel',
       st_crown: 'Corona', st_shades: 'Gafas', st_heart: 'Corazón', st_star: 'Estrella', st_bok: 'Fortuna', st_flower: 'Flor', st_bow: 'Lazo', st_sparkle: 'Destellos',
       st_party: 'Fiesta', st_clover: 'Trébol', st_cake: 'Pastel', st_gift: 'Regalo', st_money: 'Dinero', st_fire: 'Fuego', st_thumb: 'Pulgar', st_kiss: 'Beso',
+      // ===== 20261229al: ✨ 미니 스티커 20종 (+팡파레 · 트럼펫 · 풍선 · 트로피 · 순수 Canvas2D) =====
+      st_party_popper: 'Confeti',
+      st_trumpet: 'Trompeta',
+      st_balloon: 'Globo',
+      st_trophy: 'Trofeo',
       stickerPagerAria: 'Páginas de stickers', stickerPrevAria: 'Página anterior de stickers', stickerNextAria: 'Página siguiente de stickers', stickerPage1Aria: 'Página 1', stickerPage2Aria: 'Página 2', stickerChips2Aria: 'Elegir sticker — página siguiente',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
@@ -731,6 +826,27 @@
       themeMsgBare_cafe: '¡Disfruta un café calentito!',
       themeMsg_party: '{name}, ¡hoy toca fiesta!',
       themeMsgBare_party: '¡Hoy toca fiesta!',
+      // ===== 20261229al: 특이·고퀄 일러스트 배경 5종 (구름 기차 · 달나라 · 케이크성 · 눈밭 온천 · 오락실) =====
+      bgCloudtrainAria: 'Fondo: Tren de Nubes',
+      bgMoonAria: 'Fondo: País de la Luna',
+      bgCakeAria: 'Fondo: Castillo de Pastel',
+      bgOnsenAria: 'Fondo: Termas Nevadas',
+      bgArcadeAria: 'Fondo: Salón Arcade',
+      theme_cloudtrain: 'Tren de Nubes',
+      theme_moon: 'País de la Luna',
+      theme_cake: 'Castillo de Pastel',
+      theme_onsen: 'Termas Nevadas',
+      theme_arcade: 'Salón Arcade',
+      themeMsg_cloudtrain: '{name}, ¡súbete al tren de nubes y sueña bonito!',
+      themeMsg_moon: '{name}, ¡que tengas un día brillante en la Luna!',
+      themeMsg_cake: '{name}, ¡un día dulce en el Castillo de Pastel!',
+      themeMsg_onsen: '{name}, ¡calentito en las termas nevadas!',
+      themeMsg_arcade: '{name}, ¡hoy vamos a jugar al arcade!',
+      themeMsgBare_cloudtrain: '¡Súbete al tren de nubes y sueña bonito!',
+      themeMsgBare_moon: '¡Que tengas un día brillante en la Luna!',
+      themeMsgBare_cake: '¡Un día dulce en el Castillo de Pastel!',
+      themeMsgBare_onsen: '¡Calentito en las termas nevadas!',
+      themeMsgBare_arcade: '¡Hoy vamos a jugar al arcade!',
       name_boya7: 'BOYA',
       name_babyember: 'Bebé Ember',
       tag_boya7: 'BOYA',
@@ -798,6 +914,25 @@
       ps_ul_p1: '¿Por qué se me enreda el corazón solo delante de ti?', ps_ul_p2: '¡Hmph, no sé!',
       pl_lt_p1: 'Abrazo', pl_lt_p2: 'Hola',
       ps_lt_p1: 'El saludo más tierno que llegó a tu día.', ps_lt_p2: '¡Gracias!',
+      // ===== 20261229al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 추가) =====
+      name_neppaka: 'Neppaka', tag_neppaka: 'NEPPAKA',
+      name_mashu: 'Mashu', tag_mashu: 'MASHU',
+      name_maedeupdam: 'Maedeupdam', tag_maedeupdam: 'MAEDEUPDAM',
+      name_naeiljjin: 'Naeiljjin', tag_naeiljjin: 'NAEILJJIN',
+      name_pista: 'Pista', tag_pista: 'PISTA',
+      name_kkosundeok: 'Kkosundeok', tag_kkosundeok: 'KKOSUNDEOK',
+      pl_np_p1: '¡Sí!', pl_np_p2: 'Reverencia',
+      ps_np_p1: '¡Sí! (Ni idea de qué hablabas)', ps_np_p2: '¡¡Sí!! (Primero una gran reverencia)',
+      pl_ms_p1: 'Ojitos', pl_ms_p2: 'Derretido',
+      ps_ms_p1: 'Con tus elogios me derretí todito.', ps_ms_p2: 'Mmm… me derretí del todo~',
+      pl_md_p1: 'Lazo', pl_md_p2: 'Saludo',
+      ps_md_p1: 'Que nuestro buen lazo dure mucho, mucho.', ps_md_p2: '¡Buen lazo, para siempre~!',
+      pl_nj_p1: 'Descarado', pl_nj_p2: 'Guiño',
+      ps_nj_p1: 'La dieta es cosa del yo de mañana', ps_nj_p2: '¡De verdad empiezo mañana!',
+      pl_pi_p1: 'Bocadito', pl_pi_p2: 'Salto',
+      ps_pi_p1: 'Si te sientes mal, descansa lo que dura un bocado.', ps_pi_p2: '¡Solo un bocado rápido!',
+      pl_ks_p1: 'Granito', pl_ks_p2: 'Salto',
+      ps_ks_p1: '¡Las pequeñas suertes juntas hacen una gran felicidad!', ps_ks_p2: '¡Llévate un poco de suerte!',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
@@ -890,6 +1025,11 @@
       stickerDelete: '🗑️ 削除', stickerDeleteAria: '選択したシールを削除', stickerDone: '✓ 完了', stickerDoneAria: 'シール貼りを終えてパネルに戻る',
       st_crown: '王冠', st_shades: 'サングラス', st_heart: 'ハート', st_star: '星', st_bok: '福', st_flower: '花', st_bow: 'リボン', st_sparkle: 'キラキラ',
       st_party: 'クラッカー', st_clover: '四つ葉', st_cake: 'ケーキ', st_gift: 'プレゼント', st_money: 'お金袋', st_fire: '炎', st_thumb: 'グッド', st_kiss: 'キス',
+      // ===== 20261229al: ✨ 미니 스티커 20종 (+팡파레 · 트럼펫 · 풍선 · 트로피 · 순수 Canvas2D) =====
+      st_party_popper: 'ポッパー',
+      st_trumpet: 'トランペット',
+      st_balloon: '風船',
+      st_trophy: 'トロフィー',
       stickerPagerAria: 'シールページ', stickerPrevAria: '前のシールページ', stickerNextAria: '次のシールページ', stickerPage1Aria: '1ページ', stickerPage2Aria: '2ページ', stickerChips2Aria: 'シールを選ぶ — 次のページ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
@@ -973,6 +1113,27 @@
       themeMsgBare_cafe: 'あたたかいコーヒーでひと息！',
       themeMsg_party: '{name}、今日はパーティーだ！',
       themeMsgBare_party: '今日はパーティーだ！',
+      // ===== 20261229al: 특이·고퀄 일러스트 배경 5종 (구름 기차 · 달나라 · 케이크성 · 눈밭 온천 · 오락실) =====
+      bgCloudtrainAria: '背景：雲の汽車',
+      bgMoonAria: '背景：お月さまの国',
+      bgCakeAria: '背景：ケーキ城',
+      bgOnsenAria: '背景：雪の露天風呂',
+      bgArcadeAria: '背景：ゲームセンター',
+      theme_cloudtrain: '雲の汽車',
+      theme_moon: 'お月さまの国',
+      theme_cake: 'ケーキ城',
+      theme_onsen: '雪の露天風呂',
+      theme_arcade: 'ゲームセンター',
+      themeMsg_cloudtrain: '{name}、雲の汽車に乗って素敵な夢を見てね！',
+      themeMsg_moon: '{name}、お月さまの国でキラキラな一日を！',
+      themeMsg_cake: '{name}、甘いケーキ城で幸せな一日を！',
+      themeMsg_onsen: '{name}、雪の露天風呂であったまろう！',
+      themeMsg_arcade: '{name}、今日はゲームセンターで遊ぼう！',
+      themeMsgBare_cloudtrain: '雲の汽車に乗って素敵な夢を見てね！',
+      themeMsgBare_moon: 'お月さまの国でキラキラな一日を！',
+      themeMsgBare_cake: '甘いケーキ城で幸せな一日を！',
+      themeMsgBare_onsen: '雪の露天風呂であったまろう！',
+      themeMsgBare_arcade: '今日はゲームセンターで遊ぼう！',
       name_boya7: 'ボヤ',
       name_babyember: 'ベビーエンバー',
       tag_boya7: 'BOYA',
@@ -1040,6 +1201,25 @@
       ps_ul_p1: '君の前でだけなんで心が絡まるの？', ps_ul_p2: 'ふん、知らない！',
       pl_lt_p1: 'ハグ', pl_lt_p2: 'こんにちは',
       ps_lt_p1: 'あなたの一日に届いた一番やさしい挨拶。', ps_lt_p2: 'ありがとう！',
+      // ===== 20261229al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 추가) =====
+      name_neppaka: 'ネパカ', tag_neppaka: 'ネパカ',
+      name_mashu: 'マシュ', tag_mashu: 'マシュ',
+      name_maedeupdam: 'メドゥプダム', tag_maedeupdam: 'メドゥプダム',
+      name_naeiljjin: 'ネイルチン', tag_naeiljjin: 'ネイルチン',
+      name_pista: 'ピスタ', tag_pista: 'ピスタ',
+      name_kkosundeok: 'コスンドク', tag_kkosundeok: 'コスンドク',
+      pl_np_p1: 'はい！', pl_np_p2: 'ぺこり',
+      ps_np_p1: 'はい！（言ってる意味は不明）', ps_np_p2: 'はい！！（とりあえず深くおじぎ）',
+      pl_ms_p1: '半目', pl_ms_p2: 'とろけ',
+      ps_ms_p1: '君に褒められて、とろけちゃった。', ps_ms_p2: 'うーん…すっかりとろけちゃった〜',
+      pl_md_p1: 'ご縁', pl_md_p2: 'ごあいさつ',
+      ps_md_p1: '良いご縁が長く続きますように。', ps_md_p2: '良いご縁、末長く〜',
+      pl_nj_p1: 'どや顔', pl_nj_p2: 'ウインク',
+      ps_nj_p1: 'ダイエットは明日の私がやる', ps_nj_p2: '明日から本気出す！',
+      pl_pi_p1: 'ひとくち', pl_pi_p2: 'ぴょん',
+      ps_pi_p1: '気分が落ち込んだら、ひとくち分だけ休もう。', ps_pi_p2: 'ちょっとひとくちだけ！',
+      pl_ks_p1: 'お米', pl_ks_p2: 'ジャンプ',
+      ps_ks_p1: '小さな福も集めれば大きな幸せ！', ps_ks_p2: '福を持っていってね！',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
@@ -1132,6 +1312,11 @@
       stickerDelete: '🗑️ 删除', stickerDeleteAria: '删除选中的贴纸', stickerDone: '✓ 完成', stickerDoneAria: '结束贴纸编辑并返回面板',
       st_crown: '皇冠', st_shades: '墨镜', st_heart: '爱心', st_star: '星星', st_bok: '福', st_flower: '花朵', st_bow: '蝴蝶结', st_sparkle: '闪光',
       st_party: '彩炮', st_clover: '四叶草', st_cake: '蛋糕', st_gift: '礼物', st_money: '钱袋', st_fire: '火焰', st_thumb: '点赞', st_kiss: '亲吻',
+      // ===== 20261229al: ✨ 미니 스티커 20종 (+팡파레 · 트럼펫 · 풍선 · 트로피 · 순수 Canvas2D) =====
+      st_party_popper: '礼花筒',
+      st_trumpet: '小号',
+      st_balloon: '气球',
+      st_trophy: '奖杯',
       stickerPagerAria: '贴纸页', stickerPrevAria: '上一页贴纸', stickerNextAria: '下一页贴纸', stickerPage1Aria: '第1页', stickerPage2Aria: '第2页', stickerChips2Aria: '选择贴纸 — 下一页',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
@@ -1215,6 +1400,27 @@
       themeMsgBare_cafe: '来一杯暖暖的咖啡吧！',
       themeMsg_party: '{name}，今天一起开心派对！',
       themeMsgBare_party: '今天一起开心派对！',
+      // ===== 20261229al: 특이·고퀄 일러스트 배경 5종 (구름 기차 · 달나라 · 케이크성 · 눈밭 온천 · 오락실) =====
+      bgCloudtrainAria: '背景：云朵列车',
+      bgMoonAria: '背景：月亮王国',
+      bgCakeAria: '背景：蛋糕城堡',
+      bgOnsenAria: '背景：雪原温泉',
+      bgArcadeAria: '背景：游戏厅',
+      theme_cloudtrain: '云朵列车',
+      theme_moon: '月亮王国',
+      theme_cake: '蛋糕城堡',
+      theme_onsen: '雪原温泉',
+      theme_arcade: '游戏厅',
+      themeMsg_cloudtrain: '{name}，坐上云朵列车做个好梦吧！',
+      themeMsg_moon: '{name}，在月亮王国度过闪亮的一天！',
+      themeMsg_cake: '{name}，在甜蜜的蛋糕城堡度过幸福的一天！',
+      themeMsg_onsen: '{name}，在雪原温泉暖暖身子吧！',
+      themeMsg_arcade: '{name}，今天去游戏厅开心玩吧！',
+      themeMsgBare_cloudtrain: '坐上云朵列车做个好梦吧！',
+      themeMsgBare_moon: '在月亮王国度过闪亮的一天！',
+      themeMsgBare_cake: '在甜蜜的蛋糕城堡度过幸福的一天！',
+      themeMsgBare_onsen: '在雪原温泉暖暖身子吧！',
+      themeMsgBare_arcade: '今天去游戏厅开心玩吧！',
       name_boya7: '波雅',
       name_babyember: '艾伯宝宝',
       tag_boya7: 'BOYA',
@@ -1282,6 +1488,25 @@
       ps_ul_p1: '为什么只在你面前心就乱成一团？', ps_ul_p2: '哼，不知道！',
       pl_lt_p1: '抱抱', pl_lt_p2: '你好',
       ps_lt_p1: '送到你一天里的最温柔的问候。', ps_lt_p2: '谢谢！',
+      // ===== 20261229al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 추가) =====
+      name_neppaka: '内帕卡', tag_neppaka: '内帕卡',
+      name_mashu: '玛舒', tag_mashu: '玛舒',
+      name_maedeupdam: '福结', tag_maedeupdam: '福结',
+      name_naeiljjin: '明日胖', tag_naeiljjin: '明日胖',
+      name_pista: '开心果', tag_pista: '开心果',
+      name_kkosundeok: '谷顺德', tag_kkosundeok: '谷顺德',
+      pl_np_p1: '好的！', pl_np_p2: '鞠躬',
+      ps_np_p1: '好的！（其实没听懂）', ps_np_p2: '好的！！（先把躬鞠到底）',
+      pl_ms_p1: '半眯眼', pl_ms_p2: '融化',
+      ps_ms_p1: '被你一夸，我都快融化了。', ps_ms_p2: '嗯嗯…全都融化啦~',
+      pl_md_p1: '缘分', pl_md_p2: '问好',
+      ps_md_p1: '愿好缘分长长久久。', ps_md_p2: '好缘分，长长久久~',
+      pl_nj_p1: '傲娇', pl_nj_p2: '眨眼',
+      ps_nj_p1: '减肥是明天的事', ps_nj_p2: '明天开始真的减！',
+      pl_pi_p1: '一口', pl_pi_p2: '跳跳',
+      ps_pi_p1: '心情不好的时候，就休息一小口的时间吧。', ps_pi_p2: '就吃一小口！',
+      pl_ks_p1: '谷粒', pl_ks_p2: '跳跳',
+      ps_ks_p1: '小小的福气攒起来就是大大的幸福！', ps_ks_p2: '把福气带回去吧！',
     },
   };
 
@@ -1366,8 +1591,8 @@
     nimbo: [
       { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 4, sway: 1.4, bbox: [84, 25, 355, 418] },
       { code: 'POLITE', labelKey: 'greet', sayKey: 'greet', hold: 7, hop: 4, sway: 1.2, bbox: [93, 28, 345, 416] },
-      { code: 'N1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 5, sway: 1.6, bbox: [91, 32, 349, 432] },
-      { code: 'N2', labelKey: 'side', sayKey: 'cloud_follow', hold: 8, hop: 7, sway: 2.2, bbox: [22, 32, 418, 432] },
+      { code: 'N1', labelKey: 'front', sayKey: 'hi', hold: 9, hop: 5, sway: 1.6, bbox: [95, 45, 344, 429] },
+      { code: 'N2', labelKey: 'side', sayKey: 'cloud_follow', hold: 8, hop: 7, sway: 2.2, bbox: [30, 46, 405, 430] },
       { code: 'N3', labelKey: 'curl', sayKey: 'cloud_piece', hold: 8, hop: 4, sway: 1.4, bbox: [56, 32, 383, 432] },
       { code: 'N4', labelKey: 'back', sayKey: 'chubby', hold: 8, hop: 6, sway: 2.0, bbox: [97, 32, 343, 432] },
     ],
@@ -1405,13 +1630,13 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ak';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229al';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
       //   나머지(공룡·CUTOUTS·LUCKY·PACKS·코믹4·삑삑이·동화)는 그 칩을 누르거나 ?char= 딥링크 때만 lazy load
       chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo'],
-      faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp',
+      faces: { hongmi: 'assets/poses/hongmi_face.webp?v=' + CARD_VER, pino: 'assets/poses/pino_p23.webp?v=' + CARD_VER, ember: 'assets/poses/ember_e23.webp?v=' + CARD_VER, nimbo: 'assets/poses/nimbo_face.webp?v=' + CARD_VER, sealo: 'assets/poses/sealo_face.webp?v=' + CARD_VER, lumo: 'assets/poses/lumo_face.webp?v=' + CARD_VER,
         rex: 'assets/worlds/dino/rex_face.webp?v=' + CARD_VER, tri: 'assets/worlds/dino/tri_face.webp?v=' + CARD_VER, brachi: 'assets/worlds/dino/brachi_face.webp?v=' + CARD_VER,
         stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER,
         kinto: 'assets/worlds/oddling/kinto_face.webp?v=' + CARD_VER, tori: 'assets/worlds/oddling/tori_face.webp?v=' + CARD_VER, tiko: 'assets/worlds/oddling/tiko_face.webp?v=' + CARD_VER,
@@ -1431,7 +1656,11 @@
         chambokman: 'assets/worlds/oddling/chambokman_face.webp?v=' + CARD_VER, peolleokssi: 'assets/worlds/oddling/peolleokssi_face.webp?v=' + CARD_VER,
         patoge: 'assets/worlds/oddling/patoge_face.webp?v=' + CARD_VER, seuchimchi: 'assets/worlds/oddling/seuchimchi_face.webp?v=' + CARD_VER,
         paru: 'assets/worlds/oddling/paru_face.webp?v=' + CARD_VER, ropi: 'assets/worlds/oddling/ropi_face.webp?v=' + CARD_VER,
-        ulli: 'assets/worlds/oddling/ulli_face.webp?v=' + CARD_VER, leti: 'assets/worlds/oddling/leti_face.webp?v=' + CARD_VER },
+        ulli: 'assets/worlds/oddling/ulli_face.webp?v=' + CARD_VER, leti: 'assets/worlds/oddling/leti_face.webp?v=' + CARD_VER,
+        // 2026-12-29 al: 예비 S- 6마리 × 2포즈 = 12컷 (PACKS · 복·인기 2 · 코믹 2 · 힐링 동물 2 · lazy)
+        neppaka: 'assets/worlds/oddling/neppaka_face.webp?v=' + CARD_VER, mashu: 'assets/worlds/oddling/mashu_face.webp?v=' + CARD_VER,
+        maedeupdam: 'assets/worlds/oddling/maedeupdam_face.webp?v=' + CARD_VER, naeiljjin: 'assets/worlds/oddling/naeiljjin_face.webp?v=' + CARD_VER,
+        pista: 'assets/worlds/oddling/pista_face.webp?v=' + CARD_VER, kkosundeok: 'assets/worlds/oddling/kkosundeok_face.webp?v=' + CARD_VER },
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
@@ -1725,6 +1954,54 @@
         { code: 'P2', labelKey: 'lt_p2', sayKey: 'lt_p2', hold: 7, hop: 5, sway: 1.4, bbox: [76, 24, 363, 411] },
       ],
     },
+    // ============================================================
+    // ✨ 2026-12-29 al: 예비 S- 6마리 × 2포즈 = 12컷 (친구들 탭 · PACKS · lazy 0KB 첫 화면)
+    //   · 복·인기: 매듭담(전통 매듭) · 꼬순덕(참새) / 코믹: 넵파카(알파카) · 내일찐(찐빵) / 힐링 동물: 마슈(구운 마시멜로) · 피스타(뚱카롱)
+    //   · 440×440 손찢음 RGBA WebP · 얼굴 96×96 · bbox = 440px 스프라이트 알파 실측값
+    //   · poses[0] = P1(기본) · poses[1] = P2(추가 포즈)
+    // ============================================================
+    neppaka: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'neppaka_',
+      poses: [
+        { code: 'P1', labelKey: 'np_p1', sayKey: 'np_p1', hold: 7, hop: 5, sway: 1.6, bbox: [95, 30, 345, 413] },
+        { code: 'P2', labelKey: 'np_p2', sayKey: 'np_p2', hold: 7, hop: 3, sway: 1.0, bbox: [31, 45, 411, 398] },
+      ],
+    },
+    mashu: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'mashu_',
+      poses: [
+        { code: 'P1', labelKey: 'ms_p1', sayKey: 'ms_p1', hold: 7, hop: 4, sway: 1.4, bbox: [85, 26, 358, 413] },
+        { code: 'P2', labelKey: 'ms_p2', sayKey: 'ms_p2', hold: 7, hop: 3, sway: 1.6, bbox: [26, 30, 417, 410] },
+      ],
+    },
+    maedeupdam: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'maedeupdam_',
+      poses: [
+        { code: 'P1', labelKey: 'md_p1', sayKey: 'md_p1', hold: 7, hop: 5, sway: 1.6, bbox: [28, 45, 413, 390] },
+        { code: 'P2', labelKey: 'md_p2', sayKey: 'md_p2', hold: 7, hop: 14, sway: 2.4, bbox: [31, 35, 411, 405] },
+      ],
+    },
+    naeiljjin: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'naeiljjin_',
+      poses: [
+        { code: 'P1', labelKey: 'nj_p1', sayKey: 'nj_p1', hold: 7, hop: 6, sway: 1.8, bbox: [46, 31, 392, 414] },
+        { code: 'P2', labelKey: 'nj_p2', sayKey: 'nj_p2', hold: 7, hop: 12, sway: 2.2, bbox: [56, 30, 390, 411] },
+      ],
+    },
+    pista: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'pista_',
+      poses: [
+        { code: 'P1', labelKey: 'pi_p1', sayKey: 'pi_p1', hold: 7, hop: 5, sway: 1.6, bbox: [42, 29, 401, 416] },
+        { code: 'P2', labelKey: 'pi_p2', sayKey: 'pi_p2', hold: 7, hop: 18, sway: 2.6, bbox: [41, 25, 393, 411] },
+      ],
+    },
+    kkosundeok: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'kkosundeok_',
+      poses: [
+        { code: 'P1', labelKey: 'ks_p1', sayKey: 'ks_p1', hold: 7, hop: 5, sway: 1.6, bbox: [60, 30, 379, 414] },
+        { code: 'P2', labelKey: 'ks_p2', sayKey: 'ks_p2', hold: 7, hop: 18, sway: 2.6, bbox: [43, 25, 395, 412] },
+      ],
+    },
   };
   Object.keys(PACKS).forEach(function (key) {
     const P = PACKS[key];
@@ -1742,9 +2019,9 @@
   //   · 모든 기존 캐릭터 키 보존 — ?char=... 딥링크는 그 캐릭터가 속한 새 탭으로 자동 활성화
   // ============================================================
   const TABS = [
-    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'babyember', 'ongeulbok', 'gampposil', 'bodeumkong', 'kkubeoksoe'] },
-    { key: 'comic', chars: ['chonky', 'chick', 'shiba', 'hamster', 'chambokman', 'peolleokssi', 'patoge', 'seuchimchi'] },
-    { key: 'healing', chars: ['maltese', 'penguin', 'otter', 'capybara', 'quokka', 'fennec', 'paru', 'ropi', 'ulli', 'leti'] },
+    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'babyember', 'ongeulbok', 'gampposil', 'bodeumkong', 'kkubeoksoe', 'maedeupdam', 'kkosundeok'] },
+    { key: 'comic', chars: ['chonky', 'chick', 'shiba', 'hamster', 'chambokman', 'peolleokssi', 'patoge', 'seuchimchi', 'neppaka', 'naeiljjin'] },
+    { key: 'healing', chars: ['maltese', 'penguin', 'otter', 'capybara', 'quokka', 'fennec', 'paru', 'ropi', 'ulli', 'leti', 'mashu', 'pista'] },
     { key: 'oddling', chars: ['pino', 'ember', 'nimbo', 'sealo', 'lumo', 'kinto', 'tori', 'tiko'] },
     { key: 'dino', chars: ['rex', 'tri', 'brachi', 'stego', 'ptera'] },
     { key: 'fairy', chars: ['alice', 'rabbit', 'red', 'pinocchio', 'dokkaebi', 'jara', 'daltokki', 'littleprince', 'mermaid'] },
@@ -1895,6 +2172,62 @@
       melody: 'cheer',
       vignette: 'rgba(8,6,24,0.28)',
     },
+    // ===== 2026-12-29 al: 특이·고퀄 일러스트 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    cloudtrain: {
+      nameKey: 'cloudtrain', bg: 'assets/bg/bg_cloudtrain.webp', baseFill: '#1A1440',
+      ribbon: '#FFE3A8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#4A2F1C',
+      tag: '#FFD9A0', tagInk: '#5A3315',
+      tapes: ['#F2B569', '#8AA6D8'],
+      confetti: ['#FFD166', '#FFE9A8', '#FFFFFF', '#B9A8F0', '#F7B267', '#FFC0D8'],
+      shapes: ['star', 'circle', 'rect', 'star'],
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'newyear',
+      vignette: 'rgba(10,8,36,0.22)',
+    },
+    moon: {
+      nameKey: 'moon', bg: 'assets/bg/bg_moon.webp', baseFill: '#0A1030',
+      ribbon: '#FFF0C8', ribbonEdge: '#D9B25E', ribbonStar: '#FFF7DC', ink: '#4A3418',
+      tag: '#FFE7B0', tagInk: '#5A3912',
+      tapes: ['#F6D27A', '#8DA8E8'],
+      confetti: ['#FFE9A8', '#FFFFFF', '#C9D6FF', '#FFD166', '#A8C0F5', '#FFF6D8'],
+      shapes: ['star', 'star', 'circle', 'rect'],
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(4,8,28,0.30)',
+    },
+    cake: {
+      nameKey: 'cake', bg: 'assets/bg/bg_cake.webp', baseFill: '#F7DCE4',
+      ribbon: '#FFE6EC', ribbonGrad: ['#FFF3F5', '#FFD3DF'], ribbonEdge: '#EFA0B8', ribbonStar: '#FFF8E2', ink: '#6B3A4A',
+      tag: '#FFE1CE', tagInk: '#7C4034',
+      tapes: ['#F7B7C8', '#BFE3B0'],
+      confetti: ['#FFD3DF', '#FFC0D2', '#FFE8EE', '#FFF2D8', '#FFD9C6', '#FFFFFF'],
+      shapes: ['circle', 'star', 'rect', 'petal'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'birthday',
+      vignette: 'rgba(120,60,80,0.14)',
+    },
+    onsen: {
+      nameKey: 'onsen', bg: 'assets/bg/bg_onsen.webp', baseFill: '#0E1B33',
+      ribbon: '#FFE8C2', ribbonEdge: '#D9A867', ribbonStar: '#FFF5DC', ink: '#4B321C',
+      tag: '#FFDCAE', tagInk: '#5B3716',
+      tapes: ['#F6C56B', '#7FB6E8'],
+      confetti: ['#FFFFFF', '#EAF2FF', '#FFE9A8', '#C9D6F5', '#F7D9A8', '#FFFFFF'],
+      shapes: ['flake', 'circle', 'star', 'circle'],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(6,18,40,0.30)',
+    },
+    arcade: {
+      nameKey: 'arcade', bg: 'assets/bg/bg_arcade.webp', baseFill: '#150A24',
+      ribbon: '#FFDFF4', ribbonEdge: '#D567B8', ribbonStar: '#FFFFFF', ink: '#3A1B3E',
+      tag: '#D9F6FF', tagInk: '#134A5A',
+      tapes: ['#FF6FD8', '#4FE0E8'],
+      confetti: ['#FF6FD8', '#4FE0E8', '#FFD166', '#FFFFFF', '#B58CFF', '#FF9E6B'],
+      shapes: ['star', 'circle', 'rect', 'tri'],
+      poses: [5, 6, 7, 3, 2, 8, 4, 9],
+      melody: 'cheer',
+      vignette: 'rgba(8,4,24,0.28)',
+    },
   };
 
   // 캔버스 기본 배치 (960×720 논리 좌표)
@@ -2043,7 +2376,7 @@
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
-    stickers: [],            // ✨ 미니 스티커 16종(2페이지×8) — 최대 8개 { id, kind, x, y, size, rot } · 960×720 논리 좌표 (2026-12-29)
+    stickers: [],            // ✨ 미니 스티커 20종(2페이지 · 8 + 12) — 최대 8개 { id, kind, x, y, size, rot } · 960×720 논리 좌표 (2026-12-29 al)
     rec: null,               // 영상 녹화 중 { active, startTick, seq }
     musicOn: false,
   };
@@ -2183,7 +2516,7 @@
     WORLDS.oddling.chars.forEach(function (who) {
       if (DINO[who] || CUTOUTS[who] || LUCKY[who] || PACKS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이 · 🐶 뽀야7·🐈‍⬛ 아기엠버 는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 lazy load
       POSES[who].forEach(function (p) {
-        const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
+        const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER;
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
       });
     });
@@ -4118,7 +4451,7 @@
   // ============================================================
   // 🐾 4-D. 2026-12-29 ai — 왼쪽 친구 (투샷 모드) — 오른쪽 drawMascot 과 같은 스프라이트·같은 지면, 완전 별개 상태
   //   · state.leftChar { key, scale, flip, ox, oy, rotSteps } — 오른쪽 캐릭터(state.mascot·state.char)와 독립
-  //   · 모든 탭 60마리(20261229aj) + 포즈팩을 그대로 — 추가 이미지 0KB (기존 스프라이트·lazy loader 재사용)
+  //   · 모든 탭 66마리(20261229al) + 포즈팩을 그대로 — 추가 이미지 0KB (기존 스프라이트·lazy loader 재사용)
   //   · 왼쪽 친구의 액자(동그라미·네모 테두리)는 0px — 투명 누끼 그대로 배경 위에 선다
   // ============================================================
   let lastLeft = null;
@@ -4737,15 +5070,16 @@
   }
 
   // ============================================================
-  // 4-C. ✨ 미니 스티커 16종(2페이지×8) — 순수 Canvas2D 벡터 (파일 0KB · 외부 이미지 0 · 저작권 0)
+  // 4-C. ✨ 미니 스티커 20종(2페이지 · 8 + 12) — 순수 Canvas2D 벡터 (파일 0KB · 외부 이미지 0 · 저작권 0)
   //   · 1페이지(기존): 왕관 · 선글라스 · 하트 · 별 · 복 · 꽃 · 리본 · 반짝이
-  //   · 2페이지(신규): 폭죽 · 네잎클로버 · 케이크 · 선물 · 돈주머니 · 불꽃 · 엄지척 · 뽀뽀 (2026-12-29)
-  //   · 모두 흰 다이컷 테두리 + 그림자 + 젤리 광택 — 서랍은 4×2 한 화면 그대로, 좌우 스와이프·‹ ›·도트로 2페이지
+  //   · 2페이지: 폭죽 · 네잎클로버 · 케이크 · 선물 · 돈주머니 · 불꽃 · 엄지척 · 뽀뽀 (8종) + 팡파레 · 트럼펫 · 풍선 · 트로피 (4종 · 2026-12-29 al) = 12종
+  //   · 모두 흰 다이컷 테두리 + 그림자 + 젤리 광택 — 서랍 페이지 1 = 4×2(8), 페이지 2 = 4×3(12) 한 화면, 좌우 스와이프·‹ ›·도트로 2페이지
   //   · state.stickers[] (최대 8개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
   // ============================================================
   const STICKER_MAX = 8;
   const STICKER_IDS = ['crown', 'shades', 'heart', 'star', 'bok', 'flower', 'bow', 'sparkle',
-    'party', 'clover', 'cake', 'gift', 'money', 'fire', 'thumb', 'kiss'];
+    'party', 'clover', 'cake', 'gift', 'money', 'fire', 'thumb', 'kiss',
+    'party_popper', 'trumpet', 'balloon', 'trophy'];
   const STICKER_PAGES = 2;
   // w·h = 기본 크기(논리 px) 겸 터치 판정 상자 · rot0 = 붙자마자 살짝 기울인 첫 각도
   const STICKER_DEFS = {
@@ -4766,12 +5100,17 @@
     fire:    { w: 122, h: 122, rot0: 0.0 },
     thumb:   { w: 128, h: 128, rot0: -0.08 },
     kiss:    { w: 146, h: 111, rot0: 0.04 },
+    // ---- 2페이지 3번째 줄 (2026-12-29 al 신규 4종) — 서랍의 빈 4칸을 채운다 · 16 → 20종 ----
+    party_popper: { w: 140, h: 169, rot0: -0.08 },
+    trumpet:      { w: 150, h: 139, rot0: -0.06 },
+    balloon:      { w: 122, h: 156, rot0: 0.05 },
+    trophy:       { w: 132, h: 132, rot0: -0.04 },
   };
   const STICKER_SIZE_MIN = 0.42, STICKER_SIZE_MAX = 2.6, STICKER_SIZE_STEP = 1.15, STICKER_ROT_STEP = Math.PI / 18;
   let stickerSeq = 0;            // 스티커 id 발급기 (임시저장에는 kind·x·y·size·rot 만 저장)
   let stickersOpen = false;      // 스티커 서랍 열림 여부
   let selectedStickerId = null;  // 지금 고른 스티커 id
-  let stickerPage = 0;           // 스티커 서랍 페이지 (0 = 기존 8종 · 1 = 신규 8종) · 4×2 그대로 좌우 스와이프
+  let stickerPage = 0;           // 스티커 서랍 페이지 (0 = 8종 · 1 = 12종) · 좌우 스와이프
 
   // 4각 반짝임 (fill: 색 문자열 또는 [중심, 가운데, 끝] 그라데이션)
   function stSparkle4(ctx, x, y, R, rot, fill, glow) {
@@ -5729,8 +6068,268 @@
     stSparkle4(ctx, -35, 20, 4.2, -0.2, 'rgba(255,255,255,0.9)', null);
   }
 
+
+  // ---- 17) 🎉 팡파레 — 고깔에서 리본·별이 톡 터지는 파티 폭죽 (100×96 단위 상자 · 2026-12-29 al)
+  function stPopperConePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-24, -19);
+    ctx.quadraticCurveTo(-10, 10, 0, 40);
+    ctx.quadraticCurveTo(11, 10, 24, -19);
+    ctx.ellipse(0, -19, 24, 8.5, 0, 0, Math.PI * 2);
+    ctx.closePath();
+  }
+  function stPopperRibbon(ctx, which) {
+    ctx.beginPath();
+    if (which === 0) { ctx.moveTo(-13, -23); ctx.bezierCurveTo(-25, -36, -16, -50, -28, -63); }
+    else if (which === 1) { ctx.moveTo(0, -25); ctx.bezierCurveTo(9, -40, -7, -54, 3, -70); }
+    else { ctx.moveTo(13, -23); ctx.bezierCurveTo(25, -36, 16, -50, 27, -62); }
+  }
+  function stPartyPopper(ctx, tick) {
+    ctx.save(); ctx.translate(-8.97, 5.66); ctx.scale(0.92, 0.92);
+    ctx.save(); ctx.translate(-13, 17); ctx.rotate(0.62);
+    const stars = [[-30, -70, 8.5, 0.3], [25, -72, 8.0, -0.2], [2, -79, 5.6, 0.1], [34, -48, 4.2, 0.4], [-34, -46, 4.0, 0.1]];
+    const dots = [[14, -61, 3.1], [-17, -57, 2.8], [11, -82, 2.4], [-8, -76, 2.2]];
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF';
+    stPopperConePath(ctx); ctx.lineWidth = 13; ctx.stroke(); ctx.fill();
+    [0, 1, 2].forEach(function (i) { stPopperRibbon(ctx, i); ctx.lineWidth = 17; ctx.stroke(); });
+    stars.forEach(function (s) { ctx.beginPath(); ctx.arc(s[0], s[1], s[2] + 5.5, 0, Math.PI * 2); ctx.fill(); });
+    dots.forEach(function (d) { ctx.beginPath(); ctx.arc(d[0], d[1], d[2] + 4.6, 0, Math.PI * 2); ctx.fill(); });
+    ctx.restore();
+    // 2) 고깔 — 골드 + 핑크 사선 줄무늬
+    ctx.save(); stPopperConePath(ctx); ctx.clip();
+    const cg = ctx.createLinearGradient(-20, -28, 16, 42);
+    cg.addColorStop(0, '#FFF3B0'); cg.addColorStop(0.45, '#FFD452'); cg.addColorStop(1, '#F29A1E');
+    ctx.fillStyle = cg; ctx.fillRect(-30, -30, 60, 76);
+    ctx.fillStyle = 'rgba(255,84,128,0.88)';
+    for (let i = -3; i < 4; i++) {
+      ctx.save(); ctx.translate(0, 6); ctx.rotate(-0.62);
+      ctx.fillRect(-40, i * 15 - 4.5, 80, 9); ctx.restore();
+    }
+    ctx.restore();
+    stPopperConePath(ctx); ctx.lineWidth = 2.6; ctx.strokeStyle = '#B06A18'; ctx.stroke();
+    // 3) 입구 타원 (안쪽 어두운 금빛)
+    ctx.beginPath(); ctx.ellipse(0, -19, 24, 8.5, 0, 0, Math.PI * 2);
+    const eg = ctx.createLinearGradient(0, -28, 0, -10);
+    eg.addColorStop(0, '#FFE9A0'); eg.addColorStop(0.55, '#E98B1A'); eg.addColorStop(1, '#A85A10');
+    ctx.fillStyle = eg; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#9C5910'; ctx.stroke();
+    // 4) 리본 3가닥
+    const rc = ['#FF5E7E', '#3FC8C0', '#FFC12E'];
+    const rs = ['#A81E3E', '#1B7C78', '#A86A08'];
+    [0, 1, 2].forEach(function (i) {
+      stPopperRibbon(ctx, i); ctx.lineWidth = 6.4; ctx.strokeStyle = rc[i]; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = rs[i]; ctx.stroke();
+    });
+    // 5) 별 + 콘페티
+    stars.forEach(function (s, i) {
+      if (i < 3) stSparkle4(ctx, s[0], s[1], s[2], s[3], ['#FFFDE0', '#FFE066', '#F2A51A'], null);
+      else { ctx.beginPath(); ctx.arc(s[0], s[1], s[2], 0, Math.PI * 2); ctx.fillStyle = i === 3 ? '#FF6E96' : '#4FD1C5'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(90,50,20,0.45)'; ctx.stroke(); }
+    });
+    dots.forEach(function (d, i) {
+      ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2);
+      ctx.fillStyle = ['#4FD1C5', '#FFD166', '#FF8CA6', '#7B8CFF'][i % 4]; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(90,50,20,0.4)'; ctx.stroke();
+    });
+    // 6) 하이라이트
+    ctx.beginPath(); ctx.ellipse(-13, 2, 3.4, 14, 0.24, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
+    ctx.restore();
+    stSparkle4(ctx, 30, 30, 5.2, 0.25, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    ctx.restore();
+  }
+
+  // ---- 18) 🎺 트럼펫 — 황금 나팔 + 작은 음표 (100×86 단위 상자 · 2026-12-29 al)
+  function stTrumpetBellPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(10, -8);
+    ctx.quadraticCurveTo(30, -10, 39, -25);
+    ctx.ellipse(39, 0, 8.5, 25, 0, -Math.PI / 2, Math.PI / 2, false);
+    ctx.quadraticCurveTo(30, 10, 10, 8);
+    ctx.closePath();
+  }
+  function stTrumpetNote(ctx, x, y, s, flat) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.18);
+    // 머리
+    ctx.beginPath(); ctx.ellipse(0, 0, 6.2, 4.6, -0.42, 0, Math.PI * 2); ctx.fillStyle = '#5A3A1E'; ctx.fill();
+    // 기둥 + 깃
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(5.1, -0.6); ctx.lineTo(5.1, -22); ctx.strokeStyle = '#5A3A1E'; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(5.1, -22); ctx.quadraticCurveTo(14, -19, 13.5, -8); ctx.quadraticCurveTo(11, -14, 5.1, -15); ctx.closePath();
+    ctx.fillStyle = '#5A3A1E'; ctx.fill();
+    ctx.restore();
+  }
+  function stTrumpet(ctx, tick) {
+    ctx.save(); ctx.translate(1.45, 15.4); ctx.scale(0.88, 0.88);
+    const notes = [[8, -40, 1.0], [32, -50, 0.82]];
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    rr(ctx, -46, -7, 60, 14, 7); ctx.stroke(); ctx.fill();
+    stTrumpetBellPath(ctx); ctx.stroke(); ctx.fill();
+    rr(ctx, -50, -6, 10, 12, 5); ctx.stroke(); ctx.fill();
+    [-16, -2, 12].forEach(function (vx) {
+      rr(ctx, vx - 4.5, -19, 9, 16, 3.5); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+      ctx.beginPath(); ctx.arc(vx, -22, 6, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+    // 2) 관 + 마우스피스
+    const tg = ctx.createLinearGradient(0, -8, 0, 8);
+    tg.addColorStop(0, '#FFF7BE'); tg.addColorStop(0.42, '#FFD64E'); tg.addColorStop(1, '#EC9A0E');
+    rr(ctx, -46, -7, 60, 14, 7); ctx.fillStyle = tg; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#B3741A'; ctx.stroke();
+    rr(ctx, -50, -6, 10, 12, 5); ctx.fillStyle = '#FFE27A'; ctx.fill();
+    ctx.lineWidth = 2.3; ctx.strokeStyle = '#B3741A'; ctx.stroke();
+    // 3) 벨 (나팔 입구)
+    const bg = ctx.createLinearGradient(10, -26, 46, 26);
+    bg.addColorStop(0, '#FFF9CC'); bg.addColorStop(0.4, '#FFD95A'); bg.addColorStop(0.8, '#F5AE22'); bg.addColorStop(1, '#E08E0A');
+    stTrumpetBellPath(ctx); ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#B3741A'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(39, 1, 5.2, 19, 0, 0, Math.PI * 2);
+    const hg = ctx.createLinearGradient(34, -18, 44, 18);
+    hg.addColorStop(0, '#FFE9A0'); hg.addColorStop(0.5, '#D6820E'); hg.addColorStop(1, '#9A5A08');
+    ctx.fillStyle = hg; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = '#8A5210'; ctx.stroke();
+    // 4) 밸브 3개
+    [-16, -2, 12].forEach(function (vx) {
+      const vg = ctx.createLinearGradient(0, -19, 0, -3);
+      vg.addColorStop(0, '#FFF3AE'); vg.addColorStop(1, '#F0A61A');
+      rr(ctx, vx - 4.5, -19, 9, 16, 3.5); ctx.fillStyle = vg; ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+      const pg = ctx.createRadialGradient(vx - 1.8, -24, 0.6, vx, -22, 6.6);
+      pg.addColorStop(0, '#FFFFFF'); pg.addColorStop(0.5, '#FFD95A'); pg.addColorStop(1, '#DE8E0C');
+      ctx.beginPath(); ctx.arc(vx, -22, 5.6, 0, Math.PI * 2); ctx.fillStyle = pg; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    });
+    // 5) 관 하이라이트 + 반짝
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(-38, -3); ctx.lineTo(8, -3); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(-30, 3.2, 3.2, 1.6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+    // 6) 작은 음표 2개
+    notes.forEach(function (n) { stTrumpetNote(ctx, n[0], n[1], n[2]); });
+    stSparkle4(ctx, -34, -28, 6.2, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, 44, 22, 4.2, -0.2, 'rgba(255,246,190,0.95)', null);
+    ctx.restore();
+  }
+
+  // ---- 19) 🎈 풍선 — 통통한 레드·골드 파티 풍선 + 곡선 줄 (100×124 단위 상자 · 2026-12-29 al)
+  function stBalloon(ctx, tick) {
+    const b1 = { cx: 19, cy: -30, rx: 20, ry: 24, rot: 0.14 };   // 뒤 — 골드 풍선
+    const b2 = { cx: -10, cy: -20, rx: 29, ry: 34, rot: -0.1 };  // 앞 — 레드 풍선
+    function str1(c) { c.beginPath(); c.moveTo(b1.cx - 1, b1.cy + b1.ry + 2); c.bezierCurveTo(b1.cx + 9, -2, b1.cx - 8, 14, b1.cx + 3, 30); }
+    function str2(c) { c.beginPath(); c.moveTo(b2.cx + 1, b2.cy + b2.ry + 6); c.bezierCurveTo(b2.cx + 14, 20, b2.cx - 12, 34, b2.cx + 2, 54); }
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF';
+    ctx.save(); ctx.translate(b1.cx, b1.cy); ctx.rotate(b1.rot); ctx.beginPath(); ctx.ellipse(0, 0, b1.rx + 6, b1.ry + 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    str1(ctx); ctx.lineWidth = 11; ctx.stroke();
+    ctx.save(); ctx.translate(b2.cx, b2.cy); ctx.rotate(b2.rot); ctx.beginPath(); ctx.ellipse(0, 0, b2.rx + 6, b2.ry + 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(b2.cx - 6, b2.cy + b2.ry + 2); ctx.lineTo(b2.cx + 8, b2.cy + b2.ry + 2); ctx.lineTo(b2.cx + 1, b2.cy + b2.ry + 10); ctx.closePath(); ctx.lineWidth = 10; ctx.stroke(); ctx.fill();
+    str2(ctx); ctx.lineWidth = 11; ctx.stroke();
+    ctx.restore();
+    // 2) 골드 풍선 (뒤)
+    ctx.save(); ctx.translate(b1.cx, b1.cy); ctx.rotate(b1.rot);
+    const gg = ctx.createRadialGradient(-7, -8, 2, 0, 0, b1.rx * 1.25);
+    gg.addColorStop(0, '#FFF9D0'); gg.addColorStop(0.45, '#FFD452'); gg.addColorStop(1, '#E08E0A');
+    ctx.beginPath(); ctx.ellipse(0, 0, b1.rx, b1.ry, 0, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill();
+    ctx.lineWidth = 2.3; ctx.strokeStyle = '#A8690E'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-4, b1.ry - 1); ctx.lineTo(4, b1.ry - 1); ctx.lineTo(0, b1.ry + 6); ctx.closePath(); ctx.fillStyle = '#F2A81E'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-7, -9, 4.4, 8.5, -0.35, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+    ctx.restore();
+    str1(ctx); ctx.lineWidth = 2.4; ctx.strokeStyle = '#B98A34'; ctx.stroke();
+    // 3) 레드 풍선 (앞)
+    ctx.save(); ctx.translate(b2.cx, b2.cy); ctx.rotate(b2.rot);
+    const rg = ctx.createRadialGradient(-10, -13, 3, 0, 0, b2.rx * 1.3);
+    rg.addColorStop(0, '#FF9CAC'); rg.addColorStop(0.4, '#F2415F'); rg.addColorStop(1, '#B90F32');
+    ctx.beginPath(); ctx.ellipse(0, 0, b2.rx, b2.ry, 0, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#8E0B28'; ctx.stroke();
+    // 매듭
+    ctx.beginPath(); ctx.moveTo(-6, b2.ry - 2); ctx.lineTo(6, b2.ry - 2); ctx.lineTo(0, b2.ry + 6); ctx.closePath();
+    ctx.fillStyle = '#E02646'; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = '#8E0B28'; ctx.stroke();
+    // 젤리 광택
+    ctx.beginPath(); ctx.ellipse(-11, -12, 6.5, 12.5, -0.36, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(9, 12, 3.6, 6, 0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(-19, 2, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+    ctx.restore();
+    str2(ctx); ctx.lineWidth = 2.4; ctx.strokeStyle = '#8E3A46'; ctx.stroke();
+    // 4) 반짝
+    stSparkle4(ctx, -37, -44, 6.4, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,230,240,0.9)');
+    stSparkle4(ctx, 38, -54, 4.6, -0.2, 'rgba(255,250,214,0.98)', null);
+    stSparkle4(ctx, 36, 16, 3.6, 0.3, 'rgba(255,246,190,0.95)', null);
+  }
+
+  // ---- 20) 🏆 트로피 — 반짝이는 황금 챔피언 컵 (100×100 단위 상자 · 2026-12-29 al)
+  function stTrophyCupPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-25, -34);
+    ctx.lineTo(25, -34);
+    ctx.bezierCurveTo(25, -8, 15, 2, 0, 5);
+    ctx.bezierCurveTo(-15, 2, -25, -8, -25, -34);
+    ctx.closePath();
+  }
+  function stTrophyHandle(ctx, s) {
+    ctx.save(); ctx.scale(s, 1);
+    ctx.beginPath();
+    ctx.moveTo(-24, -28);
+    ctx.bezierCurveTo(-41, -29, -43, -6, -17, -2);
+    ctx.restore();
+  }
+  function stTrophy(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF';
+    [-1, 1].forEach(function (s) { stTrophyHandle(ctx, s); ctx.lineWidth = 19; ctx.stroke(); });
+    stTrophyCupPath(ctx); ctx.lineWidth = 13; ctx.stroke(); ctx.fill();
+    rr(ctx, -30, -42, 60, 11, 5.5); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    rr(ctx, -7, 4, 14, 14, 3); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    rr(ctx, -13, 16, 26, 6, 3); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    rr(ctx, -21, 21, 42, 10, 4); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    rr(ctx, -28, 31, 56, 12, 5); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 손잡이 2개
+    [-1, 1].forEach(function (s) {
+      stTrophyHandle(ctx, s);
+      const hg2 = ctx.createLinearGradient(s * 24, -30, s * 44, 0);
+      hg2.addColorStop(0, '#FFE47A'); hg2.addColorStop(1, '#E99E14');
+      ctx.lineWidth = 6.4; ctx.strokeStyle = hg2; ctx.stroke();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    });
+    // 3) 컵 몸통
+    const cg = ctx.createLinearGradient(-26, -34, 26, 6);
+    cg.addColorStop(0, '#FFF8C4'); cg.addColorStop(0.4, '#FFD64E'); cg.addColorStop(0.8, '#F3A91E'); cg.addColorStop(1, '#D88E0C');
+    stTrophyCupPath(ctx); ctx.fillStyle = cg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    // 4) 입구 테두리
+    const rg = ctx.createLinearGradient(0, -42, 0, -31);
+    rg.addColorStop(0, '#FFFBE0'); rg.addColorStop(0.5, '#FFD95A'); rg.addColorStop(1, '#E99E14');
+    rr(ctx, -30, -42, 60, 11, 5.5); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    // 5) 기둥 + 받침
+    const sg = ctx.createLinearGradient(-7, 4, 7, 18);
+    sg.addColorStop(0, '#FFF3AE'); sg.addColorStop(0.5, '#FFC93C'); sg.addColorStop(1, '#D88E0C');
+    rr(ctx, -7, 4, 14, 14, 3); ctx.fillStyle = sg; ctx.fill(); ctx.lineWidth = 2.3; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    rr(ctx, -13, 16, 26, 6, 3); ctx.fillStyle = '#FFD95A'; ctx.fill(); ctx.stroke();
+    const b1 = ctx.createLinearGradient(0, 21, 0, 31);
+    b1.addColorStop(0, '#FFE47A'); b1.addColorStop(1, '#E99E14');
+    rr(ctx, -21, 21, 42, 10, 4); ctx.fillStyle = b1; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    const b2 = ctx.createLinearGradient(0, 31, 0, 43);
+    b2.addColorStop(0, '#F7C43C'); b2.addColorStop(1, '#B8740C');
+    rr(ctx, -28, 31, 56, 12, 5); ctx.fillStyle = b2; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#8E5708'; ctx.stroke();
+    // 6) 컵 별 + 하이라이트
+    stSparkle4(ctx, 0, -17, 11.5, 0, ['#FFFDE0', '#FFF3A0', '#FFC93C'], null);
+    ctx.beginPath(); ctx.ellipse(-15, -18, 4.2, 10, 0.16, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(14, -1, 3, 5.6, -0.4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fill();
+    // 7) 반짝
+    stSparkle4(ctx, -38, -40, 6.8, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, 38, -30, 4.8, -0.2, 'rgba(255,250,214,0.98)', null);
+    stSparkle4(ctx, 34, 20, 3.8, 0.3, 'rgba(255,246,190,0.95)', null);
+  }
+
   const STICKER_ART = { crown: stCrown, shades: stShades, heart: stHeart, star: stStar, bok: stBok, flower: stFlower, bow: stBow, sparkle: stSparkleArt,
-    party: stParty, clover: stClover, cake: stCake, gift: stGift, money: stMoney, fire: stFire, thumb: stThumb, kiss: stKiss };
+    party: stParty, clover: stClover, cake: stCake, gift: stGift, money: stMoney, fire: stFire, thumb: stThumb, kiss: stKiss,
+    party_popper: stPartyPopper, trumpet: stTrumpet, balloon: stBalloon, trophy: stTrophy };
 
   // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부)
   function drawSticker(ctx, st, tick, sel) {
@@ -7084,7 +7683,7 @@
   // 6-C-3. 🐾 2026-12-29 ai — 왼쪽 친구(투샷 모드) 톡! 편집 바 · 빈 액자 선택 · 친구 고르기 서랍
   //   · 왼쪽 친구를 톡 → 왼쪽 친구 바로 아래 정렬: －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료
   //   · 빈 사진 액자 탭 → [📷 내 사진 올리기] | [🐾 캐릭터 넣기]
-  //   · ⇄ 캐릭터 변경 → .panel 자리를 덮는 친구 고르기 서랍 (7탭 · 60마리 + 포즈팩 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB)
+  //   · ⇄ 캐릭터 변경 → .panel 자리를 덮는 친구 고르기 서랍 (7탭 · 66마리 + 포즈팩 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB)
   // ============================================================
   function leftBarEls() {
     return {
@@ -7224,7 +7823,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLeftChoice(); });
   }
 
-  // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(60마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
+  // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(66마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
   let leftPickerOpen = false, leftPickerTab = 'popular';
   function leftPickerEls() {
     return { drawer: document.getElementById('left-picker'), tabs: document.getElementById('left-picker-tabs'), grid: document.getElementById('left-picker-grid'), close: document.getElementById('left-picker-close'), done: document.getElementById('left-picker-done') };
@@ -7409,7 +8008,7 @@
     const full = n >= STICKER_MAX;
     if (els.count) els.count.textContent = n + ' / ' + STICKER_MAX;
     if (els.drawer) {
-      // 2페이지 모두(16종) 한 번에 비활성/활성 — 어느 페이지의 칩이든 최대 8개면 꺼진다
+      // 2페이지 모두(20종) 한 번에 비활성/활성 — 어느 페이지의 칩이든 최대 8개면 꺼진다
       els.drawer.querySelectorAll('.sticker-chip').forEach(function (b) {
         b.disabled = full;
         b.setAttribute('aria-disabled', full ? 'true' : 'false');
@@ -9424,7 +10023,7 @@
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
     bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
-    // 🖼️ 배경 칩 11종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
+    // 🖼️ 배경 칩 16종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
     bindStripScroll(document.getElementById('bg-wrap'), document.getElementById('bg-strip'),
       document.getElementById('bg-prev'), document.getElementById('bg-next'));
     document.querySelectorAll('.bg-chip[data-theme]').forEach(function (el) {
