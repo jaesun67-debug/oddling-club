@@ -2697,10 +2697,10 @@
     if (dinoLoading[key]) return dinoLoading[key];
     dinoLoading[key] = Promise.all(DINO[key].map(function (p) {
       return loadImage(p.src).then(function (im) {
-        if (im) images.poses[key + '_' + p.code] = im;
+        if (im) { images.poses[key + '_' + p.code] = im; afterSpriteLoaded(); }
         else console.warn('[card] 공룡 스프라이트 로드 실패:', p.src);
       });
-    })).then(function () { dinoLoaded[key] = true; dirty = true; });
+    })).then(function () { dinoLoaded[key] = true; afterSpriteLoaded(); });
     return dinoLoading[key];
   }
   // 🐷 복돼지 · 🐱 금복이 (친구들 탭 2포즈) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
@@ -2711,10 +2711,10 @@
     if (luckyLoading[key]) return luckyLoading[key];
     luckyLoading[key] = Promise.all(LUCKY[key].map(function (p) {
       return loadImage(p.src).then(function (im) {
-        if (im) images.poses[key + '_' + p.code] = im;
+        if (im) { images.poses[key + '_' + p.code] = im; afterSpriteLoaded(); }
         else console.warn('[card] 복돼지·금복이 스프라이트 로드 실패:', p.src);
       });
-    })).then(function () { luckyLoaded[key] = true; dirty = true; });
+    })).then(function () { luckyLoaded[key] = true; afterSpriteLoaded(); });
     return luckyLoading[key];
   }
   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 PACKS) — 칩·딥링크 때만 lazy load (첫 화면 0)
@@ -2725,10 +2725,10 @@
     if (packLoading[key]) return packLoading[key];
     packLoading[key] = Promise.all(PACKS[key].poses.map(function (p) {
       return loadImage(p.src).then(function (im) {
-        if (im) images.poses[key + '_' + p.code] = im;
+        if (im) { images.poses[key + '_' + p.code] = im; afterSpriteLoaded(); }
         else console.warn('[card] 포즈팩 스프라이트 로드 실패:', p.src);
       });
-    })).then(function () { packLoaded[key] = true; dirty = true; });
+    })).then(function () { packLoaded[key] = true; afterSpriteLoaded(); });
     return packLoading[key];
   }
   const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
@@ -2742,7 +2742,7 @@
     cutLoading[key] = loadImage(CUTOUTS[key].src).then(function (im) {
       if (im) images.poses[key + '_CUT'] = im;
       else console.warn('[card] 세계 스프라이트 로드 실패:', CUTOUTS[key].src);
-      cutLoaded[key] = true; dirty = true;
+      cutLoaded[key] = true; afterSpriteLoaded();
     });
     return cutLoading[key];
   }
@@ -2752,10 +2752,10 @@
     const W = WORLDS[world];
     worldLoading[world] = Promise.all(W.order.map(function (key) {
       return loadImage(W.poses[key].src).then(function (im) {
-        if (im) images.poses[key + '_CUT'] = im;
+        if (im) { images.poses[key + '_CUT'] = im; afterSpriteLoaded(); }
         else console.warn('[card] 세계 스프라이트 로드 실패:', W.poses[key].src);
       });
-    })).then(function () { worldLoaded[world] = true; dirty = true; });
+    })).then(function () { worldLoaded[world] = true; afterSpriteLoaded(); });
     return worldLoading[world];
   }
 
@@ -2768,7 +2768,7 @@
     if (images.bg[key] || themeLoaded[key]) return Promise.resolve();
     if (themeLoading[key]) return themeLoading[key];
     themeLoading[key] = loadImage(th.bg).then(function (im) {
-      if (im) { images.bg[key] = im; themeLoaded[key] = true; dirty = true; }
+      if (im) { images.bg[key] = im; themeLoaded[key] = true; afterSpriteLoaded(); }
       else console.warn('[card] 배경 이미지 로드 실패:', th.bg);
       delete themeLoading[key];
     });
@@ -6616,6 +6616,23 @@
     dirty = true;
   }
 
+  // 20261229ap: lazy 스프라이트가 도착한 '그 순간' 다음 12fps 틱을 기다리지 않고 바로 다시 그린다 — 왼쪽 친구 첫 선택 빈 화면 0ms
+  function renderNow() {
+    try {
+      if (!stage || !stage.ctx || !stage.canvas || !stage.canvas.width || !stage.canvas.height) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const t = curTick();
+      lastTick = t; dirty = false;
+      const m = renderScene(stage.ctx, stage.canvas, t);
+      if (m) lastMascot = m;
+      if (charBarOpen()) positionCharBar();
+      if (frameBarOpen()) positionFrameBar();
+      if (leftBarOpen()) positionLeftBar();
+      if (leftChoiceOpen()) positionLeftChoice();
+    } catch (e) { /* noop */ }
+  }
+  function afterSpriteLoaded() { dirty = true; renderNow(); }
+
   function loop() {
     const t = curTick();
     if (t !== lastTick || dirty) {
@@ -6729,7 +6746,7 @@
     if (PACKS[key]) return ensurePackLoaded(key);
     const w = WORLD_OF[key], W = WORLDS[w];
     if (W && W.order && !images.poses[key + '_CUT']) {
-      return loadImage(W.poses[key].src).then(function (im) { if (im) { images.poses[key + '_CUT'] = im; dirty = true; } });
+      return loadImage(W.poses[key].src).then(function (im) { if (im) { images.poses[key + '_CUT'] = im; afterSpriteLoaded(); } });
     }
     return Promise.resolve();
   }
@@ -6739,6 +6756,7 @@
     state.leftChar.ox = 0; state.leftChar.oy = -LAYOUT_LIFT; state.leftChar.scale = 1; state.leftChar.flip = 1; state.leftChar.rotSteps = 0; state.leftChar.rot = 0;
     ensureLeftCharLoaded(key);
     dirty = true;
+    renderNow();   // 20261229ap: 이미 받아 둔 스프라이트면 그 자리에서 0ms 표시 · 아직 로딩 중이면 onload 콜백이 afterSpriteLoaded() 로 즉시 다시 그린다
   }
   // 왼쪽 자리 모드 전환 — 'photo'(내 사진 액자 · 기본 · 100% 그대로) ↔ 'char'(친구 투샷 · 액자 0px)
   function setLeftMode(mode) {
@@ -8029,6 +8047,7 @@
     closeFrameBar(); closeCharBar(); closeLeftBar();
     els.bar.hidden = false;
     positionLeftChoice();
+    ensureLeftCharLoaded(state.leftChar.key);   // 20261229ap: 선택 카드가 뜬 사이 기본 왼쪽 친구 스프라이트를 미리 받아 둔다
   }
   function closeLeftChoice() {
     const els = leftChoiceEls();
@@ -8095,7 +8114,7 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
         b.tabIndex = on ? 0 : -1;
         b.textContent = t('world_' + tb.key);
-        b.addEventListener('click', function () { leftPickerTab = tb.key; renderLeftPicker(); });
+        b.addEventListener('click', function () { leftPickerTab = tb.key; renderLeftPicker(); preloadLeftPickerTab(tb.key); });
         els.tabs.appendChild(b);
       });
       const cur = els.tabs.querySelector('.lp-tab[aria-selected="true"]');
@@ -8120,6 +8139,7 @@
         face.appendChild(img);
         const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t('name_' + key);
         b.appendChild(face); b.appendChild(nm);
+        b.addEventListener('pointerdown', function () { ensureLeftCharLoaded(key); });   // 20261229ap: 누르는 순간 미리 로드 시작 (click 보다 먼저)
         b.addEventListener('click', function () {
           // 🐾 2026-12-29 ak (사장님 UX 제보): 캐릭터 칩을 눌러도 서랍을 닫지 않는다 — 위 스테이지의 왼쪽 친구만 실시간 교체, 서랍은 열어 둔 채로 여러 마리를 연속 비교
           //   · 서랍이 닫힐 때: ✓ 완료 · ✕ 닫기 · 바깥 탭 · Escape → 그때 왼쪽 친구 편집 바로 돌아간다
@@ -8134,6 +8154,12 @@
       els.grid.scrollTop = 0;
     }
   }
+  // 20261229ap: 왼쪽 친구 고르기 서랍을 열면 그 탭 캐릭터 스프라이트를 미리 받아 둔다 — 첫 탭(선택 → ✓ 완료)에서 빈 화면 0
+  //   · 같은 lazy 로더(ensureLeftCharLoaded)를 그대로 재사용 · 추가 이미지 0KB · 로드되는 즉시 afterSpriteLoaded() 로 그려진다
+  function preloadLeftPickerTab(world) {
+    if (!world) return;
+    try { displayKeysOf(world).forEach(function (k) { ensureLeftCharLoaded(k); }); } catch (e) { /* noop */ }
+  }
   function openLeftPicker() {
     if (videoInfo.active) return;
     if (inline) closeInline(false);
@@ -8145,6 +8171,7 @@
     if (els.drawer) els.drawer.hidden = false;
     if (document.body) document.body.classList.add('left-picker-open');
     renderLeftPicker();
+    preloadLeftPickerTab(leftPickerTab);
     positionLeftPicker();
     dirty = true;
   }
@@ -10300,9 +10327,13 @@
     }
     // 🐾 2026-12-29 ai: 왼쪽 자리 2모드 — [📷 내 사진] | [🖼️ 배경 사진] 옆의 작은 🐾 친구 알약 (사진 ↔ 친구 투샷 전환)
     const leftToggleBtn = document.getElementById('left-toggle');
-    if (leftToggleBtn) leftToggleBtn.addEventListener('click', function () {
-      setLeftMode(state.leftMode === 'char' ? 'photo' : 'char');
-    });
+    if (leftToggleBtn) {
+      // 20261229ap: 🐾 친구 알약을 누르는 순간 왼쪽 친구 스프라이트를 미리 받기 시작 (click 보다 먼저)
+      leftToggleBtn.addEventListener('pointerdown', function () { if (state.leftMode !== 'char') ensureLeftCharLoaded(state.leftChar.key); });
+      leftToggleBtn.addEventListener('click', function () {
+        setLeftMode(state.leftMode === 'char' ? 'photo' : 'char');
+      });
+    }
     syncLeftModeUI();
     // 자동 포즈
     document.getElementById('pose-auto').addEventListener('click', function () {
@@ -10975,6 +11006,9 @@
           if (m) lastMascot = m;
           draftBaseline();   // 복원·딥링크 반영 뒤 상태를 기준선으로 — 딥링크 진입이 저장본을 덮어쓰지 않는다
           window.__unifiedReady = true;
+          // 20261229ap: 기본 왼쪽 친구(금복이) 스프라이트는 첫 화면이 그려진 뒤 유휴 시간에 미리 받아 둔다 — 처음 🐾 친구를 눌러도 0ms 표시
+          const warmLeftDefault = function () { try { if (state.leftMode !== 'char') ensureLeftCharLoaded(LEFT_DEFAULT); } catch (e) { /* noop */ } };
+          if (typeof requestIdleCallback === 'function') requestIdleCallback(warmLeftDefault, { timeout: 2500 }); else setTimeout(warmLeftDefault, 1200);
         });
       });
     });
