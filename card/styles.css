@@ -5,6 +5,7 @@
  * 데스크톱 1280×800: 왼쪽 큰 카드 캔버스 · 오른쪽 조작판
  */
 :root{
+  color-scheme:light only;   /* 삼성 인터넷·크롬 다크 모드가 크림 종이를 까맣게 뒤집지 못하게 */
   /* 종이와 잉크 */
   --cream:#FAF5EB;
   --paper:#FFFEFA;
@@ -256,6 +257,73 @@ body{
 .inline-font[data-font="gaegu"]{font-family:"OD Gaegu",var(--font)}
 .inline-font[data-font="dongle"]{font-family:"OD Dongle",var(--font)}
 .inline-font[data-font="gamja"]{font-family:"OD Gamja",var(--font)}
+/* ✓ 완료 버튼 — 데스크톱 인라인 편집에서는 숨김(Enter·바깥 탭으로 닫힘) · 모바일 키보드 위 편집 바(.is-dock)에서만 보임 */
+.inline-done{display:none}
+/* ---------- 📱 모바일 텍스트 편집 패널 (캡컷식 패널 전환) — 리본·말풍선·이름표를 톡 찍으면 아래 .panel 자리가 통째로 텍스트 편집 모드로 바뀐다 ----------
+ *   · JS 가 모바일(≤559px 또는 터치 디바이스)에서 편집을 열 때 #inline-edit 에 .is-dock 을 붙인다(데스크톱은 기존 인라인 그대로)
+ *   · 평소(키보드 닫힘): .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 100% 그대로, 편집 패널(.is-panel)이 .panel 자리를 정확히 덮는다
+ *   · 키보드 올라옴(visualViewport 축소): body.inline-dock-kb → 편집 패널이 키보드 바로 위(bottom = 키보드 높이 + 8px)에 착붙하고,
+ *     카드는 가용 높이(--dock-card-h)에 맞춰 줄어들어 "카드 + 그 바로 아래 입력창" 둘 다 완전 노출
+ *   · 시선 동선: 위에 카드(리본·말풍선·이름표 그대로 보임) → 바로 밑 편집 패널 → 치는 즉시 카드가 실시간으로 바뀜
+ *   · 줄 구성: ① 큰 입력창(100%) ② 글씨체 칩(리본·말풍선일 때) ③ 한 줄 조작 바 [－/＋ 크기] [리본 프리셋 4칩 ↔ 가로 스크롤] [✓ 완료] */
+.inline-edit.is-dock{
+  position:fixed;z-index:90;
+  left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  width:auto !important;transform:none;
+  display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:5px;
+  padding:6px 8px;border-radius:18px;
+  background:#FFFDF8;border:2px solid #E2CDA6;
+  box-shadow:0 -6px 24px rgba(70,45,20,.26), 0 8px 24px rgba(70,45,20,.22), inset 0 1px 0 #FFFFFF;
+  -webkit-tap-highlight-color:transparent;
+}
+/* .panel 자리를 통째로 덮는 텍스트 편집 패널 (키보드 닫힘 상태) — .panel 과 같은 크림 카드 · 내용은 세로 가운데 */
+.inline-edit.is-dock.is-panel{
+  border-radius:var(--radius-panel);border-color:var(--line);background:var(--paper);
+  box-shadow:var(--shadow-panel);padding:10px;
+}
+.inline-edit.is-dock .inline-grip{display:none !important}
+.inline-edit.is-dock .inline-input{
+  order:1;flex:1 0 100%;width:100%;min-width:0;
+  padding:7px 10px;border-radius:12px;line-height:1.3;
+  font-size:16px !important;font-weight:800;
+}
+.inline-edit.is-dock.for-ribbon .inline-input{font-weight:400}
+/* 글씨체 칩 줄 — 리본·말풍선일 때만(기본 규칙 그대로) · 가로 스크롤 한 줄 */
+.inline-edit.is-dock.for-ribbon .inline-fonts,
+.inline-edit.is-dock.for-bubble .inline-fonts{
+  order:2;flex:1 0 100%;flex-wrap:nowrap;justify-content:flex-start;
+  gap:4px;padding:0;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.inline-edit.is-dock .inline-fonts::-webkit-scrollbar{display:none}
+.inline-edit.is-dock .inline-font{flex:none;height:26px;padding:0 9px;font-size:11.5px}
+/* 한 줄 조작 바: －/＋ 크기 · 리본 프리셋 4칩(가로 스크롤) · ✓ 완료 */
+.inline-edit.is-dock .inline-size{order:3;flex:none;gap:4px}
+.inline-edit.is-dock .inline-size-btn{width:34px;height:34px;border-radius:10px;font-size:16px}
+.inline-edit.is-dock .inline-presets{
+  order:4;flex:1 1 0;min-width:0;
+  flex-wrap:nowrap;justify-content:flex-start;gap:4px;
+  padding:0;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.inline-edit.is-dock .inline-presets::-webkit-scrollbar{display:none}
+.inline-edit.is-dock .inline-preset{flex:none;height:34px;padding:0 11px;font-size:12px}
+.inline-edit.is-dock .inline-done{
+  display:inline-flex;align-items:center;justify-content:center;
+  order:5;flex:none;margin-left:auto;height:34px;padding:0 14px;border-radius:10px;
+  border:1.5px solid #E39AAF;background:linear-gradient(180deg,#FFE3EA,#FBD2DC);color:#8D3850;
+  font:inherit;font-size:13px;font-weight:900;letter-spacing:-.2px;line-height:1;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 0 rgba(220,150,165,.45);
+}
+.inline-edit.is-dock .inline-done:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .inline-edit.is-dock .inline-done:hover{filter:brightness(.98)} }
+/* 편집 중 공통: 페이지 스크롤 잠금 + 원래 조작판(.panel)은 자리만 남기고 숨김 (편집 패널이 그 자리를 덮는다) */
+body.inline-dock-open{overflow:hidden}
+body.inline-dock-open .panel{visibility:hidden}
+/* 편집 중 + 키보드 올라옴: 카드를 위쪽 고정 후 편집 패널 바로 위 가용 높이(--dock-card-h)로 축소 → 카드 + 입력창 둘 다 완전 노출 */
+body.inline-dock-kb .app{justify-content:flex-start}
+body.inline-dock-kb .stage-col{max-width:min(100%, calc(var(--dock-card-h, 9999px) * 4 / 3))}
 
 /* ---------- control panel ---------- */
 .panel{
@@ -266,8 +334,9 @@ body{
 }
 .row{display:flex;align-items:center;gap:6px;min-width:0}
 
-/* ① 사진 올리기(가장 크게) · 넓은 메시지 1칸 — 캔버스 바로 아래 첫 줄 (이름 입력칸 없음 · 이름표는 카드 위에서 톡 편집) */
-.row-input{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center}
+/* ① 사진 올리기 — 캔버스 바로 아래 첫 줄, 단독 풀폭 알약 (메시지 입력칸은 삭제 · 리본·말풍선·이름표는 카드에서 톡! 편집) */
+.row-input{display:flex;align-items:center}
+.row-input .photo-btn{flex:1 1 100%;width:100%}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   font:inherit;font-weight:800;font-size:14px;letter-spacing:-.35px;
@@ -633,7 +702,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .txt{height:46px;font-size:16px}
   textarea.txt{font-size:15px;padding-top:12px}
   textarea.txt.two-lines{padding-top:3px}
-  .row-input{grid-template-columns:auto minmax(0,1fr)}
+  .row-input .photo-btn{width:100%}
   .mascot-chip{height:44px;font-size:14px}
   .mascot-chip .face{width:34px;height:34px}
   .mascot-chip .face img{width:32px;height:32px}
@@ -756,8 +825,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   /* 조작판 — 세로 간격·높이 알뜰 다이어트 (글씨·터치감은 그대로) */
   .panel{margin:0 6px;padding:6px 8px;gap:4px}
   /* 행 높이 고정 — 캐릭터/포즈 선택·드래그·회전 중 1px도 변하지 않게 */
-  .row-input{height:40px}
-  .row-input .photo-btn,.row-input .txt{height:40px}
+  .row-input{height:38px}
+  .row-input .photo-btn{height:38px}
   .world-tabs{min-height:33px}
   .mascot-wrap{height:40px}
   .mascot-chip{height:38px;padding:2px 11px 2px 3px}

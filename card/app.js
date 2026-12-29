@@ -128,6 +128,7 @@
       kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
+      editDone: '✓ 완료',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -223,6 +224,7 @@
       kakaoCardUploading: '💬 Sending to KakaoTalk…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      editDone: '✓ Done',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -318,6 +320,7 @@
       kakaoCardUploading: '💬 Enviando a KakaoTalk…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      editDone: '✓ Listo',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -413,6 +416,7 @@
       kakaoCardUploading: '💬 カカオトークに送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
+      editDone: '✓ 完了',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -508,6 +512,7 @@
       kakaoCardUploading: '💬 正在发送到 KakaoTalk…', kakaoCardFallback: '卡片上传失败，将改用洪米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      editDone: '✓ 完成',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -3257,6 +3262,9 @@
     bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
   };
   let inline = null; // { kind: 'ribbon' | 'name' | 'bubble', original: '' }
+  // 📱 모바일 키보드 위 착붙 편집 바(.is-dock) 모드 — ≤559px 또는 터치 디바이스(거친 포인터). 데스크톱 PC 는 기존 인라인 편집 그대로
+  const MOBILE_DOCK_MQ = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(max-width:559px), (hover:none) and (pointer:coarse)') : null;
+  function useDockEditBar() { return !!(MOBILE_DOCK_MQ && MOBILE_DOCK_MQ.matches); }
   function inlineEls() {
     return {
       wrap: document.getElementById('inline-edit'),
@@ -3264,6 +3272,7 @@
       minus: document.getElementById('inline-minus'),
       plus: document.getElementById('inline-plus'),
       grip: document.getElementById('inline-grip'),
+      done: document.getElementById('inline-done'),
     };
   }
   function scaleOf(kind) {
@@ -3305,11 +3314,17 @@
     dirty = true;
     if (inline && inline.kind === kind) { const el = inlineEls().input; if (el && el.value !== val) el.value = val; }
   }
-  // 인라인 글씨 입력칸 높이 — 리본이 두 줄이 되면 textarea 도 두 줄 높이로
+  // 입력칸 높이 — 리본이 두 줄이 되면 textarea 도 두 줄 높이로
   function sizeInlineInput() {
     const els = inlineEls();
     if (!inline || !els.input) return;
     const n = inline.kind === 'ribbon' ? Math.max(1, Math.min(2, els.input.value.split('\n').length)) : 1;
+    if (useDockEditBar()) {
+      // 키보드 위 편집 바 — 글씨 16px 고정(아이폰 자동 확대 방지) · 줄 수에 맞춰 높이만
+      els.input.rows = n;
+      els.input.style.height = Math.max(42, Math.round(16 * 1.32 * n + 16)) + 'px';
+      return;
+    }
     const fs = parseFloat(els.input.style.fontSize) || 15;
     els.input.rows = n;
     els.input.style.height = Math.max(30, Math.round(fs * 1.3 * n + 10)) + 'px';
@@ -3328,8 +3343,62 @@
     if (!inline) return;
     const els = inlineEls();
     const wrap = els.wrap, input = els.input;
+    if (!wrap || !input) return;
+    // 📱 모바일(≤559px·터치) — 캔버스 좌표 대신 키보드 바로 위 착붙 편집 바(.is-dock)
+    //   · 바를 텍스트 자리에 붙이면 위 리본·말풍선을 가리므로, 대신 카드 바로 밑에서 입력한다 (위 카드는 그대로 보이며 실시간 반영)
+    const dock = useDockEditBar();
+    if (wrap.classList.contains('is-dock') !== dock) wrap.classList.toggle('is-dock', dock);
+    if (document.body) document.body.classList.toggle('inline-dock-open', dock);
+    if (dock) {
+      // 📱 모바일 = 캡컷식 패널 전환: 아래 .panel 자리가 통째로 텍스트 편집 패널이 된다 (위 카드는 그대로)
+      //   · 시선 동선: 위 카드(리본·말풍선·이름표 그대로 보임) → 바로 밑 .panel 자리 편집 패널 → 치는 즉시 카드 실시간 반영
+      //   · visualViewport 기준으로 키보드 높이만큼 정확히 따라붙는다
+      //     layout viewport(고정 요소의 기준)는 window.innerHeight, 보이는 영역(visual viewport)은 vv.offsetTop + vv.height
+      const vv = window.visualViewport;
+      const root = document.documentElement;
+      const layoutH = window.innerHeight || (root && root.clientHeight) || 0;
+      const viewBottom = vv ? (vv.offsetTop + vv.height) : layoutH;
+      const kb = Math.max(0, Math.round(layoutH - viewBottom));
+      const panelEl = document.querySelector('.panel');
+      const pr = panelEl ? panelEl.getBoundingClientRect() : null;
+      // 키보드가 닫혀 있고 .panel 이 화면 안에 온전히 있으며 그 위에 카드가 제대로 보일 높이(≥150px)가 남으면 → .panel 자리를 덮는 편집 패널
+      // 키보드가 올라왔거나(.panel 이 가려짐) 화면이 짧아 카드가 작아지면 → 키보드 바로 위 착붙 모드(body.inline-dock-kb)로 카드를 키워 카드+입력창 둘 다 노출
+      const cardTop0 = stage.canvas.getBoundingClientRect().top;
+      const panelFits = !!(pr && kb <= 40 && pr.top >= 0 && pr.bottom <= layoutH && (pr.top - 6 - cardTop0) >= 150);
+      const kbMode = !panelFits;
+      if (document.body) document.body.classList.toggle('inline-dock-kb', kbMode);
+      input.style.fontSize = '16px';
+      wrap.style.width = '';
+      if (kbMode) {
+        wrap.classList.remove('is-panel');
+        wrap.style.left = ''; wrap.style.right = ''; wrap.style.top = ''; wrap.style.height = '';
+        wrap.style.bottom = (kb + 8) + 'px';
+        applyInlineInputFont();
+        sizeInlineInput();
+        // 카드를 편집 패널 바로 위 가용 높이에 맞춰 줄인다 — 키보드가 올라와도 카드 + 입력창 둘 다 완전 노출
+        const wr = wrap.getBoundingClientRect();
+        const cr = stage.canvas.getBoundingClientRect();
+        const avail = Math.floor(wr.top - 6 - cr.top);
+        if (avail > 0) root.style.setProperty('--dock-card-h', Math.max(90, Math.min(avail, 9999)) + 'px');
+      } else {
+        wrap.classList.add('is-panel');
+        wrap.style.bottom = 'auto';
+        wrap.style.left = Math.round(pr.left) + 'px';
+        wrap.style.right = Math.round(Math.max(0, (window.innerWidth || layoutH) - pr.right)) + 'px';
+        wrap.style.top = Math.round(pr.top) + 'px';
+        wrap.style.height = Math.max(90, Math.round(pr.height)) + 'px';
+        root.style.removeProperty('--dock-card-h');
+        applyInlineInputFont();
+        sizeInlineInput();
+      }
+      return;
+    }
+    if (document.body) document.body.classList.remove('inline-dock-kb');
+    wrap.classList.remove('is-panel');
+    wrap.style.bottom = ''; wrap.style.left = ''; wrap.style.right = ''; wrap.style.height = '';
+    if (document.documentElement) document.documentElement.style.removeProperty('--dock-card-h');
     const r = stage.canvas.getBoundingClientRect();
-    if (!r.width || !wrap || !input) return;
+    if (!r.width || !input) return;
     const pad = Math.max(6, r.width * 0.02);
     const maxW = Math.max(150, r.width - pad * 2);
     const gap = Math.max(4, r.height * 0.02);
@@ -3475,6 +3544,10 @@
     if (els.wrap) els.wrap.hidden = true;
     if (els.input && document.activeElement === els.input) els.input.blur();
     if (els.input) els.input.style.fontFamily = '';
+    // 모바일 편집 패널 정리 — 스크롤 잠금 해제 · 카드 원래 크기 복구 · 원래 .panel 복귀
+    if (document.body) { document.body.classList.remove('inline-dock-open'); document.body.classList.remove('inline-dock-kb'); }
+    if (document.documentElement) document.documentElement.style.removeProperty('--dock-card-h');
+    if (els.wrap) { els.wrap.classList.remove('is-dock', 'is-panel'); els.wrap.style.bottom = ''; els.wrap.style.left = ''; els.wrap.style.right = ''; els.wrap.style.top = ''; els.wrap.style.height = ''; }
     dirty = true;
   }
   function bindInline() {
@@ -3525,6 +3598,25 @@
       } else if (e.key === 'Escape') { e.preventDefault(); closeInline(true); }
     });
     els.input.addEventListener('blur', function () { closeInline(false); });
+    // ✓ 완료 버튼(모바일 키보드 위 편집 바) — pointerdown 에서 바로 닫기(포커스 흔들림 없음) · click 은 키보드 Enter(detail 0)만
+    if (els.done) {
+      els.done.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (inline) closeInline(false);
+      });
+      els.done.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (e.detail === 0 && inline) closeInline(false);
+      });
+      els.done.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    // 모바일 착붙 편집 바 — 바 바깥(캔버스·조작판 등)을 탭하면 깔끔히 닫힘 (바 안의 입력칸·버튼은 그대로)
+    document.addEventListener('pointerdown', function (e) {
+      if (!inline || !useDockEditBar()) return;
+      const w = inlineEls().wrap;
+      if (w && w.contains(e.target)) return;
+      closeInline(false);
+    }, true);
     // 입력창 바깥(종이 테두리·버튼)을 눌러도 포커스가 빠지지 않게
     els.wrap.addEventListener('pointerdown', function (e) {
       if (e.target !== els.input) e.preventDefault();
@@ -5274,25 +5366,8 @@
     document.getElementById('pose-auto').addEventListener('click', function () {
       state.auto = true; syncPoseChips(); dirty = true;
     });
-    // 메시지 (넓은 1칸 · textarea · 최대 2줄·40자) — 이름 입력칸은 없앴고, 이름표는 카드 위에서 톡! 편집
-    const msgInput = document.getElementById('msg-input');
-    msgInput.addEventListener('input', function () {
-      const norm = normalizeRibbon(msgInput.value);
-      if (msgInput.value !== norm) {
-        const pos = Math.min(msgInput.selectionStart == null ? norm.length : msgInput.selectionStart, norm.length);
-        msgInput.value = norm;
-        try { msgInput.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
-      }
-      state.message = norm; dirty = true;
-      const two = norm.indexOf('\n') >= 0;
-      msgInput.classList.toggle('two-lines', two);
-      msgInput.style.paddingTop = two ? '3px' : '';
-      if (inline && inline.kind === 'ribbon') { const el = inlineEls().input; if (el.value !== norm) el.value = norm; sizeInlineInput(); }
-    });
-    msgInput.addEventListener('keydown', function (e) {
-      if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
-      if (e.key === 'Enter' && ((msgInput.value.match(/\n/g) || []).length >= 1)) e.preventDefault(); // 최대 2줄
-    });
+    // 하단 메시지 입력칸(#msg-input)은 삭제됨 — 리본은 카드 위 리본을 톡! → 키보드 위 편집 바(또는 데스크톱 인라인)에서만 편집한다
+    // (이름표·말풍선도 카드 위에서 톡! 편집 · 하단 패널은 사진·세계·캐릭터·포즈·조정·출력만)
     // 사진
     const photoInput = document.getElementById('photo-input');
     photoInput.addEventListener('change', function () {
@@ -5442,8 +5517,7 @@
     // 이름 입력칸 제거 — 사진 왼쪽 아래 이름표 스티커 기본 이름은 '뽀야'(언어별 nameDefault).
     //   카드 위 이름표 스티커를 톡! 누르면 그 자리에서 인라인 편집(최대 10자), 사용자가 사진을 올려도 기존 이름표 유지.
     if (!state.name) state.name = t('nameDefault').slice(0, 10);
-    const msgInput = document.getElementById('msg-input');
-    if (msgInput) state.message = msgInput.value.trim().slice(0, 40);
+    // 채워진 리본·메시지의 시작값은 빈 상태(테마 기본 인사) — 리본은 카드 위 리본을 톡! 편집
     buildPoseChips();
     resizeStage();
     syncStripHint();
@@ -5468,7 +5542,18 @@
 
     window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); });
     if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); }).observe(stage.canvas);
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { positionInline(); positionFrameBar(); });
+    if (window.visualViewport) {
+      // 폰 키보드가 올라올 때 visualViewport 가 줄어든다 — 편집 바를 키보드 바로 위에 다시 붙이고(흔들림·가림 0) 페이지가 밀렸으면 맨 위로
+      window.visualViewport.addEventListener('resize', function () {
+        positionInline(); positionFrameBar();
+        if (inline && useDockEditBar() && window.scrollY) { try { window.scrollTo(0, 0); } catch (e) { /* noop */ } }
+      });
+      window.visualViewport.addEventListener('scroll', function () {
+        if (!inline || !useDockEditBar()) return;
+        if (window.scrollY) { try { window.scrollTo(0, 0); } catch (e) { /* noop */ } }
+        positionInline();
+      });
+    }
   }
 
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
@@ -5598,7 +5683,10 @@
         value: els.input.value, maxLength: els.input.maxLength, focused: document.activeElement === els.input,
         textarea: els.input.tagName === 'TEXTAREA', lines: els.input.value.split('\n').length,
         inputH: Math.round(els.input.getBoundingClientRect().height),
+        topBar: els.wrap.classList.contains('is-dock'),
         rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
+        vpRect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
+        doneVisible: (function () { const dn = document.getElementById('inline-done'); return !!(dn && dn.getClientRects().length > 0); })(),
         stage: { w: Math.round(s.width), h: Math.round(s.height) },
       });
     },

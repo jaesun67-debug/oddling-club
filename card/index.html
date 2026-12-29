@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <title>캐릭터와 사진 찍기 — 이상한 나라의 친구들</title>
 <meta name="description" content="사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.">
 <link rel="canonical" href="https://oddlingclub.com/card/">
@@ -23,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229t">
+<link rel="stylesheet" href="styles.css?v=20261229u">
 </head>
 <body>
 
@@ -83,6 +84,8 @@
           <button class="inline-font" type="button" tabindex="-1" data-font="dongle" aria-pressed="false" data-i18n="font_dongle">동글</button>
           <button class="inline-font" type="button" tabindex="-1" data-font="gamja" aria-pressed="false" data-i18n="font_gamja">감자꽃</button>
         </div>
+        <!-- 📱 모바일 키보드 위 편집 바의 ✓ 완료 버튼 (데스크톱 인라인 편집에서는 숨김 · CSS .inline-edit.is-dock 에서만 표시) -->
+        <button id="inline-done" class="inline-done" type="button" tabindex="-1" data-i18n="editDone">✓ 완료</button>
       </div>
       <!-- 사진 틀(액자)을 톡! 누를 때만 보이는 작은 크림 종이 플로팅 바 — 크기(－/＋) · 회전(↺/↻) · 모양 5종 — 평소 hidden -->
       <div id="frame-size" class="frame-size" hidden>
@@ -116,12 +119,11 @@
   <!-- ============ 2. 바로 밑 — 한 덩어리 조작판 ============ -->
   <section class="panel" aria-label="카드 만들기" data-i18n-aria="panelAria">
 
-    <!-- ① 캔버스 바로 아래 첫 줄 — 사진 올리기(가장 크게) · 넓은 메시지 1칸 (이름 입력칸은 제거 · 이름표는 카드 위에서 톡! 편집) -->
+    <!-- ① 캔버스 바로 아래 첫 줄 — 사진 올리기 단독 풀폭 알약 (메시지 입력칸은 삭제 · 리본·말풍선·이름표를 카드에서 톡! 편집) -->
     <div class="row row-input">
       <label class="btn photo-btn" for="photo-input"><span data-i18n="photoBtn">📷 사진 올리기</span>
         <input id="photo-input" type="file" accept="image/*" hidden>
       </label>
-      <textarea id="msg-input" class="txt" rows="1" enterkeyhint="enter" placeholder="메시지 (선택)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="메시지 (선택)" data-i18n-placeholder="msgPh" data-i18n-aria="msgAria"></textarea>
     </div>
 
     <!-- ①-2. 세계 탭 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침 · 탭을 누를 때 그 세계 캐릭터만 lazy load) -->
@@ -245,6 +247,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229t"></script>
+<script src="app.js?v=20261229u"></script>
 </body>
 </html>
