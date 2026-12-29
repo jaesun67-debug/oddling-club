@@ -597,21 +597,25 @@ textarea.txt.two-lines{padding-top:3px}
 .panel[data-world="dino"] .world-tab[aria-selected="true"]{background:#EAF3FC;border-color:#83B6E1;color:#234B69;box-shadow:0 1.5px 0 #BFD8EE}
 .panel[data-world="fairy"] .world-tab[aria-selected="true"]{background:#FBEFF5;border-color:#E38FB5;color:#8A3A5E;box-shadow:0 1.5px 0 #F0C4D6}
 .panel[data-world="bbik"] .world-tab[aria-selected="true"]{background:#E4F7F1;border-color:#56D8C6;color:#0F5A54;box-shadow:0 1.5px 0 #A9E2D8}
-/* ✨ 스티커 알약 — 탭 줄에서 빠져 동작 포즈 줄 오른쪽 끝(배경 줄 바로 위)에 고정 */
+/* ✨ 스티커 알약 — 동작 포즈 줄 오른쪽 끝(배경 줄 바로 위)에 고정
+ * 20261230as: 따뜻한 크림·파스텔 분위기는 그대로 두고, 따뜻한 코랄/골드 테두리 + 넉넉한 패딩(40px)으로 한눈에 띄게 */
 .row-pose{display:flex;align-items:center;gap:4px;min-width:0}
 .row-pose .pose-wrap{flex:1 1 auto;min-width:0}
 .sticker-toggle{
-  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;
-  height:31px;padding:0 9px 0 7px;border-radius:999px;
-  border:1.5px solid #ED91A5;background:linear-gradient(180deg,#FFE9EF,#FFD3DF);color:#8D3850;
-  font:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;cursor:pointer;
-  box-shadow:0 1px 0 #EAC1CA;-webkit-tap-highlight-color:transparent;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:40px;padding:0 13px 0 10px;border-radius:999px;
+  border:2px solid #E58B45;background:linear-gradient(180deg,#FFF7E2 0%,#FFE1B4 55%,#FFC98F 100%);color:#753A08;
+  font:inherit;font-size:13px;font-weight:900;letter-spacing:-.25px;line-height:1.1;white-space:nowrap;cursor:pointer;
+  box-shadow:inset 0 1px 0 #FFFDF6, 0 2px 0 #DE9A52, 0 0 0 2px rgba(255,203,137,.30);
+  -webkit-tap-highlight-color:transparent;
   transition:transform .12s ease, box-shadow .12s ease, filter .12s ease, background-color .12s ease;
 }
-.sticker-toggle:active{transform:translateY(1px);box-shadow:none}
-.sticker-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#FFD3E0,#F9B3C8);border-color:#E27A96;box-shadow:inset 0 1px 2px rgba(140,60,80,.14)}
-@media (hover:hover){ .sticker-toggle:hover{filter:brightness(1.02)} }
-.sticker-toggle-ico{font-size:12px;line-height:1}
+.sticker-toggle:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #FFFDF6, 0 1px 0 #DE9A52}
+.sticker-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#FFD79E,#FFB770);border-color:#C97427;box-shadow:inset 0 1px 3px rgba(140,70,10,.18), 0 1px 0 #C97427}
+@media (hover:hover){ .sticker-toggle:hover{filter:brightness(1.03)} }
+.sticker-toggle-ico{display:inline-block;font-size:14px;line-height:1;animation:stickerIcoTwinkle 1.8s ease-in-out infinite}
+@keyframes stickerIcoTwinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.18) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){ .sticker-toggle-ico{animation:none} }
 /* ---------- ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!) ----------
  *   · position:fixed 로 .panel 과 정확히 같은 사각형을 덮는다 (JS positionStickerDrawer 가 left/top/width/height 를 맞춤)
  *   · 열려 있는 동안 .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 그대로 · 세로 스크롤 0px
@@ -619,7 +623,7 @@ textarea.txt.two-lines{padding-top:3px}
  *   · 20261229am: 1/2 페이지 나누기 삭제 — 20종 전체를 한 격자 세로 스크롤로 한눈에 쭉 (페이지 버튼 0 · 가로 스크롤 0)
  *   · 20261229an: 평상시 정적 2줄 안내 숨김 → 모바일 스크롤 창 = 3줄(12개) + 4번째 줄 peek · 안내는 선택/최대(15개)일 때만 한 줄 */
 .sticker-drawer{
-  --stk-chip-h:54px;--stk-gap:4px;--stk-peek:18px;
+  --stk-chip-h:54px;--stk-gap:4px;--stk-peek:14px;
   position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
   display:flex;flex-direction:column;justify-content:center;gap:5px;
   padding:8px 9px;border-radius:var(--radius-panel);
@@ -636,11 +640,29 @@ body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-close:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
+/* 20261230as: 스티커 분류 4탭 — 기본 · 겨울·새해 · 스포츠 · MBTI (세그먼트 알약 · 활성 탭은 크림+핑크 테두리) */
+.sticker-tabs{
+  flex:none;display:flex;align-items:center;gap:3px;height:30px;padding:2px 3px;
+  border-radius:999px;background:#F3EADB;border:1.5px solid #E7D9C1;
+  overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+}
+.sticker-tabs::-webkit-scrollbar{display:none}
+.sticker-tab{
+  flex:1 1 auto;min-width:0;height:100%;padding:0 8px;border-radius:999px;
+  border:1.5px solid transparent;background:transparent;color:#7A6550;
+  font:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;line-height:1;white-space:nowrap;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;transition:background-color .12s ease,border-color .12s ease,color .12s ease;
+}
+.sticker-tab[aria-selected="true"]{background:#FFFCF6;border-color:#ED91A5;color:#8D3850;box-shadow:0 1.5px 0 #EAC1CA}
+.sticker-tab:active{transform:translateY(1px)}
+@media (hover:hover){ .sticker-tab[aria-selected="false"]:hover{background:rgba(255,252,246,.6)} }
+.sticker-chips[hidden],.sticker-pane[hidden]{display:none}
 /* 세로 스크롤 한 격자 — 20종 전체 4열×5줄 (20261229am 페이지 나누기 삭제 → 20261229an 안내 숨김·3줄 창)
  *   · 스크롤 창 높이 = 칩 3줄 + 간격×2 + peek(4번째 줄 윗부분이 살짝 걸려 보인다) → 글로 설명 안 해도 "밑에 더 있네!"
  *   · 세로 스크롤(엄지로 밀기 쉬움) · 가로 스크롤 0 · 라벨 안 잘림 · 위아래 auto 여백으로 머리·조작 줄 사이 가운데 정렬
  *   · 20261229an: 안내 줄은 평상시 hidden(표시 0) · 선택/최대(15개)일 때만 나타나고(has-hint) 그 자리는 peek 를 내준다 */
-.sticker-scroll{flex:none;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2 + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.sticker-scroll{flex:0 1 auto;min-height:0;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2 + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
 .sticker-drawer.has-hint .sticker-scroll{height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2)}
 .sticker-scroll::-webkit-scrollbar{display:none}
 @media (min-width:980px){ .sticker-scroll{scrollbar-width:thin;scrollbar-color:#E5D6BF transparent} .sticker-scroll::-webkit-scrollbar{display:block;width:6px} .sticker-scroll::-webkit-scrollbar-thumb{background:#E5D6BF;border-radius:999px} }
@@ -657,6 +679,18 @@ body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-chip:disabled{opacity:.38;cursor:default}
 @media (hover:hover){ .sticker-chip:not(:disabled):hover{background:#FFF4F7;border-color:#F0B8C6} }
 .sticker-prev{display:block;width:32px;height:32px;pointer-events:none}
+img.sticker-prev{object-fit:contain;-webkit-user-drag:none}
+.sticker-chip .stk-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* 20261230as: MBTI 칩 — 얼굴 + [MBTI 알약 배지 · 짧은 키워드] (4색: NT 라벤더 · NF 민트 · SJ 스카이 · SP 버터) */
+.mbti-chip{gap:1px;padding-bottom:2px}
+.mbti-face{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#FFFBF2,#F6EBD8);box-shadow:inset 0 0 0 1.5px rgba(120,80,40,.12)}
+.mbti-face img{width:27px;height:27px;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.mbti-meta{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;max-width:100%;line-height:1.1}
+.mbti-badge{flex:none;display:inline-block;padding:1px 4px;border-radius:999px;font-size:8.5px;font-weight:900;letter-spacing:.1px;line-height:1.15;border:1px solid #C4ACEF;background:#EFE6FF;color:#54378F}
+.mbti-chip[data-group="nf"] .mbti-badge{background:#E1F6E6;border-color:#9FD5B1;color:#28613F}
+.mbti-chip[data-group="sj"] .mbti-badge{background:#E2F0FC;border-color:#9FC7E7;color:#23527A}
+.mbti-chip[data-group="sp"] .mbti-badge{background:#FFF3D1;border-color:#E5C673;color:#75520C}
+.mbti-kw{min-width:0;font-size:9.5px;font-weight:800;color:#6B5444;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sticker-hint{margin:0;flex:none;min-height:15px;font-size:10.5px;font-weight:700;color:#8A7560;letter-spacing:-.2px;line-height:1.25;text-align:center;word-break:keep-all}
 .sticker-hint[hidden]{display:none}
 .sticker-ctrls{flex:none;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
@@ -1178,10 +1212,15 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .sticker-ctrls{margin-top:0}
   .sticker-drawer:not(.has-hint) .sticker-ctrls{margin-top:auto}
   .sticker-title{font-size:17px}
+  .sticker-tab{font-size:12.5px;padding:0 10px}
   .sticker-count{font-size:11.5px;padding:2px 9px}
   .sticker-close{width:30px;height:30px;font-size:14px}
   .sticker-chip{font-size:12.5px;border-radius:15px;gap:2px}
   .sticker-prev{width:42px;height:42px}
+  .mbti-face{width:34px;height:34px}
+  .mbti-face img{width:31px;height:31px}
+  .mbti-badge{font-size:10px;padding:1px 5px}
+  .mbti-kw{font-size:11px}
   .sticker-hint{font-size:12px;min-height:17px}
   .sticker-ctrls{gap:6px}
   .sticker-cbtn{height:38px;min-width:38px;font-size:15px}
@@ -1330,7 +1369,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .row-input .left-toggle{height:38px;padding:0 8px;font-size:12.5px}
   .tabs-row{height:33px}
   .world-tabs{min-height:33px;height:33px}
-  .sticker-toggle{height:31px;padding:0 8px 0 6px}
+  .sticker-toggle{height:40px;padding:0 12px 0 9px;font-size:13px}
   .mascot-wrap{height:40px}
   .mascot-chip{height:38px;padding:2px 11px 2px 3px}
   .mascot-chip .face{width:28px;height:28px}

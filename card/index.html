@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oddling">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230ar">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230ar">
-<link rel="manifest" href="manifest.json?v=20261230ar">
-<link rel="stylesheet" href="styles.css?v=20261230ar">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230as">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230as">
+<link rel="manifest" href="manifest.json?v=20261230as">
+<link rel="stylesheet" href="styles.css?v=20261230as">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   <div class="topbar-inner">
     <a class="brand" href="../" data-i18n-aria="homeAria">
       <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261230ar" alt="" width="34" height="34">
+      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261230as" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </a>
     <button id="a2hs-btn" class="a2hs-btn" type="button" hidden data-i18n-aria="a2hsAria" data-i18n-title="a2hsTitle" aria-label="홈 화면에 추가" title="📲 홈 화면에 추가">
@@ -231,27 +231,27 @@
     <div id="mascot-wrap" class="mascot-wrap">
       <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
         <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
-          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">홍미</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
-          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="ember" data-name="뉴엠버">
-          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">뉴엠버</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="nimbo" data-name="님보">
-          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">님보</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="sealo" data-name="씰로">
-          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">씰로</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="lumo" data-name="루모">
-          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
+          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261230as" alt="" width="28" height="28"></span>
           <span class="nm">루모</span>
         </button>
       </div>
@@ -385,6 +385,13 @@
     <span id="sticker-count" class="sticker-count">0 / 15</span>
     <button id="sticker-close" class="sticker-close" type="button" aria-label="스티커 서랍 닫기" data-i18n-aria="stickerCloseAria" title="스티커 서랍 닫기" data-i18n-title="stickerCloseAria">✕</button>
   </div>
+  <!-- 20261230as: 스티커 분류 4탭 — 기본(벡터 20 · 0KB) · 겨울·새해(양모 12) · 스포츠(양모 8) · MBTI(캐릭터 2동작 16) · 이미지는 탭을 누를 때만 받는다 (lazy) -->
+  <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="스티커 분류" data-i18n-aria="stickerTabsAria">
+    <button class="sticker-tab" type="button" role="tab" data-stab="basic" aria-selected="true" data-i18n="stab_basic">기본</button>
+    <button class="sticker-tab" type="button" role="tab" data-stab="winter" aria-selected="false" tabindex="-1" data-i18n="stab_winter">겨울·새해</button>
+    <button class="sticker-tab" type="button" role="tab" data-stab="sports" aria-selected="false" tabindex="-1" data-i18n="stab_sports">스포츠</button>
+    <button class="sticker-tab" type="button" role="tab" data-stab="mbti" aria-selected="false" tabindex="-1" data-i18n="stab_mbti">MBTI</button>
+  </div>
   <!-- 20261229an: 정적 2줄 안내 숨김 → 스크롤 창 = 3줄(12개) + 4번째 줄 살짝(peek) · 선택/최대일 때만 안내 한 줄 표시 -->
   <div id="sticker-scroll" class="sticker-scroll">
   <div id="sticker-chips" class="sticker-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria">
@@ -409,6 +416,10 @@
     <button class="sticker-chip" type="button" data-sticker="balloon"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="balloon" aria-hidden="true"></canvas><span data-i18n="st_balloon">풍선</span></button>
     <button class="sticker-chip" type="button" data-sticker="trophy"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="trophy" aria-hidden="true"></canvas><span data-i18n="st_trophy">트로피</span></button>
   </div>
+  <!-- 20261230as: 나머지 3탭 칸 — 비어 있다가 그 탭을 처음 누를 때 JS 가 칩(이미지 src)을 채운다 → 첫 화면 요청 0건 -->
+  <div id="sticker-pane-winter" class="sticker-chips sticker-pane" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
+  <div id="sticker-pane-sports" class="sticker-chips sticker-pane" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
+  <div id="sticker-pane-mbti" class="sticker-chips sticker-pane mbti-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
   </div>
   <p id="sticker-hint" class="sticker-hint" hidden>스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 15개)</p>
   <div id="sticker-ctrls" class="sticker-ctrls is-empty">
@@ -467,7 +478,7 @@
   <div class="a2hs-card">
     <button id="a2hs-x" class="a2hs-x" type="button" aria-label="안내 닫기" data-i18n-aria="a2hsCloseAria">✕</button>
     <div class="a2hs-head">
-      <img id="a2hs-icon" class="a2hs-icon" alt="" width="54" height="54" data-src="icons/icon-192.png?v=20261230ar">
+      <img id="a2hs-icon" class="a2hs-icon" alt="" width="54" height="54" data-src="icons/icon-192.png?v=20261230as">
       <div class="a2hs-head-t">
         <strong id="a2hs-title" data-i18n="a2hsTitle">📲 홈 화면에 추가</strong>
         <span data-i18n="a2hsSub">3단계면 끝나요!</span>
@@ -485,6 +496,6 @@
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261230ar"></script>
+<script src="app.js?v=20261230as"></script>
 </body>
 </html>
