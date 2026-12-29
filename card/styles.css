@@ -81,9 +81,9 @@ body{
 .brand-home-arrow{font-size:12px;font-weight:900;line-height:1;margin-top:-1px}
 .brand:active .brand-home{transform:translateY(1px);box-shadow:none}
 .brand-mark{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(120,80,40,.2));flex:none}
-.brand-text{display:flex;flex-direction:column;line-height:1.12}
-.brand-text strong{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:-.3px;color:#493C36}
-.brand-text small{font-size:10px;color:var(--ink-soft);font-weight:600;letter-spacing:.2px}
+.brand-text{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-text strong{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:-.3px;color:#493C36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text small{font-size:10px;color:var(--ink-soft);font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---------- 상단 공유 pill (📤 공유 → ✓ 복사됨) — ← 홈 pill 과 짝 ---------- */
 .top-share-btn{
   flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
@@ -142,8 +142,8 @@ body{
 @media (max-width:979px){
   /* 세로가 짧은 휴대폰에서도 한 화면 유지: 남는 높이에 맞춰 캔버스가 조금 줄어든다 */
   .stage-col{
-    width:min(100%, calc((100vh - 455px) * 4 / 3));
-    width:min(100%, max(240px, calc((100dvh - 455px) * 4 / 3)));
+    width:min(100%, calc((100vh - 471px) * 4 / 3));
+    width:min(100%, max(240px, calc((100dvh - 471px) * 4 / 3)));
     margin-left:auto;margin-right:auto;
   }
 }
@@ -732,6 +732,72 @@ body.left-picker-open .panel{visibility:hidden}
 .lp-chip .face img{width:26px;height:26px;object-fit:contain;display:block}
 .lp-chip[aria-checked="true"]{background:var(--pink-soft);border-color:#ED91A5;color:#8D3850}
 .lp-chip:active{transform:translateY(1px);box-shadow:none}
+/* ---------- 📲 20261230ar: 홈 화면에 추가 — 상단 헤더 Oddling Club 바로 옆 작은 알약 (앱으로 열면 자동 숨김 · 외부 요청 0) ---------- */
+.a2hs-btn{
+  flex:none;margin-right:auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:25px;padding:0 9px 0 7px;border-radius:999px;
+  border:1.5px solid #9BD3BF;background:var(--mint-soft);color:#226B55;
+  font:inherit;font-size:11px;font-weight:800;letter-spacing:-.1px;line-height:1;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(121,189,164,.42);
+  transition:transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+.a2hs-ico{font-size:12px;line-height:1}
+.a2hs-lbl{line-height:1}
+.a2hs-btn:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .a2hs-btn:hover{filter:brightness(.98)} }
+/* 이미 홈 화면 앱(standalone)으로 열었을 때는 버튼 자동 숨김 (노출 0) */
+@media all and (display-mode:standalone), all and (display-mode:fullscreen), all and (display-mode:minimal-ui){ .a2hs-btn{display:none !important} }
+
+/* ---------- 📲 20261230ar: 홈 화면에 추가 3단계 안내 미니 팝업 (iOS Safari · 카톡 인앱 · 기타) ---------- */
+.a2hs-sheet{
+  position:fixed;inset:0;z-index:210;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  background:rgba(58,40,24,.34);
+  -webkit-tap-highlight-color:transparent;
+}
+.a2hs-card{
+  position:relative;width:100%;max-width:344px;
+  display:flex;flex-direction:column;gap:10px;
+  padding:16px 16px 14px;border-radius:22px;
+  background:#FFFDF8;border:2px solid #E6D6BB;
+  box-shadow:0 16px 36px rgba(70,45,20,.28), inset 0 1px 0 #FFFFFF;
+  animation:a2hsPop .18s ease both;
+}
+@keyframes a2hsPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .a2hs-card{animation:none} }
+.a2hs-x{
+  position:absolute;top:9px;right:9px;width:28px;height:28px;padding:0;border-radius:50%;
+  border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;
+  font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.a2hs-head{display:flex;align-items:center;gap:10px;padding-right:26px}
+.a2hs-icon{flex:none;width:54px;height:54px;border-radius:14px;display:block;object-fit:cover;box-shadow:0 3px 8px rgba(90,60,30,.18), 0 0 0 1.5px rgba(120,90,50,.10)}
+.a2hs-head-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.a2hs-head-t strong{font-size:16px;font-weight:900;color:var(--ink);letter-spacing:-.3px;line-height:1.2}
+.a2hs-head-t span{font-size:11.5px;font-weight:700;color:#8A6A44;letter-spacing:-.2px}
+.a2hs-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.a2hs-steps li{
+  display:flex;align-items:center;gap:9px;min-height:38px;padding:7px 11px 7px 8px;
+  border-radius:13px;background:var(--butter-soft);border:1.5px solid #F0DDB4;
+  font-size:12.5px;font-weight:800;color:#5B4636;letter-spacing:-.2px;line-height:1.3;word-break:keep-all;
+}
+.a2hs-num{
+  flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:#EE8398;color:#FFFFFF;font-size:12.5px;font-weight:900;line-height:1;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35);
+}
+.a2hs-note{margin:0;font-size:11px;font-weight:700;color:#8A6A44;letter-spacing:-.2px;line-height:1.4;word-break:keep-all;text-align:center}
+.a2hs-safe{margin:0;padding:6px 8px;border-radius:11px;border:1.5px dashed #B9D8C7;background:#F1F9F4;font-size:10.5px;font-weight:700;color:#3D6B59;letter-spacing:-.2px;line-height:1.4;word-break:keep-all;text-align:center}
+.a2hs-ok{
+  height:42px;border-radius:13px;border:2px solid #E3D2B2;background:#FFF6E2;color:#7A5B36;
+  font:inherit;font-weight:800;font-size:14px;letter-spacing:-.2px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 2px 0 #E8DCCB;
+}
+.a2hs-ok:active{transform:translateY(1px);box-shadow:none}
+
 /* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
 .card-foot{
   flex:none;display:flex;justify-content:center;align-items:center;gap:5px;
@@ -1013,9 +1079,13 @@ body.left-picker-open .panel{visibility:hidden}
 .progress-track{height:10px;border-radius:99px;background:#E5F4EC;border:1.5px solid #CFE6DA;overflow:hidden}
 .progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#F397A9,#79BDA4);transition:width .1s linear}
 .progress-text{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.3}
+/* 20261230ar: 진행률·상태 슬롯 — 두 겹(#progress · .status-row)을 같은 칸(grid 1/1)에 겹쳐 두고 2줄 높이를 늘 예약한다
+ *  → 상태 문구가 1~2줄로 떠도(영상 저장 완료 등) 조작판 높이가 변하지 않아 헤더·푸터가 1px도 안 움직인다 */
+.export-slot{display:grid;place-items:center;min-height:34px}
+.export-slot > *{grid-area:1 / 1;width:100%;min-width:0}
 .status-row{
   display:flex;align-items:center;justify-content:center;gap:4px 8px;flex-wrap:wrap;
-  min-height:16px;
+  min-height:0;
 }
 .export-status{
   margin:0;flex:1 1 auto;min-width:0;min-height:16px;font-size:12px;font-weight:600;color:#386B54;
@@ -1069,6 +1139,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .lang-opt{font-size:13px;padding:7px 10px}
   .brand-mark{width:32px;height:32px}
   .brand-home{height:28px;font-size:12px;padding:0 9px 0 7px}
+  .a2hs-btn{height:28px;font-size:12px;padding:0 11px 0 9px}
+  .a2hs-ico{font-size:13px}
   .brand-home-arrow{font-size:13px}
   .brand-text strong{font-size:18px;letter-spacing:-.4px}
   .brand-text small{font-size:12px}
@@ -1221,17 +1293,20 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 @media (max-width:559px){
   /* 상단 헤더 한 줄 슬림 (← 홈 · 로고 · 📤 공유 · 🌐 KO ▾) — 버튼 2개가 한 줄에 겹침 0 */
   .topbar{border-bottom-width:1.5px}
-  .topbar-inner{padding:2px 8px;gap:6px}
-  .brand{gap:4px}
-  .brand-home{height:22px;padding:0 6px 0 4px;font-size:10px}
+  .topbar-inner{padding:2px 6px;gap:4px}
+  .brand{gap:3px}
+  .brand-home{height:22px;padding:0 5px 0 3px;font-size:10px}
   .brand-home-arrow{font-size:11px}
-  .brand-mark{width:22px;height:22px}
-  .brand-text strong{font-size:13.5px}
-  .brand-text small{font-size:8.5px}
-  .top-share-btn{height:22px;padding:0 8px;font-size:10.5px}
-  .lang-btn{height:22px;padding:0 6px;font-size:10.5px}
+  .brand-mark{width:20px;height:20px}
+  .brand-text strong{font-size:12.5px;letter-spacing:-.4px}
+  .brand-text small{font-size:8px}
+  .top-share-btn{height:22px;padding:0 6px;font-size:10px}
+  .lang-btn{height:22px;padding:0 5px;font-size:10px}
   .top-reset-btn{width:22px;height:22px;font-size:12px}
-  .top-right{gap:4px}
+  .top-right{gap:3px}
+  /* 📲 홈 화면에 추가 알약 — Oddling Club 바로 옆 · 로고·↺·공유·언어와 한 줄 (겹침·줄바꿈 0) */
+  .a2hs-btn{margin-right:auto;height:22px;padding:0 7px 0 5px;gap:2px;font-size:10px}
+  .a2hs-ico{font-size:10.5px}
 
   /* 레이아웃 — 좌우 여백 6px (미리보기 폭 = 100% - 12px) · 상단 초록 안내 띠는 삭제됨 */
   .app{padding:3px 0;gap:4px}
@@ -1240,8 +1315,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .stage-col{
     flex:0 0 auto;
     width:calc(100% - 12px);
-    max-width:calc((100vh - 345px) * 4 / 3);
-    max-width:calc((100svh - 345px) * 4 / 3);
+    max-width:calc((100vh - 361px) * 4 / 3);
+    max-width:calc((100svh - 361px) * 4 / 3);
     margin:0 auto;
   }
   .stage-wrap{flex:0 0 auto;width:100%;aspect-ratio:4/3}
@@ -1271,10 +1346,15 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .mini{height:30px}
   .outputs{height:48px}
   .export{height:48px}
-  .status-row{min-height:14px;gap:2px 8px}
-  .export-status{min-height:14px;line-height:1.16}
+  .export-slot{min-height:30px}
+  .status-row{gap:2px 8px}
+  .export-status{min-height:0;line-height:1.16}
   .gif-kakao-btn{height:40px;border-radius:13px;font-size:14px}
 }
+
+/* ---------- 📲 20261230ar: 아주 좁은 폰 — 헤더 알약이 로고·우측 버튼과 겹치지 않게 단계적으로 조임 ---------- */
+@media (max-width:374px){ .a2hs-btn{padding:0 6px} .a2hs-lbl{display:none} }
+@media (max-width:339px){ .brand-mark{display:none} }
 
 /* ---------- 아주 좁은 폰(≤359px, 320px 등) — 조정 줄: 배경 점 6개가 패널 밖으로 안 나가게 살짝 조임 ---------- */
 @media (max-width:359px){

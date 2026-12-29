@@ -117,6 +117,15 @@
       pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 저장',
       worldTabsAria: '캐릭터 탭 고르기', world_popular: '복·인기', world_comic: '코믹', world_healing: '힐링 동물', world_oddling: '오드링', world_dino: '공룡', world_fairy: '동화', world_bbik: '삑삑이',
       worldMore: '더 보기 ▾', worldLess: '접기 ▴', privacyPolicy: '개인정보처리방침', termsOfUse: '이용약관',
+      a2hsBtn: '홈 추가',
+      a2hsAria: '홈 화면에 앱처럼 추가하기 — 설치 방법 안내',
+      a2hsTitle: '📲 홈 화면에 추가', a2hsSub: '3단계면 끝나요!',
+      a2hsNote: '추가하면 홈 화면의 카메라 아이콘을 눌러 앱처럼 열려요!',
+      a2hsClose: '확인', a2hsCloseAria: '안내 닫기',
+      a2hsSafe: "※ 처음 설치할 때 '앱 검사 권장됨' 창이 뜨면 [앱 검사]를 눌러도 안전해요!",
+      a2hsIos1: '공유 버튼(□↑)을 누르기', a2hsIos2: "'홈 화면에 추가'를 고르기", a2hsIos3: "오른쪽 위 '추가'를 누르기",
+      a2hsKakao1: '오른쪽 아래 ⋮ 를 누르기', a2hsKakao2: "'다른 브라우저로 열기'를 고르기", a2hsKakao3: "열린 브라우저에서 '홈 화면에 추가'를 누르기",
+      a2hsGen1: '오른쪽 위 ⋮ 를 누르기', a2hsGen2: "'홈 화면에 추가' (앱 설치)를 고르기", a2hsGen3: "'추가'를 누르기",
       bgCustom: '내 배경',
       name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       name_rex: '렉스', name_tri: '트리', name_brachi: '브라키', name_stego: '스테고', name_ptera: '프테라', name_cuby: '큐비', name_aura: '아우라', name_bumper: '범퍼',
@@ -177,7 +186,7 @@
       errVid: '영상을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       vidSavedProgress: '✅ 저장 완료 · {file} ({mb} MB)',
       vidDone: '✅ 영상 저장 완료 — {file} ({dur}초 · 12fps · {ext})',
-      vidSavedOnly: '✅ 저장 완료 · 갤러리에서 직접 보내세요!',
+      vidSavedOnly: '✅ 저장 완료 · {file} ({mb} MB) — 갤러리에서 직접 보내세요!',
       vidUnsupported: '이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.',
       vidWebmWarn: '⚠️ 이 기기는 MP4 미지원이라 WebM으로 저장됐어요 — 카카오톡에는 MP4가 필요해요.',
       errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
@@ -440,6 +449,15 @@
       pngBtn: '📷 Save Photo', vidBtn: '🎬 Video',
       worldTabsAria: 'Choose a category', world_popular: 'Lucky · Top', world_comic: 'Comic', world_healing: 'Healing Pets', world_oddling: 'Oddling', world_dino: 'Dinos', world_fairy: 'Fairy Tales', world_bbik: 'BBik-bbik-i',
       worldMore: 'More ▾', worldLess: 'Less ▴', privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use',
+      a2hsBtn: 'Home',
+      a2hsAria: 'Add to Home Screen — how to install it as an app',
+      a2hsTitle: '📲 Add to Home Screen', a2hsSub: '3 quick steps!',
+      a2hsNote: 'Once added, tap the camera icon on your home screen to open it like an app!',
+      a2hsClose: 'Got it', a2hsCloseAria: 'Close the guide',
+      a2hsSafe: '※ If an "App scan recommended" window appears at first install, it is safe to tap "Scan app"!',
+      a2hsIos1: 'Tap the Share button (□↑)', a2hsIos2: 'Choose "Add to Home Screen"', a2hsIos3: 'Tap "Add" in the top-right corner',
+      a2hsKakao1: 'Tap ⋮ at the bottom right', a2hsKakao2: 'Choose "Open in another browser"', a2hsKakao3: 'In the browser, tap "Add to Home Screen"',
+      a2hsGen1: 'Tap ⋮ at the top right', a2hsGen2: 'Choose "Add to Home Screen" (Install app)', a2hsGen3: 'Tap "Add"',
       bgCustom: 'My BG',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
@@ -500,7 +518,7 @@
       errVid: 'Couldn\'t make the video. Please try again.',
       vidSavedProgress: '✅ Saved · {file} ({mb} MB)',
       vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
-      vidSavedOnly: '✅ Saved! Open it in your gallery to send it yourself.',
+      vidSavedOnly: '✅ Saved · {file} ({mb} MB) — open it in your gallery to send it yourself.',
       vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
       vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — WhatsApp works best with MP4.',
       errRecStart: 'Couldn\'t start recording: {e}',
@@ -762,6 +780,15 @@
       pngBtn: '📷 Guardar foto', vidBtn: '🎬 Video',
       worldTabsAria: 'Elige una categoría', world_popular: 'Suerte · Top', world_comic: 'Cómic', world_healing: 'Mascotas', world_oddling: 'Oddling', world_dino: 'Dinos', world_fairy: 'Cuentos', world_bbik: 'BBik-bbik-i',
       worldMore: 'Más ▾', worldLess: 'Menos ▴', privacyPolicy: 'Privacidad', termsOfUse: 'Términos de uso',
+      a2hsBtn: 'Inicio',
+      a2hsAria: 'Añadir a la pantalla de inicio — cómo instalarla como app',
+      a2hsTitle: '📲 Añadir a la pantalla de inicio', a2hsSub: '¡Solo 3 pasos!',
+      a2hsNote: 'Cuando la añadas, toca el icono de la cámara en tu pantalla de inicio para abrirla como una app.',
+      a2hsClose: 'Entendido', a2hsCloseAria: 'Cerrar la guía',
+      a2hsSafe: '※ Si al instalar aparece "Se recomienda analizar la app", puedes tocar "Analizar app" con tranquilidad.',
+      a2hsIos1: 'Toca el botón Compartir (□↑)', a2hsIos2: 'Elige "Añadir a pantalla de inicio"', a2hsIos3: 'Toca "Añadir" arriba a la derecha',
+      a2hsKakao1: 'Toca ⋮ abajo a la derecha', a2hsKakao2: 'Elige "Abrir en otro navegador"', a2hsKakao3: 'En el navegador, toca "Añadir a pantalla de inicio"',
+      a2hsGen1: 'Toca ⋮ arriba a la derecha', a2hsGen2: 'Elige "Añadir a pantalla de inicio" (Instalar app)', a2hsGen3: 'Toca "Añadir"',
       bgCustom: 'Mi fondo',
       name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
@@ -822,7 +849,7 @@
       errVid: 'No se pudo crear el video. Inténtalo de nuevo.',
       vidSavedProgress: '✅ Guardado · {file} ({mb} MB)',
       vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
-      vidSavedOnly: '✅ ¡Guardado! Ábrelo en tu galería para enviarlo tú mismo.',
+      vidSavedOnly: '✅ Guardado · {file} ({mb} MB) — ábrelo en tu galería para enviarlo tú mismo.',
       vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
       vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — WhatsApp necesita MP4.',
       errRecStart: 'No se pudo empezar a grabar: {e}',
@@ -1084,6 +1111,15 @@
       pngBtn: '📷 写真を保存', vidBtn: '🎬 動画保存',
       worldTabsAria: 'カテゴリーを選ぶ', world_popular: '福・人気', world_comic: 'コミック', world_healing: '癒し動物', world_oddling: 'オドリング', world_dino: '恐竜', world_fairy: '童話', world_bbik: 'BBik-bbik-i',
       worldMore: 'もっと ▾', worldLess: '閉じる ▴', privacyPolicy: 'プライバシーポリシー', termsOfUse: '利用規約',
+      a2hsBtn: 'ホーム',
+      a2hsAria: 'ホーム画面に追加 — アプリとしてインストールする方法',
+      a2hsTitle: '📲 ホーム画面に追加', a2hsSub: '3ステップでカンタン！',
+      a2hsNote: '追加したら、ホーム画面のカメラのアイコンをタップしてアプリみたいに開けます！',
+      a2hsClose: 'OK', a2hsCloseAria: '案内を閉じる',
+      a2hsSafe: '※ 初回インストール時に「アプリのスキャン推奨」が表示されたら、「アプリをスキャン」を押しても安全です！',
+      a2hsIos1: '共有ボタン（□↑）をタップ', a2hsIos2: '「ホーム画面に追加」を選ぶ', a2hsIos3: '右上の「追加」をタップ',
+      a2hsKakao1: '右下の ⋮ をタップ', a2hsKakao2: '「別のブラウザで開く」を選ぶ', a2hsKakao3: '開いたブラウザで「ホーム画面に追加」をタップ',
+      a2hsGen1: '右上の ⋮ をタップ', a2hsGen2: '「ホーム画面に追加」（アプリをインストール）を選ぶ', a2hsGen3: '「追加」をタップ',
       bgCustom: '背景写真',
       name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       name_rex: 'レックス', name_tri: 'トリ', name_brachi: 'ブラキ', name_stego: 'ステゴ', name_ptera: 'プテラ', name_cuby: 'キュビ', name_aura: 'アウラ', name_bumper: 'バンパー',
@@ -1144,7 +1180,7 @@
       errVid: '動画を作れませんでした。もう一度お試しください。',
       vidSavedProgress: '✅ 保存完了 · {file} ({mb} MB)',
       vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
-      vidSavedOnly: '✅ 保存完了 · ギャラリーから直接送ってください！',
+      vidSavedOnly: '✅ 保存完了 · {file} ({mb} MB) — ギャラリーから直接送ってください！',
       vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
       vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — LINEにはMP4が必要です。',
       errRecStart: '録画を開始できませんでした: {e}',
@@ -1406,6 +1442,15 @@
       pngBtn: '📷 保存照片', vidBtn: '🎬 保存视频',
       worldTabsAria: '选择分类', world_popular: '福气·人气', world_comic: '搞笑', world_healing: '治愈动物', world_oddling: '奥德林', world_dino: '恐龙', world_fairy: '童话', world_bbik: 'BBik-bbik-i',
       worldMore: '更多 ▾', worldLess: '收起 ▴', privacyPolicy: '隐私政策', termsOfUse: '使用条款',
+      a2hsBtn: '添加',
+      a2hsAria: '添加到主屏幕 — 查看如何像应用一样安装',
+      a2hsTitle: '📲 添加到主屏幕', a2hsSub: '三步就好！',
+      a2hsNote: '添加后，点主屏幕上的相机图标就能像应用一样打开！',
+      a2hsClose: '知道了', a2hsCloseAria: '关闭说明',
+      a2hsSafe: '※ 首次安装时若出现「建议进行应用扫描」提示，点「扫描应用」也很安全！',
+      a2hsIos1: '点分享按钮（□↑）', a2hsIos2: '选择「添加到主屏幕」', a2hsIos3: '点右上角的「添加」',
+      a2hsKakao1: '点右下角的 ⋮', a2hsKakao2: '选择「在其他浏览器中打开」', a2hsKakao3: '在浏览器中点「添加到主屏幕」',
+      a2hsGen1: '点右上角的 ⋮', a2hsGen2: '选择「添加到主屏幕」（安装应用）', a2hsGen3: '点「添加」',
       bgCustom: '自选背景',
       name_hongmi: '红米', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       name_rex: '雷克斯', name_tri: '特里', name_brachi: '布拉奇', name_stego: '斯特戈', name_ptera: '普特拉', name_cuby: '库比', name_aura: '奥拉', name_bumper: '邦珀',
@@ -1466,7 +1511,7 @@
       errVid: '视频生成失败，请再试一次。',
       vidSavedProgress: '✅ 已保存 · {file} ({mb} MB)',
       vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
-      vidSavedOnly: '✅ 已保存 · 请在相册中直接发送！',
+      vidSavedOnly: '✅ 已保存 · {file} ({mb} MB) — 请在相册中直接发送！',
       vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
       vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — WhatsApp 需要 MP4。',
       errRecStart: '无法开始录制：{e}',
@@ -1805,7 +1850,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229aq';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261230ar';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -4547,7 +4592,8 @@
     const rx = ccx + bnoise(tick, 53) * 1.0, ry = ccy + Math.min(0, bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3);
     lastRibbon = { x: rx, y: ry, cx: ccx, cy: ccy, w: w, h: h, fs: fs, lines: nLines, ox: state.ribbonOx, oy: state.ribbonOy, text: text, shape: shape, ink: ink, homeY: baseY, inkTop: rl.inkTop };
     ctx.translate(rx, ry);
-    ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
+    // 20261230ar: 리본 기본 기울기 -0.012(-0.69° · 오른쪽이 살짝 올라가던 것) 제거 → 완전 수평! (미세 숨쉬기 ±0.0035만)
+    ctx.rotate(bnoise(tick, 61) * 0.0035);
 
     if (shape === 'glass') {
       // ---- glass: 은은한 반투명 유리 알약 (rgba(255,255,255,0.22) + 얇은 1.5px 흰 유리 테두리 + 소프트 드롭섀도우) ----
@@ -9521,13 +9567,12 @@
     videoInfo.lastFileName = fileName;
     videoInfo.lastEngine = engine || '';
     videoInfo.lastDurationMs = Math.round(performance.now() - videoInfo.startAt);
-    document.getElementById('progress-fill').style.width = '100%';
-    document.getElementById('progress-text').textContent =
-      fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
+    // 20261230ar: 저장 완료 뒤에는 진행률 칸을 닫고 → 상태 슬롯(2줄 예약)에 파일 정보+저장 안내를 한 번에 보여 준다 (조작판 높이 0px 변화)
+    document.getElementById('progress').hidden = true;
     // 🎬 영상은 갤러리/PC 저장 전용 — 분홍 공유 버튼도 노란 GIF 버튼도 빨간 긴 경고도 없이 한 줄로 깔끔하게
     clearShare();
     hideGifKakaoButton();
-    setStatus(t('vidSavedOnly'));
+    setStatus(fmt(t('vidSavedOnly'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) }));
     dirty = true;
   }
 
@@ -10467,6 +10512,7 @@
     renderShareLabel();
     if (lang === 'ko') ensureKakaoSdk();   // 카카오 SDK 는 한국어일 때만
     syncShareChannels();                    // 🌍 언어별 공유 버튼 (ko 카카오 / ja LINE / en·es·zh WhatsApp)
+    refreshA2hsSheet();                     // 📲 홈 화면에 추가 안내 팝업이 열려 있으면 단계 문구도 새 언어로
     // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
     if (prevLang !== lang) setStatus('');
     if (persist !== false) { saveLang(lang); syncLangUrl(); }   // ?lang= URL 도 함께 동기화 (받는 사람도 같은 언어로)
@@ -11005,6 +11051,7 @@
     initStickerPreviews();
     bindPhotoModal();
     bindLangUI();
+    bindA2hs();
     kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
     renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
     // 🌍 ?lang=ko|en|es|ja|zh URL 파라미터가 localStorage 보다 최우선 — 공유 링크로 받은 사람도 같은 언어로 첫 화면
@@ -11077,6 +11124,121 @@
     });
   }
 
+  // ============================================================
+  // 11. 📲 홈 화면에 추가 (20261230ar · 0원 · 0 외부 요청)
+  //   · 맨 아래 작은 알약 + 1줄 팁 — 이미 홈 화면 앱(standalone)으로 열면 자동 숨김
+  //   · Android Chrome: beforeinstallprompt 를 잡아 두었다가, 탭 한 번에 네이티브 설치창
+  //   · iOS Safari · 카톡 인앱 · 기타 브라우저: 3단계 미니 안내 팝업
+  // ============================================================
+  let a2hsDeferred = null;
+  let a2hsPrompting = false;
+  let a2hsInstalled = false;
+  let a2hsSheetOpen = false;
+
+  function a2hsIsStandalone() {
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) { /* 무시 */ }
+    return window.navigator.standalone === true;   // iOS Safari 홈 화면 앱
+  }
+  function a2hsIsIOS() {
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    return /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;   // iPadOS 13+ 데스크톱 UA
+  }
+  function a2hsPlatform() {
+    const ua = navigator.userAgent || '';
+    if (/KAKAOTALK/i.test(ua)) return 'kakao';
+    if (a2hsIsIOS()) return 'ios';
+    return 'other';
+  }
+  function a2hsStepBase() {
+    const p = a2hsPlatform();
+    return p === 'ios' ? 'a2hsIos' : (p === 'kakao' ? 'a2hsKakao' : 'a2hsGen');
+  }
+  function refreshA2hsSheet() {
+    if (!a2hsSheetOpen) return;
+    const base = a2hsStepBase();
+    for (let i = 1; i <= 3; i++) {
+      const el = document.getElementById('a2hs-s' + i);
+      if (el) el.textContent = t(base + i);
+    }
+    // 20261230ar: '앱 검사 권장됨'(Google Play 프로텍트) 안심 한 줄 — Android 에서만 (iOS·데스크톱은 숨김)
+    const safe = document.getElementById('a2hs-safe');
+    if (safe) safe.hidden = !/Android/i.test(navigator.userAgent || '');
+  }
+  function syncA2hsBar() {
+    const bar = document.getElementById('a2hs-btn');
+    if (!bar) return;
+    bar.hidden = a2hsInstalled || a2hsIsStandalone();
+  }
+  function openA2hsSheet() {
+    const sheet = document.getElementById('a2hs-sheet');
+    if (!sheet) return;
+    const icon = document.getElementById('a2hs-icon');
+    if (icon && !icon.getAttribute('src')) {
+      const ds = icon.getAttribute('data-src');
+      if (ds) icon.setAttribute('src', ds);   // 팝업을 열 때만 아이콘을 받는다 (첫 로딩 0KB)
+    }
+    a2hsSheetOpen = true;
+    refreshA2hsSheet();
+    sheet.hidden = false;
+    const ok = document.getElementById('a2hs-ok');
+    if (ok) { try { ok.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function closeA2hsSheet() {
+    const sheet = document.getElementById('a2hs-sheet');
+    if (!sheet || !a2hsSheetOpen) return;
+    a2hsSheetOpen = false;
+    sheet.hidden = true;
+  }
+  function onA2hsClick() {
+    if (a2hsDeferred && !a2hsPrompting) {
+      const ev = a2hsDeferred;
+      a2hsDeferred = null;   // prompt() 는 한 번만 — 그 다음 탭은 안내 팝업으로
+      a2hsPrompting = true;
+      try {
+        const p = ev.prompt();
+        const done = function (choice) {
+          a2hsPrompting = false;
+          if (choice && choice.outcome === 'accepted') { a2hsInstalled = true; syncA2hsBar(); }
+        };
+        const uc = ev.userChoice;
+        if (uc && typeof uc.then === 'function') uc.then(done).catch(function () { a2hsPrompting = false; });
+        else if (p && typeof p.then === 'function') p.then(done).catch(function () { a2hsPrompting = false; });
+        else a2hsPrompting = false;
+      } catch (e) { a2hsPrompting = false; openA2hsSheet(); }
+      return;
+    }
+    openA2hsSheet();
+  }
+  // Android Chrome — 설치 가능해지는 순간 이벤트를 붙잡아 둔다 (탭 한 번에 네이티브 설치창)
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    a2hsDeferred = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    a2hsInstalled = true; a2hsDeferred = null; closeA2hsSheet(); syncA2hsBar();
+  });
+
+  function bindA2hs() {
+    const btn = document.getElementById('a2hs-btn');
+    if (btn) btn.addEventListener('click', onA2hsClick);
+    const sheet = document.getElementById('a2hs-sheet');
+    if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeA2hsSheet(); });
+    const x = document.getElementById('a2hs-x');
+    if (x) x.addEventListener('click', closeA2hsSheet);
+    const ok = document.getElementById('a2hs-ok');
+    if (ok) ok.addEventListener('click', closeA2hsSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && a2hsSheetOpen) closeA2hsSheet(); });
+    try {
+      const mq = window.matchMedia('(display-mode: standalone)');
+      if (mq && mq.addEventListener) mq.addEventListener('change', syncA2hsBar);
+      else if (mq && mq.addListener) mq.addListener(syncA2hsBar);
+    } catch (e) { /* 무시 */ }
+    syncA2hsBar();
+  }
+
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
   window.__unifiedDebug = {
     get ready() { return window.__unifiedReady === true; },
@@ -11085,6 +11247,10 @@
     get fps() { return FPS; },
     get tick() { return curTick(); },
     get lang() { return lang; },
+    get a2hs() {
+      const bar = document.getElementById('a2hs-btn');
+      return { barShown: !!(bar && !bar.hidden), sheetOpen: a2hsSheetOpen, platform: a2hsPlatform(), deferred: !!a2hsDeferred, installed: a2hsInstalled, standalone: a2hsIsStandalone() };
+    },
     get world() { return state.world; },
     get worlds() {
       return WORLD_KEYS.map(function (w) {

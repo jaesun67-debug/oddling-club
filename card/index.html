@@ -21,10 +21,14 @@
 <meta name="twitter:description" content="홍미랑 내 사진으로 30초 만에 무료 새해 인사 카드 만들기!">
 <meta name="twitter:image" content="https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg">
 <meta name="theme-color" content="#FFFCF6">
-<link rel="icon" type="image/png" href="../icons/icon-192.png">
-<link rel="apple-touch-icon" href="../icons/icon-192.png">
-<link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229aq">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oddling">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230ar">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230ar">
+<link rel="manifest" href="manifest.json?v=20261230ar">
+<link rel="stylesheet" href="styles.css?v=20261230ar">
 </head>
 <body>
 
@@ -32,9 +36,13 @@
   <div class="topbar-inner">
     <a class="brand" href="../" data-i18n-aria="homeAria">
       <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261229aq" alt="" width="34" height="34">
+      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261230ar" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </a>
+    <button id="a2hs-btn" class="a2hs-btn" type="button" hidden data-i18n-aria="a2hsAria" data-i18n-title="a2hsTitle" aria-label="홈 화면에 추가" title="📲 홈 화면에 추가">
+      <span class="a2hs-ico" aria-hidden="true">📲</span>
+      <span class="a2hs-lbl" data-i18n="a2hsBtn">홈 추가</span>
+    </button>
     <div class="top-right">
       <button id="top-reset-btn" class="top-reset-btn" type="button" title="처음으로" aria-label="처음으로 — 저장본을 지우고 새 카드로 시작하기" data-i18n-title="resetTitle" data-i18n-aria="resetAria">↺</button>
       <button id="top-share-btn" class="top-share-btn" type="button" aria-label="축하 카드 페이지 링크 공유하기">
@@ -223,27 +231,27 @@
     <div id="mascot-wrap" class="mascot-wrap">
       <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
         <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
-          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">홍미</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
-          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="ember" data-name="뉴엠버">
-          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">뉴엠버</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="nimbo" data-name="님보">
-          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">님보</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="sealo" data-name="씰로">
-          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">씰로</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="lumo" data-name="루모">
-          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261229aq" alt="" width="28" height="28"></span>
+          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261230ar" alt="" width="28" height="28"></span>
           <span class="nm">루모</span>
         </button>
       </div>
@@ -351,18 +359,21 @@
       <button id="btn-video" class="export video" type="button" data-i18n="vidBtn">🎬 영상 저장</button>
     </div>
 
-    <!-- 영상 녹화 진행률 -->
-    <div id="progress" class="progress" hidden>
-      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-      <span id="progress-text" class="progress-text"></span>
-    </div>
+    <!-- 20261230ar: 진행률·상태 슬롯 — 두 겹을 같은 칸에 겹쳐 두고 2줄 높이를 늘 예약한다 → 상태가 1~2줄 떠도 조작판 높이·헤더·푸터가 1px도 안 움직인다 -->
+    <div id="export-slot" class="export-slot">
+      <!-- 영상 녹화 진행률 -->
+      <div id="progress" class="progress" hidden>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-text" class="progress-text"></span>
+      </div>
 
-    <!-- 상태 줄 + 저장 직후 나타나는 공유 pill (영상은 저장 전용 — 공유 버튼·카톡 버튼 없음) -->
-    <div class="status-row">
-      <p id="export-status" class="export-status" aria-live="polite"></p>
-      <button id="btn-share" class="share-btn" type="button" hidden aria-label="방금 만든 카드 공유하기">
-        <span id="share-btn-label">📤 공유하기</span>
-      </button>
+      <!-- 상태 줄 + 저장 직후 나타나는 공유 pill (영상은 저장 전용 — 공유 버튼·카톡 버튼 없음) -->
+      <div class="status-row">
+        <p id="export-status" class="export-status" aria-live="polite"></p>
+        <button id="btn-share" class="share-btn" type="button" hidden aria-label="방금 만든 카드 공유하기">
+          <span id="share-btn-label">📤 공유하기</span>
+        </button>
+      </div>
     </div>
   </section>
 </main>
@@ -451,7 +462,29 @@
   </div>
 </div>
 
+<!-- 📲 20261230ar: 홈 화면에 추가 3단계 안내 미니 팝업 (iOS Safari · 카톡 인앱 · 기타 브라우저) — OS·브라우저 자동 분기 · 외부 요청 0 -->
+<div id="a2hs-sheet" class="a2hs-sheet" role="dialog" aria-modal="true" aria-labelledby="a2hs-title" hidden>
+  <div class="a2hs-card">
+    <button id="a2hs-x" class="a2hs-x" type="button" aria-label="안내 닫기" data-i18n-aria="a2hsCloseAria">✕</button>
+    <div class="a2hs-head">
+      <img id="a2hs-icon" class="a2hs-icon" alt="" width="54" height="54" data-src="icons/icon-192.png?v=20261230ar">
+      <div class="a2hs-head-t">
+        <strong id="a2hs-title" data-i18n="a2hsTitle">📲 홈 화면에 추가</strong>
+        <span data-i18n="a2hsSub">3단계면 끝나요!</span>
+      </div>
+    </div>
+    <ol class="a2hs-steps">
+      <li><span class="a2hs-num" aria-hidden="true">1</span><span id="a2hs-s1"></span></li>
+      <li><span class="a2hs-num" aria-hidden="true">2</span><span id="a2hs-s2"></span></li>
+      <li><span class="a2hs-num" aria-hidden="true">3</span><span id="a2hs-s3"></span></li>
+    </ol>
+    <p class="a2hs-note" data-i18n="a2hsNote">추가하면 홈 화면의 카메라 아이콘을 눌러 앱처럼 열려요!</p>
+    <p id="a2hs-safe" class="a2hs-safe" data-i18n="a2hsSafe" hidden>※ 처음 설치할 때 '앱 검사 권장됨' 창이 뜨면 [앱 검사]를 눌러도 안전해요!</p>
+    <button id="a2hs-ok" class="a2hs-ok" type="button" data-i18n="a2hsClose">확인</button>
+  </div>
+</div>
+
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261229aq"></script>
+<script src="app.js?v=20261230ar"></script>
 </body>
 </html>
