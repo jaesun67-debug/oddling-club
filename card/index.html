@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229y">
+<link rel="stylesheet" href="styles.css?v=20261229z">
 </head>
 <body>
 
@@ -148,15 +148,19 @@
       <input id="bg-input" type="file" accept="image/*" hidden aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
     </div>
 
-    <!-- ①-2. 세계 탭 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침 · 탭을 누를 때 그 세계 캐릭터만 lazy load) -->
-    <div id="world-tabs" class="world-tabs" role="tablist" aria-label="세계 고르기" data-i18n-aria="worldTabsAria">
-      <button class="world-tab" type="button" role="tab" aria-selected="true" data-world="oddling" tabindex="0" data-i18n="world_oddling">친구들</button>
-      <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="fairy" tabindex="-1" data-i18n="world_fairy">동화</button>
-      <span class="world-more" id="world-more" role="presentation" hidden>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="bbik" tabindex="-1" data-i18n="world_bbik">삑삑이</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="saengjon" tabindex="-1" data-i18n="world_saengjon">생존</button>
-      </span>
-      <button class="world-more-btn" id="world-more-btn" type="button" aria-expanded="false" aria-controls="world-more" data-i18n="worldMore">더 보기 ▾</button>
+    <!-- ①-2. 세계 탭 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침 · 탭을 누를 때 그 세계 캐릭터만 lazy load)
+         오른쪽 ✨ 스티커 알약 → 누르면 하단 .panel 자리를 스티커 서랍이 깔끔하게 덮는다 -->
+    <div class="tabs-row">
+      <div id="world-tabs" class="world-tabs" role="tablist" aria-label="세계 고르기" data-i18n-aria="worldTabsAria">
+        <button class="world-tab" type="button" role="tab" aria-selected="true" data-world="oddling" tabindex="0" data-i18n="world_oddling">친구들</button>
+        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="fairy" tabindex="-1" data-i18n="world_fairy">동화</button>
+        <span class="world-more" id="world-more" role="presentation" hidden>
+          <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="bbik" tabindex="-1" data-i18n="world_bbik">삑삑이</button>
+          <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="saengjon" tabindex="-1" data-i18n="world_saengjon">생존</button>
+        </span>
+        <button class="world-more-btn" id="world-more-btn" type="button" aria-expanded="false" aria-controls="world-more" data-i18n="worldMore">더 보기 ▾</button>
+      </div>
+      <button id="sticker-toggle" class="sticker-toggle" type="button" aria-pressed="false" aria-controls="sticker-drawer" aria-label="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-aria="stickerToggleAria" title="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-title="stickerToggleAria"><span class="sticker-toggle-ico" aria-hidden="true">✨</span><span data-i18n="stickerToggle">스티커</span></button>
     </div>
 
     <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 6마리 · #1 홍미 → 피노 → 뉴엠버 → 님보 → 씰로 → 루모) -->
@@ -240,6 +244,38 @@
   </section>
 </main>
 
+<!-- ============ ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴) ============ -->
+<div id="sticker-drawer" class="sticker-drawer" role="dialog" aria-label="스티커 서랍" data-i18n-aria="stickerDrawerAria" hidden>
+  <div class="sticker-head">
+    <span class="sticker-title"><span aria-hidden="true">✨</span> <span data-i18n="stickerToggle">스티커</span></span>
+    <span id="sticker-count" class="sticker-count">0 / 8</span>
+    <button id="sticker-close" class="sticker-close" type="button" aria-label="스티커 서랍 닫기" data-i18n-aria="stickerCloseAria" title="스티커 서랍 닫기" data-i18n-title="stickerCloseAria">✕</button>
+  </div>
+  <div id="sticker-chips" class="sticker-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria">
+    <button class="sticker-chip" type="button" data-sticker="crown"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="crown" aria-hidden="true"></canvas><span data-i18n="st_crown">왕관</span></button>
+    <button class="sticker-chip" type="button" data-sticker="shades"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="shades" aria-hidden="true"></canvas><span data-i18n="st_shades">선글라스</span></button>
+    <button class="sticker-chip" type="button" data-sticker="heart"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="heart" aria-hidden="true"></canvas><span data-i18n="st_heart">하트</span></button>
+    <button class="sticker-chip" type="button" data-sticker="star"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="star" aria-hidden="true"></canvas><span data-i18n="st_star">별</span></button>
+    <button class="sticker-chip" type="button" data-sticker="bok"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="bok" aria-hidden="true"></canvas><span data-i18n="st_bok">복</span></button>
+    <button class="sticker-chip" type="button" data-sticker="flower"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="flower" aria-hidden="true"></canvas><span data-i18n="st_flower">꽃</span></button>
+    <button class="sticker-chip" type="button" data-sticker="bow"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="bow" aria-hidden="true"></canvas><span data-i18n="st_bow">리본</span></button>
+    <button class="sticker-chip" type="button" data-sticker="sparkle"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="sparkle" aria-hidden="true"></canvas><span data-i18n="st_sparkle">반짝이</span></button>
+  </div>
+  <p id="sticker-hint" class="sticker-hint">스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 8개)</p>
+  <div id="sticker-ctrls" class="sticker-ctrls is-empty">
+    <span class="sticker-group" role="group" aria-label="스티커 크기" data-i18n-aria="stickerSizeAria">
+      <button id="sticker-minus" class="sticker-cbtn" type="button" aria-label="스티커 작게" data-i18n-aria="stickerMinusAria">－</button>
+      <button id="sticker-plus" class="sticker-cbtn" type="button" aria-label="스티커 크게" data-i18n-aria="stickerPlusAria">＋</button>
+    </span>
+    <span class="sticker-group" role="group" aria-label="스티커 회전" data-i18n-aria="stickerRotAria">
+      <button id="sticker-rot-l" class="sticker-cbtn rot" type="button" aria-label="스티커 왼쪽으로 10도 회전" data-i18n-aria="stickerRotLeftAria" title="왼쪽으로 10°" data-i18n-title="frameRotLeftTitle">↺</button>
+      <button id="sticker-rot-r" class="sticker-cbtn rot" type="button" aria-label="스티커 오른쪽으로 10도 회전" data-i18n-aria="stickerRotRightAria" title="오른쪽으로 10°" data-i18n-title="frameRotRightTitle">↻</button>
+    </span>
+    <button id="sticker-del" class="sticker-cbtn del" type="button" aria-label="선택한 스티커 삭제" data-i18n-aria="stickerDeleteAria"><span data-i18n="stickerDelete">🗑️ 삭제</span></button>
+    <button id="sticker-done" class="sticker-done" type="button" aria-label="스티커 붙이기 끝내고 조작판으로 돌아가기" data-i18n-aria="stickerDoneAria"><span data-i18n="stickerDone">✓ 완료</span></button>
+  </div>
+</div>
+
 <footer class="card-foot">
   <a href="../privacy.html" data-i18n="privacyPolicy">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../terms.html" data-i18n="termsOfUse">이용약관</a><span aria-hidden="true">·</span><span>© RIO STUDIO</span>
 </footer>
@@ -264,6 +300,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229y"></script>
+<script src="app.js?v=20261229z"></script>
 </body>
 </html>

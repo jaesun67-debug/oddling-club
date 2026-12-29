@@ -133,6 +133,15 @@
       rshapeAria: '리본 모양', rshape_paper: '종이', rshape_pill: '알약', rshape_gold: '금박', rshape_cloud: '구름', rshape_festive: '축제', rshape_none: '없음',
       textColorAria: '글씨 색깔', color_brown: '기본 브라운', color_black: '검정', color_red: '새해 빨강', color_white: '흰색 (어두운 외곽선 자동)', color_gold: '골드',
       editDone: '✓ 완료',
+      stickerToggle: '스티커', stickerToggleAria: '스티커 — 카드에 귀여운 미니 스티커 붙이기',
+      stickerDrawerAria: '스티커 서랍', stickerCloseAria: '스티커 서랍 닫기', stickerChipsAria: '스티커 고르기',
+      stickerMax: '스티커는 최대 8개까지 붙일 수 있어요!',
+      stickerHint: '스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 8개)',
+      stickerSelHint: '{name} 스티커 선택됨 — 끌어서 옮기고 아래 －/＋ · ↺/↻ 로 꾸며 보세요',
+      stickerSizeAria: '스티커 크기', stickerMinusAria: '스티커 작게', stickerPlusAria: '스티커 크게',
+      stickerRotAria: '스티커 회전', stickerRotLeftAria: '스티커 왼쪽으로 10도 회전', stickerRotRightAria: '스티커 오른쪽으로 10도 회전',
+      stickerDelete: '🗑️ 삭제', stickerDeleteAria: '선택한 스티커 삭제', stickerDone: '✓ 완료', stickerDoneAria: '스티커 붙이기 끝내고 조작판으로 돌아가기',
+      st_crown: '왕관', st_shades: '선글라스', st_heart: '하트', st_star: '별', st_bok: '복', st_flower: '꽃', st_bow: '리본', st_sparkle: '반짝이',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -239,6 +248,15 @@
       rshapeAria: 'Ribbon shape', rshape_paper: 'Paper', rshape_pill: 'Pill', rshape_gold: 'Gold', rshape_cloud: 'Cloud', rshape_festive: 'Party', rshape_none: 'None',
       textColorAria: 'Text color', color_brown: 'Classic brown', color_black: 'Black', color_red: 'New Year red', color_white: 'White (dark outline added)', color_gold: 'Gold',
       editDone: '✓ Done',
+      stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — add cute mini stickers to the card',
+      stickerDrawerAria: 'Sticker drawer', stickerCloseAria: 'Close sticker drawer', stickerChipsAria: 'Choose a sticker',
+      stickerMax: 'You can add up to 8 stickers!',
+      stickerHint: 'Tap a sticker to pop it onto the card! Drag it anywhere with your finger (up to 8)',
+      stickerSelHint: '{name} sticker selected — drag to move, use －/＋ · ↺/↻ below',
+      stickerSizeAria: 'Sticker size', stickerMinusAria: 'Smaller sticker', stickerPlusAria: 'Bigger sticker',
+      stickerRotAria: 'Rotate sticker', stickerRotLeftAria: 'Rotate sticker left 10°', stickerRotRightAria: 'Rotate sticker right 10°',
+      stickerDelete: '🗑️ Delete', stickerDeleteAria: 'Delete the selected sticker', stickerDone: '✓ Done', stickerDoneAria: 'Finish stickers and go back to the panel',
+      st_crown: 'Crown', st_shades: 'Shades', st_heart: 'Heart', st_star: 'Star', st_bok: 'Fortune', st_flower: 'Flower', st_bow: 'Bow', st_sparkle: 'Sparkle',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -345,6 +363,15 @@
       rshapeAria: 'Forma de la cinta', rshape_paper: 'Papel', rshape_pill: 'Píldora', rshape_gold: 'Oro', rshape_cloud: 'Nube', rshape_festive: 'Fiesta', rshape_none: 'Ninguna',
       textColorAria: 'Color del texto', color_brown: 'Marrón clásico', color_black: 'Negro', color_red: 'Rojo de Año Nuevo', color_white: 'Blanco (contorno oscuro automático)', color_gold: 'Dorado',
       editDone: '✓ Listo',
+      stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — pega mini stickers en tu tarjeta',
+      stickerDrawerAria: 'Cajón de stickers', stickerCloseAria: 'Cerrar cajón de stickers', stickerChipsAria: 'Elegir sticker',
+      stickerMax: '¡Puedes pegar hasta 8 stickers!',
+      stickerHint: '¡Toca un sticker para pegarlo en el centro! Arrástralo con el dedo a donde quieras (máx. 8)',
+      stickerSelHint: 'Sticker {name} seleccionado — arrástralo y ajústalo con －/＋ · ↺/↻',
+      stickerSizeAria: 'Tamaño del sticker', stickerMinusAria: 'Sticker más pequeño', stickerPlusAria: 'Sticker más grande',
+      stickerRotAria: 'Rotar sticker', stickerRotLeftAria: 'Rotar sticker a la izquierda 10°', stickerRotRightAria: 'Rotar sticker a la derecha 10°',
+      stickerDelete: '🗑️ Borrar', stickerDeleteAria: 'Borrar el sticker seleccionado', stickerDone: '✓ Listo', stickerDoneAria: 'Terminar de pegar stickers y volver al panel',
+      st_crown: 'Corona', st_shades: 'Gafas', st_heart: 'Corazón', st_star: 'Estrella', st_bok: 'Fortuna', st_flower: 'Flor', st_bow: 'Lazo', st_sparkle: 'Destellos',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -451,6 +478,15 @@
       rshapeAria: 'リボンの形', rshape_paper: '紙', rshape_pill: '丸', rshape_gold: '金箔', rshape_cloud: '雲', rshape_festive: 'お祭り', rshape_none: 'なし',
       textColorAria: '文字の色', color_brown: 'ベーシックブラウン', color_black: '黒', color_red: '新年レッド', color_white: '白（濃い縁取り自動）', color_gold: 'ゴールド',
       editDone: '✓ 完了',
+      stickerToggle: 'シール', stickerToggleAria: 'シール — カードに可愛いミニシールを貼る',
+      stickerDrawerAria: 'シール棚', stickerCloseAria: 'シール棚を閉じる', stickerChipsAria: 'シールを選ぶ',
+      stickerMax: 'シールは最大8枚まで貼れます！',
+      stickerHint: 'シールをタップでカード中央にペタッ！指でドラッグしてどこへでも動かせます（最大8枚）',
+      stickerSelHint: '「{name}」シールを選択中 — ドラッグで移動、下の －/＋・↺/↻ で調整',
+      stickerSizeAria: 'シールの大きさ', stickerMinusAria: 'シールを小さく', stickerPlusAria: 'シールを大きく',
+      stickerRotAria: 'シールを回転', stickerRotLeftAria: 'シールを左に10度回転', stickerRotRightAria: 'シールを右に10度回転',
+      stickerDelete: '🗑️ 削除', stickerDeleteAria: '選択したシールを削除', stickerDone: '✓ 完了', stickerDoneAria: 'シール貼りを終えてパネルに戻る',
+      st_crown: '王冠', st_shades: 'サングラス', st_heart: 'ハート', st_star: '星', st_bok: '福', st_flower: '花', st_bow: 'リボン', st_sparkle: 'キラキラ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -557,6 +593,15 @@
       rshapeAria: '丝带形状', rshape_paper: '纸', rshape_pill: '胶囊', rshape_gold: '金箔', rshape_cloud: '云', rshape_festive: '节日', rshape_none: '无',
       textColorAria: '文字颜色', color_brown: '经典棕', color_black: '黑色', color_red: '新年红', color_white: '白色（自动深色描边）', color_gold: '金色',
       editDone: '✓ 完成',
+      stickerToggle: '贴纸', stickerToggleAria: '贴纸 — 在卡片上贴可爱的迷你贴纸',
+      stickerDrawerAria: '贴纸抽屉', stickerCloseAria: '关闭贴纸抽屉', stickerChipsAria: '选择贴纸',
+      stickerMax: '贴纸最多可以贴 8 个！',
+      stickerHint: '点一下贴纸就会贴到卡片中央！用手指拖到任何位置（最多 8 个）',
+      stickerSelHint: '已选中「{name}」贴纸 — 拖动移动，用下方 －/＋ · ↺/↻ 调整',
+      stickerSizeAria: '贴纸大小', stickerMinusAria: '缩小贴纸', stickerPlusAria: '放大贴纸',
+      stickerRotAria: '旋转贴纸', stickerRotLeftAria: '贴纸向左旋转10度', stickerRotRightAria: '贴纸向右旋转10度',
+      stickerDelete: '🗑️ 删除', stickerDeleteAria: '删除选中的贴纸', stickerDone: '✓ 完成', stickerDoneAria: '结束贴纸编辑并返回面板',
+      st_crown: '皇冠', st_shades: '墨镜', st_heart: '爱心', st_star: '星星', st_bok: '福', st_flower: '花朵', st_bow: '蝴蝶结', st_sparkle: '闪光',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -715,7 +760,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229y';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229z';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -1069,6 +1114,7 @@
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
+    stickers: [],            // ✨ 미니 스티커 8종 — 최대 8개 { id, kind, x, y, size, rot } · 960×720 논리 좌표 (2026-12-29)
     rec: null,               // 영상 녹화 중 { active, startTick, seq }
     musicOn: false,
   };
@@ -3132,6 +3178,13 @@
     drawBubble(ctx, tick, m);
     const tagNom = drawNameSticker(ctx, tick, m, theme);
     drawRibbon(ctx, tick, theme);
+    // ✨ 미니 스티커 8종 — 리본 위 맨 앞 레이어 (미리보기 · 사진 출력 · 영상 저장 · GIF 모두 같은 그림)
+    //   · 분홍 점선 선택 테두리는 미리보기에서만 (출력 opts.stamp=true 에는 안 찍힌다)
+    const stickerPreview = !(opts && opts.stamp);
+    for (let si = 0; si < state.stickers.length; si++) {
+      const stk = state.stickers[si];
+      drawSticker(ctx, stk, tick, !!(stickerPreview && stickersOpen && stk.id === selectedStickerId));
+    }
 
     ctx.restore();
 
@@ -3247,6 +3300,431 @@
     ctx.fillStyle = 'rgba(112,86,66,0.86)';
     ctx.fillText(STAMP_TEXT, r.x + r.w / 2, r.y + r.h / 2 + 0.6);
     ctx.restore();
+  }
+
+  // ============================================================
+  // 4-C. ✨ 미니 스티커 8종 — 순수 Canvas2D 벡터 (파일 0KB · 외부 이미지 0 · 저작권 0)
+  //   · 왕관 · 선글라스 · 하트 · 별 · 복 · 꽃 · 리본 · 반짝이 — 흰 다이컷 테두리 + 그림자 + 젤리 광택
+  //   · state.stickers[] (최대 8개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
+  // ============================================================
+  const STICKER_MAX = 8;
+  const STICKER_IDS = ['crown', 'shades', 'heart', 'star', 'bok', 'flower', 'bow', 'sparkle'];
+  // w·h = 기본 크기(논리 px) 겸 터치 판정 상자 · rot0 = 붙자마자 살짝 기울인 첫 각도
+  const STICKER_DEFS = {
+    crown:   { w: 152, h: 119, rot0: -0.10 },
+    shades:  { w: 176, h: 99,  rot0: 0.04 },
+    heart:   { w: 120, h: 112, rot0: -0.10 },
+    star:    { w: 126, h: 120, rot0: 0.08 },
+    bok:     { w: 128, h: 128, rot0: -0.06 },
+    flower:  { w: 136, h: 136, rot0: 0.0 },
+    bow:     { w: 148, h: 110, rot0: 0.05 },
+    sparkle: { w: 136, h: 136, rot0: 0.0 },
+  };
+  const STICKER_SIZE_MIN = 0.42, STICKER_SIZE_MAX = 2.6, STICKER_SIZE_STEP = 1.15, STICKER_ROT_STEP = Math.PI / 18;
+  let stickerSeq = 0;            // 스티커 id 발급기 (임시저장에는 kind·x·y·size·rot 만 저장)
+  let stickersOpen = false;      // 스티커 서랍 열림 여부
+  let selectedStickerId = null;  // 지금 고른 스티커 id
+
+  // 4각 반짝임 (fill: 색 문자열 또는 [중심, 가운데, 끝] 그라데이션)
+  function stSparkle4(ctx, x, y, R, rot, fill, glow) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot || 0);
+    ctx.beginPath();
+    ctx.moveTo(0, -R);
+    ctx.quadraticCurveTo(R * 0.17, -R * 0.17, R, 0);
+    ctx.quadraticCurveTo(R * 0.17, R * 0.17, 0, R);
+    ctx.quadraticCurveTo(-R * 0.17, R * 0.17, -R, 0);
+    ctx.quadraticCurveTo(-R * 0.17, -R * 0.17, 0, -R);
+    ctx.closePath();
+    if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = R * 0.9; }
+    if (typeof fill === 'string') ctx.fillStyle = fill;
+    else {
+      const g = ctx.createRadialGradient(0, 0, R * 0.05, 0, 0, R);
+      g.addColorStop(0, fill[0]); g.addColorStop(0.45, fill[1]); g.addColorStop(1, fill[2]);
+      ctx.fillStyle = g;
+    }
+    ctx.fill();
+    if (typeof fill !== 'string') {
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
+      ctx.lineWidth = Math.max(0.9, R * 0.05); ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(214,140,10,0.5)'; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ---- 1) 👑 왕관 — 반짝이는 금빛 왕관 (100×78 단위 상자)
+  function stCrownShape(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-41, 32);
+    ctx.lineTo(-39.5, 4);
+    ctx.lineTo(-37, -24);
+    ctx.lineTo(-18.5, -1);
+    ctx.lineTo(0, -33);
+    ctx.lineTo(18.5, -1);
+    ctx.lineTo(37, -24);
+    ctx.lineTo(39.5, 4);
+    ctx.lineTo(41, 32);
+    ctx.quadraticCurveTo(0, 37, -41, 32);
+    ctx.closePath();
+  }
+  function stCrown(ctx, tick) {
+    // 1) 흰 다이컷 테두리 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF'; ctx.lineWidth = 15;
+    stCrownShape(ctx); ctx.stroke(); ctx.fill();
+    [[-37, -25, 10.5], [0, -34, 11.5], [37, -25, 10.5]].forEach(function (p) {
+      ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+    // 2) 금빛 몸체
+    const g = ctx.createLinearGradient(0, -36, 0, 36);
+    g.addColorStop(0, '#FFF5B0'); g.addColorStop(0.42, '#FFD64E'); g.addColorStop(0.8, '#F8B421'); g.addColorStop(1, '#EC9A0E');
+    ctx.lineJoin = 'round';
+    stCrownShape(ctx); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#B3741A'; ctx.stroke();
+    // 3) 꼭짓점 진주 구슬
+    [[-37, -25, 6.4], [0, -34, 7.2], [37, -25, 6.4]].forEach(function (p) {
+      const rg = ctx.createRadialGradient(p[0] - p[2] * 0.35, p[1] - p[2] * 0.4, p[2] * 0.15, p[0], p[1], p[2]);
+      rg.addColorStop(0, '#FFFBE0'); rg.addColorStop(0.55, '#FFCB3D'); rg.addColorStop(1, '#E08E0A');
+      ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
+      ctx.fillStyle = rg; ctx.fill();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = '#A56410'; ctx.stroke();
+    });
+    // 4) 아래 밴드 + 보석 3개
+    const bg = ctx.createLinearGradient(0, 15, 0, 32);
+    bg.addColorStop(0, '#FFE47A'); bg.addColorStop(1, '#F3AA1E');
+    rr(ctx, -38.5, 15.5, 77, 15.5, 6);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#B3741A'; ctx.stroke();
+    [[-21, 23.2, 4.4, '#4FD1B0', '#1F8C74'], [0, 23.6, 5.2, '#FF5A70', '#B71F38'], [21, 23.2, 4.4, '#5CB6F2', '#1F6BA8']].forEach(function (j) {
+      ctx.beginPath(); ctx.arc(j[0], j[1], j[2], 0, Math.PI * 2);
+      const jg = ctx.createRadialGradient(j[0] - j[2] * 0.35, j[1] - j[2] * 0.4, 0.4, j[0], j[1], j[2]);
+      jg.addColorStop(0, '#FFFFFF'); jg.addColorStop(0.35, j[3]); jg.addColorStop(1, j[4]);
+      ctx.fillStyle = jg; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#8A5210'; ctx.stroke();
+    });
+    // 5) 반짝 하이라이트
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(-29, 19.5); ctx.quadraticCurveTo(-8, 16.5, 11, 18.5); ctx.stroke();
+    ctx.restore();
+    stSparkle4(ctx, 27, -13, 6.2, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, -27, 2, 3.6, 0.5, 'rgba(255,255,255,0.8)', null);
+  }
+
+  // ---- 2) 😎 선글라스 — 힙한 블랙 선글라스 (100×56 단위 상자)
+  function stShadeLensPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-45.5, -9.5);
+    ctx.quadraticCurveTo(-26, -16, -5.5, -11.5);
+    ctx.quadraticCurveTo(-6.5, 5, -13.5, 17.5);
+    ctx.quadraticCurveTo(-26, 23.5, -37.5, 18.5);
+    ctx.quadraticCurveTo(-48, 11, -45.5, -9.5);
+    ctx.closePath();
+  }
+  function stShadeBridgePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-8, -10.5);
+    ctx.quadraticCurveTo(0, -17.5, 8, -10.5);
+    ctx.lineTo(8, -3.2);
+    ctx.quadraticCurveTo(0, -8.5, -8, -3.2);
+    ctx.closePath();
+  }
+  function stShades(ctx, tick) {
+    function both(c, fn) { fn(c); c.save(); c.scale(-1, 1); fn(c); c.restore(); }
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.32)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14; ctx.lineJoin = 'round';
+    both(ctx, function (c) { stShadeLensPath(c); c.stroke(); c.fill(); });
+    stShadeBridgePath(ctx); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 렌즈 + 프레임
+    both(ctx, function (c) {
+      stShadeLensPath(c);
+      c.fillStyle = '#0B0B12'; c.fill();
+      const lg = c.createLinearGradient(0, -16, 0, 22);
+      lg.addColorStop(0, '#2E3148'); lg.addColorStop(0.45, '#12141F'); lg.addColorStop(1, '#04050A');
+      stShadeLensPath(c); c.fillStyle = lg; c.fill();
+      c.save();
+      stShadeLensPath(c); c.clip();
+      c.fillStyle = 'rgba(255,255,255,0.30)';
+      c.beginPath(); c.moveTo(-38, -18); c.lineTo(-25, -18); c.lineTo(-35, 24); c.lineTo(-48, 24); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.14)';
+      c.beginPath(); c.moveTo(-20, -18); c.lineTo(-15, -18); c.lineTo(-25, 24); c.lineTo(-30, 24); c.closePath(); c.fill();
+      c.restore();
+      stShadeLensPath(c); c.lineWidth = 2.2; c.strokeStyle = '#04040A'; c.stroke();
+      c.save();
+      c.lineCap = 'round'; c.strokeStyle = 'rgba(150,160,210,0.55)'; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(-42, -11); c.quadraticCurveTo(-26, -16.5, -8, -12.5); c.stroke();
+      c.restore();
+      stSparkle4(c, -30, -3, 4.6, 0.25, 'rgba(255,255,255,0.92)', null);
+    });
+    // 3) 다리(템플)
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#0C0C14'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-45, -10); ctx.lineTo(-49.5, -16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(45, -10); ctx.lineTo(49.5, -16); ctx.stroke();
+    ctx.restore();
+    // 4) 브리지
+    stShadeBridgePath(ctx);
+    const brg = ctx.createLinearGradient(0, -16, 0, -2);
+    brg.addColorStop(0, '#3A3A4C'); brg.addColorStop(1, '#12121C');
+    ctx.fillStyle = brg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#04040A'; ctx.stroke();
+  }
+
+  // ---- 3) ❤️ 하트 — 젤리빛 레드 하트 (100×93 단위 상자)
+  function stHeartShape(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(0, 39);
+    ctx.bezierCurveTo(-11, 29, -45, 9, -45, -13);
+    ctx.bezierCurveTo(-45, -31, -31, -42, -19, -42);
+    ctx.bezierCurveTo(-9, -42, -2, -34, 0, -25);
+    ctx.bezierCurveTo(2, -34, 9, -42, 19, -42);
+    ctx.bezierCurveTo(31, -42, 45, -31, 45, -13);
+    ctx.bezierCurveTo(45, 9, 11, 29, 0, 39);
+    ctx.closePath();
+  }
+  function stHeart(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF'; ctx.lineWidth = 15;
+    stHeartShape(ctx); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 젤리빛 레드 그라데이션
+    const g = ctx.createRadialGradient(-14, -18, 4, 0, 0, 58);
+    g.addColorStop(0, '#FFC4D2'); g.addColorStop(0.35, '#FF6C8C'); g.addColorStop(0.78, '#EE2C55'); g.addColorStop(1, '#C5123A');
+    stHeartShape(ctx); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A3103A'; ctx.stroke();
+    // 3) 젤리 광택
+    ctx.save();
+    ctx.translate(-19, -19); ctx.rotate(-0.5);
+    ctx.beginPath(); ctx.ellipse(0, 0, 13.5, 6.4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.66)'; ctx.fill();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(1.5, -29, 2.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-26, 12); ctx.quadraticCurveTo(-12, 26, 4, 31); ctx.stroke();
+    ctx.restore();
+    stSparkle4(ctx, 24, -22, 5, 0.3, 'rgba(255,255,255,0.92)', null);
+  }
+
+  // ---- 4) ⭐ 별 — 반짝 골드 별 (100×95 단위 상자 · 둥근 꼭짓점)
+  function stStarShape(ctx) {
+    const n = 5, R = 45, r = 20, cy = 3;
+    ctx.beginPath();
+    for (let i = 0; i < n * 2; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / n;
+      const rad = i % 2 === 0 ? R : r;
+      const x = Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function stStar(ctx, tick) {
+    const g = ctx.createRadialGradient(-10, -14, 3, 0, 0, 52);
+    g.addColorStop(0, '#FFFBD0'); g.addColorStop(0.42, '#FFE15A'); g.addColorStop(0.82, '#FFC22E'); g.addColorStop(1, '#F29A06');
+    ctx.lineJoin = 'round';
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF'; ctx.lineWidth = 26;
+    stStarShape(ctx); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 둥근 꼭짓점 — 테두리(진한 골드) 먼저, 그 안에 그라데이션
+    ctx.strokeStyle = '#BE7A12'; ctx.lineWidth = 14; stStarShape(ctx); ctx.stroke();
+    ctx.strokeStyle = g; ctx.lineWidth = 9.5; stStarShape(ctx); ctx.stroke();
+    ctx.fillStyle = g; stStarShape(ctx); ctx.fill();
+    // 3) 하이라이트
+    ctx.save();
+    ctx.translate(-11, -14); ctx.rotate(-0.55);
+    ctx.beginPath(); ctx.ellipse(0, 0, 9, 4.6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.68)'; ctx.fill();
+    ctx.restore();
+    stSparkle4(ctx, 17, 6, 6, 0.2, 'rgba(255,255,255,0.9)', null);
+  }
+
+  // ---- 5) 🧧 복 — 빨강·금빛 '복' 원형 메달 (100×100 단위 상자)
+  function stBok(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.32)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.beginPath(); ctx.arc(0, 0, 49, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.restore();
+    // 2) 금빛 바깥 링 + 금빛 점 12개
+    const og = ctx.createLinearGradient(-34, -40, 30, 42);
+    og.addColorStop(0, '#FFF5B8'); og.addColorStop(0.35, '#FFD54F'); og.addColorStop(0.72, '#F0A81F'); og.addColorStop(1, '#C27E0E');
+    ctx.beginPath(); ctx.arc(0, 0, 43.5, 0, Math.PI * 2); ctx.fillStyle = og; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#9A6210'; ctx.stroke();
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6 + Math.PI / 12;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 37.6, Math.sin(a) * 37.6, 1.7, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,247,200,0.92)'; ctx.fill();
+    }
+    // 3) 빨간 원 + 금 테
+    const rg = ctx.createRadialGradient(-10, -14, 2, 0, 0, 40);
+    rg.addColorStop(0, '#FF7C63'); rg.addColorStop(0.5, '#E42B2F'); rg.addColorStop(1, '#9C0F1D');
+    ctx.beginPath(); ctx.arc(0, 0, 31.5, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 3.2; ctx.strokeStyle = '#FFD86A'; ctx.stroke();
+    // 4) 복 — 금빛 글씨 (어두운 테두리 + 금 그라데이션)
+    const tg = ctx.createLinearGradient(0, -20, 0, 22);
+    tg.addColorStop(0, '#FFFBD6'); tg.addColorStop(0.45, '#FFE067'); tg.addColorStop(1, '#F2A81C');
+    ctx.save();
+    ctx.font = '900 42px ' + FONT_DISPLAY;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 6.5; ctx.strokeStyle = '#7C130E'; ctx.strokeText('복', 0, 2.5);
+    ctx.fillStyle = tg; ctx.fillText('복', 0, 2.5);
+    ctx.restore();
+    // 5) 반짝
+    stSparkle4(ctx, -30, -31, 7, 0.15, '#FFFFFF', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, 33, 29, 5, -0.2, '#FFFFFF', null);
+  }
+
+  // ---- 6) 🌸 꽃 — 파스텔 벚꽃 (100×100 단위 상자 · 꽃잎 5장)
+  function stFlower(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.28)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13; ctx.lineJoin = 'round';
+    for (let i = 0; i < 5; i++) {
+      ctx.save(); ctx.rotate(i * Math.PI * 2 / 5);
+      ctx.beginPath(); ctx.ellipse(0, -25.5, 19, 24, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+    // 2) 파스텔 꽃잎
+    for (let i = 0; i < 5; i++) {
+      ctx.save(); ctx.rotate(i * Math.PI * 2 / 5);
+      const pg = ctx.createRadialGradient(0, -6, 4, 0, -25.5, 27);
+      pg.addColorStop(0, '#FF9DC3'); pg.addColorStop(0.5, '#FFC7DD'); pg.addColorStop(1, '#FFF1F7');
+      ctx.beginPath(); ctx.ellipse(0, -25.5, 19, 24, 0, 0, Math.PI * 2);
+      ctx.fillStyle = pg; ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#EF8FB4'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -11); ctx.quadraticCurveTo(-3, -27, 0, -40); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(240,120,160,0.5)'; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-6, -33, 3.2, 6, 0.35, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+      ctx.restore();
+    }
+    // 3) 노란 꽃술
+    const cg = ctx.createRadialGradient(-4, -5, 1, 0, 0, 15);
+    cg.addColorStop(0, '#FFFBD0'); cg.addColorStop(0.55, '#FFD64F'); cg.addColorStop(1, '#F0A200');
+    ctx.beginPath(); ctx.arc(0, 0, 13.5, 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#D08B00'; ctx.stroke();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 6.6, Math.sin(a) * 6.6, 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#E08F00'; ctx.fill();
+    }
+    stSparkle4(ctx, -30, -6, 4.6, 0.3, 'rgba(255,255,255,0.92)', null);
+  }
+
+  // ---- 7) 🎀 리본 — 핑크 큐트 리본 (100×74 단위 상자)
+  function stBowLoopPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-2.5, -4);
+    ctx.bezierCurveTo(-13, -24, -38, -31, -46, -19);
+    ctx.bezierCurveTo(-52, -6, -47, 14, -33, 21);
+    ctx.bezierCurveTo(-19, 27, -7, 15, -2.5, 5);
+    ctx.closePath();
+  }
+  function stBowTailPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-7, 5);
+    ctx.lineTo(-27, 33);
+    ctx.lineTo(-18, 30);
+    ctx.lineTo(-15, 36);
+    ctx.lineTo(-1, 9);
+    ctx.closePath();
+  }
+  function stBow(ctx, tick) {
+    function both(c, fn) { fn(c); c.save(); c.scale(-1, 1); fn(c); c.restore(); }
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13; ctx.lineJoin = 'round';
+    both(ctx, function (c) { stBowTailPath(c); c.stroke(); c.fill(); stBowLoopPath(c); c.stroke(); c.fill(); });
+    rr(ctx, -11, -12.5, 22, 25, 8); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 꼬리
+    both(ctx, function (c) {
+      const tg = c.createLinearGradient(0, 6, -22, 34);
+      tg.addColorStop(0, '#FF9FC8'); tg.addColorStop(1, '#E4498E');
+      stBowTailPath(c); c.fillStyle = tg; c.fill();
+      c.lineWidth = 2.2; c.strokeStyle = '#C13A76'; c.stroke();
+    });
+    // 3) 고리
+    both(ctx, function (c) {
+      const lg = c.createLinearGradient(-46, -28, -6, 22);
+      lg.addColorStop(0, '#FFC2DB'); lg.addColorStop(0.5, '#FF7FB4'); lg.addColorStop(1, '#E9508F');
+      stBowLoopPath(c); c.fillStyle = lg; c.fill();
+      c.lineWidth = 2.4; c.strokeStyle = '#C13A76'; c.stroke();
+      c.save();
+      c.strokeStyle = 'rgba(186,52,110,0.6)'; c.lineWidth = 1.8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-10, -1); c.quadraticCurveTo(-24, -8, -38, -1); c.stroke();
+      c.beginPath(); c.moveTo(-9, 3); c.quadraticCurveTo(-22, 10, -34, 9); c.stroke();
+      c.restore();
+      c.beginPath(); c.ellipse(-31, -20, 9, 3.6, -0.5, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(255,255,255,0.62)'; c.fill();
+    });
+    // 4) 가운데 매듭
+    rr(ctx, -10.5, -12.5, 21, 25, 8);
+    const kg = ctx.createLinearGradient(0, -12, 0, 13);
+    kg.addColorStop(0, '#FFB3D2'); kg.addColorStop(1, '#EC5496');
+    ctx.fillStyle = kg; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#B83370'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-3.5, -7); ctx.quadraticCurveTo(0, -9, 3.5, -7); ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.stroke();
+    stSparkle4(ctx, 30, -24, 5.4, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,230,240,0.9)');
+  }
+
+  // ---- 8) ✨ 반짝이 — 3개짜리 4각 반짝임 (100×100 단위 상자)
+  function stSparkleArt(ctx, tick) {
+    stSparkle4(ctx, 2, 3, 38, 0, ['#FFFEF2', '#FFDD52', '#FFB01C'], 'rgba(255,214,90,0.95)');
+    stSparkle4(ctx, -29, -27, 16, 0.2, ['#FFFEF2', '#FFE066', '#FFB51F'], 'rgba(255,214,90,0.9)');
+    stSparkle4(ctx, 30, 27, 12.5, -0.15, ['#FFFEF2', '#FFE066', '#FFB51F'], 'rgba(255,214,90,0.9)');
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,205,60,0.95)';
+    [[-18, 30, 2.6], [27, -24, 2.3], [-34, 4, 1.9], [16, -34, 1.8]].forEach(function (p) {
+      ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  const STICKER_ART = { crown: stCrown, shades: stShades, heart: stHeart, star: stStar, bok: stBok, flower: stFlower, bow: stBow, sparkle: stSparkleArt };
+
+  // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부)
+  function drawSticker(ctx, st, tick, sel) {
+    const d = STICKER_DEFS[st.kind];
+    if (!d) return null;
+    const pulse = st.kind === 'sparkle' ? (1 + 0.05 * Math.sin(tick * 0.45)) : 1;   // 반짝이만 살랑살랑 (tick 결정적 → 미리보기·영상 동일)
+    const size = st.size * pulse;
+    const h = size * (d.h / d.w);
+    ctx.save();
+    ctx.translate(st.x, st.y);
+    ctx.rotate(st.rot || 0);
+    ctx.scale(size / 100, size / 100);
+    STICKER_ART[st.kind](ctx, tick);
+    ctx.restore();
+    if (sel) {
+      // 선택 표시 — 미리보기 전용(출력에는 안 찍힌다): 흰 테두리 + 분홍 점선
+      const hw = size / 2 + 8, hh = h / 2 + 8;
+      ctx.save();
+      ctx.translate(st.x, st.y);
+      ctx.rotate(st.rot || 0);
+      rr(ctx, -hw, -hh, hw * 2, hh * 2, 14);
+      ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.setLineDash([]); ctx.stroke();
+      rr(ctx, -hw, -hh, hw * 2, hh * 2, 14);
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#EE6F8E'; ctx.setLineDash([8, 5]); ctx.lineDashOffset = -tick * 0.7; ctx.stroke();
+      ctx.restore();
+    }
+    return { id: st.id, kind: st.kind, x: st.x, y: st.y, w: size, h: h, rot: st.rot || 0 };
   }
 
   // ============================================================
@@ -3417,23 +3895,27 @@
       if (pointers.size === 1) {
         const p0 = stagePoint(e);
         let target = hitTarget(p0);
-        const kind = editTargetAt(p0);
+        const stkHit = stickerHitAt(p0);        // ✨ 스티커가 맨 앞 레이어 — 리본·말풍선·사진보다 먼저 잡는다
+        const kind = stkHit ? null : editTargetAt(p0);
         const wasBarOpen = frameBarOpen();
-        // 바가 열려 있을 때 프레임/이름표/테이프 위 어디든 잡고 끌면 프레임 전체 이동 (짧은 탭일 때만 pointerup 에서 이름표 편집·바 닫기)
+        if (stkHit) selectSticker(stkHit.id);
+        // 바가 열려 있을 때 프레임/이름표/테이프 위 어디든 잡고 끄는 프레임 전체 이동 (짧은 탭일 때만 pointerup 에서 이름표 편집·바 닫기)
         // 리본은 톡(<8px) = 글씨 편집 · 끌면(≥8px) = 리본 자리 이동
-        const frameGrab = wasBarOpen && target === 'photo' && kind !== 'ribbon' && kind !== 'bubble';
+        const frameGrab = !stkHit && wasBarOpen && target === 'photo' && kind !== 'ribbon' && kind !== 'bubble';
+        if (stkHit) target = 'sticker';
         if (kind === 'ribbon') target = 'ribbon';
         // 말풍선도 독립 드래그: 톡(<6px) = 글씨 편집 · 6px 이상 끌면 말풍선만 단독 이동 (리본·캐릭터는 제자리)
         if (kind === 'bubble') target = 'bubble';
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
         if (kind !== 'frame' && !frameGrab) closeFrameBar();
-        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, stickerId: stkHit ? stkHit.id : null, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
-            fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy, box: state.bubbleOx, boy: state.bubbleOy } };
+            fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy, box: state.bubbleOx, boy: state.bubbleOy,
+            sx: stkHit ? stkHit.x : 0, sy: stkHit ? stkHit.y : 0 } };
         if (!target) { drag = null; return; }
         // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
-        drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
-          frameMove: frameGrab, frameBaseScale: state.frameScale };
+        drag = { target: target, sticker: stkHit || null, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
+          frameMove: frameGrab, frameBaseScale: state.frameScale, stickerBaseSize: stkHit ? stkHit.size : 0 };
         c.classList.add('grabbing');
         c.style.cursor = '';
       } else if (pointers.size === 2) {
@@ -3449,13 +3931,16 @@
         drag.baseScale = state.char.scale;
         drag.baseZoom = state.photoTr.zoom;
         drag.frameBaseScale = state.frameScale;
+        drag.stickerBaseSize = drag.sticker ? drag.sticker.size : 0;
       }
     });
     c.addEventListener('pointermove', function (e) {
       if (!pointers.has(e.pointerId)) {
-        // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
+        // 손을 대지 않은 마우스 이동 — 스티커 위에선 move 커서 · 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
         if (pointers.size === 0) {
-          const et = editTargetAt(stagePoint(e));
+          const hp = stagePoint(e);
+          if (stickerHitAt(hp)) { c.style.cursor = 'move'; return; }
+          const et = editTargetAt(hp);
           c.style.cursor = et === 'ribbon' ? 'move' : ((et && et !== 'frame') ? 'text' : (et === 'frame' ? (frameBarOpen() ? 'move' : (!state.photo ? 'pointer' : '')) : ''));
         }
         return;
@@ -3498,6 +3983,14 @@
             const r2 = clampBubbleTo(baseX, baseY, lb.w, lb.h, lb.tail || 18);
             lb.x = r2.cx; lb.y = r2.cy; lb.ox = state.bubbleOx; lb.oy = state.bubbleOy;
           }
+        } else if (drag.target === 'sticker') {
+          // ✨ 스티커 손가락 드래그 — 내 사진 얼굴 위, 캐릭터 머리 위 어디든 (중심이 캔버스 안에 머물게)
+          const st = drag.sticker;
+          if (st) {
+            st.x = clamp(st.x + dx, 0, STAGE_W);
+            st.y = clamp(st.y + dy, 0, STAGE_H);
+            dirty = true;
+          }
         }
         dirty = true;
       } else if (pointers.size === 2 && drag.pinchStart > 0) {
@@ -3505,6 +3998,13 @@
         if (drag.target === 'mascot') setCharScale(drag.baseScale * ratio);
         else if (drag.target === 'photo' && drag.frameMove) setFrameScale((drag.frameBaseScale || 1) * ratio);
         else if (drag.target === 'photo') setPhotoZoom(drag.baseZoom * ratio);
+        else if (drag.target === 'sticker' && drag.sticker && drag.stickerBaseSize) {
+          const sd = STICKER_DEFS[drag.sticker.kind];
+          if (sd) {
+            drag.sticker.size = clamp(drag.stickerBaseSize * ratio, sd.w * STICKER_SIZE_MIN, sd.w * STICKER_SIZE_MAX);
+            dirty = true;
+          }
+        }
       }
     });
     function endPointer(e) {
@@ -3522,11 +4022,24 @@
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (state.ribbonOx !== cur.orig.rox || state.ribbonOy !== cur.orig.roy) { state.ribbonOx = cur.orig.rox; state.ribbonOy = cur.orig.roy; clampRibbon(); dirty = true; }
           if (state.bubbleOx !== cur.orig.box || state.bubbleOy !== cur.orig.boy) { state.bubbleOx = cur.orig.box; state.bubbleOy = cur.orig.boy; dirty = true; }
-          if (cur.kind === 'frame') {
+          if (cur.stickerId != null) {
+            const st = stickerById(cur.stickerId);
+            if (st && (st.x !== cur.orig.sx || st.y !== cur.orig.sy)) { st.x = cur.orig.sx; st.y = cur.orig.sy; dirty = true; }
+          }
+          if (cur.stickerId != null) {
+            // ✨ 스티커 톡 → 고르고 서랍 열기 (서랍이 닫혀 있었으면 연다 · 이미 열려 있으면 그 스티커를 고른다)
+            if (!stickersOpen) openStickerDrawer();
+            selectSticker(cur.stickerId);
+          }
+          else if (cur.kind === 'frame') {
             if (!state.photo) openPhotoPicker(); // 빈 안내 액자 탭 → 사진 업로드
             else toggleFrameBar();              // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           }
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
+          else if (stickersOpen) {
+            // 서랍이 열린 채 빈 캔버스를 톡 → 선택 해제 (서랍은 그대로)
+            if (selectedStickerId != null) selectSticker(null);
+          }
         }
       }
     }
@@ -3539,13 +4052,17 @@
     c.addEventListener('wheel', function (e) {
       e.preventDefault();
       const z = Math.exp(-e.deltaY * 0.0013);
-      const target = hitTarget(stagePoint(e));
+      const wp = stagePoint(e);
+      if (stickerHitAt(wp)) return;   // 스티커 위에서 휠을 굴려도 사진·캐릭터가 확대되지 않게
+      const target = hitTarget(wp);
       if (target === 'mascot') setCharScale(state.char.scale * z);
       else setPhotoZoom(state.photoTr.zoom * z);
     }, { passive: false });
     c.addEventListener('dblclick', function (e) {
       if (inline) return;
-      const t = hitTarget(stagePoint(e));
+      const dp = stagePoint(e);
+      if (stickerHitAt(dp)) return;
+      const t = hitTarget(dp);
       if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
       else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; state.char.rot = 0; state.char.rotSteps = 0; clampChar(); dirty = true; }
     });
@@ -3756,6 +4273,7 @@
   function openInline(kind) {
     if (!INLINE_LIMITS[kind]) return;
     if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
+    if (stickersOpen) closeStickerDrawer();   // ✨ 스티커 서랍이 열려 있으면 닫고 글씨 편집으로
     const els = inlineEls();
     if (!els.wrap || !els.input) return;
     if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
@@ -4124,6 +4642,7 @@
     if (!els.bar) return;
     if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
     if (inline) closeInline(false);
+    if (stickersOpen) closeStickerDrawer();   // ✨ 스티커 서랍이 열려 있으면 닫고 사진 틀 바로 전환
     els.bar.hidden = false;
     positionFrameBar();
   }
@@ -4190,6 +4709,220 @@
       closeFrameBar();
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFrameBar(); });
+  }
+
+  // ============================================================
+  // 6-D. ✨ 미니 스티커 서랍 — 탭해서 카드 중앙에 톡! · 손가락으로 끌어 이동 · 고른 스티커만 크기/회전/삭제
+  //   · ✨ 스티커 알약(세계 탭 줄 오른쪽) → 하단 .panel 자리를 서랍이 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!)
+  //   · state.stickers[] 최대 8개 · 자동 임시저장(oddling_card_draft_v1)에 stickers[] 로 저장·복원 · ↺ 초기화 시 비워짐
+  //   · 사진 출력(1280×960 JPEG) · 영상 저장(MP4/WebM) · GIF 는 renderScene 을 타므로 스티커가 그대로 선명하게 찍힌다
+  // ============================================================
+  function stickerEls() {
+    return {
+      drawer: document.getElementById('sticker-drawer'),
+      toggle: document.getElementById('sticker-toggle'),
+      chips: document.getElementById('sticker-chips'),
+      count: document.getElementById('sticker-count'),
+      hint: document.getElementById('sticker-hint'),
+      ctrls: document.getElementById('sticker-ctrls'),
+      minus: document.getElementById('sticker-minus'),
+      plus: document.getElementById('sticker-plus'),
+      rotL: document.getElementById('sticker-rot-l'),
+      rotR: document.getElementById('sticker-rot-r'),
+      del: document.getElementById('sticker-del'),
+      done: document.getElementById('sticker-done'),
+      close: document.getElementById('sticker-close'),
+    };
+  }
+  function stickerById(id) {
+    if (id == null) return null;
+    for (let i = 0; i < state.stickers.length; i++) if (state.stickers[i].id === id) return state.stickers[i];
+    return null;
+  }
+  function selectedSticker() { return stickersOpen ? stickerById(selectedStickerId) : null; }
+  function stickerName(kind) { return t('st_' + kind); }
+  function stickerHintText() {
+    const cur = selectedSticker();
+    if (cur) return fmt(t('stickerSelHint'), { name: stickerName(cur.kind) });
+    if (state.stickers.length >= STICKER_MAX) return t('stickerMax');
+    return t('stickerHint');
+  }
+  // 드래그·탭 판정 — 맨 나중에 붙인 스티커(맨 앞)부터 역순으로 · 회전 반영 · 손가락 여유 +8
+  function stickerHitAt(p) {
+    if (!state.stickers.length) return null;
+    const q = unviewPoint(p);
+    for (let i = state.stickers.length - 1; i >= 0; i--) {
+      const s = state.stickers[i];
+      const d = STICKER_DEFS[s.kind];
+      if (!d) continue;
+      const hw = s.size / 2 + 8, hh = s.size * (d.h / d.w) / 2 + 8;
+      const dx = q.x - s.x, dy = q.y - s.y;
+      const cs = Math.cos(s.rot || 0), sn = Math.sin(s.rot || 0);
+      const lx = dx * cs + dy * sn, ly = -dx * sn + dy * cs;
+      if (Math.abs(lx) <= hw && Math.abs(ly) <= hh) return s;
+    }
+    return null;
+  }
+  function syncStickerUI() {
+    const els = stickerEls();
+    if (!els.drawer) return;
+    const n = state.stickers.length;
+    const full = n >= STICKER_MAX;
+    if (els.count) els.count.textContent = n + ' / ' + STICKER_MAX;
+    if (els.chips) {
+      els.chips.querySelectorAll('.sticker-chip').forEach(function (b) {
+        b.disabled = full;
+        b.setAttribute('aria-disabled', full ? 'true' : 'false');
+      });
+    }
+    const cur = selectedSticker();
+    if (els.hint) els.hint.textContent = stickerHintText();
+    if (els.ctrls) els.ctrls.classList.toggle('is-empty', !cur);
+    [els.minus, els.plus, els.rotL, els.rotR, els.del].forEach(function (b) { if (b) b.disabled = !cur; });
+    if (els.toggle) els.toggle.setAttribute('aria-pressed', stickersOpen ? 'true' : 'false');
+    if (els.drawer) els.drawer.classList.toggle('has-sel', !!cur);
+  }
+  // 서랍은 .panel 자리를 정확히 덮는다 (position:fixed · 뷰포트 좌표 — 캡컷식 편집 패널과 같은 방식)
+  function positionStickerDrawer() {
+    const els = stickerEls();
+    const d = els.drawer;
+    if (!d || d.hidden) return;
+    const panel = document.querySelector('.panel');
+    if (!panel) return;
+    const pr = panel.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    const left = Math.round(pr.left);
+    const top = Math.max(4, Math.round(pr.top));
+    let w = Math.round(pr.width);
+    let h = Math.round(pr.bottom - top);
+    if (vh) h = Math.min(h, vh - top - 4);
+    if (vw) w = Math.min(w, vw - 8);
+    d.style.left = left + 'px';
+    d.style.top = top + 'px';
+    d.style.width = Math.max(120, w) + 'px';
+    d.style.height = Math.max(120, h) + 'px';
+  }
+  function openStickerDrawer() {
+    if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
+    if (inline) closeInline(false);
+    closeFrameBar();
+    stickersOpen = true;
+    const els = stickerEls();
+    if (els.drawer) els.drawer.hidden = false;
+    if (document.body) document.body.classList.add('sticker-drawer-open');
+    positionStickerDrawer();
+    syncStickerUI();
+    dirty = true;
+  }
+  function closeStickerDrawer() {
+    if (!stickersOpen) return;
+    stickersOpen = false;
+    selectedStickerId = null;
+    const els = stickerEls();
+    if (els.drawer) els.drawer.hidden = true;
+    if (document.body) document.body.classList.remove('sticker-drawer-open');
+    syncStickerUI();
+    dirty = true;
+  }
+  // 스티커 칩 탭 → 카드 중앙에 톡! (겹치지 않게 8자리 오프셋을 차례로) · 방금 붙인 스티커가 선택된다
+  function addSticker(kind) {
+    const d = STICKER_DEFS[kind];
+    if (!d) return null;
+    if (state.stickers.length >= STICKER_MAX) { syncStickerUI(); return null; }
+    const offs = [[0, 0], [104, 66], [-108, 70], [110, -64], [-112, -68], [0, 104], [0, -100], [150, 0]];
+    const o = offs[state.stickers.length % offs.length];
+    const st = {
+      id: ++stickerSeq, kind: kind,
+      x: clamp(STAGE_W / 2 + o[0], 30, STAGE_W - 30),
+      y: clamp(STAGE_H / 2 + o[1], 30, STAGE_H - 30),
+      size: d.w, rot: d.rot0,
+    };
+    state.stickers.push(st);
+    selectedStickerId = st.id;
+    dirty = true;
+    syncStickerUI();
+    return st;
+  }
+  function selectSticker(id) {
+    if (id != null && !stickerById(id)) id = null;
+    if (selectedStickerId === id) { syncStickerUI(); return; }
+    selectedStickerId = id;
+    dirty = true;
+    syncStickerUI();
+  }
+  function stepStickerSize(dir) {
+    const st = selectedSticker();
+    if (!st) return;
+    const d = STICKER_DEFS[st.kind];
+    const f = dir > 0 ? STICKER_SIZE_STEP : 1 / STICKER_SIZE_STEP;
+    st.size = Math.round(clamp(st.size * f, d.w * STICKER_SIZE_MIN, d.w * STICKER_SIZE_MAX) * 10) / 10;
+    dirty = true;
+  }
+  function stepStickerRot(dir) {
+    const st = selectedSticker();
+    if (!st) return;
+    st.rot = Math.round(((st.rot || 0) + dir * STICKER_ROT_STEP) * 1000) / 1000;
+    dirty = true;
+  }
+  function deleteSelectedSticker() {
+    const st = selectedSticker();
+    if (!st) return;
+    const i = state.stickers.indexOf(st);
+    if (i >= 0) state.stickers.splice(i, 1);
+    selectedStickerId = null;
+    dirty = true;
+    syncStickerUI();
+  }
+  // 칩 미리보기 — 같은 Canvas2D 벡터 아트를 128px 캔버스에 꽉 차게 (외부 이미지 0)
+  function drawStickerPreviewCanvas(canvas, kind) {
+    const d = STICKER_DEFS[kind];
+    const ctx = canvas.getContext('2d');
+    if (!d || !ctx) return;
+    const cw = canvas.width, ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+    const boxH = d.h / d.w * 100;
+    const k = Math.min(cw * 0.84 / 100, ch * 0.84 / boxH);
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.scale(k, k);
+    STICKER_ART[kind](ctx, 0);
+    ctx.restore();
+  }
+  function initStickerPreviews() {
+    document.querySelectorAll('canvas[data-sticker-prev]').forEach(function (cv) {
+      drawStickerPreviewCanvas(cv, cv.getAttribute('data-sticker-prev'));
+    });
+  }
+  function bindStickerDrawer() {
+    const els = stickerEls();
+    if (els.toggle) els.toggle.addEventListener('click', function () {
+      if (stickersOpen) closeStickerDrawer(); else openStickerDrawer();
+    });
+    if (els.chips) els.chips.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.sticker-chip') : null;
+      if (!b || b.disabled) return;
+      addSticker(b.getAttribute('data-sticker'));
+    });
+    if (els.close) els.close.addEventListener('click', function () { closeStickerDrawer(); });
+    if (els.done) els.done.addEventListener('click', function () { closeStickerDrawer(); });
+    if (els.minus) els.minus.addEventListener('click', function () { stepStickerSize(-1); });
+    if (els.plus) els.plus.addEventListener('click', function () { stepStickerSize(1); });
+    if (els.rotL) els.rotL.addEventListener('click', function () { stepStickerRot(-1); });
+    if (els.rotR) els.rotR.addEventListener('click', function () { stepStickerRot(1); });
+    if (els.del) els.del.addEventListener('click', function () { deleteSelectedSticker(); });
+    if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    // 서랍 바깥 탭(캔버스 제외) → 닫힘 · Escape → 닫힘
+    document.addEventListener('pointerdown', function (e) {
+      if (!stickersOpen) return;
+      if (els.drawer && els.drawer.contains(e.target)) return;
+      if (els.toggle && els.toggle.contains(e.target)) return;
+      if (stage.canvas && e.target === stage.canvas) return;   // 캔버스 탭은 bindStage 가 스티커 선택·해제를 처리
+      closeStickerDrawer();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && stickersOpen && !inline) closeStickerDrawer();
+    });
   }
 
   // ============================================================
@@ -5965,6 +6698,7 @@
     });
     if (untouchedName) state.name = t('nameDefault').slice(0, 10);
     buildPoseChips();
+    syncStickerUI();   // ✨ 스티커 서랍 문구·칩 이름도 새 언어로
     updateLangPill();
     renderTopShareBtn();
     renderShareLabel();
@@ -6140,6 +6874,10 @@
       nameScale: draftRound(s.nameScale, 100),
       bubbleScale: draftRound(s.bubbleScale, 100), bubbleFont: s.bubbleFont, bubbleColor: s.bubbleColor,
       bubbleOx: draftRound(s.bubbleOx, 100), bubbleOy: draftRound(s.bubbleOy, 100),
+      // ✨ 미니 스티커 8종 (최대 8개) — kind · 위치 · 크기 · 회전 그대로 저장·복원
+      stickers: (s.stickers || []).slice(0, STICKER_MAX).map(function (st) {
+        return { kind: st.kind, x: draftRound(st.x, 10), y: draftRound(st.y, 10), size: draftRound(st.size, 10), rot: draftRound(st.rot, 1000) };
+      }),
     };
   }
   function draftBuildRecord() {
@@ -6278,6 +7016,23 @@
     state.bubbleFont = CUTE_FONTS[s.bubbleFont] ? s.bubbleFont : '';
     state.bubbleColor = TEXT_COLORS.indexOf(String(s.bubbleColor || '').toLowerCase()) >= 0 ? String(s.bubbleColor).toLowerCase() : TEXT_COLORS[0];
     state.bubbleOx = draftNum(s.bubbleOx, 0); state.bubbleOy = draftNum(s.bubbleOy, 0);
+    // ✨ 미니 스티커 복원 — 이상한 저장본도 검증·클램프 (최대 8개 · 아는 kind 만 · 좌표·크기 안전 범위)
+    state.stickers = [];
+    selectedStickerId = null;
+    if (Array.isArray(s.stickers)) {
+      for (let i = 0; i < s.stickers.length && state.stickers.length < STICKER_MAX; i++) {
+        const it = s.stickers[i];
+        if (!it || !STICKER_DEFS[it.kind]) continue;
+        const d = STICKER_DEFS[it.kind];
+        state.stickers.push({
+          id: ++stickerSeq, kind: it.kind,
+          x: clamp(draftNum(it.x, STAGE_W / 2), 0, STAGE_W),
+          y: clamp(draftNum(it.y, STAGE_H / 2), 0, STAGE_H),
+          size: clamp(draftNum(it.size, d.w), d.w * STICKER_SIZE_MIN, d.w * STICKER_SIZE_MAX),
+          rot: draftNum(it.rot, d.rot0),
+        });
+      }
+    }
     const auto = s.auto !== false;
     const wantPose = Math.round(draftNum(s.poseIdx, 0));
     // UI 반영 — 세계 탭 + 캐릭터·포즈 칩 + 배경 점 + 틀 모양 + 뒤집기 버튼
@@ -6294,6 +7049,7 @@
     if (state.ribbonFont && CUTE_FONTS[state.ribbonFont]) loadCuteFont(state.ribbonFont);
     if (state.bubbleFont && CUTE_FONTS[state.bubbleFont]) loadCuteFont(state.bubbleFont);
     syncBgDotUI();
+    syncStickerUI();
     dirty = true;
     return { bgOn: !!s.customBgOn };
   }
@@ -6362,6 +7118,7 @@
     // 2) 열려 있던 편집 닫기
     if (inline) closeInline(true);
     closeFrameBar();
+    if (stickersOpen) closeStickerDrawer();
     openLangMenu(false);
     // 3) 내 배경 objectURL 해제
     if (state.customBgUrl) { try { URL.revokeObjectURL(state.customBgUrl); } catch (e) { /* noop */ } }
@@ -6381,6 +7138,7 @@
     state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = 0;
     state.nameScale = 1.0;
     state.bubbleScale = 1.0; state.bubbleFont = ''; state.bubbleColor = '#4a2c1c'; state.bubbleOx = 0; state.bubbleOy = 0;
+    state.stickers = []; selectedStickerId = null;   // ✨ 미니 스티커도 깨끗이 비운다
     state.auto = true; state.poseIdx = 0;
     // 5) UI 되돌리기 (홍미 · 2027 새해 해돋이 · 사진 틀 찢은 종이 · 빈 사진 칸)
     setMoreOpen(false);
@@ -6393,6 +7151,7 @@
     const flipBtn = document.getElementById('char-flip');
     if (flipBtn) flipBtn.setAttribute('aria-pressed', 'false');
     syncBgDotUI();
+    syncStickerUI();
     const shareBtn = document.getElementById('btn-share');
     if (shareBtn) shareBtn.hidden = true;
     setStatus(showMsg ? t('resetDone') : '');
@@ -6411,6 +7170,8 @@
     bindStage();
     bindInline();
     bindFrameBar();
+    bindStickerDrawer();
+    initStickerPreviews();
     bindPhotoModal();
     bindLangUI();
     kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
@@ -6451,8 +7212,8 @@
     window.addEventListener('pagehide', draftFlushNow);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') draftFlushNow(); });
 
-    window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); });
-    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); }).observe(stage.canvas);
+    window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); positionStickerDrawer(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); positionStickerDrawer(); }).observe(stage.canvas);
     if (window.visualViewport) {
       // 폰 키보드가 올라올 때 visualViewport 가 줄어든다 — 편집 바를 키보드 바로 위에 다시 붙이고(흔들림·가림 0) 페이지가 밀렸으면 맨 위로
       window.visualViewport.addEventListener('resize', function () {
@@ -6574,6 +7335,35 @@
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
     get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },
+    get stickers() {
+      const drawer = document.getElementById('sticker-drawer');
+      const toggle = document.getElementById('sticker-toggle');
+      const dr = drawer ? drawer.getBoundingClientRect() : null;
+      const tg = toggle ? toggle.getBoundingClientRect() : null;
+      return {
+        open: stickersOpen, selected: selectedStickerId, max: STICKER_MAX,
+        list: state.stickers.map(function (s) {
+          const d = STICKER_DEFS[s.kind] || { w: 100, h: 100 };
+          return { id: s.id, kind: s.kind, x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: Math.round(s.size * 10) / 10, rot: Math.round((s.rot || 0) * 1000) / 1000, w: Math.round(s.size), h: Math.round(s.size * (d.h / d.w)) };
+        }),
+        drawer: dr && !drawer.hidden ? { x: Math.round(dr.left), y: Math.round(dr.top), w: Math.round(dr.width), h: Math.round(dr.height) } : null,
+        toggle: tg ? { x: Math.round(tg.left), y: Math.round(tg.top), w: Math.round(tg.width), h: Math.round(tg.height), pressed: toggle.getAttribute('aria-pressed') } : null,
+        countText: (document.getElementById('sticker-count') || {}).textContent || '',
+        hintText: (document.getElementById('sticker-hint') || {}).textContent || '',
+        chipsDisabled: Array.from(document.querySelectorAll('.sticker-chip')).filter(function (b) { return b.disabled; }).length,
+        ctrlsDisabled: Array.from(document.querySelectorAll('#sticker-ctrls button')).filter(function (b) { return b.disabled; }).length,
+      };
+    },
+    stickerPreview(kind, px) {
+      const c = document.createElement('canvas'); c.width = c.height = px || 240;
+      const x = c.getContext('2d'); const d = STICKER_DEFS[kind];
+      if (d) {
+        const boxH = d.h / d.w * 100;
+        const k = Math.min(c.width * 0.84 / 100, c.height * 0.84 / boxH);
+        x.save(); x.translate(c.width / 2, c.height / 2); x.scale(k, k); STICKER_ART[kind](x, 0); x.restore();
+      }
+      return c.toDataURL('image/png');
+    },
     get draft() {
       let rec = null;
       try { rec = JSON.parse(localStorage.getItem(DRAFT_LS_KEY) || 'null'); } catch (e) { rec = null; }

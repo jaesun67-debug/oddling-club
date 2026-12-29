@@ -460,6 +460,78 @@ textarea.txt.two-lines{padding-top:3px}
 }
 .world-more-btn:active{transform:translateY(1px)}
 @media (hover:hover){ .world-more-btn:hover{background:#FFFCF6;color:#5B4636} }
+/* ✨ 세계 탭 줄 + 스티커 알약 — 탭 오른쪽에 나란히 (0px 스크롤 · 겹침 0 · Row 4 는 배경 점 6개로 이미 꽉 차 있어 이 줄 오른쪽이 가장 깔끔하다) */
+.tabs-row{display:flex;align-items:center;gap:5px;min-width:0}
+.tabs-row .world-tabs{flex:1 1 auto;min-width:0}
+.sticker-toggle{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  height:31px;padding:0 9px 0 7px;border-radius:999px;
+  border:1.5px solid #ED91A5;background:linear-gradient(180deg,#FFE9EF,#FFD3DF);color:#8D3850;
+  font:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 1px 0 #EAC1CA;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease, background-color .12s ease;
+}
+.sticker-toggle:active{transform:translateY(1px);box-shadow:none}
+.sticker-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#FFD3E0,#F9B3C8);border-color:#E27A96;box-shadow:inset 0 1px 2px rgba(140,60,80,.14)}
+@media (hover:hover){ .sticker-toggle:hover{filter:brightness(1.02)} }
+.sticker-toggle-ico{font-size:12px;line-height:1}
+/* ---------- ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!) ----------
+ *   · position:fixed 로 .panel 과 정확히 같은 사각형을 덮는다 (JS positionStickerDrawer 가 left/top/width/height 를 맞춤)
+ *   · 열려 있는 동안 .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 그대로 · 세로 스크롤 0px
+ *   · [머리 ✨ 스티커 · n/8 · ✕] [스티커 칩 4×2] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료] */
+.sticker-drawer{
+  position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  padding:8px 9px;border-radius:var(--radius-panel);
+  background:var(--paper);border:2px solid var(--line);
+  box-shadow:var(--shadow-panel), 0 -6px 22px rgba(70,45,20,.14);
+  -webkit-tap-highlight-color:transparent;
+}
+body.sticker-drawer-open{overflow:hidden}
+body.sticker-drawer-open .panel{visibility:hidden}
+.sticker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
+.sticker-title{font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap}
+.sticker-count{margin-left:auto;font-size:10.5px;font-weight:800;color:#8D3850;background:var(--pink-soft);border:1.5px solid #F3BECA;border-radius:999px;padding:1px 7px;line-height:1.25;white-space:nowrap}
+.sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
+.sticker-close:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
+.sticker-chips{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0}
+.sticker-chip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;height:54px;padding:2px 2px 3px;border-radius:13px;
+  border:1.5px solid #ECE1CF;background:#FFFCF6;color:var(--ink);
+  font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;line-height:1.05;white-space:nowrap;cursor:pointer;
+  box-shadow:var(--shadow-chip);-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease, box-shadow .1s ease, border-color .1s ease, background-color .1s ease;
+}
+.sticker-chip:active{transform:translateY(1px);box-shadow:none}
+.sticker-chip:disabled{opacity:.38;cursor:default}
+@media (hover:hover){ .sticker-chip:not(:disabled):hover{background:#FFF4F7;border-color:#F0B8C6} }
+.sticker-prev{display:block;width:32px;height:32px;pointer-events:none}
+.sticker-hint{margin:0;margin-top:auto;flex:none;min-height:15px;font-size:10.5px;font-weight:700;color:#8A7560;letter-spacing:-.2px;line-height:1.25;text-align:center;word-break:keep-all}
+.sticker-ctrls{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.sticker-ctrls.is-empty .sticker-group,
+.sticker-ctrls.is-empty .sticker-cbtn.del{opacity:.42}
+.sticker-group{flex:none;display:inline-flex;gap:3px}
+.sticker-cbtn{
+  height:34px;min-width:34px;padding:0 8px;border-radius:11px;border:1.5px solid #E5D8C4;background:#FAF5EC;color:#665247;
+  font:inherit;font-weight:800;font-size:14px;letter-spacing:-.2px;line-height:1;cursor:pointer;white-space:nowrap;
+  box-shadow:0 2px 0 #E8DCCB;-webkit-tap-highlight-color:transparent;
+}
+.sticker-cbtn:disabled{opacity:.45;cursor:default}
+.sticker-cbtn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .sticker-cbtn:not(:disabled):hover{background:#FFF1D6} }
+.sticker-cbtn.rot{font-size:16px;padding:0 4px;min-width:32px}
+.sticker-cbtn.del{font-size:11.5px;color:#A33C52;background:#FFF3F5;border-color:#F1C3CD;box-shadow:0 2px 0 #EFD0D7}
+@media (hover:hover){ .sticker-cbtn.del:not(:disabled):hover{background:#FFE8EC} }
+.sticker-done{
+  flex:none;margin-left:auto;height:34px;padding:0 13px;border-radius:11px;
+  border:1.5px solid #E39AAF;background:linear-gradient(180deg,#FFE3EA,#FBD2DC);color:#8D3850;
+  font:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 2px 0 rgba(220,150,165,.45);-webkit-tap-highlight-color:transparent;
+}
+.sticker-done:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .sticker-done:hover{filter:brightness(.98)} }
 /* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
 .card-foot{
   flex:none;display:flex;justify-content:center;align-items:center;gap:5px;
@@ -772,6 +844,20 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:11px;height:11px}
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
+  /* ✨ 스티커 서랍 — 데스크톱은 .panel(356×451) 자리를 다 덮으므로 칩·버튼을 조금 더 크게: 머리·칩은 위, 안내·조작은 아래 */
+  .sticker-drawer{justify-content:flex-start;gap:8px;padding:14px 14px 12px}
+  .sticker-title{font-size:17px}
+  .sticker-count{font-size:11.5px;padding:2px 9px}
+  .sticker-close{width:30px;height:30px;font-size:14px}
+  .sticker-chips{gap:6px}
+  .sticker-chip{height:68px;font-size:12.5px;border-radius:15px;gap:2px}
+  .sticker-prev{width:42px;height:42px}
+  .sticker-hint{font-size:12px;min-height:17px}
+  .sticker-ctrls{gap:6px}
+  .sticker-cbtn{height:38px;min-width:38px;font-size:15px}
+  .sticker-cbtn.rot{min-width:36px}
+  .sticker-cbtn.del{font-size:12.5px;padding:0 11px}
+  .sticker-done{height:38px;font-size:13.5px;padding:0 16px}
 }
 
 /* ---------- 📷 사진 출력 결과 모달 — 실제 <img>(data:image/png;base64) 전체 화면 크림 종이 오버레이 ---------- */
@@ -888,6 +974,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .row-input{height:38px}
   .row-input .photo-btn{height:38px}
   .world-tabs{min-height:33px}
+  .sticker-toggle{height:31px;padding:0 8px 0 6px}
   .mascot-wrap{height:40px}
   .mascot-chip{height:38px;padding:2px 11px 2px 3px}
   .mascot-chip .face{width:28px;height:28px}

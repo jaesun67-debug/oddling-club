@@ -844,7 +844,7 @@
 
     <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/) ============ -->
     <div class="hero-cta-wrap">
-      <a class="hero-cta" id="hero-cta" href="./card/?v=20261229y" data-i18n-aria="ctaAria">
+      <a class="hero-cta" id="hero-cta" href="./card/?v=20261229z" data-i18n-aria="ctaAria">
         <span class="hero-cta-emo" aria-hidden="true">📸</span>
         <span class="hero-cta-tx">
           <strong data-i18n="cta">캐릭터와 사진 찍기</strong>
@@ -1166,7 +1166,7 @@
     <!-- ============ 3. Big CTA — one button + share pill ============ -->
     <section class="cta-sec" aria-label="캐릭터와 사진 찍기" data-i18n-aria="ctaAria">
       <div class="cta-row">
-        <a class="cta-big" href="./card/?v=20261229y"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
+        <a class="cta-big" href="./card/?v=20261229z"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
         <button class="cta-share" id="btn-share-friends" type="button" aria-label="친구에게 보내기" data-i18n-aria="shareAria">
           <span aria-hidden="true">🔗</span> <span data-i18n="shareBtn">친구에게 보내기</span>
         </button>
@@ -1214,7 +1214,7 @@
         <hr class="m-rule">
         <p class="m-tag-kr" id="m-tag-kr"></p>
         <p class="m-tag-en" id="m-tag-en"></p>
-        <a class="m-cta" id="m-cta" href="./card/?v=20261229y"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
+        <a class="m-cta" id="m-cta" href="./card/?v=20261229z"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
         <a class="m-cta" id="m-yt" href="https://www.youtube.com/@RIOStudioKR" target="_blank" rel="noopener noreferrer" hidden><span class="emo" aria-hidden="true">▶</span> <span id="m-yt-txt"></span></a>
         <div class="m-dots" id="m-dots" aria-hidden="true"></div>
       </div>
@@ -2043,10 +2043,10 @@
         if (!isCast) {
           const ch = ODDLING_CARD_CHAR[o.id];
           mCta.hidden = false;
-          if (ch) { mCta.href = './card/?world=oddling&char=' + encodeURIComponent(ch) + '&v=20261229y'; mCta.setAttribute('data-char', ch); }
-          else { mCta.href = './card/?v=20261229y'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
+          if (ch) { mCta.href = './card/?world=oddling&char=' + encodeURIComponent(ch) + '&v=20261229z'; mCta.setAttribute('data-char', ch); }
+          else { mCta.href = './card/?v=20261229z'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
         }
-        else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261229y'; mCta.setAttribute('data-char', o.cardChar); }
+        else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261229z'; mCta.setAttribute('data-char', o.cardChar); }
         else { mCta.hidden = true; mCta.removeAttribute('data-char'); }
         if (mCtaTxt) mCtaTxt.textContent = ctaLabel;
       }
