@@ -1145,7 +1145,7 @@
     return out;
   }
   function normalizeRibbon(raw) { return normalizeLines(raw, 3, 60); }   // 리본: 최대 3줄 · 60자
-  function normalizeName(raw) { return normalizeLines(raw, 3, 40); }     // 사진 이름표(photoTag): 최대 3줄 · 40자 (2026-12-29)
+  function normalizeName(raw) { return normalizeLines(raw, 4, 60); }     // 사진 이름표(photoTag): 최대 4줄 · 60자 (2026-12-29 — 3줄·40자에서 확대)
 
   // ============================================================
   // 3. 이미지 로드 (전부 로컬 상대경로)
@@ -1696,11 +1696,11 @@
       drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
     }
 
-    // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리 · 최대 3줄(Enter 줄바꿈) 중앙 정렬, 줄 수만큼 배경 높이가 자연스럽게 늘어난다
+    // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리 · 최대 4줄(Enter 줄바꿈) 중앙 정렬, 줄 수만큼 배경 높이가 자연스럽게 늘어난다
     lastPhotoTag = null;
     const nmRaw = String(opt.name || '').replace(/\r\n?/g, '\n').trim();
     if (nmRaw) {
-      const nmLines = nmRaw.split('\n').slice(0, 3);
+      const nmLines = nmRaw.split('\n').slice(0, 4);
       const nsc = state.nameScale || 1;
       let tagFs = Math.round(size * 0.085 * nsc);
       const tg = G.tag;
@@ -4074,9 +4074,9 @@
   //   · 리본 ↔ 하단 메시지 input · 이름표 ↔ 하단 이름 input · 말풍선 ↔ customBubble
   // ============================================================
   const INLINE_LIMITS = {
-    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 60 },
-    name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 40 },   // 사진 이름표(photoTag) — Enter 줄바꿈 최대 3줄 · 40자 (2026-12-29)
-    bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
+    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 60, maxlines: 3 },
+    name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 60, maxlines: 4 },   // 사진 이름표(photoTag) — Enter 줄바꿈 최대 4줄 · 60자 (2026-12-29 확대)
+    bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24, maxlines: 1 },
   };
   let inline = null; // { kind: 'ribbon' | 'name' | 'bubble', original: '' }
   // 📱 모바일 키보드 위 착붙 편집 바(.is-dock) 모드 — ≤559px 또는 터치 디바이스(거친 포인터). 데스크톱 PC 는 기존 인라인 편집 그대로
@@ -4124,19 +4124,20 @@
       state.message = val;
       syncMsgField(val);
     } else if (kind === 'name') {
-      state.name = val; // 사진 이름표(photoTag) 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만 (최대 3줄 · 40자)
+      state.name = val; // 사진 이름표(photoTag) 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만 (최대 4줄 · 60자)
     } else {
       state.customBubble = val;
     }
     dirty = true;
     if (inline && inline.kind === kind) { const el = inlineEls().input; if (el && el.value !== val) el.value = val; }
   }
-  // 입력칸 높이 — 리본이 두 줄·세 줄이 되면 textarea 도 그만큼 높이로
+  // 입력칸 높이 — 리본(3줄)·이름표(4줄)가 여러 줄이 되면 textarea 도 그만큼 높이로
   function sizeInlineInput() {
     const els = inlineEls();
     if (!inline || !els.input) return;
-    const asLines = inline.kind === 'ribbon' || inline.kind === 'name';   // 리본·사진 이름표(photoTag)는 Enter 줄바꿈 최대 3줄
-    const n = asLines ? Math.max(1, Math.min(3, els.input.value.split('\n').length)) : 1;
+    const maxLines = INLINE_LIMITS[inline.kind] ? INLINE_LIMITS[inline.kind].maxlines : 1;
+    const asLines = maxLines > 1;   // 리본(최대 3줄)·사진 이름표(photoTag, 최대 4줄)는 Enter 줄바꿈
+    const n = asLines ? Math.max(1, Math.min(maxLines, els.input.value.split('\n').length)) : 1;
     if (useDockEditBar()) {
       // 키보드 위 편집 바 — 글씨 16px 고정(아이폰 자동 확대 방지) · 줄 수에 맞춰 높이만
       els.input.rows = n;
@@ -4417,7 +4418,7 @@
       if (!inline) return;
       const kind = inline.kind;
       if (kind === 'ribbon' || kind === 'name') {
-        // 리본·사진 이름표(photoTag): textarea 최대 3줄·글자 수(리본 60자 / 이름표 40자, 줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
+        // 리본·사진 이름표(photoTag): textarea 최대 줄 수·글자 수(리본 3줄 60자 / 이름표 4줄 60자, 줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
         const raw = els.input.value;
         const norm = kind === 'ribbon' ? normalizeRibbon(raw) : normalizeName(raw);
         if (raw !== norm) {
@@ -4439,9 +4440,10 @@
       if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
       if (e.key === 'Enter') {
         if (inline && (inline.kind === 'ribbon' || inline.kind === 'name')) {
-          // 엔터 = 다음 줄 (리본·사진 이름표 모두 최대 3줄 — 이미 세 줄이면 닫기)
+          // 엔터 = 다음 줄 (리본 3줄 · 사진 이름표 4줄 — 이미 최대 줄이면 닫기)
           const v = els.input.value;
-          if ((v.match(/\n/g) || []).length >= 2) { e.preventDefault(); closeInline(false); return; }
+          const maxNl = (INLINE_LIMITS[inline.kind].maxlines || 1) - 1;
+          if ((v.match(/\n/g) || []).length >= maxNl) { e.preventDefault(); closeInline(false); return; }
           e.preventDefault();
           const s = els.input.selectionStart == null ? v.length : els.input.selectionStart;
           const en = els.input.selectionEnd == null ? s : els.input.selectionEnd;
