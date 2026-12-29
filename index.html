@@ -844,7 +844,7 @@
 
     <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/) ============ -->
     <div class="hero-cta-wrap">
-      <a class="hero-cta" id="hero-cta" href="./card/?v=20261229w" data-i18n-aria="ctaAria">
+      <a class="hero-cta" id="hero-cta" href="./card/?v=20261229x" data-i18n-aria="ctaAria">
         <span class="hero-cta-emo" aria-hidden="true">📸</span>
         <span class="hero-cta-tx">
           <strong data-i18n="cta">캐릭터와 사진 찍기</strong>
@@ -1128,6 +1128,33 @@
             </div>
           </button>
         </article>
+
+        <!-- 🐷 복돼지 (#019) · 🐱 금복이 (#020) — 2026-12-29 승인 · 카드 assets/cast/<key>.jpg · 모달 assets/cast/<key>_view.jpg -->
+        <article class="card" data-id="019">
+          <button class="card-btn" type="button" data-id="019" aria-haspopup="dialog" aria-label="No.019 BOKDWAJI 복돼지 — 자세히 보기">
+            <div class="card-media">
+              <img src="assets/cast/bokdwaji.jpg" alt="Oddling #019 BOKDWAJI 복돼지 — 복주머니를 안고 찾아온 행운 아기 돼지" width="600" height="750" loading="lazy" decoding="async">
+              <span class="card-num">#019</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">BOKDWAJI <span class="card-kr">복돼지</span></h3>
+              <p class="card-line">복주머니를 안고 찾아온 행운 아기 돼지</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="card" data-id="020">
+          <button class="card-btn" type="button" data-id="020" aria-haspopup="dialog" aria-label="No.020 GEUMBOK 금복이 — 자세히 보기">
+            <div class="card-media">
+              <img src="assets/cast/geumbok.jpg" alt="Oddling #020 GEUMBOK 금복이 — 금방울 울리며 복을 모으는 아기 고양이" width="600" height="750" loading="lazy" decoding="async">
+              <span class="card-num">#020</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">GEUMBOK <span class="card-kr">금복이</span></h3>
+              <p class="card-line">금방울 울리며 복을 모으는 아기 고양이</p>
+            </div>
+          </button>
+        </article>
       </div>
 
       <!-- 세계 탭 2: 편의점 삑삑이 · 3: 《생존》 · 4: 동화 — 카드 목록은 스크립트(`CAST`)가 렌더링 -->
@@ -1139,7 +1166,7 @@
     <!-- ============ 3. Big CTA — one button + share pill ============ -->
     <section class="cta-sec" aria-label="캐릭터와 사진 찍기" data-i18n-aria="ctaAria">
       <div class="cta-row">
-        <a class="cta-big" href="./card/?v=20261229w"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
+        <a class="cta-big" href="./card/?v=20261229x"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
         <button class="cta-share" id="btn-share-friends" type="button" aria-label="친구에게 보내기" data-i18n-aria="shareAria">
           <span aria-hidden="true">🔗</span> <span data-i18n="shareBtn">친구에게 보내기</span>
         </button>
@@ -1187,7 +1214,7 @@
         <hr class="m-rule">
         <p class="m-tag-kr" id="m-tag-kr"></p>
         <p class="m-tag-en" id="m-tag-en"></p>
-        <a class="m-cta" id="m-cta" href="./card/?v=20261229w"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
+        <a class="m-cta" id="m-cta" href="./card/?v=20261229x"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
         <a class="m-cta" id="m-yt" href="https://www.youtube.com/@RIOStudioKR" target="_blank" rel="noopener noreferrer" hidden><span class="emo" aria-hidden="true">▶</span> <span id="m-yt-txt"></span></a>
         <div class="m-dots" id="m-dots" aria-hidden="true"></div>
       </div>
@@ -1350,6 +1377,23 @@
           es: { kr:'', line:'Un pequeño pterosaurio color cielo', long:'Un pequeño pterosaurio color cielo con alas redonditas. Poses: de frente, planeo, voltereta y siesta sobre una nube.' },
           ja: { kr:'プテラ', line:'空色のちび翼竜', long:'ぷっくりした翼を広げて空を飛ぶ、空色のちび翼竜。正面・滑空・宙返り・雲の上のお昼寝の4ポーズ。' },
           zh: { kr:'普特拉', line:'天蓝色的小翼龙', long:'张开圆滚滚翅膀在天上飞的天蓝色小翼龙。有正面、滑翔、翻筋斗、云上打盹四个姿势。' }
+        } },
+      /* 🐷 복돼지 (#019) · 🐱 금복이 (#020) — 2026-12-29 승인 · /card/ 친구들 탭 2포즈 캐릭터(?world=oddling&char=bokdwaji|geumbok) */
+      { id:'019', name:'BOKDWAJI', accent:'#e86a5a', wallpaper:'assets/cast/bokdwaji_view.jpg',
+        loc: {
+          ko: { kr:'복돼지', line:'복주머니를 안고 찾아온 행운 아기 돼지', long:'빨간 한복 배자를 입고 황금 복주머니를 두 손으로 꼭 안은 복슬복슬 아기 복돼지. 초승달 눈으로 활짝 웃으며 “올해 부자 되세요! 대박!” 하고 복을 나눠 줘요. 복주머니와 금화 만세, 두 가지 포즈가 있어요.' },
+          en: { kr:'', line:'A lucky baby pig hugging a golden lucky pouch', long:'A chubby peach-pink baby pig in a red hanbok vest, hugging a golden lucky pouch with both hooves and grinning with happy crescent eyes. It comes with two poses: lucky pouch and coin hooray.' },
+          es: { kr:'', line:'Una cerdita bebé de la suerte con una bolsa dorada', long:'Una cerdita bebé rechoncha de color durazno con chaleco hanbok rojo que abraza con sus dos patitas una bolsa dorada de la suerte y sonríe con ojos de medialuna. Tiene dos poses: bolsa de suerte y viva con monedas.' },
+          ja: { kr:'ポクテジ', line:'黄金の福袋を抱えた幸運の子ぶた', long:'赤い韓服のベストを着て、黄金の福袋を両手でぎゅっと抱っこ。三日月のような笑い目で「今年はお金持ち！大当たり！」と福を届ける子ぶた。福袋と金貨バンザイの2ポーズがあります。' },
+          zh: { kr:'福猪仔', line:'抱着黄金福袋的幸运小猪', long:'身穿红色韩服背心、用两只小蹄子抱紧黄金福袋的桃粉色小猪，笑眯眯的月牙眼送来好运：“2027发大财！大发！”有福袋和金币万岁两个姿势。' }
+        } },
+      { id:'020', name:'GEUMBOK', accent:'#e8b23a', wallpaper:'assets/cast/geumbok_view.jpg',
+        loc: {
+          ko: { kr:'금복이', line:'금방울 울리며 복을 모으는 아기 고양이', long:'빨간 한복 배자에 금방울 목걸이를 단 크림빛 아기 고양이. 한 앞발로 “대박!” 하고 손짓하며 “복 다 끌어와요! 대박!” 하고 복을 불러 모아요. 대박 초대와 꾸벅 인사, 두 가지 포즈가 있어요.' },
+          en: { kr:'', line:'A golden lucky kitten calling in all the luck', long:'A cream-and-gold calico baby kitten in a red hanbok vest with a golden bell collar. It waves one paw to call all the luck to you. It comes with two poses: lucky wave and polite bow.' },
+          es: { kr:'', line:'Una gatita bebé dorada que atrae toda la suerte', long:'Una gatita bebé color crema con parches dorados, chaleco hanbok rojo y collar de campanita de oro. Saluda con una patita y llama a toda la suerte. Tiene dos poses: saludo de la suerte y reverencia.' },
+          ja: { kr:'クムボギ', line:'金の鈴を鳴らして福を呼ぶ子ねこ', long:'赤い韓服のベストに金の鈴の首輪をつけたクリーム色の子ねこ。前足で「大当たり！」と招きながら「福ぜんぶ呼び込みます！」と福を集めてくる。大当たり招きとお辞儀の2ポーズがあります。' },
+          zh: { kr:'金福', line:'摇着金铃铛把好运都招来的小猫咪', long:'穿着红色韩服背心、戴着金铃铛项圈的奶油金色小猫。举起一只小前爪招手：“把好运全都招来！”有招财招手和鞠躬行礼两个姿势。' }
         } }
     ];
 
@@ -1945,10 +1989,11 @@
     const mWorld  = $('#m-world');
     const mCta    = $('#m-cta');
     const mCtaTxt = $('#m-cta-txt');
-    /* 친구들(Oddling) 18명 중 카드에서 실제로 고를 수 있는 14명 — 모달 CTA가 그 친구를 바로 선택해 카드를 연다 (나머지 4명은 '다른 친구와 카드 만들기') */
+    /* 친구들(Oddling) 20명 중 카드에서 실제로 고를 수 있는 16명 — 모달 CTA가 그 친구를 바로 선택해 카드를 연다 (나머지 4명은 '다른 친구와 카드 만들기') */
     const ODDLING_CARD_CHAR = { '013': 'hongmi', '001': 'ember', '002': 'nimbo', '003': 'sealo', '004': 'pino', '005': 'lumo',
       '007': 'kinto', '008': 'tori', '010': 'tiko',
-      '014': 'rex', '015': 'tri', '016': 'brachi', '017': 'stego', '018': 'ptera' };
+      '014': 'rex', '015': 'tri', '016': 'brachi', '017': 'stego', '018': 'ptera',
+      '019': 'bokdwaji', '020': 'geumbok' };
     const mYt     = $('#m-yt');
     const mYtTxt  = $('#m-yt-txt');
 
@@ -1998,10 +2043,10 @@
         if (!isCast) {
           const ch = ODDLING_CARD_CHAR[o.id];
           mCta.hidden = false;
-          if (ch) { mCta.href = './card/?world=oddling&char=' + encodeURIComponent(ch) + '&v=20261229w'; mCta.setAttribute('data-char', ch); }
-          else { mCta.href = './card/?v=20261229w'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
+          if (ch) { mCta.href = './card/?world=oddling&char=' + encodeURIComponent(ch) + '&v=20261229x'; mCta.setAttribute('data-char', ch); }
+          else { mCta.href = './card/?v=20261229x'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
         }
-        else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261229w'; mCta.setAttribute('data-char', o.cardChar); }
+        else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261229x'; mCta.setAttribute('data-char', o.cardChar); }
         else { mCta.hidden = true; mCta.removeAttribute('data-char'); }
         if (mCtaTxt) mCtaTxt.textContent = ctaLabel;
       }

@@ -114,6 +114,7 @@
       name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
       name_dokkaebi: '꼬마 도깨비', name_jara: '별주부 자라', name_daltokki: '달토끼', name_littleprince: '어린 왕자', name_mermaid: '인어공주', name_kinto: '킨토', name_tori: '토리', name_tiko: '티코',
+      name_bokdwaji: '복돼지', name_geumbok: '금복이',
       ps_bbik: '삑! 어서 오세요!',
       ps_jinsang: '올해는 술 말고 돈으로 대박 나라!', ps_cheolkeok: '올해 운세 풀업! 대박 나세요!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
       ps_kinto: '톡! 금이 가도 더 반짝!', ps_tori: '쿨쿨… 등불 켜 뒀어!', ps_tiko: '앗, 모래시계 또 거꾸로?!',
@@ -152,6 +153,7 @@
       tag_bbik: '삑삑이', tag_obok: '오복이', tag_cheolkeok: '철컥이', tag_boya: '뽀야', tag_parksajang: '박사장', tag_jinsang: '진상 아저씨', tag_truckbot: '트럭 로봇',
       tag_rio: '리오', tag_roy: '로이', tag_ember_v1: '엠버', tag_ash: '애쉬',
       tag_alice: '앨리스', tag_rabbit: '흰토끼', tag_red: '빨간모자', tag_pinocchio: '피노키오',
+      tag_bokdwaji: '복돼지', tag_geumbok: '금복이',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '귀여운 사진 찍어서 보내 보세요! 👇',
       linkCopied: '✓ 링크 복사됨! 카톡·문자에 붙여넣기',
@@ -161,7 +163,9 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
+      pl_bok_pouch: '복주머니', pl_bok_coins: '금화 만세', pl_geum_wave: '대박 초대', pl_geum_bow: '꾸벅 인사',
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '복 듬뿍! 대박 나세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
+      ps_bokdwaji: '올해 부자 되세요! 대박!', ps_geumbok: '복 다 끌어와요! 대박!',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
@@ -214,6 +218,7 @@
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
       name_dokkaebi: 'LITTLE DOKKAEBI', name_jara: 'JARA', name_daltokki: 'DALTOKKI', name_littleprince: 'LITTLE PRINCE', name_mermaid: 'MERMAID', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
+      name_bokdwaji: 'Bokdwaji', name_geumbok: 'Geumbok',
       ps_bbik: 'Beep! Welcome!',
       ps_jinsang: 'Skip drinks, get rich in 2027!', ps_cheolkeok: 'Luck upgraded! Big 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
       ps_kinto: 'Tap! Even gold cracks shine brighter!', ps_tori: 'Zzz… The lantern is on!', ps_tiko: 'Oops, the hourglass flipped again?!',
@@ -252,6 +257,7 @@
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICE', tag_rabbit: 'WHITE RABBIT', tag_red: 'LITTLE RED', tag_pinocchio: 'PINOCCHIO',
+      tag_bokdwaji: 'BOKDWAJI', tag_geumbok: 'GEUMBOK',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'Snap a cute photo & send it! 👇',
       linkCopied: '✓ Link copied! Paste it into KakaoTalk or a text',
@@ -261,7 +267,9 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
+      pl_bok_pouch: 'Lucky pouch', pl_bok_coins: 'Coin hooray', pl_geum_wave: 'Lucky wave', pl_geum_bow: 'Polite bow',
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Tons of luck! Big 2027!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
+      ps_bokdwaji: 'Get rich & lucky in 2027!', ps_geumbok: 'Calling all luck to you!',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
@@ -314,6 +322,7 @@
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
       name_dokkaebi: 'PEQUEÑO DOKKAEBI', name_jara: 'JARA', name_daltokki: 'CONEJO DE LA LUNA', name_littleprince: 'PRINCIPITO', name_mermaid: 'SIRENITA', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
+      name_bokdwaji: 'Bokdwaji', name_geumbok: 'Geumbok',
       ps_bbik: '¡Bip! ¡Bienvenido!',
       ps_jinsang: '¡Menos copas, más éxito!', ps_cheolkeok: '¡Suerte al máximo! ¡2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
       ps_kinto: '¡Tic! ¡Aunque se agriete, brilla más!', ps_tori: 'Zzz… ¡Dejé la luz encendida!', ps_tiko: '¡Ay, el reloj de arena otra vez al revés!',
@@ -352,6 +361,7 @@
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICIA', tag_rabbit: 'CONEJO BLANCO', tag_red: 'CAPERUCITA', tag_pinocchio: 'PINOCHO',
+      tag_bokdwaji: 'BOKDWAJI', tag_geumbok: 'GEUMBOK',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '¡Haz una foto linda y envíala! 👇',
       linkCopied: '✓ ¡Enlace copiado! Pégalo en KakaoTalk o en un mensaje',
@@ -361,7 +371,9 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
+      pl_bok_pouch: 'Bolsa de suerte', pl_bok_coins: '¡Viva con monedas!', pl_geum_wave: 'Saludo de la suerte', pl_geum_bow: 'Reverencia',
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Mucha suerte! ¡Gran 2027!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
+      ps_bokdwaji: '¡Éxito y fortuna en 2027!', ps_geumbok: '¡Trayendo toda la suerte!',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
@@ -414,6 +426,7 @@
       name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
       name_dokkaebi: 'ちびドッケビ', name_jara: '別注部のスッポン', name_daltokki: '月うさぎ', name_littleprince: '小さな王子さま', name_mermaid: '人魚姫', name_kinto: 'キント', name_tori: 'トリ', name_tiko: 'ティコ',
+      name_bokdwaji: 'ポクテジ', name_geumbok: 'クムボギ',
       ps_bbik: 'ピッ！いらっしゃいませ！',
       ps_jinsang: '酒より金で大当たりしろ！', ps_cheolkeok: '今年の運気フルアップ！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
       ps_kinto: 'トン！ひび割れても、もっとキラキラ！', ps_tori: 'すやすや… ランタンつけておいたよ！', ps_tiko: 'あっ、砂時計また逆さま？！',
@@ -452,6 +465,7 @@
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー', tag_truckbot: 'トラックロボ',
       tag_rio: 'リオ', tag_roy: 'ロイ', tag_ember_v1: 'エンバー', tag_ash: 'アッシュ',
       tag_alice: 'アリス', tag_rabbit: '白うさぎ', tag_red: '赤ずきん', tag_pinocchio: 'ピノキオ',
+      tag_bokdwaji: 'ポクテジ', tag_geumbok: 'クムボギ',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'かわいい写真を撮って送ってみて！ 👇',
       linkCopied: '✓ リンクをコピーしました！カカオトーク・メッセージに貼り付けてね',
@@ -461,7 +475,9 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
+      pl_bok_pouch: '福袋', pl_bok_coins: '金貨バンザイ', pl_geum_wave: '大当たり招き', pl_geum_bow: 'お辞儀',
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: '福たっぷり！大当たり！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
+      ps_bokdwaji: '今年はお金持ち！大当たり！', ps_geumbok: '福ぜんぶ呼び込みます！',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
@@ -514,6 +530,7 @@
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
       name_dokkaebi: '小妖怪', name_jara: '鳖丞相', name_daltokki: '月兔', name_littleprince: '小王子', name_mermaid: '人鱼公主', name_kinto: '金托', name_tori: '托里', name_tiko: '蒂科',
+      name_bokdwaji: '福猪仔', name_geumbok: '金福',
       ps_bbik: '哔！欢迎光临！',
       ps_jinsang: '今年少喝酒，发大财！', ps_cheolkeok: '今年运势满级！大发！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
       ps_kinto: '嗒！就算裂了也更闪亮！', ps_tori: '呼噜…灯笼我点好啦！', ps_tiko: '啊，沙漏又翻倒啦？！',
@@ -552,6 +569,7 @@
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔', tag_truckbot: '卡车机器人',
       tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
       tag_alice: '爱丽丝', tag_rabbit: '白兔', tag_red: '小红帽', tag_pinocchio: '匹诺曹',
+      tag_bokdwaji: '福猪仔', tag_geumbok: '金福',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '拍张可爱照片发给朋友吧！ 👇',
       linkCopied: '✓ 链接已复制！粘贴到 KakaoTalk 或短信里',
@@ -561,7 +579,9 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
+      pl_bok_pouch: '福袋', pl_bok_coins: '金币万岁', pl_geum_wave: '招财招手', pl_geum_bow: '鞠躬行礼',
       ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '福气满满！2027大发！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
+      ps_bokdwaji: '2027发大财！大发！', ps_geumbok: '把好运全都招来！',
     },
   };
 
@@ -685,15 +705,16 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229q';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229x';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
-      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera', 'kinto', 'tori', 'tiko'],
+      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera', 'kinto', 'tori', 'tiko', 'bokdwaji', 'geumbok'],
       faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp',
         rex: 'assets/worlds/dino/rex_face.webp?v=' + CARD_VER, tri: 'assets/worlds/dino/tri_face.webp?v=' + CARD_VER, brachi: 'assets/worlds/dino/brachi_face.webp?v=' + CARD_VER,
         stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER,
-        kinto: 'assets/worlds/oddling/kinto_face.webp?v=' + CARD_VER, tori: 'assets/worlds/oddling/tori_face.webp?v=' + CARD_VER, tiko: 'assets/worlds/oddling/tiko_face.webp?v=' + CARD_VER },
+        kinto: 'assets/worlds/oddling/kinto_face.webp?v=' + CARD_VER, tori: 'assets/worlds/oddling/tori_face.webp?v=' + CARD_VER, tiko: 'assets/worlds/oddling/tiko_face.webp?v=' + CARD_VER,
+        bokdwaji: 'assets/worlds/oddling/bokdwaji_face.webp?v=' + CARD_VER, geumbok: 'assets/worlds/oddling/geumbok_face.webp?v=' + CARD_VER },
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
@@ -815,6 +836,29 @@
     DINO[key].forEach(function (p) { p.src = 'assets/worlds/dino/' + key + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER; });
     POSES[key] = DINO[key];
     AUTO_SEQ[key] = [0, 1, 2, 3];   // 자동 모드: 4포즈 모두 순환 (테마별 poses 인덱스는 4개 미만이라 쓰지 않는다)
+  });
+
+  // ============================================================
+  // 🐷 복돼지(BOKDWAJI #019) · 🐱 금복이(GEUMBOK #020) — 친구들(oddling) 세계 · 각 2포즈 (440×440 RGBA WebP ≤60KB · card/assets/worlds/oddling/)
+  //   · 복돼지: POUCH(복주머니 · 기본) → COINS(금화 만세) / 금복이: WAVE(대박 초대 · 기본) → BOW(꾸벅 인사)
+  //   · 홍미와 같은 손찢음 크림 테두리(tear_paper 720 → 440) · bbox = 440px 스프라이트 알파 실측값
+  //   · 첫 화면(preload)에는 안 불러온다 — 친구들 탭에서 이 칩을 누르거나 ?world=oddling&char=bokdwaji|geumbok 딥링크일 때만 lazy load
+  // ============================================================
+  const LUCKY = {
+    bokdwaji: [
+      { code: 'POUCH', labelKey: 'bok_pouch', sayKey: 'bokdwaji', hold: 7, hop: 6, sway: 1.8, bbox: [67, 24, 367, 415] },
+      { code: 'COINS', labelKey: 'bok_coins', sayKey: 'bokdwaji', hold: 6, hop: 16, sway: 2.4, bbox: [43, 23, 397, 414] },
+    ],
+    geumbok: [
+      { code: 'WAVE', labelKey: 'geum_wave', sayKey: 'geumbok', hold: 7, hop: 5, sway: 1.6, bbox: [82, 24, 360, 415] },
+      { code: 'BOW', labelKey: 'geum_bow', sayKey: 'geumbok', hold: 7, hop: 4, sway: 1.2, bbox: [64, 25, 371, 415] },
+    ],
+  };
+  Object.keys(LUCKY).forEach(function (key) {
+    LUCKY[key].forEach(function (p) { p.src = 'assets/worlds/oddling/' + key + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER; });
+    WORLD_OF[key] = 'oddling';
+    POSES[key] = LUCKY[key];
+    AUTO_SEQ[key] = [0, 1];   // 자동 모드: 2포즈 순환
   });
 
   // 배경 세계 6종 (기본: 2027 새해 해돋이 = newyear) — 배경 점 6개로만 전환
@@ -1073,6 +1117,20 @@
     })).then(function () { dinoLoaded[key] = true; dirty = true; });
     return dinoLoading[key];
   }
+  // 🐷 복돼지 · 🐱 금복이 (친구들 탭 2포즈) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
+  const luckyLoaded = {};
+  const luckyLoading = {};
+  function ensureLuckyLoaded(key) {
+    if (!LUCKY[key] || luckyLoaded[key]) return Promise.resolve();
+    if (luckyLoading[key]) return luckyLoading[key];
+    luckyLoading[key] = Promise.all(LUCKY[key].map(function (p) {
+      return loadImage(p.src).then(function (im) {
+        if (im) images.poses[key + '_' + p.code] = im;
+        else console.warn('[card] 복돼지·금복이 스프라이트 로드 실패:', p.src);
+      });
+    })).then(function () { luckyLoaded[key] = true; dirty = true; });
+    return luckyLoading[key];
+  }
   const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
   const worldLoading = {};  // 진행 중인 Promise (중복 요청 방지)
   // 🐾 KINTO · TORI · TIKO (친구들 탭 1포즈 누끼) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
@@ -1108,7 +1166,7 @@
       jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
     });
     WORLDS.oddling.chars.forEach(function (who) {
-      if (DINO[who] || CUTOUTS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded · ensureCutLoaded
+      if (DINO[who] || CUTOUTS[who] || LUCKY[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded · ensureCutLoaded · ensureLuckyLoaded
       POSES[who].forEach(function (p) {
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
@@ -5513,6 +5571,7 @@
     const worldP = ensureWorldLoaded(world);
     if (DINO[pick]) return worldP.then(function () { return ensureDinoLoaded(pick); });   // 🦕 공룡 딥링크·칩 진입: 4포즈 스프라이트 로드까지 기다린다
     if (CUTOUTS[pick]) return Promise.all([worldP, ensureCutLoaded(pick)]).then(function () { return undefined; });   // 🐾 킨토·토리·티코 딥링크: 1포즈 누끼 로드까지 기다린다
+    if (LUCKY[pick]) return worldP.then(function () { return ensureLuckyLoaded(pick); });   // 🐷 복돼지·🐱 금복이 딥링크: 2포즈 스프라이트 로드까지 기다린다
     return worldP;
   }
   // ?world=bbik&char=jinsang 딥링크 — 세계·캐릭터 자동 선택 (없는 값은 무시)
@@ -5566,6 +5625,7 @@
     clampChar();
     if (DINO[who]) ensureDinoLoaded(who);   // 🦕 공룡 칩을 누르면 그때 4포즈 스프라이트를 lazy load
     if (CUTOUTS[who]) ensureCutLoaded(who);   // 🐾 킨토·토리·티코 칩을 누르면 그때 1포즈 누끼를 lazy load
+    if (LUCKY[who]) ensureLuckyLoaded(who);   // 🐷 복돼지·🐱 금복이 칩을 누르면 그때 2포즈 스프라이트를 lazy load
     dirty = true;
   }
   function setTheme(key) {
@@ -5990,6 +6050,8 @@
     },
     get dinoLoaded() { return Object.assign({}, dinoLoaded); },
     get dinoKeys() { return Object.keys(DINO); },
+    get luckyLoaded() { return Object.assign({}, luckyLoaded); },
+    get luckyPoses() { return { bokdwaji: POSES.bokdwaji, geumbok: POSES.geumbok }; },
     get pose() { return lastMascot ? lastMascot.pose.code : null; },
     get poseLabel() { return lastMascot ? labelOf(lastMascot.pose) : null; },
     get poseSay() { return lastMascot ? sayOf(lastMascot.pose) : null; },
