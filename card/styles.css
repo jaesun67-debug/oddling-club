@@ -93,6 +93,16 @@ body{
 .top-share-btn:active{transform:translateY(1px);box-shadow:none}
 .top-share-btn.is-copied{border-color:#8FC7B1;background:var(--mint-soft);color:#2F6B55;box-shadow:0 1px 0 rgba(121,189,164,.4)}
 @media (hover:hover){ .top-share-btn:hover{filter:brightness(.98)} }
+/* ---------- 초소형 ↺ 처음으로 (초기화) — 상단 우측 공유 옆 · 저장본을 지우고 기본 화면으로 ---------- */
+.top-reset-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:25px;height:25px;padding:0;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;
+  font:inherit;font-size:14px;font-weight:900;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(174,145,107,.22);
+  transition:transform .12s ease, background-color .15s ease;
+}
+.top-reset-btn:active{transform:translateY(1px);box-shadow:none;background:#FFF1D6}
+@media (hover:hover){ .top-reset-btn:hover{background:#FFF1D6} }
 /* ---------- 언어 전환 pill (🌐 KO ▾) — 상단 우측 ---------- */
 .top-right{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
 .lang-pick{position:relative;flex:none}
@@ -731,6 +741,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .topbar-inner{padding:6px 18px}
   .lang-btn{height:28px;font-size:12px;padding:0 10px}
   .top-share-btn{height:28px;font-size:12px;padding:0 12px}
+  .top-reset-btn{width:28px;height:28px;font-size:15px}
   .lang-menu{min-width:120px}
   .lang-opt{font-size:13px;padding:7px 10px}
   .brand-mark{width:32px;height:32px}
@@ -854,6 +865,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .brand-text small{font-size:8.5px}
   .top-share-btn{height:22px;padding:0 8px;font-size:10.5px}
   .lang-btn{height:22px;padding:0 6px;font-size:10.5px}
+  .top-reset-btn{width:22px;height:22px;font-size:12px}
+  .top-right{gap:4px}
 
   /* 레이아웃 — 좌우 여백 6px (미리보기 폭 = 100% - 12px) · 상단 초록 안내 띠는 삭제됨 */
   .app{padding:3px 0;gap:4px}

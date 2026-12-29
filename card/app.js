@@ -162,6 +162,8 @@
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
+      resetTitle: '처음으로', resetAria: '처음으로 — 저장본을 지우고 새 카드로 시작하기',
+      resetConfirm: '지금까지 만든 카드를 지우고 처음부터 새로 만들까요?', resetDone: '↺ 처음 화면으로 돌아왔어요.',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
       pl_bok_pouch: '복주머니', pl_bok_coins: '금화 만세', pl_geum_wave: '대박 초대', pl_geum_bow: '꾸벅 인사',
       ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '복 듬뿍! 대박 나세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
@@ -266,6 +268,8 @@
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
+      resetTitle: 'Reset', resetAria: 'Reset — clear the saved draft and start a new card',
+      resetConfirm: 'Clear everything you\'ve made and start a new card?', resetDone: '↺ Back to the start.',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
       pl_bok_pouch: 'Lucky pouch', pl_bok_coins: 'Coin hooray', pl_geum_wave: 'Lucky wave', pl_geum_bow: 'Polite bow',
       ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Tons of luck! Big 2027!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
@@ -370,6 +374,8 @@
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
+      resetTitle: 'Reiniciar', resetAria: 'Reiniciar — borrar el borrador guardado y empezar una tarjeta nueva',
+      resetConfirm: '¿Borrar todo lo que has hecho y empezar una tarjeta nueva?', resetDone: '↺ De vuelta al inicio.',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
       pl_bok_pouch: 'Bolsa de suerte', pl_bok_coins: '¡Viva con monedas!', pl_geum_wave: 'Saludo de la suerte', pl_geum_bow: 'Reverencia',
       ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Mucha suerte! ¡Gran 2027!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
@@ -474,6 +480,8 @@
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
+      resetTitle: '最初から', resetAria: '最初から — 保存した下書きを消して新しいカードを作る',
+      resetConfirm: 'これまでに作ったカードを消して、最初から作り直しますか？', resetDone: '↺ 最初の画面に戻りました。',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
       pl_bok_pouch: '福袋', pl_bok_coins: '金貨バンザイ', pl_geum_wave: '大当たり招き', pl_geum_bow: 'お辞儀',
       ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: '福たっぷり！大当たり！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
@@ -578,6 +586,8 @@
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
+      resetTitle: '重置', resetAria: '重置 — 清除已保存的草稿，重新做一张卡片',
+      resetConfirm: '要清除目前做好的卡片，重新开始吗？', resetDone: '↺ 已回到初始画面。',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
       pl_bok_pouch: '福袋', pl_bok_coins: '金币万岁', pl_geum_wave: '招财招手', pl_geum_bow: '鞠躬行礼',
       ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '福气满满！2027大发！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
@@ -705,7 +715,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229x';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229y';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -1072,21 +1082,24 @@
     const th = THEMES[state.theme];
     return th ? themeMsgBare(state.theme) : '';
   }
-  function normalizeRibbon(raw) {
+  // 여러 줄 글씨 정리 — 최대 maxLines 줄(Enter 줄바꿈) · 줄바꿈을 뺀 글자 수 maxChars 까지
+  function normalizeLines(raw, maxLines, maxChars) {
     const s = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n');
-    const lines = s.split('\n').slice(0, 3); // 최대 3줄
+    const lines = s.split('\n').slice(0, maxLines);
     let out = '', count = 0;
     for (let i = 0; i < lines.length; i++) {
       if (i > 0) out += '\n';
       const ln = lines[i];
       for (let j = 0; j < ln.length; j++) {
-        if (count >= 60) break; // 줄바꿈 제외 60자까지
+        if (count >= maxChars) break; // 줄바꿈 제외 maxChars 자까지
         out += ln[j]; count++;
       }
-      if (count >= 60) break;
+      if (count >= maxChars) break;
     }
     return out;
   }
+  function normalizeRibbon(raw) { return normalizeLines(raw, 3, 60); }   // 리본: 최대 3줄 · 60자
+  function normalizeName(raw) { return normalizeLines(raw, 3, 40); }     // 사진 이름표(photoTag): 최대 3줄 · 40자 (2026-12-29)
 
   // ============================================================
   // 3. 이미지 로드 (전부 로컬 상대경로)
@@ -1637,25 +1650,38 @@
       drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
     }
 
-    // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리
+    // 4) 이름표 (이름을 넣었을 때만) — 모양마다 어울리는 자리 · 최대 3줄(Enter 줄바꿈) 중앙 정렬, 줄 수만큼 배경 높이가 자연스럽게 늘어난다
     lastPhotoTag = null;
-    const nm = (opt.name || '').trim();
-    if (nm) {
+    const nmRaw = String(opt.name || '').replace(/\r\n?/g, '\n').trim();
+    if (nmRaw) {
+      const nmLines = nmRaw.split('\n').slice(0, 3);
       const nsc = state.nameScale || 1;
-      const tagFs = Math.round(size * 0.085 * nsc);
+      let tagFs = Math.round(size * 0.085 * nsc);
       const tg = G.tag;
       ctx.save();
       ctx.translate(tg.x, tg.y); ctx.rotate(tg.rot);
       ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
-      const tw = ctx.measureText(nm).width;
-      const w = Math.round(tw + size * 0.115 * nsc), h = Math.round(size * 0.14 * nsc);
+      let tw = 0;
+      for (let i = 0; i < nmLines.length; i++) tw = Math.max(tw, ctx.measureText(nmLines[i]).width);
+      const maxTw = size * 0.86;   // 한 줄이 액자 밖으로 너무 커지지 않게 — 길면 글씨만 살짝 줄인다 (짧은 이름표는 그대로)
+      if (tw > maxTw && tw > 0) {
+        tagFs = Math.max(8, Math.floor(tagFs * maxTw / tw));
+        ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
+        tw = 0;
+        for (let i = 0; i < nmLines.length; i++) tw = Math.max(tw, ctx.measureText(nmLines[i]).width);
+      }
+      const lineH = Math.round(tagFs * 1.18);
+      const w = Math.round(tw + size * 0.115 * nsc), h = Math.round(size * 0.14 * nsc) + (nmLines.length - 1) * lineH;
       const tag = getTornPoly(w, h, seed + 733, size * 0.009, Math.max(8, size * 0.04));
       ctx.save();
       ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = size * 0.022; ctx.shadowOffsetY = size * 0.012;
       tracePolyLocal(ctx, tag, tick, seed + 733, boilAmt); ctx.fillStyle = theme.tag; ctx.fill();
       ctx.restore();
       ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(nm, 0, 2);
+      for (let i = 0; i < nmLines.length; i++) {
+        const ly = 2 + (i - (nmLines.length - 1) / 2) * lineH;   // 1줄이면 기존 그대로 y=2
+        ctx.fillText(nmLines[i], 0, ly);
+      }
       // 인라인 편집 터치 영역 — 프레임 회전·이름표 회전·모양별 자리까지 반영한 스테이지 좌표(줌/팬 전) 네 모서리
       const c0 = Math.cos(tg.rot), s0 = Math.sin(tg.rot);
       const cf = Math.cos(opt.rot), sf = Math.sin(opt.rot);
@@ -3258,6 +3284,7 @@
       // (미리보기 화면은 녹화 중에도 꼬리표 없이 깨끗)
       if (videoInfo.active && videoInfo.mode === 'record' && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
     }
+    draftWatch();   // 💾 상태가 바뀌었으면 ~300ms debounce 로 자동 임시저장
     requestAnimationFrame(loop);
   }
 
@@ -3531,7 +3558,7 @@
   // ============================================================
   const INLINE_LIMITS = {
     ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 60 },
-    name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 10 },
+    name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 40 },   // 사진 이름표(photoTag) — Enter 줄바꿈 최대 3줄 · 40자 (2026-12-29)
     bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
   };
   let inline = null; // { kind: 'ribbon' | 'name' | 'bubble', original: '' }
@@ -3575,12 +3602,12 @@
   }
   function setInlineValue(kind, raw) {
     const L = INLINE_LIMITS[kind];
-    const val = kind === 'ribbon' ? normalizeRibbon(raw) : String(raw == null ? '' : raw).slice(0, L.maxlen);
+    const val = kind === 'ribbon' ? normalizeRibbon(raw) : kind === 'name' ? normalizeName(raw) : String(raw == null ? '' : raw).slice(0, L.maxlen);
     if (kind === 'ribbon') {
       state.message = val;
       syncMsgField(val);
     } else if (kind === 'name') {
-      state.name = val; // 이름표 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만
+      state.name = val; // 사진 이름표(photoTag) 글씨 — 하단 이름 입력칸은 없어졌고 카드 위 이름표 톡! 편집만 (최대 3줄 · 40자)
     } else {
       state.customBubble = val;
     }
@@ -3591,7 +3618,8 @@
   function sizeInlineInput() {
     const els = inlineEls();
     if (!inline || !els.input) return;
-    const n = inline.kind === 'ribbon' ? Math.max(1, Math.min(3, els.input.value.split('\n').length)) : 1;
+    const asLines = inline.kind === 'ribbon' || inline.kind === 'name';   // 리본·사진 이름표(photoTag)는 Enter 줄바꿈 최대 3줄
+    const n = asLines ? Math.max(1, Math.min(3, els.input.value.split('\n').length)) : 1;
     if (useDockEditBar()) {
       // 키보드 위 편집 바 — 글씨 16px 고정(아이폰 자동 확대 방지) · 줄 수에 맞춰 높이만
       els.input.rows = n;
@@ -3736,7 +3764,7 @@
     inline = { kind: kind, original: inlineValueOf(kind), rh: null, openedAt: (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
     if (kind === 'ribbon') els.input.setAttribute('maxlength', '60'); // 리본은 최대 3줄·60자 (normalizeRibbon 이 줄 수·글자 수를 함께 다듬는다)
     else els.input.setAttribute('maxlength', String(INLINE_LIMITS[kind].maxlen));
-    els.input.setAttribute('enterkeyhint', kind === 'ribbon' ? 'enter' : 'done');
+    els.input.setAttribute('enterkeyhint', (kind === 'ribbon' || kind === 'name') ? 'enter' : 'done');
     if (kind === 'ribbon') els.input.placeholder = themeMsgBare(state.theme) || t('msgPh'); // 비우면 리본에 나오는 기본 인사
     else if (kind === 'name') els.input.placeholder = t('namePh');
     else els.input.placeholder = (lastMascot && !(state.customBubble || '').trim()) ? sayOf(lastMascot.pose) : '';
@@ -3870,16 +3898,16 @@
     els.input.addEventListener('input', function () {
       if (!inline) return;
       const kind = inline.kind;
-      if (kind === 'ribbon') {
-        // 리본: textarea 최대 3줄·60자(줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
+      if (kind === 'ribbon' || kind === 'name') {
+        // 리본·사진 이름표(photoTag): textarea 최대 3줄·글자 수(리본 60자 / 이름표 40자, 줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
         const raw = els.input.value;
-        const norm = normalizeRibbon(raw);
+        const norm = kind === 'ribbon' ? normalizeRibbon(raw) : normalizeName(raw);
         if (raw !== norm) {
           const pos = Math.min(els.input.selectionStart == null ? norm.length : els.input.selectionStart, norm.length);
           els.input.value = norm;
           try { els.input.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
         }
-        setInlineValue('ribbon', norm);
+        setInlineValue(kind, norm);
         sizeInlineInput();
         positionInline();
       } else {
@@ -3892,18 +3920,19 @@
     els.input.addEventListener('keydown', function (e) {
       if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
       if (e.key === 'Enter') {
-        if (inline && inline.kind === 'ribbon') {
-          // 엔터 = 다음 줄 (이미 세 줄이면 닫기)
+        if (inline && (inline.kind === 'ribbon' || inline.kind === 'name')) {
+          // 엔터 = 다음 줄 (리본·사진 이름표 모두 최대 3줄 — 이미 세 줄이면 닫기)
           const v = els.input.value;
           if ((v.match(/\n/g) || []).length >= 2) { e.preventDefault(); closeInline(false); return; }
           e.preventDefault();
           const s = els.input.selectionStart == null ? v.length : els.input.selectionStart;
           const en = els.input.selectionEnd == null ? s : els.input.selectionEnd;
-          const val = normalizeRibbon(v.slice(0, s) + '\n' + v.slice(en));
+          const joined = v.slice(0, s) + '\n' + v.slice(en);
+          const val = inline.kind === 'ribbon' ? normalizeRibbon(joined) : normalizeName(joined);
           els.input.value = val;
           const pos = Math.min(s + 1, val.length);
           try { els.input.setSelectionRange(pos, pos); } catch (e2) { /* noop */ }
-          setInlineValue('ribbon', val);
+          setInlineValue(inline.kind, val);
           sizeInlineInput();
           positionInline();
           return;
@@ -5883,6 +5912,9 @@
     // 상단 📤 공유 버튼 (페이지 링크 공유 / 복사)
     const topShareBtn = document.getElementById('top-share-btn');
     if (topShareBtn) topShareBtn.addEventListener('click', onTopShareClick);
+    // 상단 ↺ 처음으로 버튼 (저장본 삭제 → 기본 화면)
+    const topResetBtn = document.getElementById('top-reset-btn');
+    if (topResetBtn) topResetBtn.addEventListener('click', onResetClick);
   }
 
   // ============================================================
@@ -5976,6 +6008,400 @@
   }
 
   // ============================================================
+  // 9-B. 💾 자동 임시저장 · 복원 · ↺ 초기화 (100% 기기 안 · 서버 0 · 0원)
+  //   · 상태가 바뀌면 ~300ms debounce 로 자동 저장 (버튼 0개 눌러도 저장된다)
+  //   · 글씨·설정(state) → localStorage 'oddling_card_draft_v1' (<10KB)
+  //   · 이미지(내 사진 · 내 배경 사진) → IndexedDB 'oddling_card_db' / 'blobs' store (키 'photo' · 'bg', 1024px JPEG 압축 ~150~250KB)
+  //   · 그냥 /card/ 로 열면 저장본을 100% 그대로 복원 · ?world=&char= 딥링크는 그 세계·캐릭터를 우선 적용(저장본은 덮어쓰지 않음)
+  //   · IndexedDB 가 막혀 있어도 에러 0 — 글씨·설정부터 조용히 복원(이미지는 건너뜀)
+  // ============================================================
+  const DRAFT_LS_KEY = 'oddling_card_draft_v1';
+  const DRAFT_DB = 'oddling_card_db';
+  const DRAFT_STORE = 'blobs';
+  const DRAFT_DEBOUNCE_MS = 300;
+  const DRAFT_IMG_MAX = 1024;   // 임시저장 사진 최대 변 (JPEG 압축)
+  const DRAFT_IMG_Q = 0.86;
+  let draftReady = false;        // 복원·딥링크 반영 뒤 기준선을 잡은 다음에만 자동저장 시작
+  let draftRestoring = false;    // 복원·리셋 중에는 자동저장 감시 정지
+  let draftTimer = 0;
+  let draftEpoch = 0;            // ↺ 초기화 때마다 ++ — 진행 중이던 비동기 저장을 무효화
+  let draftLastSig = '';
+  let draftLastPhotoRef = null;
+  let draftLastBgRef = null;
+  let draftPhotoDirty = false;
+  let draftBgDirty = false;
+  let draftImgBusy = false;
+  let draftImgQueued = false;
+  let draftWatchNext = 0;
+
+  function draftNum(v, d) { const n = Number(v); return isFinite(n) ? n : d; }
+  function draftRound(v, k) { const n = Number(v); return isFinite(n) ? Math.round(n * k) / k : 0; }
+
+  // ---- IndexedDB (oddling_card_db · blobs) — 열기/넣기/읽기/지우기/비우기 ----
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      if (typeof indexedDB === 'undefined' || !indexedDB) { reject(new Error('no-idb')); return; }
+      let req;
+      try { req = indexedDB.open(DRAFT_DB, 1); } catch (e) { reject(e); return; }
+      let settled = false;
+      const timer = setTimeout(function () { if (!settled) { settled = true; reject(new Error('idb-timeout')); } }, 2000);
+      req.onupgradeneeded = function () {
+        const db = req.result;
+        try { if (!db.objectStoreNames.contains(DRAFT_STORE)) db.createObjectStore(DRAFT_STORE); } catch (e) { /* noop */ }
+      };
+      req.onerror = function () { if (!settled) { settled = true; clearTimeout(timer); reject(req.error || new Error('idb-open')); } };
+      req.onblocked = function () { /* timer 가 정리한다 */ };
+      req.onsuccess = function () { if (!settled) { settled = true; clearTimeout(timer); resolve(req.result); } };
+    });
+  }
+  function idbPut(key, blob) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const tx = db.transaction(DRAFT_STORE, 'readwrite');
+          tx.oncomplete = function () { try { db.close(); } catch (e) { /* noop */ } resolve(true); };
+          tx.onerror = tx.onabort = function () { try { db.close(); } catch (e) { /* noop */ } reject(tx.error || new Error('idb-tx')); };
+          tx.objectStore(DRAFT_STORE).put(blob, key);
+        } catch (e) { try { db.close(); } catch (e2) { /* noop */ } reject(e); }
+      });
+    });
+  }
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const tx = db.transaction(DRAFT_STORE, 'readonly');
+          let val = null;
+          const rq = tx.objectStore(DRAFT_STORE).get(key);
+          rq.onsuccess = function () { val = rq.result || null; };
+          tx.oncomplete = function () { try { db.close(); } catch (e) { /* noop */ } resolve(val); };
+          tx.onerror = tx.onabort = function () { try { db.close(); } catch (e) { /* noop */ } reject(tx.error || new Error('idb-tx')); };
+        } catch (e) { try { db.close(); } catch (e2) { /* noop */ } reject(e); }
+      });
+    });
+  }
+  function idbDel(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const tx = db.transaction(DRAFT_STORE, 'readwrite');
+          tx.oncomplete = function () { try { db.close(); } catch (e) { /* noop */ } resolve(true); };
+          tx.onerror = tx.onabort = function () { try { db.close(); } catch (e) { /* noop */ } reject(tx.error || new Error('idb-tx')); };
+          tx.objectStore(DRAFT_STORE).delete(key);
+        } catch (e) { try { db.close(); } catch (e2) { /* noop */ } reject(e); }
+      });
+    });
+  }
+  function idbClear() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const tx = db.transaction(DRAFT_STORE, 'readwrite');
+          tx.oncomplete = function () { try { db.close(); } catch (e) { /* noop */ } resolve(true); };
+          tx.onerror = tx.onabort = function () { try { db.close(); } catch (e) { /* noop */ } reject(tx.error || new Error('idb-tx')); };
+          tx.objectStore(DRAFT_STORE).clear();
+        } catch (e) { try { db.close(); } catch (e2) { /* noop */ } reject(e); }
+      });
+    });
+  }
+  function blobToImage(blob) {
+    return new Promise(function (resolve) {
+      if (!blob) { resolve(null); return; }
+      let url = '';
+      try { url = URL.createObjectURL(blob); } catch (e) { resolve(null); return; }
+      const img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } resolve(null); };
+      img.src = url;
+    });
+  }
+
+  // ---- 지금 상태 스냅샷 (localStorage 에 들어가는 글씨·설정 — <10KB) ----
+  function draftStateSnapshot() {
+    const s = state;
+    return {
+      world: s.world,
+      mascot: s.mascot,
+      worldChar: Object.assign({}, s.worldChar),
+      theme: s.theme,
+      customBgOn: !!s.customBgOn,
+      name: s.name,
+      message: s.message,
+      customBubble: s.customBubble,
+      photoName: s.photoName,
+      auto: !!s.auto,
+      poseIdx: s.poseIdx | 0,
+      photoTr: { zoom: draftRound(s.photoTr.zoom, 10000), tx: draftRound(s.photoTr.tx, 10000), ty: draftRound(s.photoTr.ty, 10000) },
+      char: { scale: draftRound(s.char.scale, 1000), flip: s.char.flip === -1 ? -1 : 1, ox: draftRound(s.char.ox, 100), oy: draftRound(s.char.oy, 100), rotSteps: s.char.rotSteps | 0 },
+      ribbonScale: draftRound(s.ribbonScale, 100), ribbonFont: s.ribbonFont, ribbonShape: s.ribbonShape, ribbonColor: s.ribbonColor,
+      ribbonOx: draftRound(s.ribbonOx, 100), ribbonOy: draftRound(s.ribbonOy, 100),
+      frameScale: draftRound(s.frameScale, 100), frameRotSteps: s.frameRotSteps | 0, frameShape: s.frameShape,
+      frameOx: draftRound(s.frameOx, 100), frameOy: draftRound(s.frameOy, 100),
+      nameScale: draftRound(s.nameScale, 100),
+      bubbleScale: draftRound(s.bubbleScale, 100), bubbleFont: s.bubbleFont, bubbleColor: s.bubbleColor,
+      bubbleOx: draftRound(s.bubbleOx, 100), bubbleOy: draftRound(s.bubbleOy, 100),
+    };
+  }
+  function draftBuildRecord() {
+    return { v: 1, savedAt: Date.now(), hasPhoto: !!state.photo, hasBg: !!state.customBg, state: draftStateSnapshot() };
+  }
+
+  // ---- 저장: ~300ms debounce (상태 변화는 loop 의 draftWatch 가 감지) ----
+  function draftSchedule() {
+    if (!draftReady || draftRestoring) return;
+    if (draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () { draftTimer = 0; flushDraft(); }, DRAFT_DEBOUNCE_MS);
+  }
+  function flushDraft() {
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = 0; }
+    if (!draftReady || draftRestoring) return;
+    try { localStorage.setItem(DRAFT_LS_KEY, JSON.stringify(draftBuildRecord())); } catch (e) { /* 저장 불가(쿼터·차단) — 조용히 무시 */ }
+    draftKickImages();
+  }
+  function draftDetect() {
+    const sig = JSON.stringify(draftStateSnapshot());
+    if (sig !== draftLastSig) { draftLastSig = sig; draftSchedule(); }
+    if (state.photo !== draftLastPhotoRef) { draftLastPhotoRef = state.photo; draftPhotoDirty = true; draftSchedule(); }
+    if (state.customBg !== draftLastBgRef) { draftLastBgRef = state.customBg; draftBgDirty = true; draftSchedule(); }
+    if (draftPhotoDirty || draftBgDirty) draftKickImages();
+  }
+  function draftWatch() {
+    if (!draftReady || draftRestoring) return;
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (now < draftWatchNext) return;
+    draftWatchNext = now + 120;
+    draftDetect();
+  }
+  // 페이지를 숨기거나 닫는 순간 — debounce 를 기다리지 않고 바로 점검·저장한다 (바뀐 게 없으면 쓰지 않는다)
+  function draftFlushNow() {
+    if (!draftReady || draftRestoring) return;
+    draftWatchNext = 0;
+    draftDetect();
+    if (draftTimer) flushDraft();
+  }
+  // 복원·딥링크 반영이 끝난 지금 상태를 '기준선'으로 — 그 전 상태 변화로 저장본을 덮어쓰지 않는다
+  function draftBaseline() {
+    draftPhotoDirty = false; draftBgDirty = false; draftImgQueued = false;
+    draftLastPhotoRef = state.photo;
+    draftLastBgRef = state.customBg;
+    draftLastSig = JSON.stringify(draftStateSnapshot());
+    draftWatchNext = 0;
+    draftReady = true;
+  }
+
+  // ---- 이미지: 1024px JPEG 로 압축해 IndexedDB 에 (localStorage 5MB 한도 회피) ----
+  function draftCompressJpeg(img, maxSide, quality) {
+    return new Promise(function (resolve) {
+      try {
+        const w0 = img.naturalWidth || img.width || 0, h0 = img.naturalHeight || img.height || 0;
+        if (!w0 || !h0) { resolve(null); return; }
+        const k = Math.min(1, maxSide / Math.max(w0, h0));
+        const w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d');
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);   // 투명 PNG 도 안전하게 흰 바탕
+        x.drawImage(img, 0, 0, w, h);
+        c.toBlob(function (b) { resolve(b || null); }, 'image/jpeg', quality);
+      } catch (e) { resolve(null); }
+    });
+  }
+  function draftSaveBlob(key, img, epoch) {
+    if (!img) return idbDel(key).catch(function () {});
+    return draftCompressJpeg(img, DRAFT_IMG_MAX, DRAFT_IMG_Q).then(function (b) {
+      if (epoch !== draftEpoch) return false;   // ↺ 초기화 뒤에는 다시 쓰지 않는다
+      if (!b) return idbDel(key).catch(function () {});
+      return idbPut(key, b);
+    }).catch(function () { /* IndexedDB 차단 — 조용히 건너뜀 */ });
+  }
+  function draftKickImages() {
+    if (!draftReady || draftRestoring) return;
+    if (draftImgBusy) { draftImgQueued = true; return; }
+    if (!draftPhotoDirty && !draftBgDirty) return;
+    draftImgBusy = true; draftImgQueued = false;
+    const epoch = draftEpoch;
+    const jobs = [];
+    if (draftPhotoDirty) { draftPhotoDirty = false; jobs.push(draftSaveBlob('photo', state.photo, epoch)); }
+    if (draftBgDirty) { draftBgDirty = false; jobs.push(draftSaveBlob('bg', state.customBg, epoch)); }
+    Promise.all(jobs).then(function () {
+      draftImgBusy = false;
+      if (epoch !== draftEpoch) return;
+      if (draftImgQueued || draftPhotoDirty || draftBgDirty) draftKickImages();
+    });
+  }
+
+  // ---- 복원: 저장본 → 상태 + UI (값은 전부 검증·클램프해 이상한 저장본도 안전하게) ----
+  function applyDraftState(s) {
+    if (!s || typeof s !== 'object') throw new Error('bad-draft');
+    const world = WORLD_KEYS.indexOf(s.world) >= 0 ? s.world : 'oddling';
+    const wKeys = worldKeysOf(world);
+    const mascot = wKeys.indexOf(s.mascot) >= 0 ? s.mascot : wKeys[0];
+    state.worldChar = {};
+    if (s.worldChar && typeof s.worldChar === 'object') {
+      Object.keys(s.worldChar).forEach(function (w) {
+        if (WORLD_KEYS.indexOf(w) >= 0 && worldKeysOf(w).indexOf(s.worldChar[w]) >= 0) state.worldChar[w] = s.worldChar[w];
+      });
+    }
+    state.message = normalizeRibbon(s.message || '');
+    state.customBubble = String(s.customBubble == null ? '' : s.customBubble).replace(/[\r\n]+/g, ' ').slice(0, INLINE_LIMITS.bubble.maxlen);
+    state.name = s.name == null ? t('nameDefault').slice(0, 10) : normalizeName(s.name);
+    state.photoName = String(s.photoName || '');
+    state.theme = THEMES[s.theme] ? s.theme : 'newyear';
+    state.customBgOn = false;   // blob 을 불러온 뒤 setCustomBg 로 켠다
+    state.photo = null;
+    state.isSample = false;
+    state.customBg = null; state.customBgUrl = '';
+    const tr = s.photoTr || {};
+    state.photoTr = { zoom: clamp(draftNum(tr.zoom, 1), 1, 3), tx: draftNum(tr.tx, 0), ty: draftNum(tr.ty, 0) };
+    clampPhoto();
+    const c = s.char || {};
+    const cSteps = clamp(Math.round(draftNum(c.rotSteps, 0)), -CHAR_ROT_STEPS_MAX, CHAR_ROT_STEPS_MAX);
+    state.char = {
+      scale: clamp(draftNum(c.scale, 1), 0.55, 1.6), flip: c.flip === -1 ? -1 : 1,
+      ox: draftNum(c.ox, 0), oy: draftNum(c.oy, 0),
+      rotSteps: cSteps, rot: Math.round(cSteps * CHAR_ROT_STEP * 1e6) / 1e6,
+    };
+    clampChar();
+    state.ribbonScale = clamp(draftNum(s.ribbonScale, 1), INLINE_LIMITS.ribbon.min, INLINE_LIMITS.ribbon.max);
+    state.ribbonFont = CUTE_FONTS[s.ribbonFont] ? s.ribbonFont : '';
+    state.ribbonShape = RIBBON_SHAPES.indexOf(s.ribbonShape) >= 0 ? s.ribbonShape : 'paper';
+    state.ribbonColor = TEXT_COLORS.indexOf(String(s.ribbonColor || '').toLowerCase()) >= 0 ? String(s.ribbonColor).toLowerCase() : TEXT_COLORS[0];
+    state.ribbonOx = draftNum(s.ribbonOx, 0); state.ribbonOy = draftNum(s.ribbonOy, 0);
+    state.frameScale = Math.round(clamp(draftNum(s.frameScale, 1), FRAME_LIMITS.min, FRAME_LIMITS.max) * 100) / 100;
+    const fSteps = clamp(Math.round(draftNum(s.frameRotSteps, 0)), -FRAME_ROT_STEPS_MAX, FRAME_ROT_STEPS_MAX);
+    state.frameRotSteps = fSteps;
+    state.frameRot = Math.round(fSteps * FRAME_ROT_STEP * 1e6) / 1e6;
+    state.frameShape = FRAME_SHAPES.indexOf(s.frameShape) >= 0 ? s.frameShape : 'torn';
+    state.frameOx = draftNum(s.frameOx, 0); state.frameOy = draftNum(s.frameOy, 0);
+    clampFramePos();
+    state.nameScale = clamp(draftNum(s.nameScale, 1), INLINE_LIMITS.name.min, INLINE_LIMITS.name.max);
+    state.bubbleScale = clamp(draftNum(s.bubbleScale, 1), INLINE_LIMITS.bubble.min, INLINE_LIMITS.bubble.max);
+    state.bubbleFont = CUTE_FONTS[s.bubbleFont] ? s.bubbleFont : '';
+    state.bubbleColor = TEXT_COLORS.indexOf(String(s.bubbleColor || '').toLowerCase()) >= 0 ? String(s.bubbleColor).toLowerCase() : TEXT_COLORS[0];
+    state.bubbleOx = draftNum(s.bubbleOx, 0); state.bubbleOy = draftNum(s.bubbleOy, 0);
+    const auto = s.auto !== false;
+    const wantPose = Math.round(draftNum(s.poseIdx, 0));
+    // UI 반영 — 세계 탭 + 캐릭터·포즈 칩 + 배경 점 + 틀 모양 + 뒤집기 버튼
+    setWorld(world, mascot);
+    state.poseIdx = clamp(wantPose, 0, Math.max(0, (POSES[state.mascot] || [1]).length - 1));
+    state.auto = auto;
+    syncPoseChips();
+    setTheme(state.theme);
+    document.querySelectorAll('.shape-btn').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-shape') === state.frameShape ? 'true' : 'false');
+    });
+    const flipBtn = document.getElementById('char-flip');
+    if (flipBtn) flipBtn.setAttribute('aria-pressed', state.char.flip === -1 ? 'true' : 'false');
+    if (state.ribbonFont && CUTE_FONTS[state.ribbonFont]) loadCuteFont(state.ribbonFont);
+    if (state.bubbleFont && CUTE_FONTS[state.bubbleFont]) loadCuteFont(state.bubbleFont);
+    syncBgDotUI();
+    dirty = true;
+    return { bgOn: !!s.customBgOn };
+  }
+  function restoreDraftFromStorage() {
+    return new Promise(function (resolve) {
+      let rec = null;
+      try {
+        const raw = localStorage.getItem(DRAFT_LS_KEY);
+        if (!raw) { resolve(false); return; }
+        rec = JSON.parse(raw);
+      } catch (e) { rec = null; }
+      if (!rec || typeof rec !== 'object' || !rec.state || typeof rec.state !== 'object') { resolve(false); return; }
+      draftRestoring = true;
+      const epoch = draftEpoch;
+      let meta;
+      try { meta = applyDraftState(rec.state); }
+      catch (e) {
+        console.warn('[card] 임시저장 복원 실패 — 기본 화면으로 시작:', e && e.message);
+        draftRestoring = false; resolve(false); return;
+      }
+      const jobs = [];
+      if (rec.hasPhoto) {
+        jobs.push(idbGet('photo').then(blobToImage).then(function (r) {
+          if (!r) return;
+          try { URL.revokeObjectURL(r.url); } catch (e) { /* noop */ }
+          if (epoch !== draftEpoch) return;
+          state.photo = r.img;
+          state.isSample = false;
+          dirty = true;
+        }).catch(function () { /* IndexedDB 차단 — 사진 없이 계속 */ }));
+      }
+      if (rec.hasBg) {
+        jobs.push(idbGet('bg').then(blobToImage).then(function (r) {
+          if (!r) return;
+          if (epoch !== draftEpoch) { try { URL.revokeObjectURL(r.url); } catch (e) { /* noop */ } return; }
+          if (meta.bgOn) setCustomBg(r.img, r.url);
+          else { state.customBg = r.img; state.customBgUrl = r.url; state.customBgOn = false; syncBgDotUI(); }
+          dirty = true;
+        }).catch(function () { /* IndexedDB 차단 — 배경 없이 계속 */ }));
+      }
+      Promise.all(jobs).then(function () {
+        if (epoch === draftEpoch) clampPhoto();
+        draftRestoring = false;
+        resolve(true);
+      });
+    });
+  }
+
+  // ---- ↺ 처음으로 (초기화) — 저장본 삭제 후 홍미 + 2027 새해 해돋이 + 빈 사진 칸 ----
+  function onResetClick() {
+    let ok = false;
+    try { ok = window.confirm(t('resetConfirm')); } catch (e) { ok = false; }
+    if (!ok) return;
+    resetCard(true);
+  }
+  function resetCard(showMsg) {
+    if (videoInfo.active) return;   // 영상 녹화 중에는 초기화 잠금
+    draftEpoch++;
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = 0; }
+    draftReady = false;
+    draftRestoring = true;
+    draftPhotoDirty = false; draftBgDirty = false; draftImgQueued = false;
+    // 1) 저장본 삭제 (localStorage + IndexedDB)
+    try { localStorage.removeItem(DRAFT_LS_KEY); } catch (e) { /* noop */ }
+    try { idbClear().catch(function () {}); } catch (e) { /* noop */ }
+    // 2) 열려 있던 편집 닫기
+    if (inline) closeInline(true);
+    closeFrameBar();
+    openLangMenu(false);
+    // 3) 내 배경 objectURL 해제
+    if (state.customBgUrl) { try { URL.revokeObjectURL(state.customBgUrl); } catch (e) { /* noop */ } }
+    // 4) 기본 상태
+    state.worldChar = {};
+    state.world = 'oddling';
+    state.mascot = 'hongmi';
+    state.theme = 'newyear';
+    state.customBg = null; state.customBgUrl = ''; state.customBgOn = false;
+    state.name = t('nameDefault').slice(0, 10);
+    state.message = '';
+    state.customBubble = '';
+    state.photo = null; state.photoName = ''; state.isSample = false;
+    state.photoTr = { zoom: 1, tx: 0, ty: 0 };
+    state.char = { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 };
+    state.ribbonScale = 1.0; state.ribbonFont = ''; state.ribbonShape = 'paper'; state.ribbonColor = '#4a2c1c'; state.ribbonOx = 0; state.ribbonOy = 0;
+    state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = 0;
+    state.nameScale = 1.0;
+    state.bubbleScale = 1.0; state.bubbleFont = ''; state.bubbleColor = '#4a2c1c'; state.bubbleOx = 0; state.bubbleOy = 0;
+    state.auto = true; state.poseIdx = 0;
+    // 5) UI 되돌리기 (홍미 · 2027 새해 해돋이 · 사진 틀 찢은 종이 · 빈 사진 칸)
+    setMoreOpen(false);
+    setWorld('oddling', 'hongmi');
+    state.poseIdx = 0; state.auto = true; syncPoseChips();
+    setTheme('newyear');
+    document.querySelectorAll('.shape-btn').forEach(function (el) {
+      el.setAttribute('aria-checked', el.getAttribute('data-shape') === 'torn' ? 'true' : 'false');
+    });
+    const flipBtn = document.getElementById('char-flip');
+    if (flipBtn) flipBtn.setAttribute('aria-pressed', 'false');
+    syncBgDotUI();
+    const shareBtn = document.getElementById('btn-share');
+    if (shareBtn) shareBtn.hidden = true;
+    setStatus(showMsg ? t('resetDone') : '');
+    dirty = true;
+    draftRestoring = false;
+    draftBaseline();   // 저장본 없는 깨끗한 기본 상태를 기준선으로 (바로 다시 저장하지 않는다)
+  }
+
+  // ============================================================
   // 10. 시작
   // ============================================================
   function init() {
@@ -6000,22 +6426,30 @@
     syncStripHint();
 
     preload().then(function () {
+      // 💾 자동 임시저장 복원 — 그냥 /card/ 로 열면 저장본을 100% 그대로 되돌린다 (실패해도 조용히 기본 화면)
+      return restoreDraftFromStorage().catch(function () { draftRestoring = false; return false; });
+    }).then(function () {
       // 첫 진입 기본값 = 빈 안내 액자(사진 없음) — 뽀야 샘플 사진은 넣지 않는다. 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다.
       resizeStage();
       syncStripHint();
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
       requestAnimationFrame(loop);
-      // ?world=bbik&char=jinsang 딥링크 — 그 세계 스프라이트를 불러온 뒤 첫 프레임을 확정한다
+      // ?world=bbik&char=jinsang 딥링크 — 그 세계 스프라이트를 불러온 뒤 첫 프레임을 확정한다 (딥링크의 세계·캐릭터가 저장본보다 우선)
       applyUrlSelection().then(function () {
         resizeStage();
         syncStripHint();
         requestAnimationFrame(function () {
           const m = renderScene(stage.ctx, stage.canvas, curTick());
           if (m) lastMascot = m;
+          draftBaseline();   // 복원·딥링크 반영 뒤 상태를 기준선으로 — 딥링크 진입이 저장본을 덮어쓰지 않는다
           window.__unifiedReady = true;
         });
       });
     });
+
+    // 탭을 숨기거나 닫는 순간 debounce 중인 저장을 바로 비운다 (모바일에서 앱을 내려도 저장 유지)
+    window.addEventListener('pagehide', draftFlushNow);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') draftFlushNow(); });
 
     window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); });
     if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); }).observe(stage.canvas);
@@ -6140,6 +6574,13 @@
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
     get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },
+    get draft() {
+      let rec = null;
+      try { rec = JSON.parse(localStorage.getItem(DRAFT_LS_KEY) || 'null'); } catch (e) { rec = null; }
+      return { ready: draftReady, restoring: draftRestoring, busy: draftImgBusy, pending: !!draftTimer,
+        hasDraft: !!rec, hasPhoto: !!(rec && rec.hasPhoto), hasBg: !!(rec && rec.hasBg),
+        savedAt: rec ? rec.savedAt : 0, saved: rec ? rec.state : null };
+    },
     get themes() {
       return Object.keys(THEMES).map(function (k) {
         return { key: k, name: themeName(k), greeting: themeMsg(k), bare: themeMsgBare(k),

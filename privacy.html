@@ -65,7 +65,7 @@
 
     <section class="card hi">
       <h2>🔒 핵심 한 줄 — 사진은 기기 안에서만 처리됩니다</h2>
-      <p><strong>‘캐릭터와 사진 찍기’에서 올리는 사진은 사용자의 기기(브라우저) 안에서만 처리되며, 서버로 전송되거나 저장되지 않습니다.</strong> 카드 미리보기·사진 저장·영상 저장은 모두 기기 안에서 이뤄지고, 페이지를 닫으면 사진은 메모리에서 사라집니다. 서버로 사진을 보내는 기능은 없습니다.</p>
+      <p><strong>‘캐릭터와 사진 찍기’에서 올리는 사진은 사용자의 기기(브라우저) 안에서만 처리되며, 서버로 전송되거나 저장되지 않습니다.</strong> 카드 미리보기·사진 저장·영상 저장은 모두 기기 안에서 이뤄지고, 다음에 이어서 편집할 수 있도록 작업 중인 카드의 임시저장본(글씨·설정과 사진)은 사용자의 브라우저 저장소(기기 안)에만 저장되며, 상단 ↺ [처음으로] 버튼을 누르면 즉시 지워집니다. 서버로 사진을 보내는 기능은 없습니다.</p>
     </section>
 
     <section class="card">
@@ -81,7 +81,7 @@
       <h2>2. 사진 처리 방식</h2>
       <ul>
         <li>사진은 <strong>기기 안에서만</strong> 읽혀 카드 화면에 합성되며, 서버로 전송·업로드·저장되지 않습니다.</li>
-        <li>사진 파일은 브라우저 메모리에서만 다뤄지며, 페이지를 닫거나 새로 고치면 사라집니다. 서버·클라우드·데이터베이스에 보관하지 않습니다.</li>
+        <li>사진 파일은 브라우저 안에서만 다뤄지며, 페이지를 새로 고쳐도 작업 중인 카드의 임시저장본에서 이어서 편집할 수 있습니다. 임시저장본은 기기 안 브라우저 저장소(localStorage·IndexedDB)에만 있고 서버·클라우드·데이터베이스로 전송·보관하지 않습니다.</li>
         <li>완성한 사진·영상 파일은 사용자의 기기로 직접 저장(내려받기)됩니다.</li>
       </ul>
     </section>
@@ -98,8 +98,9 @@
     <section class="card">
       <h2>4. 기기에 저장되는 항목</h2>
       <ul>
-        <li>선택한 표시 언어 설정(<code>oddling_lang</code>)만 브라우저의 localStorage에 저장됩니다.</li>
-        <li>사진·카드 데이터는 기기에도 저장되지 않습니다.</li>
+        <li>선택한 표시 언어 설정(<code>oddling_lang</code>)과 작업 중인 카드의 임시저장본(글씨·설정, <code>oddling_card_draft_v1</code>)이 브라우저의 localStorage에 저장됩니다.</li>
+        <li>임시저장본의 ‘내 사진’·‘내 배경 사진’은 기기 안 IndexedDB(<code>oddling_card_db</code>)에만 저장됩니다. 카드 화면 상단의 ↺ [처음으로] 버튼을 누르거나 브라우저 데이터를 지우면 삭제됩니다.</li>
+        <li>사진·카드 데이터는 서버로 전송·저장되지 않습니다.</li>
       </ul>
     </section>
 
@@ -125,7 +126,7 @@
     <section class="card">
       <h2>8. 방침의 변경</h2>
       <p>이 방침은 법령이나 서비스 내용이 바뀌면 개정될 수 있으며, 변경 시 이 페이지에 게시합니다.</p>
-      <p class="note">Privacy Policy (summary in English): Photos you add in “Photo with a Character” are processed only on your device and are never sent to or stored on our servers. We do not collect personal information, do not use cookies or analytics, and only store your language choice in localStorage. Operator: RIO STUDIO · Contact: nadlemarket@gmail.com</p>
+      <p class="note">Privacy Policy (summary in English): Photos you add in “Photo with a Character” are processed only on your device and are never sent to or stored on our servers. We do not collect personal information, do not use cookies or analytics. Your language choice and the card draft you are working on are kept only on your device (localStorage/IndexedDB); the ↺ Reset button deletes the draft. Operator: RIO STUDIO · Contact: nadlemarket@gmail.com</p>
     </section>
   </main>
 
