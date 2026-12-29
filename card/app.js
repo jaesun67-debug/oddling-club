@@ -2818,11 +2818,11 @@
     });
 
     const m = drawMascot(ctx, tick);
-    // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 리본 순서로 그린다
-    //   · 리본 문구가 캐릭터 머리에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
+    // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 이름표 → 리본 순서로 그린다
+    //   · 리본 문구가 캐릭터 머리·이름표에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
     drawBubble(ctx, tick, m);
-    drawRibbon(ctx, tick, theme);
     const tagNom = drawNameSticker(ctx, tick, m, theme);
+    drawRibbon(ctx, tick, theme);
 
     ctx.restore();
 
