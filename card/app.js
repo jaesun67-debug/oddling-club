@@ -272,6 +272,39 @@
       themeMsgBare_cake: '달콤한 케이크성에서 행복한 하루!',
       themeMsgBare_onsen: '눈밭 온천에서 따뜻하게 쉬어 가요!',
       themeMsgBare_arcade: '오늘은 신나게 놀러 가요!',
+      // ===== 20261229ao: 신규 배경 8종 — 양모펠트·털실 3종 + 아이들 최애 판타지 5종 (lazy load) =====
+      bgFelthanokAria: '배경: 털실 한옥',
+      bgFeltsnowAria: '배경: 니트 눈마을',
+      bgFeltcafeAria: '배경: 펠트 카페',
+      bgThemeparkAria: '배경: 놀이공원',
+      bgSpacestationAria: '배경: 우주정거장',
+      bgLibraryAria: '배경: 마법 도서관',
+      bgCatcafeAria: '배경: 고양이 카페',
+      bgStrawberryAria: '배경: 딸기 농장',
+      theme_felthanok: '털실 한옥',
+      theme_feltsnow: '니트 눈마을',
+      theme_feltcafe: '펠트 카페',
+      theme_themepark: '놀이공원',
+      theme_spacestation: '우주정거장',
+      theme_library: '마법 도서관',
+      theme_catcafe: '고양이 카페',
+      theme_strawberry: '딸기 농장',
+      themeMsg_felthanok: '{name}, 양모펠트 한옥 마당에서 새해를 맞이해요!',
+      themeMsg_feltsnow: '{name}, 털실로 뜬 눈꽃 마을이 반짝반짝 빛나요!',
+      themeMsg_feltcafe: '{name}, 양모펠트 카페에서 달콤한 컵케이크 한 입!',
+      themeMsg_themepark: '{name}, 파스텔 놀이공원에서 신나게 놀아요!',
+      themeMsg_spacestation: '{name}, 우주정거장에서 지구를 바라봐요!',
+      themeMsg_library: '{name}, 마법 도서관에서 책을 펼쳐요!',
+      themeMsg_catcafe: '{name}, 포근한 고양이 카페에서 쉬어 가요!',
+      themeMsg_strawberry: '{name}, 달콤한 딸기 농장에 놀러 왔어요!',
+      themeMsgBare_felthanok: '양모펠트 한옥 마당에서 새해를 맞이해요!',
+      themeMsgBare_feltsnow: '털실로 뜬 눈꽃 마을이 반짝반짝 빛나요!',
+      themeMsgBare_feltcafe: '양모펠트 카페에서 달콤한 컵케이크 한 입!',
+      themeMsgBare_themepark: '파스텔 놀이공원에서 신나게 놀아요!',
+      themeMsgBare_spacestation: '우주정거장에서 지구를 바라봐요!',
+      themeMsgBare_library: '마법 도서관에서 책을 펼쳐요!',
+      themeMsgBare_catcafe: '포근한 고양이 카페에서 쉬어 가요!',
+      themeMsgBare_strawberry: '달콤한 딸기 농장에 놀러 왔어요!',
       name_boya7: '뽀야',
       name_babyember: '아기 엠버',
       tag_boya7: '뽀야',
@@ -558,6 +591,39 @@
       themeMsgBare_cake: 'Have a sweet day at Cake Castle!',
       themeMsgBare_onsen: 'Warm up at the snowy hot spring!',
       themeMsgBare_arcade: 'Let\'s play at the arcade today!',
+      // ===== 20261229ao: 8 new backgrounds — wool-felt 3 + kids' fantasy 5 (lazy load) =====
+      bgFelthanokAria: 'Background: Wool Hanok',
+      bgFeltsnowAria: 'Background: Knit Snow Village',
+      bgFeltcafeAria: 'Background: Felt Cafe',
+      bgThemeparkAria: 'Background: Theme Park',
+      bgSpacestationAria: 'Background: Space Station',
+      bgLibraryAria: 'Background: Magic Library',
+      bgCatcafeAria: 'Background: Cat Cafe',
+      bgStrawberryAria: 'Background: Strawberry Farm',
+      theme_felthanok: 'Wool Hanok',
+      theme_feltsnow: 'Knit Snow Village',
+      theme_feltcafe: 'Felt Cafe',
+      theme_themepark: 'Theme Park',
+      theme_spacestation: 'Space Station',
+      theme_library: 'Magic Library',
+      theme_catcafe: 'Cat Cafe',
+      theme_strawberry: 'Strawberry Farm',
+      themeMsg_felthanok: '{name}, let\'s welcome the New Year in the wool-felt hanok yard!',
+      themeMsg_feltsnow: '{name}, the knitted snow village twinkles so bright!',
+      themeMsg_feltcafe: '{name}, a sweet cupcake bite at the wool-felt cafe!',
+      themeMsg_themepark: '{name}, let\'s play at the pastel theme park!',
+      themeMsg_spacestation: '{name}, let\'s look at the Earth from the space station!',
+      themeMsg_library: '{name}, let\'s open a book in the magic library!',
+      themeMsg_catcafe: '{name}, relax at the cozy cat cafe!',
+      themeMsg_strawberry: '{name}, come visit the sweet strawberry farm!',
+      themeMsgBare_felthanok: 'Let\'s welcome the New Year in the wool-felt hanok yard!',
+      themeMsgBare_feltsnow: 'The knitted snow village twinkles so bright!',
+      themeMsgBare_feltcafe: 'A sweet cupcake bite at the wool-felt cafe!',
+      themeMsgBare_themepark: 'Let\'s play at the pastel theme park!',
+      themeMsgBare_spacestation: 'Let\'s look at the Earth from the space station!',
+      themeMsgBare_library: 'Let\'s open a book in the magic library!',
+      themeMsgBare_catcafe: 'Relax at the cozy cat cafe!',
+      themeMsgBare_strawberry: 'Come visit the sweet strawberry farm!',
       name_boya7: 'BOYA',
       name_babyember: 'Baby Ember',
       tag_boya7: 'BOYA',
@@ -844,6 +910,39 @@
       themeMsgBare_cake: '¡Un día dulce en el Castillo de Pastel!',
       themeMsgBare_onsen: '¡Calentito en las termas nevadas!',
       themeMsgBare_arcade: '¡Hoy vamos a jugar al arcade!',
+      // ===== 20261229ao: 8 fondos nuevos — fieltro de lana 3 + fantasía infantil 5 (lazy load) =====
+      bgFelthanokAria: 'Fondo: Hanok de Lana',
+      bgFeltsnowAria: 'Fondo: Pueblo Nevado de Punto',
+      bgFeltcafeAria: 'Fondo: Café de Fieltro',
+      bgThemeparkAria: 'Fondo: Parque de Atracciones',
+      bgSpacestationAria: 'Fondo: Estación Espacial',
+      bgLibraryAria: 'Fondo: Biblioteca Mágica',
+      bgCatcafeAria: 'Fondo: Café de Gatos',
+      bgStrawberryAria: 'Fondo: Granja de Fresas',
+      theme_felthanok: 'Hanok de Lana',
+      theme_feltsnow: 'Pueblo Nevado de Punto',
+      theme_feltcafe: 'Café de Fieltro',
+      theme_themepark: 'Parque de Atracciones',
+      theme_spacestation: 'Estación Espacial',
+      theme_library: 'Biblioteca Mágica',
+      theme_catcafe: 'Café de Gatos',
+      theme_strawberry: 'Granja de Fresas',
+      themeMsg_felthanok: '{name}, ¡recibamos el Año Nuevo en el patio del hanok de lana!',
+      themeMsg_feltsnow: '{name}, ¡el pueblo nevado de punto brilla y brilla!',
+      themeMsg_feltcafe: '{name}, ¡un dulce bocado de cupcake en el café de fieltro!',
+      themeMsg_themepark: '{name}, ¡vamos a jugar en el parque de atracciones pastel!',
+      themeMsg_spacestation: '{name}, ¡miremos la Tierra desde la estación espacial!',
+      themeMsg_library: '{name}, ¡abramos un libro en la biblioteca mágica!',
+      themeMsg_catcafe: '{name}, ¡a descansar en el acogedor café de gatos!',
+      themeMsg_strawberry: '{name}, ¡ven a la dulce granja de fresas!',
+      themeMsgBare_felthanok: '¡Recibamos el Año Nuevo en el patio del hanok de lana!',
+      themeMsgBare_feltsnow: '¡El pueblo nevado de punto brilla y brilla!',
+      themeMsgBare_feltcafe: '¡Un dulce bocado de cupcake en el café de fieltro!',
+      themeMsgBare_themepark: '¡Vamos a jugar en el parque de atracciones pastel!',
+      themeMsgBare_spacestation: '¡Miremos la Tierra desde la estación espacial!',
+      themeMsgBare_library: '¡Abramos un libro en la biblioteca mágica!',
+      themeMsgBare_catcafe: '¡A descansar en el acogedor café de gatos!',
+      themeMsgBare_strawberry: '¡Ven a la dulce granja de fresas!',
       name_boya7: 'BOYA',
       name_babyember: 'Bebé Ember',
       tag_boya7: 'BOYA',
@@ -1130,6 +1229,39 @@
       themeMsgBare_cake: '甘いケーキ城で幸せな一日を！',
       themeMsgBare_onsen: '雪の露天風呂であったまろう！',
       themeMsgBare_arcade: '今日はゲームセンターで遊ぼう！',
+      // ===== 20261229ao: 新背景 8種 — 羊毛フェルト・毛糸 3 + 子どもたちの人気ファンタジー 5 (lazy load) =====
+      bgFelthanokAria: '背景：毛糸の韓屋',
+      bgFeltsnowAria: '背景：ニット雪の村',
+      bgFeltcafeAria: '背景：フェルトカフェ',
+      bgThemeparkAria: '背景：遊園地',
+      bgSpacestationAria: '背景：宇宙ステーション',
+      bgLibraryAria: '背景：魔法の図書館',
+      bgCatcafeAria: '背景：猫カフェ',
+      bgStrawberryAria: '背景：いちご農園',
+      theme_felthanok: '毛糸の韓屋',
+      theme_feltsnow: 'ニット雪の村',
+      theme_feltcafe: 'フェルトカフェ',
+      theme_themepark: '遊園地',
+      theme_spacestation: '宇宙ステーション',
+      theme_library: '魔法の図書館',
+      theme_catcafe: '猫カフェ',
+      theme_strawberry: 'いちご農園',
+      themeMsg_felthanok: '{name}、毛糸の韓屋の庭でお正月を迎えよう！',
+      themeMsg_feltsnow: '{name}、ニットの雪の村がきらきら光ってるよ！',
+      themeMsg_feltcafe: '{name}、フェルトカフェで甘いカップケーキをひとくち！',
+      themeMsg_themepark: '{name}、パステル遊園地で思いきり遊ぼう！',
+      themeMsg_spacestation: '{name}、宇宙ステーションから地球を見てみよう！',
+      themeMsg_library: '{name}、魔法の図書館で本をひらこう！',
+      themeMsg_catcafe: '{name}、ぽかぽかの猫カフェでひと休み！',
+      themeMsg_strawberry: '{name}、甘いいちご農園に遊びに来たよ！',
+      themeMsgBare_felthanok: '毛糸の韓屋の庭でお正月を迎えよう！',
+      themeMsgBare_feltsnow: 'ニットの雪の村がきらきら光ってるよ！',
+      themeMsgBare_feltcafe: 'フェルトカフェで甘いカップケーキをひとくち！',
+      themeMsgBare_themepark: 'パステル遊園地で思いきり遊ぼう！',
+      themeMsgBare_spacestation: '宇宙ステーションから地球を見てみよう！',
+      themeMsgBare_library: '魔法の図書館で本をひらこう！',
+      themeMsgBare_catcafe: 'ぽかぽかの猫カフェでひと休み！',
+      themeMsgBare_strawberry: '甘いいちご農園に遊びに来たよ！',
       name_boya7: 'ボヤ',
       name_babyember: 'ベビーエンバー',
       tag_boya7: 'BOYA',
@@ -1416,6 +1548,39 @@
       themeMsgBare_cake: '在甜蜜的蛋糕城堡度过幸福的一天！',
       themeMsgBare_onsen: '在雪原温泉暖暖身子吧！',
       themeMsgBare_arcade: '今天去游戏厅开心玩吧！',
+      // ===== 20261229ao: 新背景 8 款 — 羊毛毡毛线 3 款 + 孩子最爱的幻想 5 款 (lazy load) =====
+      bgFelthanokAria: '背景：毛线韩屋',
+      bgFeltsnowAria: '背景：针织雪村',
+      bgFeltcafeAria: '背景：羊毛毡咖啡馆',
+      bgThemeparkAria: '背景：游乐园',
+      bgSpacestationAria: '背景：太空站',
+      bgLibraryAria: '背景：魔法图书馆',
+      bgCatcafeAria: '背景：猫咪咖啡馆',
+      bgStrawberryAria: '背景：草莓农场',
+      theme_felthanok: '毛线韩屋',
+      theme_feltsnow: '针织雪村',
+      theme_feltcafe: '羊毛毡咖啡馆',
+      theme_themepark: '游乐园',
+      theme_spacestation: '太空站',
+      theme_library: '魔法图书馆',
+      theme_catcafe: '猫咪咖啡馆',
+      theme_strawberry: '草莓农场',
+      themeMsg_felthanok: '{name}，来毛线韩屋的院子迎接新年吧！',
+      themeMsg_feltsnow: '{name}，针织雪村闪闪发光呢！',
+      themeMsg_feltcafe: '{name}，在羊毛毡咖啡馆来一口甜甜的纸杯蛋糕！',
+      themeMsg_themepark: '{name}，去粉彩游乐园开心地玩吧！',
+      themeMsg_spacestation: '{name}，我们在太空站看地球吧！',
+      themeMsg_library: '{name}，去魔法图书馆翻开书本吧！',
+      themeMsg_catcafe: '{name}，在暖融融的猫咪咖啡馆休息一下吧！',
+      themeMsg_strawberry: '{name}，来甜甜的草莓农场玩啦！',
+      themeMsgBare_felthanok: '来毛线韩屋的院子迎接新年吧！',
+      themeMsgBare_feltsnow: '针织雪村闪闪发光呢！',
+      themeMsgBare_feltcafe: '在羊毛毡咖啡馆来一口甜甜的纸杯蛋糕！',
+      themeMsgBare_themepark: '去粉彩游乐园开心地玩吧！',
+      themeMsgBare_spacestation: '我们在太空站看地球吧！',
+      themeMsgBare_library: '去魔法图书馆翻开书本吧！',
+      themeMsgBare_catcafe: '在暖融融的猫咪咖啡馆休息一下吧！',
+      themeMsgBare_strawberry: '来甜甜的草莓农场玩啦！',
       name_boya7: '波雅',
       name_babyember: '艾伯宝宝',
       tag_boya7: 'BOYA',
@@ -1625,7 +1790,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229an';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ao';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -2044,74 +2209,41 @@
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
   // newyear·spring·winter: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural) — alwaysGreet: 이름이 비어도 기본 인사 리본 표시
   const THEMES = {
-    cheer: {
-      nameKey: 'cheer', bg: 'assets/bg/bg_cheer.webp',
-      ribbon: '#FFE9A8', ribbonEdge: '#E3C264', ink: '#5B4636',
-      tag: '#FFD9E2', tagInk: '#7A3A4B',
-      tapes: ['#9FD6F2', '#FFC2D4'],
-      confetti: ['#FF8FA3', '#FFD166', '#8FD3B6', '#8FB8F0', '#C6A8EB', '#FFFFFF'],
-      shapes: ['star', 'tri', 'rect', 'circle'],
-      // 피노·뉴엠버 포즈 목록: 맨 앞 2칸 = 세배(0)·인사(1) 이라 기존 순서는 +2
-      poses: [5, 6, 7, 3, 2, 8, 4, 9],
-      melody: 'cheer',
-    },
-    birthday: {
-      nameKey: 'birthday', bg: 'assets/bg/bg_birthday.webp',
-      ribbon: '#FFD6E1', ribbonEdge: '#EBA6BA', ink: '#5B3A44',
-      tag: '#FFE9A8', tagInk: '#6B4E12',
-      tapes: ['#F7D46B', '#A9DCF2'],
-      confetti: ['#FF8FA3', '#FFD166', '#FFC2D4', '#C6A8EB', '#9FD6F2', '#F7E08B'],
-      shapes: ['circle', 'ribbon', 'star', 'rect'],
-      poses: [2, 5, 3, 7, 6, 8, 4, 9],
-      melody: 'birthday',
-    },
-    praise: {
-      nameKey: 'praise', bg: 'assets/bg/bg_praise.webp',
-      ribbon: '#FFF0B8', ribbonEdge: '#E2C166', ink: '#4F4A2A',
-      tag: '#D9F0D0', tagInk: '#2F5A36',
-      tapes: ['#F7C7D3', '#B9E0B4'],
-      confetti: ['#FFB7C5', '#FFE08A', '#9ED08A', '#BFE3F0', '#FFFFFF', '#C6A8EB'],
-      shapes: ['petal', 'star', 'circle', 'rect'],
-      poses: [2, 3, 5, 6, 4, 7, 8, 9],
-      melody: 'praise',
-    },
-    newyear: {
-      nameKey: 'newyear', bg: null, procedural: 'newyear', alwaysGreet: true, baseFill: '#0B1030',
-      ribbon: '#FFDCA6', ribbonGrad: ['#FFE8B4', '#FFB48C'], ribbonEdge: '#E08A45', ribbonStar: '#FFF6D8', ink: '#5A3320',
-      tag: '#FFE2A8', tagInk: '#6B3A16',
-      tapes: ['#F6C56B', '#F39A86'],
-      confetti: ['#FFD166', '#F26D6D', '#7FE3C4', '#F7B267', '#FFE9A8', '#E85D75'],
-      shapes: ['star', 'circle', 'rect', 'tri'],
-      // 🎊 2027 새해 테마: 한복 세배(0) → 인사(1) 최우선 → 만세·점프 → 기존 순서
+    // ===== 20261229ao: 맨 앞 순위 — 양모펠트·털실 미니어처 배경 3종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    felthanok: {
+      nameKey: 'felthanok', bg: 'assets/bg/bg_felt_hanok.webp', baseFill: '#1A2142',
+      ribbon: '#FFE3A8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#4A2F1C',
+      tag: '#FFD9A0', tagInk: '#5A3315',
+      tapes: ['#F2B05E', '#8AA6D8'],
+      confetti: ['#FFFFFF', '#FFE9A8', '#F2B05E', '#C9D6FF', '#F7D9A8', '#FFFFFF'],
+      shapes: ['star', 'circle', 'flake', 'circle'],
       poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
       melody: 'newyear',
-      vignette: 'rgba(5,7,26,0.40)',
+      vignette: 'rgba(8,12,36,0.30)',
     },
-    // 🌸 5번째 배경 — 따뜻한 살구·베이비핑크 봄 하늘 + 종이 언덕·꽃밭·벚꽃나무 + 흩날리는 벚꽃잎 (프로시저럴 0원)
-    spring: {
-      nameKey: 'spring', bg: null, procedural: 'spring', alwaysGreet: true, baseFill: '#FFE3E2',
-      ribbon: '#FFE6EC', ribbonGrad: ['#FFF3F5', '#FFD3DF'], ribbonEdge: '#EFA0B8', ribbonStar: '#FFF8E2', ink: '#6B3A4A',
-      tag: '#FFE1CE', tagInk: '#7C4034',
-      tapes: ['#F7B7C8', '#BFE3B0'],
-      confetti: ['#FFD3DF', '#FFC0D2', '#FFE8EE', '#FFF2D8', '#FFD9C6', '#FFFFFF'],
-      shapes: ['petal', 'petal', 'circle', 'star'],
-      poses: [2, 3, 5, 8, 6, 7, 4, 9],
-      melody: 'spring',
-      vignette: 'rgba(150,80,90,0.15)',
-    },
-    // ❄️ 6번째 배경 — 포근한 연하늘·페일 민트 겨울 하늘 + 눈 덮인 종이 언덕·소나무·따뜻한 노란 창문 오두막 + 내리는 눈송이 (프로시저럴 0원)
-    winter: {
-      nameKey: 'winter', bg: null, procedural: 'winter', alwaysGreet: true, baseFill: '#D6EAF7',
-      ribbon: '#E6F2FD', ribbonGrad: ['#F5FBFF', '#D5E8FA'], ribbonEdge: '#8DB9E0', ribbonStar: '#FFFFFF', ink: '#35506B',
+    feltsnow: {
+      nameKey: 'feltsnow', bg: 'assets/bg/bg_felt_snowvillage.webp', baseFill: '#16224A',
+      ribbon: '#E6F2FD', ribbonEdge: '#8DB9E0', ribbonStar: '#FFFFFF', ink: '#35506B',
       tag: '#DCEFFA', tagInk: '#2E5273',
-      tapes: ['#8FC6E8', '#F6C56B'],
-      confetti: ['#FFFFFF', '#EAF6FF', '#D6ECFA', '#FFE9C8', '#C9E6F5', '#F7FCFF'],
-      shapes: ['flake', 'circle', 'circle', 'star'],
+      tapes: ['#CFE0FF', '#F6C56B'],
+      confetti: ['#FFFFFF', '#E8F1FF', '#CFE0FF', '#FFE9C8', '#C9DAF7', '#FFFFFF'],
+      shapes: ['flake', 'circle', 'star', 'circle'],
       poses: [2, 5, 6, 3, 7, 8, 4, 9],
       melody: 'winter',
-      vignette: 'rgba(30,70,110,0.16)',
+      vignette: 'rgba(6,12,40,0.30)',
     },
-    // ===== 2026-12-29 ag: 신규 고퀄 일러스트 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    feltcafe: {
+      nameKey: 'feltcafe', bg: 'assets/bg/bg_felt_cafe.webp', baseFill: '#4A2A1B',
+      ribbon: '#FFE6C4', ribbonEdge: '#C88F55', ribbonStar: '#FFF2DD', ink: '#4E311F',
+      tag: '#FFDDBE', tagInk: '#5E3418',
+      tapes: ['#F2C27E', '#C9B08E'],
+      confetti: ['#FFF2DD', '#F2C27E', '#FFD1A1', '#E7C08C', '#FFF8EC', '#FFFFFF'],
+      shapes: ['circle', 'star', 'rect', 'circle'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(30,16,8,0.18)',
+    },
+    // ===== 2026-12-29 ag: 고퀄 일러스트 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
     hanok: {
       nameKey: 'hanok', bg: 'assets/bg/bg_hanok.webp', baseFill: '#0E1730',
       ribbon: '#FFE3A8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#4A2F1C',
@@ -2222,6 +2354,129 @@
       poses: [5, 6, 7, 3, 2, 8, 4, 9],
       melody: 'cheer',
       vignette: 'rgba(8,4,24,0.28)',
+    },
+    // ===== 20261229ao: 아이들 최애 판타지 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    themepark: {
+      nameKey: 'themepark', bg: 'assets/bg/bg_themepark.webp', baseFill: '#2A1B46',
+      ribbon: '#FFE3F4', ribbonEdge: '#D567B8', ribbonStar: '#FFFFFF', ink: '#3A1B3E',
+      tag: '#FFD9F0', tagInk: '#5B3A7A',
+      tapes: ['#F3D9F0', '#5B3A7A'],
+      confetti: ['#FFD166', '#FF9ED2', '#8FE3DA', '#FFF2B8', '#B58CFF', '#FFFFFF'],
+      shapes: ['star', 'circle', 'rect', 'tri'],
+      poses: [5, 6, 7, 3, 2, 8, 4, 9],
+      melody: 'cheer',
+      vignette: 'rgba(20,8,46,0.26)',
+    },
+    spacestation: {
+      nameKey: 'spacestation', bg: 'assets/bg/bg_spacestation.webp', baseFill: '#0B1233',
+      ribbon: '#DCE6FF', ribbonEdge: '#7F97E8', ribbonStar: '#FFFFFF', ink: '#26315E',
+      tag: '#DCE6FF', tagInk: '#26315E',
+      tapes: ['#7F97E8', '#F3D9A8'],
+      confetti: ['#FFFFFF', '#DCE6FF', '#FFE9A8', '#B9A8F0', '#8FE3DA', '#FFF6D8'],
+      shapes: ['star', 'circle', 'star', 'circle'],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(4,8,30,0.30)',
+    },
+    library: {
+      nameKey: 'library', bg: 'assets/bg/bg_library.webp', baseFill: '#2A1A12',
+      ribbon: '#F2DCB8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#4A2D1B',
+      tag: '#F2DCB8', tagInk: '#4A2D1B',
+      tapes: ['#E8B86B', '#9C7B52'],
+      confetti: ['#FFE9A8', '#FFD166', '#FFF2DD', '#E7C08C', '#F7B267', '#FFFFFF'],
+      shapes: ['star', 'rect', 'circle', 'star'],
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'praise',
+      vignette: 'rgba(26,12,4,0.26)',
+    },
+    catcafe: {
+      nameKey: 'catcafe', bg: 'assets/bg/bg_catcafe.webp', baseFill: '#3A2416',
+      ribbon: '#F7E3C6', ribbonEdge: '#C88F55', ribbonStar: '#FFF2DD', ink: '#5A3A22',
+      tag: '#F7E3C6', tagInk: '#5A3A22',
+      tapes: ['#F2C27E', '#D9A88A'],
+      confetti: ['#FFF2DD', '#FFD1A1', '#F7B7C8', '#E7C08C', '#FFF8EC', '#FFFFFF'],
+      shapes: ['circle', 'star', 'circle', 'rect'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(28,14,6,0.20)',
+    },
+    strawberry: {
+      nameKey: 'strawberry', bg: 'assets/bg/bg_strawberry.webp', baseFill: '#3A1420',
+      ribbon: '#FFE1E4', ribbonEdge: '#E0708A', ribbonStar: '#FFF8E2', ink: '#5A1F28',
+      tag: '#FFE1E4', tagInk: '#5A1F28',
+      tapes: ['#FF8FA3', '#8FD3A8'],
+      confetti: ['#FF8FA3', '#FFE1E4', '#FFFFFF', '#FFD166', '#8FD3A8', '#FFC2D4'],
+      shapes: ['petal', 'circle', 'star', 'circle'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'spring',
+      vignette: 'rgba(46,10,20,0.24)',
+    },
+    cheer: {
+      nameKey: 'cheer', bg: 'assets/bg/bg_cheer.webp',
+      ribbon: '#FFE9A8', ribbonEdge: '#E3C264', ink: '#5B4636',
+      tag: '#FFD9E2', tagInk: '#7A3A4B',
+      tapes: ['#9FD6F2', '#FFC2D4'],
+      confetti: ['#FF8FA3', '#FFD166', '#8FD3B6', '#8FB8F0', '#C6A8EB', '#FFFFFF'],
+      shapes: ['star', 'tri', 'rect', 'circle'],
+      // 피노·뉴엠버 포즈 목록: 맨 앞 2칸 = 세배(0)·인사(1) 이라 기존 순서는 +2
+      poses: [5, 6, 7, 3, 2, 8, 4, 9],
+      melody: 'cheer',
+    },
+    birthday: {
+      nameKey: 'birthday', bg: 'assets/bg/bg_birthday.webp',
+      ribbon: '#FFD6E1', ribbonEdge: '#EBA6BA', ink: '#5B3A44',
+      tag: '#FFE9A8', tagInk: '#6B4E12',
+      tapes: ['#F7D46B', '#A9DCF2'],
+      confetti: ['#FF8FA3', '#FFD166', '#FFC2D4', '#C6A8EB', '#9FD6F2', '#F7E08B'],
+      shapes: ['circle', 'ribbon', 'star', 'rect'],
+      poses: [2, 5, 3, 7, 6, 8, 4, 9],
+      melody: 'birthday',
+    },
+    praise: {
+      nameKey: 'praise', bg: 'assets/bg/bg_praise.webp',
+      ribbon: '#FFF0B8', ribbonEdge: '#E2C166', ink: '#4F4A2A',
+      tag: '#D9F0D0', tagInk: '#2F5A36',
+      tapes: ['#F7C7D3', '#B9E0B4'],
+      confetti: ['#FFB7C5', '#FFE08A', '#9ED08A', '#BFE3F0', '#FFFFFF', '#C6A8EB'],
+      shapes: ['petal', 'star', 'circle', 'rect'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+    },
+    newyear: {
+      nameKey: 'newyear', bg: null, procedural: 'newyear', alwaysGreet: true, baseFill: '#0B1030',
+      ribbon: '#FFDCA6', ribbonGrad: ['#FFE8B4', '#FFB48C'], ribbonEdge: '#E08A45', ribbonStar: '#FFF6D8', ink: '#5A3320',
+      tag: '#FFE2A8', tagInk: '#6B3A16',
+      tapes: ['#F6C56B', '#F39A86'],
+      confetti: ['#FFD166', '#F26D6D', '#7FE3C4', '#F7B267', '#FFE9A8', '#E85D75'],
+      shapes: ['star', 'circle', 'rect', 'tri'],
+      // 🎊 2027 새해 테마: 한복 세배(0) → 인사(1) 최우선 → 만세·점프 → 기존 순서
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'newyear',
+      vignette: 'rgba(5,7,26,0.40)',
+    },
+    // 🌸 5번째 배경 — 따뜻한 살구·베이비핑크 봄 하늘 + 종이 언덕·꽃밭·벚꽃나무 + 흩날리는 벚꽃잎 (프로시저럴 0원)
+    spring: {
+      nameKey: 'spring', bg: null, procedural: 'spring', alwaysGreet: true, baseFill: '#FFE3E2',
+      ribbon: '#FFE6EC', ribbonGrad: ['#FFF3F5', '#FFD3DF'], ribbonEdge: '#EFA0B8', ribbonStar: '#FFF8E2', ink: '#6B3A4A',
+      tag: '#FFE1CE', tagInk: '#7C4034',
+      tapes: ['#F7B7C8', '#BFE3B0'],
+      confetti: ['#FFD3DF', '#FFC0D2', '#FFE8EE', '#FFF2D8', '#FFD9C6', '#FFFFFF'],
+      shapes: ['petal', 'petal', 'circle', 'star'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'spring',
+      vignette: 'rgba(150,80,90,0.15)',
+    },
+    // ❄️ 6번째 배경 — 포근한 연하늘·페일 민트 겨울 하늘 + 눈 덮인 종이 언덕·소나무·따뜻한 노란 창문 오두막 + 내리는 눈송이 (프로시저럴 0원)
+    winter: {
+      nameKey: 'winter', bg: null, procedural: 'winter', alwaysGreet: true, baseFill: '#D6EAF7',
+      ribbon: '#E6F2FD', ribbonGrad: ['#F5FBFF', '#D5E8FA'], ribbonEdge: '#8DB9E0', ribbonStar: '#FFFFFF', ink: '#35506B',
+      tag: '#DCEFFA', tagInk: '#2E5273',
+      tapes: ['#8FC6E8', '#F6C56B'],
+      confetti: ['#FFFFFF', '#EAF6FF', '#D6ECFA', '#FFE9C8', '#C9E6F5', '#F7FCFF'],
+      shapes: ['flake', 'circle', 'circle', 'star'],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(30,70,110,0.16)',
     },
   };
 
@@ -4594,7 +4849,10 @@
     }
     ctx.closePath();
   }
-  // 캐릭터 말풍선 꼬리 (로컬) — round: 부드러운 곡선 꼬리 · shout: 뾰족 삼각 꼬리 (같은 감김 방향 → nonzero 합집합)
+  // 캐릭터 말풍선 꼬리 (로컬) — round: 부드러운 곡선 꼬리 · shout: 뾰족 삼각 꼬리
+  //   · 20261229ao: 몸통(타원·별 = 시계 방향)과 **같은 감김 방향(시계)** 으로 그린다.
+  //     반대 방향이면 nonzero 합집합에서 겹침(꼬리 밑변 ∩ 몸통)이 뚫려 꼬리 밑변·몸통 테두리 stroke 가 비쳐 이음새 선이 보인다
+  //     → 같은 방향이면 "두꺼운 stroke → fill 한 번" 만으로 몸통+꼬리가 이음새 0px 인 한 덩어리로 채워진다
   function charBubbleTailPath(ctx, shape, w, h, tailC, TAIL) {
     const rx = w / 2, ry = h / 2;
     const x = clamp(tailC, -rx * 0.74, rx * 0.74);
@@ -4603,15 +4861,15 @@
     const tipX = x - (shape === 'round' ? Math.max(2, bw * 0.16) : 0), tipY = ry + TAIL;
     if (shape === 'round') {
       const yb = ry * Math.sqrt(Math.max(0.12, 1 - (x / rx) * (x / rx))) - Math.max(2, ry * 0.12);
-      ctx.moveTo(ax, yb);
-      ctx.quadraticCurveTo(ax + (tipX - ax) * 0.30, yb + (tipY - yb) * 0.60, tipX, tipY);
-      ctx.quadraticCurveTo(bx + (tipX - bx) * 0.34, yb + (tipY - yb) * 0.40, bx, yb);
+      ctx.moveTo(bx, yb);
+      ctx.quadraticCurveTo(bx + (tipX - bx) * 0.34, yb + (tipY - yb) * 0.40, tipX, tipY);
+      ctx.quadraticCurveTo(ax + (tipX - ax) * 0.30, yb + (tipY - yb) * 0.60, ax, yb);
       ctx.closePath();
     } else {
       const yb = ry * 0.84;
-      ctx.moveTo(ax, yb);
+      ctx.moveTo(bx, yb);
       ctx.lineTo(tipX, tipY);
-      ctx.lineTo(bx, yb);
+      ctx.lineTo(ax, yb);
       ctx.closePath();
     }
   }
@@ -4821,11 +5079,10 @@
       // 내릴 땐 여유가 8px 넘게 생겼을 때만 · 올릴 땐 0.5px 초과면 바로 — 리본 박스 윗변과 겹침 0 을 지키도록 촘촘히
       if (targetN > autoTagNudge + 0.5 || targetN < autoTagNudge - 8 || (targetN === 0 && autoTagNudge !== 0)) { autoTagNudge = targetN; dirty = true; }
     }
-    // ② 캐릭터 이름표 (이번 프레임에 그린 m 기준 — lastMascot 은 한 프레임 늦다)
+    // ② 캐릭터 발밑(그림자 포함) — 20261229ao 이름표 삭제: 이름표 대신 캐릭터 자체가 2~3줄 리본에 덮이지 않을 만큼만 올린다
     const mm = m || lastMascot;
     if (mm) {
-      const nt = nameTagLayout(mm);
-      const needC = (nt.y + nt.h) - limit;
+      const needC = Math.max(mm.bottomY, mm.shadowBottom || 0) - limit;
       const totalC = clamp(autoLiftChar + needC, 0, AUTO_LIFT_CHAR_MAX);
       if (totalC > autoLiftChar + 2 || totalC < autoLiftChar - 12) { autoLiftChar = totalC; dirty = true; }
     }
@@ -4919,18 +5176,23 @@
     }
 
     const m = drawMascot(ctx, tick);
-    // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 이름표 → 리본 순서로 그린다
-    //   · 리본 문구가 캐릭터 머리·이름표에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
+    // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 리본 순서로 그린다
+    //   · 리본 문구가 캐릭터 머리·말풍선에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
+    //   · 20261229ao: 오른쪽 캐릭터 발밑 자동 이름표(홍미·사막여우 등)는 그리지 않는다 — 하단 리본이 엽서처럼 깔끔
     drawBubble(ctx, tick, m);
-    const tagNom = drawNameSticker(ctx, tick, m, theme);
     drawRibbon(ctx, tick, theme);
     if (!(opts && opts.stamp)) updateAutoLift(m);   // 미리보기에서만 — 다음 프레임에 맞춰 수렴(사진 출력·영상은 확정된 값 그대로)
     // ✨ 미니 스티커 8종 — 리본 위 맨 앞 레이어 (미리보기 · 사진 출력 · 영상 저장 · GIF 모두 같은 그림)
     //   · 분홍 점선 선택 테두리는 미리보기에서만 (출력 opts.stamp=true 에는 안 찍힌다)
     const stickerPreview = !(opts && opts.stamp);
+    // 20261229ao: ✨ 스티커 스톱모션 까딱까딱 — 프리뷰와 영상 출력(opts.anim)에서만 · 정적 사진 출력(opts.stamp 만 있음)은 정지 그대로
+    //   · 드래그 중이거나 선택(점선 핸들) 중인 스티커는 흔들림 0 으로 정위치 고정 → 조작감 100% 유지
+    const stickerAnimOn = !(opts && opts.stamp) || !!(opts && opts.anim);
     for (let si = 0; si < state.stickers.length; si++) {
       const stk = state.stickers[si];
-      drawSticker(ctx, stk, tick, !!(stickerPreview && stickersOpen && stk.id === selectedStickerId));
+      const selNow = !!(stickerPreview && stickersOpen && stk.id === selectedStickerId);
+      const holdNow = selNow || !!(drag && drag.target === 'sticker' && drag.sticker === stk);
+      drawSticker(ctx, stk, tick, selNow, (stickerAnimOn && !holdNow) ? { idx: si } : null);
     }
 
     ctx.restore();
@@ -4938,66 +5200,16 @@
     drawGrain(ctx, canvas, tick);
     drawVignette(ctx, canvas, cbg ? { vignette: 'rgba(60,35,15,0.16)' } : theme);
     if (opts && opts.stamp) {
-      // 꼬리표는 장면 변환(줌·팬)을 적용한 뒤의 실제 화면 좌표로 겹침을 검사한다
-      const sr = tagNom ? {
-        x: STAGE_W / 2 + panX + zoom * (tagNom.x - STAGE_W / 2),
-        y: STAGE_H / 2 + panY + zoom * (tagNom.y - STAGE_H / 2),
-        w: tagNom.w * zoom, h: tagNom.h * zoom,
-      } : null;
-      drawStamp(ctx, m, canvas, sr, lc || lastLeft);
+      // 꼬리표는 장면 변환(줌·팬)을 적용한 뒤의 실제 화면 좌표로 겹침을 검사한다 (20261229ao: 이름표 삭제 → 회피 상자 sr 없음)
+      drawStamp(ctx, m, canvas, null, lc || lastLeft);
     }
     return m;
   }
 
   // ============================================================
-  // 4-A. 캐릭터 이름표 스티커 — 캐릭터 발밑 하단 중앙 (미리보기·PNG·WebM 모두)
-  //   · 사진 왼쪽 아래 '뽀야' 이름표와 짝을 이루는 손찢음 종이 스티커(테마 색)
-  //   · 얼굴·손·사진 액자·우하단 Oddling Club 꼬리표와 겹치지 않는 안전 위치
+  // 4-A. (20261229ao 삭제) 오른쪽 캐릭터 발밑 자동 이름표 스티커 — 프리뷰·출력(JPEG/MP4)·초기화·2마리 투샷·사진 모드 전부에서 그리지 않는다
+  //   · 사진(주인공) 말풍선(photoTag)·왼쪽 친구 말풍선·캐릭터 말풍선·포즈/드래그/크기 조절은 100% 그대로
   // ============================================================
-  const TAG_FS = 34, TAG_H = 50, TAG_PADX = 24;
-  const tagMetrics = {};
-  function nameTagText() {
-    const k = 'tag_' + state.mascot;
-    const v = t(k);
-    if (v && v !== k) return v;
-    return t('name_' + state.mascot);
-  }
-  function nameTagWidth(text) {
-    const ck = lang + '|' + text;
-    if (!tagMetrics[ck]) {
-      const probe = document.createElement('canvas').getContext('2d');
-      probe.font = '800 ' + TAG_FS + 'px ' + FONT_TEXT;
-      tagMetrics[ck] = Math.ceil(probe.measureText(text).width + TAG_PADX * 2);
-    }
-    return tagMetrics[ck];
-  }
-  function nameTagLayout(m) {
-    const text = nameTagText();
-    const w = nameTagWidth(text), h = TAG_H;
-    const cx0 = m ? m.cx : MASCOT_GEO.mx;
-    const gY = m ? m.groundY : MASCOT_GEO.groundY;
-    const cx = clamp(cx0, 10 + w / 2, STAGE_W - 10 - w / 2);
-    const cy = Math.min(gY + 2, STAGE_H - 10 - h / 2);
-    return { x: cx - w / 2, y: cy - h / 2, w: w, h: h, cx: cx, cy: cy, text: text };
-  }
-  function drawNameSticker(ctx, tick, m, theme) {
-    const L = nameTagLayout(m);
-    ctx.save();
-    ctx.translate(L.cx + bnoise(tick, 131) * 0.8, L.cy + bnoise(tick, 137) * 0.8);
-    ctx.rotate(-0.028 + bnoise(tick, 139) * 0.006);
-    const poly = getTornPoly(L.w, L.h, 977, 3.0, 14);
-    ctx.save();
-    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 5;
-    tracePolyLocal(ctx, poly, tick, 977, 0.7); ctx.fillStyle = theme.tag; ctx.fill();
-    ctx.restore();
-    tracePolyLocal(ctx, poly, tick, 977, 0.7);
-    ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.stroke();
-    ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 ' + TAG_FS + 'px ' + FONT_TEXT;
-    ctx.fillText(L.text, 0, 1.5);
-    ctx.restore();
-    return L;
-  }
 
   // ============================================================
   // 4-B. 출력 전용 꼬리표 — 작고 은근한 크림 알약 스탬프 (🐾 oddlingclub.com/card)
@@ -6326,16 +6538,25 @@
     party: stParty, clover: stClover, cake: stCake, gift: stGift, money: stMoney, fire: stFire, thumb: stThumb, kiss: stKiss,
     party_popper: stPartyPopper, trumpet: stTrumpet, balloon: stBalloon, trophy: stTrophy };
 
-  // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부)
-  function drawSticker(ctx, st, tick, sel) {
+  // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부, anim)
+  //   · 20261229ao: anim = { idx } 이면 12fps 스톱모션 까딱까딱 (회전 ±0.055rad ≈ ±3.2° · 위아래 ±2.5px · 스티커마다 위상 idx 로 살짝 어긋나게)
+  //   · anim = null 이면 정지 (정적 사진 출력 · 선택/드래그 중)
+  function drawSticker(ctx, st, tick, sel, anim) {
     const d = STICKER_DEFS[st.kind];
     if (!d) return null;
     const pulse = st.kind === 'sparkle' ? (1 + 0.05 * Math.sin(tick * 0.45)) : (st.kind === 'fire' ? (1 + 0.035 * Math.sin(tick * 0.5)) : 1);   // 반짝이·불꽃만 살랑살랑 (tick 결정적 → 미리보기·영상 동일)
     const size = st.size * pulse;
     const h = size * (d.h / d.w);
+    // 20261229ao: 스톱모션 까딱까딱 — 12fps 양자화된 시간(초)으로 회전·바운스
+    let rotW = 0, bounceY = 0;
+    if (anim) {
+      const stepT = Math.floor(tick) / 12;   // 12fps 스텝 (한 프레임 = 1/12초)
+      rotW = 0.055 * Math.sin(stepT * 2.8 + (anim.idx || 0) * 1.9);
+      bounceY = 2.5 * Math.sin(stepT * 3.4 + (anim.idx || 0) * 1.3);
+    }
     ctx.save();
-    ctx.translate(st.x, st.y);
-    ctx.rotate(st.rot || 0);
+    ctx.translate(st.x, st.y + bounceY);
+    ctx.rotate((st.rot || 0) + rotW);
     ctx.scale(size / 100, size / 100);
     STICKER_ART[st.kind](ctx, tick);
     ctx.restore();
@@ -6392,7 +6613,7 @@
       if (inline && inline.kind === 'ribbon' && lastRibbon && inline.rh !== lastRibbon.h) { inline.rh = lastRibbon.h; positionInline(); }
       // 영상 녹화 중에는 화면 밖 전용 캔버스에 꼬리표 포함 장면을 그려 그걸 녹화한다
       // (미리보기 화면은 녹화 중에도 꼬리표 없이 깨끗)
-      if (videoInfo.active && videoInfo.mode === 'record' && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true });
+      if (videoInfo.active && videoInfo.mode === 'record' && recSurface.canvas) renderScene(recSurface.ctx, recSurface.canvas, t, { stamp: true, anim: true });
     }
     draftWatch();   // 💾 상태가 바뀌었으면 ~300ms debounce 로 자동 임시저장
     requestAnimationFrame(loop);
@@ -8562,7 +8783,7 @@
             return;
           }
           const tick = startTick + Math.round(i * step);
-          renderScene(ctx, canvas, tick, { stamp: true });
+          renderScene(ctx, canvas, tick, { stamp: true, anim: true });
           const rgba = ctx.getImageData(0, 0, GIF_W, GIF_H).data;
           if (!palette) {
             palette = G.quantize(rgba, 256);   // 첫 프레임에서 전역 팔레트 256색 추출
@@ -9242,7 +9463,7 @@
       fmt(t('vidProgress'), { t: '0.0', dur: (VIDEO_MS / 1000).toFixed(1), p: 0 });
     setStatus('');
     // 첫 프레임(꼬리표 포함)을 바로 그려 녹화 시작 전에 화면이 비지 않게 한다
-    renderScene(recSurface.ctx, recSurface.canvas, curTick(), { stamp: true });
+    renderScene(recSurface.ctx, recSurface.canvas, curTick(), { stamp: true, anim: true });
 
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
     rec.onerror = function (ev) {
@@ -9357,7 +9578,7 @@
             venc.configure(cfg.video);
             for (let i = 0; i < totalFrames; i++) {
               if (encErr) throw encErr;
-              renderScene(ctx, canvas, startTick + i, { stamp: true });
+              renderScene(ctx, canvas, startTick + i, { stamp: true, anim: true });
               const vf = new window.VideoFrame(canvas, { timestamp: Math.round(i * frameUs), duration: Math.round(frameUs) });
               venc.encode(vf, { keyFrame: i === 0 || i % 12 === 0 });
               vf.close();
@@ -9979,7 +10200,7 @@
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
     bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
-    // 🖼️ 배경 칩 16종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
+    // 🖼️ 배경 칩 24종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
     bindStripScroll(document.getElementById('bg-wrap'), document.getElementById('bg-strip'),
       document.getElementById('bg-prev'), document.getElementById('bg-next'));
     document.querySelectorAll('.bg-chip[data-theme]').forEach(function (el) {
@@ -10822,7 +11043,7 @@
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get bubbleCands() { return lastBubbleCands; },
     get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
-    get nameTag() { return lastMascot ? nameTagLayout(lastMascot) : null; },
+    get nameTag() { return null; },   // 20261229ao: 오른쪽 캐릭터 하단 이름표 삭제 — 호환용(null)
     get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },
     get stickers() {
       const drawer = document.getElementById('sticker-drawer');
@@ -10869,7 +11090,7 @@
           procedural: THEMES[k].procedural || null, hasBgImage: !!THEMES[k].bg, melody: THEMES[k].melody };
       });
     },
-    get nameSticker() { return nameTagLayout(lastMascot); },
+    get nameSticker() { return null; },   // 20261229ao: 오른쪽 캐릭터 하단 이름표 삭제 — 호환용(null)
     get frameBar() {
       const els = frameBarEls();
       const open = !!(els.bar && !els.bar.hidden);
