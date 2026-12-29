@@ -68,7 +68,8 @@
       metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
-      photoBtn: '📷 사진 올리기',
+      photoBtn: '📷 내 사진', bgPhotoBtn: '🖼️ 배경 사진', bgPhotoAria: '배경 사진 고르기',
+      gifKakaoBtn: '💬 움직이는 카드로 카톡 보내기', gifBuilding: '🎞️ 움직이는 카드 만드는 중…', gifBuildFail: '움직이는 카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.', gifUploadFail: '카드를 카톡에 올리지 못했어요. 잠시 후 다시 눌러 주세요.',
       namePh: '이름', nameAria: '이름 (선택)',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
       frameSizeLabel: '사진 틀', frameSizeAria: '사진 틀 크기', frameMinusAria: '사진 틀 작게', framePlusAria: '사진 틀 크게',
@@ -164,7 +165,8 @@
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (JPEG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language',
       homeLink: 'Home', homeAria: 'Home — back to main page',
-      photoBtn: '📷 Add Photo',
+      photoBtn: '📷 My Photo', bgPhotoBtn: '🖼️ BG Photo', bgPhotoAria: 'Choose a background photo',
+      gifKakaoBtn: '💬 Send a moving card on KakaoTalk', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t upload the card to KakaoTalk. Please try again in a moment.',
       namePh: 'Name', nameAria: 'Name (optional)',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
       frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
@@ -260,7 +262,8 @@
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (JPEG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
-      photoBtn: '📷 Subir foto',
+      photoBtn: '📷 Mi foto', bgPhotoBtn: '🖼️ Fondo', bgPhotoAria: 'Elegir foto de fondo',
+      gifKakaoBtn: '💬 Enviar una tarjeta animada por KakaoTalk', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo subir la tarjeta a KakaoTalk. Inténtalo de nuevo en un momento.',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
       frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
@@ -356,7 +359,8 @@
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（JPEG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
-      photoBtn: '📷 写真を追加',
+      photoBtn: '📷 自分の写真', bgPhotoBtn: '🖼️ 背景写真', bgPhotoAria: '背景写真を選ぶ',
+      gifKakaoBtn: '💬 動くカードをカカオトークで送る', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをカカオトークにアップロードできませんでした。少ししてからもう一度タップしてください。',
       namePh: '名前', nameAria: '名前（任意）',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
       frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
@@ -452,7 +456,8 @@
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（JPEG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言',
       homeLink: '首页', homeAria: '首页 — 返回主页',
-      photoBtn: '📷 上传照片',
+      photoBtn: '📷 我的照片', bgPhotoBtn: '🖼️ 背景照片', bgPhotoAria: '选择背景照片',
+      gifKakaoBtn: '💬 用动态卡片发到 KakaoTalk', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片上传到 KakaoTalk 失败。请稍后再点一次。',
       namePh: '名字', nameAria: '名字（选填）',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
       frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
@@ -4156,6 +4161,144 @@
       setModalStatus(t('kakaoCardFallback'));
     });
   }
+  // ============================================================
+  // 🎞️ 움직이는 카드 GIF → 카톡 1탭 (Kakao.Share.uploadImage → sendDefault)
+  //   · 실측(2026-12-29): Kakao uploadImage 는 애니메이션 GIF 를 그대로 보존
+  //     (HTTP 200 · content_type image/gif · 내려받은 파일이 원본과 바이트 동일 · n_frames 유지)
+  //   · 브라우저 안에서 gifenc(MIT · vendor/gifenc.js · 외부 CDN 0)로 현재 카드를
+  //     무음 480×360 · 2.5초(25프레임 · 10fps) 루프 GIF 로 만든다 (서버 0 · 0원)
+  //   · 영상 출력 직후 노란 [💬 움직이는 카드로 카톡 보내기] 버튼 → uploadImage → sendDefault(480×360)
+  // ============================================================
+  const GIF_W = 480, GIF_H = 360, GIF_FPS = 10, GIF_FRAMES = 25, GIF_DELAY = 100;
+  const GIF_MAX_BYTES = 4 * 1024 * 1024;   // 카카오 업로드 한도 5MB 이하 — 안전하게 4MB
+  const gifInfo = { busy: false, lastSize: 0, lastFrames: 0, lastMs: 0, lastUrl: '', lastError: '', count: 0, ok: false };
+  let gifBusy = false;
+  function showGifKakaoButton() {
+    const btn = document.getElementById('btn-gif-kakao');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.textContent = t('gifKakaoBtn');
+  }
+  function hideGifKakaoButton() {
+    const btn = document.getElementById('btn-gif-kakao');
+    if (btn) btn.hidden = true;
+  }
+  function toKakaoFileList(file) {
+    try {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      const fl = dt.files;
+      if (fl && fl.length) return fl;
+    } catch (e) { /* DataTransfer 미지원 구형 브라우저 → File 배열 */ }
+    return [file];
+  }
+  // 현재 카드 그대로 480×360 · 25프레임(2.5초 · 10fps) 애니메이션 GIF Blob 을 만든다 (무음 · 서버 전송 0)
+  function buildCardGif() {
+    return new Promise(function (resolve, reject) {
+      const G = window.GifEnc;
+      if (!G || typeof G.GIFEncoder !== 'function' || typeof G.quantize !== 'function' || typeof G.applyPalette !== 'function') {
+        reject(new Error('gifenc not loaded')); return;
+      }
+      const t0 = performance.now();
+      const canvas = document.createElement('canvas');
+      canvas.width = GIF_W; canvas.height = GIF_H;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) { reject(new Error('gif canvas 2d unavailable')); return; }
+
+      const startTick = curTick();
+      const prevRec = state.rec;
+      state.rec = { active: true, startTick: startTick, seq: buildRecSeq() };   // 영상과 같은 포즈 순환으로 결정적 렌더
+      const gif = G.GIFEncoder();
+      const step = FPS / GIF_FPS;   // 12fps 원본 tick → 10fps GIF
+      let palette = null;
+      let i = 0;
+      function finishErr(e) { state.rec = prevRec || null; gifInfo.lastError = String((e && e.message) || e); reject(e); }
+      function next() {
+        try {
+          if (i >= GIF_FRAMES) {
+            gif.finish();
+            const bytes = gif.bytes();
+            const blob = new Blob([bytes], { type: 'image/gif' });
+            state.rec = prevRec || null;
+            gifInfo.lastMs = Math.round(performance.now() - t0);
+            gifInfo.lastFrames = GIF_FRAMES;
+            gifInfo.lastSize = blob.size;
+            resolve(blob);
+            return;
+          }
+          const tick = startTick + Math.round(i * step);
+          renderScene(ctx, canvas, tick, { stamp: true });
+          const rgba = ctx.getImageData(0, 0, GIF_W, GIF_H).data;
+          if (!palette) {
+            palette = G.quantize(rgba, 256);   // 첫 프레임에서 전역 팔레트 256색 추출
+            const idx = G.applyPalette(rgba, palette, 'rgb565');
+            gif.writeFrame(idx, GIF_W, GIF_H, { palette: palette, first: true, repeat: 0, delay: GIF_DELAY, dispose: 1 });
+          } else {
+            const idx = G.applyPalette(rgba, palette, 'rgb565');
+            gif.writeFrame(idx, GIF_W, GIF_H, { delay: GIF_DELAY, dispose: 1 });
+          }
+          i++;
+          setTimeout(next, 0);   // 프레임 사이 UI 양보 (진행 표시·탭 먹통 방지)
+        } catch (e) { finishErr(e); }
+      }
+      setTimeout(next, 0);
+    });
+  }
+  function onGifKakaoClick() {
+    if (gifBusy) return;
+    const btn = document.getElementById('btn-gif-kakao');
+    if (!kakaoInit() || !window.Kakao.Share || typeof window.Kakao.Share.uploadImage !== 'function' || typeof window.Kakao.Share.sendDefault !== 'function') {
+      setStatus(t('gifUploadFail'), true);
+      copyText(SHARE_URL);
+      return;
+    }
+    // PC(데스크톱 팝업 방식)만 — 클릭 스택에서 빈 창을 미리 열어 둔다 (GIF 생성·업로드 await 뒤 팝업 차단 방지)
+    const desktopPopup = !isMobileDevice() && !isInAppBrowser();
+    let preWin = null;
+    if (desktopPopup) {
+      try { preWin = window.open('', 'sharer', 'width=480,height=700,scrollbars=yes,resizable=1'); } catch (e) { preWin = null; }
+      if (!preWin) { setStatus(t('kakaoCardBlocked'), true); copyText(SHARE_URL); return; }
+    }
+    function closePre() { try { if (preWin && !preWin.closed) preWin.close(); } catch (e) { /* noop */ } }
+
+    gifBusy = true; gifInfo.busy = true; gifInfo.lastError = ''; gifInfo.ok = false;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = t('gifBuilding'); }
+    setStatus(t('gifBuilding'));
+    function done() {
+      gifBusy = false; gifInfo.busy = false;
+      if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = t('gifKakaoBtn'); }
+    }
+
+    let stage = 'build';
+    buildCardGif().then(function (blob) {
+      gifInfo.lastSize = blob.size;
+      if (blob.size > GIF_MAX_BYTES) throw new Error('gif too large: ' + blob.size + ' bytes');
+      stage = 'upload';
+      const file = new File([blob], 'oddling_moving_card.gif', { type: 'image/gif' });
+      return window.Kakao.Share.uploadImage({ file: toKakaoFileList(file) });
+    }).then(function (res) {
+      const info = res && res.infos && res.infos.original ? res.infos.original : null;
+      const url = info && typeof info.url === 'string' ? info.url : '';
+      if (!url) throw new Error('Kakao uploadImage: no original.url');
+      gifInfo.lastUrl = url;
+      let ret = null;
+      try { ret = window.Kakao.Share.sendDefault(kakaoFeedTemplate(url, GIF_W, GIF_H)); } catch (e2) { ret = null; }
+      done();
+      if (desktopPopup && !ret) {   // 그사이 팝업이 차단됨 → 정직한 안내
+        closePre(); setStatus(t('kakaoCardBlocked'), true); copyText(SHARE_URL); return;
+      }
+      gifInfo.ok = true; gifInfo.count++;
+      setStatus('');
+    }).catch(function (err) {
+      gifInfo.lastError = String((err && (err.code || err.message)) || err || '');
+      console.warn('[card] 움직이는 카드 GIF → 카톡 실패', err && (err.code || err.message || err));
+      done(); closePre();
+      setStatus(t(stage === 'upload' ? 'gifUploadFail' : 'gifBuildFail'), true);
+      copyText(SHARE_URL);
+    });
+  }
   // 빈 액자(사진 없음) 탭 → 사진 업로드(#photo-input) 열기
   function openPhotoPicker() {
     const pi = document.getElementById('photo-input');
@@ -4691,6 +4834,7 @@
       setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'WEBM' }) + ' ' + t('vidWebmWarn'), true);
     }
     setShareReady(blob, fileName, ext === 'mp4' ? 'video/mp4' : 'video/webm');
+    showGifKakaoButton();   // 영상 출력 직후 노란 [💬 움직이는 카드로 카톡 보내기] 노출
     dirty = true;
   }
 
@@ -5006,6 +5150,7 @@
   function exportVideo() {
     if (videoInfo.active) return;
     clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
+    hideGifKakaoButton();   // 새 영상이 끝나면 다시 노출
     const force = videoForceMode();
     // 1순위 — MediaRecorder 네이티브 MP4 (H.264+AAC)
     if (force === 'auto' || force === 'rec') {
@@ -5162,21 +5307,22 @@
     document.querySelectorAll('.bg-dot').forEach(function (el) {
       el.setAttribute('aria-checked', el.getAttribute('data-theme') === key ? 'true' : 'false');
     });
+    syncBgDotUI();   // 내 배경 알약(.is-on) 해제
     dirty = true;
   }
   // 🖼️ 내 배경 — 기기 안에서만 읽는다 (objectURL · 서버 전송 0건 · localStorage 저장 0건)
   function syncBgDotUI() {
-    const btn = document.getElementById('bg-upload-btn');
+    // Row 5 의 작은 🖼️+ 아이콘은 [🖼️ 배경 사진] 알약 버튼으로 옮겨감 — 켜져 있으면 금색 테두리(.is-on)
+    const btn = document.getElementById('bg-photo-btn');
     if (!btn) return;
-    btn.classList.toggle('has-img', !!state.customBgUrl);
-    btn.style.backgroundImage = state.customBgUrl ? 'url("' + state.customBgUrl + '")' : '';
-    btn.setAttribute('aria-checked', state.customBgOn ? 'true' : 'false');
+    btn.classList.toggle('is-on', !!state.customBgOn);
+    btn.setAttribute('aria-pressed', state.customBgOn ? 'true' : 'false');
   }
   function activateCustomBg() {
     if (!state.customBg) return;
     state.customBgOn = true;
     document.querySelectorAll('.bg-dot').forEach(function (el) {
-      if (el.id !== 'bg-upload-btn') el.setAttribute('aria-checked', 'false');
+      el.setAttribute('aria-checked', 'false');
     });
     syncBgDotUI();
     dirty = true;
@@ -5184,6 +5330,7 @@
   function setCustomBg(img, url) {
     if (state.customBgUrl && state.customBgUrl !== url) { try { URL.revokeObjectURL(state.customBgUrl); } catch (e) { /* noop */ } }
     state.customBg = img; state.customBgUrl = url; state.customBgOn = true;
+    document.querySelectorAll('.bg-dot').forEach(function (el) { el.setAttribute('aria-checked', 'false'); });
     syncBgDotUI();
     dirty = true;
   }
@@ -5339,11 +5486,10 @@
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
     // 배경 점 (기존 6개 — 내 배경을 쓰다 눌러도 원래 배경으로 복귀)
     document.querySelectorAll('.bg-dot[data-theme]').forEach(function (el) {
-      if (el.id === 'bg-upload-btn') return;
       el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
     });
-    // 🖼️ 내 배경 올리기 — 사진이 없으면 선택창, 있으면(다른 배경 쓰는 중) 세션 내 그 사진으로 복귀, 이미 내 배경이면 다시 고르기
-    const bgUploadBtn = document.getElementById('bg-upload-btn');
+    // 🖼️ 배경 사진 알약 — 사진이 없으면 선택창, 있으면(다른 배경 쓰는 중) 세션 내 그 사진으로 복귀, 이미 내 배경이면 다시 고르기
+    const bgUploadBtn = document.getElementById('bg-photo-btn');
     const bgInput = document.getElementById('bg-input');
     if (bgUploadBtn && bgInput) {
       bgUploadBtn.addEventListener('click', function () {
@@ -5403,6 +5549,9 @@
     // 저장 직후 공유하기
     const shareBtn = document.getElementById('btn-share');
     if (shareBtn) shareBtn.addEventListener('click', onShareClick);
+    // 영상 출력 직후 노란 [💬 움직이는 카드로 카톡 보내기]
+    const gifKakaoBtn = document.getElementById('btn-gif-kakao');
+    if (gifKakaoBtn) gifKakaoBtn.addEventListener('click', onGifKakaoClick);
     // 상단 📤 공유 버튼 (페이지 링크 공유 / 복사)
     const topShareBtn = document.getElementById('top-share-btn');
     if (topShareBtn) topShareBtn.addEventListener('click', onTopShareClick);
@@ -5618,6 +5767,11 @@
     },
     detectVideo: detectWebCodecsMp4,
     get png() { return Object.assign({}, pngInfo); },
+    get gif() {
+      const b = document.getElementById('btn-gif-kakao');
+      return Object.assign({}, gifInfo, { btnVisible: !!(b && !b.hidden), btnDisabled: !!(b && b.disabled), btnLabel: b ? b.textContent : '' });
+    },
+    buildGif: buildCardGif,
     get photoModal() {
       const els = photoModalEls();
       const open = photoModalOpen();
