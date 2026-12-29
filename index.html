@@ -109,6 +109,32 @@
     .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
     .top-cta:active{ transform:scale(.97); }
 
+    /* ---------------- 📸 첫 화면 큰 사진 찍기 CTA (헤더 바로 아래 · ./card/ · 5개 국어) ----------------
+       2026-12-29 사장님 실폰 피드백: "맨 위 사진 찍기가 눈에 전혀 안 띄어" → 스크롤 없이 0.5초 만에 보이는 큰 핑크→코랄→골드 그라데이션 알약(높이 60px+) */
+    .hero-cta-wrap{
+      max-width:var(--maxw); margin:12px auto 0; padding:0 var(--pad);
+      display:flex; justify-content:center;
+    }
+    .hero-cta{
+      display:flex; align-items:center; justify-content:center; gap:9px;
+      width:min(100%, 620px); min-height:60px; padding:9px 16px 9px 14px;
+      border-radius:999px;
+      background:linear-gradient(135deg, #ff9db4 0%, #ff9a8b 38%, #ffb56e 68%, #ffd47e 100%);
+      color:#3d1707; text-decoration:none;
+      border:2px solid rgba(255,255,255,.6);
+      box-shadow:0 14px 30px -10px rgba(255,124,140,.65), 0 4px 0 rgba(196,88,86,.32), inset 0 1px 0 rgba(255,255,255,.65);
+      transition:transform .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .hero-cta:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -10px rgba(255,124,140,.75), 0 4px 0 rgba(196,88,86,.32), inset 0 1px 0 rgba(255,255,255,.65); }
+    .hero-cta:active{ transform:scale(.985); }
+    .hero-cta:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+    .hero-cta-emo{ flex:none; font-size:clamp(22px, 6vw, 28px); line-height:1; filter:drop-shadow(0 2px 2px rgba(120,40,30,.25)); }
+    .hero-cta-tx{ display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; min-width:0; text-align:left; }
+    .hero-cta-tx strong{ font-size:clamp(17px, 4.6vw, 21px); font-weight:900; letter-spacing:-.02em; }
+    .hero-cta-tx small{ font-size:clamp(10.5px, 2.9vw, 12.5px); font-weight:700; color:#7a2f14; letter-spacing:-.01em; opacity:.92; }
+    .hero-cta-arrow{ flex:none; font-size:clamp(18px, 5vw, 22px); font-weight:900; line-height:1; margin-left:1px; }
+
     /* ---------------- Language pill (🌐 KO ▾) ---------------- */
     .top-right{ display:flex; align-items:center; gap:6px; flex:none; min-width:0; }
     .lang-pick{ position:relative; flex:none; }
@@ -797,7 +823,6 @@
       </span>
     </a>
     <div class="top-right">
-      <a class="top-cta" href="./card/" data-i18n-aria="ctaAria"><span aria-hidden="true">📸</span> <span class="cta-txt" data-i18n="cta">캐릭터와 사진 찍기</span></a>
       <div class="lang-pick" id="lang-pick">
         <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
           <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
@@ -816,6 +841,18 @@
   <main>
     <h1 class="sr-only" data-i18n="h1">이상한 나라의 친구들 — Oddling Club</h1>
     <p class="intro-line" data-i18n="introLine">귀여운 친구들과 무료로 사진·카드를 만들어 보세요!</p>
+
+    <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/) ============ -->
+    <div class="hero-cta-wrap">
+      <a class="hero-cta" id="hero-cta" href="./card/" data-i18n-aria="ctaAria">
+        <span class="hero-cta-emo" aria-hidden="true">📸</span>
+        <span class="hero-cta-tx">
+          <strong data-i18n="cta">캐릭터와 사진 찍기</strong>
+          <small data-i18n="ctaSub">무료 · 내 사진 한 장이면 30초 완성!</small>
+        </span>
+        <span class="hero-cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
 
     <!-- ============ 1. Featured video (featured.json) ============ -->
     <section class="hero" id="featured" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
@@ -1608,6 +1645,47 @@
               es: { name:'Dorotea', sub:'', line:'La niña viajera del camino de nubes', long:'La niña viajera del cuento de 1900: vestido de cuadros azul cielo, sombrero de paja, zapatos plateados y un perrito negro en la cesta.' },
               ja: { name:'ドロシー', sub:'', line:'雲の道を歩く旅する女の子', long:'1900年の原作『オズの魔法使い』の旅する女の子。空色のギンガムワンピースに麦わら帽子、銀のくつをはいて、小さな黒い子犬と雲の道を行く。' },
               zh: { name:'多萝西', sub:'', line:'走在云路上的旅行女孩', long:'来自1900年原著《绿野仙踪》的旅行女孩——天蓝格子裙、草帽、银色鞋子，篮子里还有一只小黑狗。' }
+            } },
+          /* 📖 동화 신규 5종 (한국 전래 3 + 세계 명작 2 · 2026-12-29 · card/assets/cast_fairy/{key}.jpg 600×750 · {key}_view.jpg 720×1280) */
+          { key:'dokkaebi', code:'DOKKAEBI', accent:'#d9534f', card:'assets/cast_fairy/dokkaebi.jpg?v=20261229n', view:'assets/cast_fairy/dokkaebi_view.jpg?v=20261229n', cardChar:'dokkaebi',
+            loc: {
+              ko: { name:'꼬마 도깨비', sub:'Dokkaebi', line:'별 박힌 방망이로 신나는 장난을 치는 꼬마 도깨비', long:'한국 전래동화의 장난꾸러기 꼬마 도깨비. 이마에 동그란 뿔 하나, 별이 박힌 도깨비 방망이, 붉은빛·청록빛 색동 조끼 차림으로 콩콩 뛰어다니며 장난을 친답니다.' },
+              en: { name:'Little Dokkaebi', sub:'', line:'A playful little goblin with a star-studded magic bat', long:'The mischievous little goblin from Korean folk tales — one round horn, a star-studded magic bat, and a red-and-teal striped vest as he hops along.' },
+              es: { name:'Pequeño Dokkaebi', sub:'', line:'Un duendecillo travieso con un bate mágico de estrellas', long:'El duendecillo juguetón de los cuentos populares de Corea: un cuerno redondo, un bate mágico lleno de estrellas y un chaleco de rayas rojas y turquesas.' },
+              ja: { name:'ちびドッケビ', sub:'', line:'星の金棒を持ったいたずら好きの小鬼', long:'韓国のむかし話に出てくるいたずら好きのちび小鬼。おでこに丸い角がひとつ、星がついた不思議な金棒、赤と青緑の色鮮やかなベストが目印です。' },
+              zh: { name:'小妖怪', sub:'', line:'拿着星星魔杖的淘气小鬼', long:'韩国民间故事里的淘气小鬼：额头长着一只圆角，拿着镶满星星的魔杖，穿着红蓝相间的彩条马甲蹦蹦跳跳。' }
+            } },
+          { key:'jara', code:'JARA', accent:'#2f9e77', card:'assets/cast_fairy/jara.jpg?v=20261229n', view:'assets/cast_fairy/jara_view.jpg?v=20261229n', cardChar:'jara',
+            loc: {
+              ko: { name:'별주부 자라', sub:'Jara', line:'용왕의 심부름을 나온 익살맞은 자라', long:'한국 전래동화 《토끼의 간》에 나오는 별주부 자라. 깊은 에메랄드빛 등딱지에 금빛 수염, 작은 사모와 남색 금운 조끼를 입고 씩씩하게 걸어가요.' },
+              en: { name:'Jara the Terrapin', sub:'', line:'The witty terrapin on an errand for the Dragon King', long:'Jara the terrapin from the Korean folk tale of the rabbit’s liver — a deep emerald shell, golden whiskers, a little black hat and a navy cloud-pattern vest.' },
+              es: { name:'Jara, la tortuga', sub:'', line:'La tortuga ocurrente que sirve al Rey Dragón', long:'Jara, la tortuga del cuento popular coreano: caparazón verde esmeralda, bigotes dorados, sombrerito negro y chaleco azul marino con nubes doradas.' },
+              ja: { name:'別注部のスッポン', sub:'', line:'竜王のお使いにきたおどけたスッポン', long:'韓国のむかし話『うさぎの肝』に登場する別注部のスッポン。深いエメラルド色の甲羅に金のひげ、小さな黒い帽子と紺色の雲紋ベストがお似合いです。' },
+              zh: { name:'鳖丞相', sub:'', line:'替龙王跑腿的滑稽老鳖', long:'韩国民间故事《兔子的肝》里的鳖丞相：深翡翠色龟壳、金色胡须，戴小黑帽，穿藏青祥云马甲，神气十足。' }
+            } },
+          { key:'daltokki', code:'DALTOKKI', accent:'#f08ba8', card:'assets/cast_fairy/daltokki.jpg?v=20261229n', view:'assets/cast_fairy/daltokki_view.jpg?v=20261229n', cardChar:'daltokki',
+            loc: {
+              ko: { name:'달토끼', sub:'Daltokki', line:'절구공이 들고 달나라에서 내려온 아기 토끼', long:'한국 전래동화의 달토끼. 새하얀 아기 토끼가 코랄빛 금박 배자와 반달 머리핀을 하고, 작은 절구공이를 쥔 채 방그시 웃어요.' },
+              en: { name:'Daltokki', sub:'', line:'The baby moon rabbit with a little pestle', long:'The moon rabbit of Korean folk tales — snow-white fur, a coral-pink hanbok vest with gold trim, a crescent hairpin and a tiny wooden pestle.' },
+              es: { name:'Conejo de la Luna', sub:'', line:'La conejita de la luna con su pequeño mortero', long:'El conejo de la luna de los cuentos populares de Corea: pelo blanco como la nieve, chaleco hanbok coral con bordados dorados, pinza de media luna y un pequeño mazo de madera.' },
+              ja: { name:'月うさぎ', sub:'', line:'きねを持って月からおりてきた子うさぎ', long:'韓国のむかし話の月うさぎ。真っ白な子うさぎがコーラルピンクの金箔ベストと三日月の髪飾りをつけ、小さなきねを握ってにっこり。' },
+              zh: { name:'月兔', sub:'', line:'拿着小捣杵从月亮下来的小兔子', long:'韩国民间故事里的月兔：雪白的小兔子穿着珊瑚粉金边背心，别着月牙发饰，握着小木杵笑盈盈。' }
+            } },
+          { key:'littleprince', code:'LITTLE PRINCE', accent:'#e8b23a', card:'assets/cast_fairy/littleprince.jpg?v=20261229n', view:'assets/cast_fairy/littleprince_view.jpg?v=20261229n', cardChar:'littleprince',
+            loc: {
+              ko: { name:'어린 왕자', sub:'Little Prince', line:'별에서 온 금빛 머리 소년', long:'별나라에서 온 금빛 머리 소년. 미드나이트 블루 망토 안감은 반짝이는 골드, 황금빛 목도리를 나풀거리며 한 손에 작은 별과 가슴에 장미를 달고 있어요.' },
+              en: { name:'Little Prince', sub:'', line:'A golden-haired boy from a tiny star', long:'A golden-haired boy from a little star — a midnight-blue cape with a golden lining, a fluttering golden scarf, a tiny star in one hand and a rose on his chest.' },
+              es: { name:'El Principito', sub:'', line:'Un niño de cabello dorado venido de una estrella', long:'Un niño de cabello dorado venido de una pequeña estrella: capa azul medianoche con forro dorado, bufanda dorada al viento, una estrellita en la mano y una rosa en el pecho.' },
+              ja: { name:'小さな王子さま', sub:'', line:'星からやってきた金髪の少年', long:'小さな星からやってきた金髪の少年。ミッドナイトブルーのマントの裏地は金色、金色のマフラーをなびかせて、手に小さな星と胸にバラを。' },
+              zh: { name:'小王子', sub:'', line:'从星星来的金发少年', long:'来自小小星球的金发少年：午夜蓝斗篷的内衬闪着金光，金色围巾随风飘动，手里举着一颗小星星，胸前别着一朵玫瑰。' }
+            } },
+          { key:'mermaid', code:'MERMAID', accent:'#3fa7c9', card:'assets/cast_fairy/mermaid.jpg?v=20261229n', view:'assets/cast_fairy/mermaid_view.jpg?v=20261229n', cardChar:'mermaid',
+            loc: {
+              ko: { name:'인어공주', sub:'Mermaid', line:'진주빛 비늘 꼬리의 밤색 머리 인어 소녀', long:'1837년 안데르센 원작의 인어공주. 밤색 웨이브 머리에 산호 장식, 터콰이즈·로열블루 진주빛 비늘 꼬리로 파도 사이를 미끄럼치듯 유영해요.' },
+              en: { name:'Mermaid', sub:'', line:'A chestnut-haired mermaid with a pearl-blue tail', long:'The mermaid from Hans Christian Andersen’s 1837 tale — wavy chestnut hair, a coral hairpin and a turquoise-and-royal-blue tail shimmering like pearls.' },
+              es: { name:'Sirenita', sub:'', line:'Una sirenita de cabello castaño y cola color perla', long:'La sirenita del cuento de Andersen de 1837: cabello ondulado castaño, adorno de coral y una cola turquesa y azul real con brillo de perla.' },
+              ja: { name:'人魚姫', sub:'', line:'真珠色のうろこの尾を持つ栗色の髪の人魚', long:'1837年のアンデルセン原作の人魚姫。栗色のウェーブヘアにサンゴの飾り、ターコイズとロイヤルブルーの真珠色のうろこの尾で波をすべります。' },
+              zh: { name:'人鱼公主', sub:'', line:'栗色卷发、珍珠蓝鱼尾的人鱼女孩', long:'来自1837年安徒生童话的人鱼公主：栗色卷发配珊瑚发饰，绿松石与宝蓝交织的珍珠色鳞片尾巴在浪花间游动。' }
             } }
         ]
       }
@@ -1628,7 +1706,7 @@
         docTitle: '이상한 나라의 친구들 — Oddling Club',
         metaDesc: '이상한 나라의 친구들 — Oddling Club. 귀여운 친구들의 영상과 도감, 내 사진으로 캐릭터와 함께 사진·카드를 무료로 만들어 보세요.',
         brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
-        cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동',
+        cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동', ctaSub: '무료 · 내 사진 한 장이면 30초 완성!',
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
@@ -1657,7 +1735,7 @@
         docTitle: 'Oddlings in Wonderland — Oddling Club',
         metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 18 friends, and make free photos and cards with a character using your own photo.',
         brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
-        cta: 'Take a Photo', ctaAria: 'Take a photo with a character',
+        cta: 'Take a Photo', ctaAria: 'Take a photo with a character', ctaSub: 'Free · your photo, ready in 30 seconds!',
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
@@ -1686,7 +1764,7 @@
         docTitle: 'Amigos del País de las Maravillas — Oddling Club',
         metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 18 amigos y fotos y tarjetas gratis con tu personaje.',
         brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
-        cta: 'Foto con personaje', ctaAria: 'Foto con personaje',
+        cta: 'Foto con personaje', ctaAria: 'Foto con personaje', ctaSub: 'Gratis · ¡tu foto lista en 30 segundos!',
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
@@ -1715,7 +1793,7 @@
         docTitle: 'ふしぎな国の友だち — Oddling Club',
         metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と18人の友だち、写真1枚でキャラクターと一緒の写真・カードを無料で作れます。',
         brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
-        cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る',
+        cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る', ctaSub: '無料・写真1枚で30秒かんせい！',
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
@@ -1744,7 +1822,7 @@
         docTitle: '奇幻王国的小伙伴 — Oddling Club',
         metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、18位朋友，用你的照片和角色一起免费制作照片和卡片。',
         brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
-        cta: '和角色合影', ctaAria: '和角色合影',
+        cta: '和角色合影', ctaAria: '和角色合影', ctaSub: '免费 · 一张照片30秒搞定！',
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',
@@ -1875,8 +1953,9 @@
     const mWorld  = $('#m-world');
     const mCta    = $('#m-cta');
     const mCtaTxt = $('#m-cta-txt');
-    /* 친구들(Oddling) 18명 중 카드에서 실제로 고를 수 있는 11명 — 모달 CTA가 그 친구를 바로 선택해 카드를 연다 (나머지 7명은 '다른 친구와 카드 만들기') */
+    /* 친구들(Oddling) 18명 중 카드에서 실제로 고를 수 있는 14명 — 모달 CTA가 그 친구를 바로 선택해 카드를 연다 (나머지 4명은 '다른 친구와 카드 만들기') */
     const ODDLING_CARD_CHAR = { '013': 'hongmi', '001': 'ember', '002': 'nimbo', '003': 'sealo', '004': 'pino', '005': 'lumo',
+      '007': 'kinto', '008': 'tori', '010': 'tiko',
       '014': 'rex', '015': 'tri', '016': 'brachi', '017': 'stego', '018': 'ptera' };
     const mYt     = $('#m-yt');
     const mYtTxt  = $('#m-yt-txt');

@@ -19,6 +19,41 @@
   const FONT_DISPLAY = '"Do Hyeon","Jua","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   const FONT_TEXT = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
 
+  // 🎨 귀여운 한글 폰트 4종 (SIL OFL 1.1 · 자체 호스팅 subset WOFF2 · card/assets/fonts/ · 2026-12-29)
+  //   · 패밀리명을 OD Jua / OD Gaegu / OD Dongle / OD Gamja 로 분리 → 자동 적용 금지(글씨체를 고르기 전에는 지금 모습 그대로 · 첫 로딩 0KB)
+  //   · 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집 바의 글씨체 칩을 누를 때 그 파일 1개만 FontFace.load() 로 불러 등록 → 미리보기·사진·영상 출력 모두 적용
+  const CUTE_FONTS = {
+    jua:    { fam: 'OD Jua',    file: 'assets/fonts/Jua-Regular.subset.woff2' },
+    gaegu:  { fam: 'OD Gaegu',  file: 'assets/fonts/Gaegu-Regular.subset.woff2' },
+    dongle: { fam: 'OD Dongle', file: 'assets/fonts/Dongle-Regular.subset.woff2' },
+    gamja:  { fam: 'OD Gamja',  file: 'assets/fonts/GamjaFlower-Regular.subset.woff2' },
+  };
+  const fontFacesLoading = {};   // id → Promise (중복 load 방지)
+  const fontFacesLoaded = {};    // id → true (document.fonts 등록 완료)
+  function cuteFontCss(id, base) {
+    const f = CUTE_FONTS[id];
+    return f ? ('"' + f.fam + '",' + base) : base;
+  }
+  function loadCuteFont(id) {
+    const f = CUTE_FONTS[id];
+    if (!f) return Promise.resolve(false);
+    if (fontFacesLoaded[id]) return Promise.resolve(true);
+    if (fontFacesLoading[id]) return fontFacesLoading[id];
+    if (typeof FontFace === 'undefined' || !document.fonts) return Promise.resolve(false);
+    fontFacesLoading[id] = new Promise(function (resolve) {
+      try {
+        const face = new FontFace(f.fam, 'url("' + f.file + '")', { style: 'normal', weight: '400', display: 'swap' });
+        face.load().then(function (loaded) {
+          document.fonts.add(loaded);
+          fontFacesLoaded[id] = true;
+          dirty = true;
+          resolve(true);
+        }).catch(function (err) { console.warn('[card] 폰트 로드 실패:', f.file, err); resolve(false); });
+      } catch (e) { console.warn('[card] 폰트 생성 실패:', f.file, e); resolve(false); }
+    });
+    return fontFacesLoading[id];
+  }
+
   // ============================================================
   // 0-A. 다국어 (한국어 기본 · English · Español · 日本語 · 中文)
   //   · 고른 언어만 localStorage 'oddling_lang' 에 저장한다. (사진 데이터 저장은 절대 금지)
@@ -78,8 +113,11 @@
       name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '뽀야', name_parksajang: '박사장', name_jinsang: '진상 아저씨', name_truckbot: '트럭 로봇',
       name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
+      name_dokkaebi: '꼬마 도깨비', name_jara: '별주부 자라', name_daltokki: '달토끼', name_littleprince: '어린 왕자', name_mermaid: '인어공주', name_kinto: '킨토', name_tori: '토리', name_tiko: '티코',
       ps_bbik: '삑! 어서 오세요!',
       ps_jinsang: '너 2027년 술 마시지 마!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
+      ps_kinto: '톡! 금이 가도 더 반짝!', ps_tori: '쿨쿨… 등불 켜 뒀어!', ps_tiko: '앗, 모래시계 또 거꾸로?!',
+      ps_dokkaebi: '콩콩! 신나는 장난!', ps_jara: '토끼야, 같이 가자!', ps_daltokki: '쿵덕쿵덕! 달방아 찧자!', ps_littleprince: '내 별에 놀러 올래?', ps_mermaid: '파도 소리 들리니?',
       phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!',
@@ -88,6 +126,7 @@
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
       modalShare: '📤 카톡·친구에게 보내기',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
+      fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -168,8 +207,11 @@
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
+      name_dokkaebi: 'LITTLE DOKKAEBI', name_jara: 'JARA', name_daltokki: 'DALTOKKI', name_littleprince: 'LITTLE PRINCE', name_mermaid: 'MERMAID', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
       ps_bbik: 'Beep! Welcome!',
       ps_jinsang: 'No drinking in 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
+      ps_kinto: 'Tap! Even gold cracks shine brighter!', ps_tori: 'Zzz… The lantern is on!', ps_tiko: 'Oops, the hourglass flipped again?!',
+      ps_dokkaebi: 'Hop hop! Let’s play!', ps_jara: 'Come along, little rabbit!', ps_daltokki: 'Pound, pound! Moon rice cakes!', ps_littleprince: 'Will you visit my little star?', ps_mermaid: 'Can you hear the waves?',
       phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
@@ -178,6 +220,7 @@
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
       modalShare: '📤 Send to KakaoTalk · Friends',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
+      fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -258,8 +301,11 @@
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
+      name_dokkaebi: 'PEQUEÑO DOKKAEBI', name_jara: 'JARA', name_daltokki: 'CONEJO DE LA LUNA', name_littleprince: 'PRINCIPITO', name_mermaid: 'SIRENITA', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
       ps_bbik: '¡Bip! ¡Bienvenido!',
       ps_jinsang: '¡Sin alcohol en 2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
+      ps_kinto: '¡Tic! ¡Aunque se agriete, brilla más!', ps_tori: 'Zzz… ¡Dejé la luz encendida!', ps_tiko: '¡Ay, el reloj de arena otra vez al revés!',
+      ps_dokkaebi: '¡Boing-boing! ¡A jugar!', ps_jara: '¡Ven, conejito!', ps_daltokki: '¡Pum, pum! ¡Pastelitos de luna!', ps_littleprince: '¿Vienes a mi pequeña estrella?', ps_mermaid: '¿Oyes las olas del mar?',
       phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
@@ -268,6 +314,7 @@
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
       modalShare: '📤 Enviar a KakaoTalk · amigos',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
+      fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -348,8 +395,11 @@
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん', name_truckbot: 'トラックロボ',
       name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
+      name_dokkaebi: 'ちびドッケビ', name_jara: '別注部のスッポン', name_daltokki: '月うさぎ', name_littleprince: '小さな王子さま', name_mermaid: '人魚姫', name_kinto: 'キント', name_tori: 'トリ', name_tiko: 'ティコ',
       ps_bbik: 'ピッ！いらっしゃいませ！',
       ps_jinsang: '2027年はお酒禁止！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
+      ps_kinto: 'トン！ひび割れても、もっとキラキラ！', ps_tori: 'すやすや… ランタンつけておいたよ！', ps_tiko: 'あっ、砂時計また逆さま？！',
+      ps_dokkaebi: 'ぴょんぴょん！いたずらしよ！', ps_jara: 'うさぎさん、一緒に行こう！', ps_daltokki: 'トントン！お月見団子をつこう！', ps_littleprince: 'ぼくの星に遊びにおいでよ！', ps_mermaid: '波の音が聞こえる？',
       phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
@@ -358,6 +408,7 @@
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
       modalShare: '📤 KakaoTalk・友だちに送る',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
+      fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -438,8 +489,11 @@
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
+      name_dokkaebi: '小妖怪', name_jara: '鳖丞相', name_daltokki: '月兔', name_littleprince: '小王子', name_mermaid: '人鱼公主', name_kinto: '金托', name_tori: '托里', name_tiko: '蒂科',
       ps_bbik: '哔！欢迎光临！',
       ps_jinsang: '2027年不许喝酒！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
+      ps_kinto: '嗒！就算裂了也更闪亮！', ps_tori: '呼噜…灯笼我点好啦！', ps_tiko: '啊，沙漏又翻倒啦？！',
+      ps_dokkaebi: '蹦蹦！来玩耍吧！', ps_jara: '兔子呀，一起走吧！', ps_daltokki: '咚咚！一起捣月糕吧！', ps_littleprince: '要来我的小星球玩吗？', ps_mermaid: '听见海浪的声音了吗？',
       phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
@@ -448,6 +502,7 @@
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
       modalShare: '📤 发送到 KakaoTalk · 朋友',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
+      fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -600,14 +655,15 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229m';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229n';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
-      // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load)
-      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera'],
+      // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
+      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera', 'kinto', 'tori', 'tiko'],
       faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp',
         rex: 'assets/worlds/dino/rex_face.webp?v=' + CARD_VER, tri: 'assets/worlds/dino/tri_face.webp?v=' + CARD_VER, brachi: 'assets/worlds/dino/brachi_face.webp?v=' + CARD_VER,
-        stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER },
+        stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER,
+        kinto: 'assets/worlds/oddling/kinto_face.webp?v=' + CARD_VER, tori: 'assets/worlds/oddling/tori_face.webp?v=' + CARD_VER, tiko: 'assets/worlds/oddling/tiko_face.webp?v=' + CARD_VER },
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
@@ -616,7 +672,7 @@
         bbik:       { bbox: [134, 20, 305, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
         cheolkeok:  { bbox: [144, 20, 296, 432] },
-        boya:       { bbox: [61, 20, 378, 432] },
+        boya:       { bbox: [100, 20, 340, 432] },   // 2026-12-29 전신 교체(머리→양발 부츠) — 240×412
         parksajang: { bbox: [143, 20, 297, 432] },
         jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
         truckbot:   { bbox: [68, 20, 372, 432] },
@@ -638,17 +694,42 @@
     },
     fairy: {
       say: 'fairy', dir: 'assets/worlds/fairy/', v: CARD_VER,
-      order: ['alice', 'rabbit', 'red', 'pinocchio'],
+      order: ['alice', 'rabbit', 'red', 'pinocchio', 'dokkaebi', 'jara', 'daltokki', 'littleprince', 'mermaid'],
       poses: {
         alice:     { bbox: [120, 20, 320, 432] },
         rabbit:    { bbox: [75, 20, 364, 432] },
         red:       { bbox: [76, 20, 364, 432] },
         pinocchio: { bbox: [103, 20, 336, 432] },
+        // 📖 동화 신규 5종 (한국 전래 3 + 세계 명작 2 · 2026-12-29) — 440×440 RGBA WebP ≤60KB · bbox 실측값
+        dokkaebi:     { bbox: [92, 20, 347, 432], say: 'dokkaebi' },
+        jara:         { bbox: [84, 20, 356, 432], say: 'jara' },
+        daltokki:     { bbox: [81, 20, 359, 432], say: 'daltokki' },
+        littleprince: { bbox: [62, 20, 378, 432], say: 'littleprince' },
+        mermaid:      { bbox: [80, 20, 359, 432], say: 'mermaid' },
       },
     },
   };
   const WORLD_KEYS = ['oddling', 'bbik', 'saengjon', 'fairy'];
   const WORLD_OF = { hongmi: 'oddling', pino: 'oddling', ember: 'oddling', nimbo: 'oddling', sealo: 'oddling', lumo: 'oddling', rex: 'oddling', tri: 'oddling', brachi: 'oddling', stego: 'oddling', ptera: 'oddling' };
+  // ============================================================
+  // 🐾 친구들(oddling) 탭 — KINTO · TORI · TIKO (1포즈 투명 누끼 · 2026-12-29)
+  //   · card/assets/worlds/oddling/{kinto,tori,tiko}.webp (440×440 RGBA WebP ≤60KB) + {key}_face.webp
+  //   · bbox = 440px 스프라이트 알파 실측값 [x0, y0, x1, 432] (README 수치 그대로)
+  //   · 첫 화면(preload)에는 안 불러온다 — 친구들 탭에서 이 칩을 누르거나 ?world=oddling&char=kinto 딥링크일 때만 lazy load
+  // ============================================================
+  const CUTOUTS = {
+    kinto: { bbox: [26, 20, 414, 432] },
+    tori:  { bbox: [13, 20, 426, 432] },
+    tiko:  { bbox: [63, 20, 376, 432] },
+  };
+  Object.keys(CUTOUTS).forEach(function (key) {
+    const c = CUTOUTS[key];
+    WORLD_OF[key] = 'oddling';
+    c.src = 'assets/worlds/oddling/' + key + '.webp?v=' + CARD_VER;
+    c.face = 'assets/worlds/oddling/' + key + '_face.webp?v=' + CARD_VER;
+    POSES[key] = [{ code: 'CUT', labelKey: 'stand', sayKey: key, hold: 7, hop: 5, sway: 1.4, bbox: c.bbox }];
+    AUTO_SEQ[key] = [0];
+  });
   Object.keys(WORLDS).forEach(function (w) {
     const W = WORLDS[w];
     if (!W.order) return;
@@ -884,6 +965,7 @@
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
     char: { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°)
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
+    ribbonFont: '',          // 리본 글씨체 — '' = 기본(Do Hyeon) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
     ribbonOx: 0,             // 리본 이동 (960×720 좌표 · 리본을 끌면 옮겨짐 · 기본 자리 기준 상대)
     ribbonOy: 0,
     frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
@@ -894,6 +976,9 @@
     frameOy: 0,
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
+    bubbleFont: '',          // 말풍선 글씨체 — '' = 기본(Noto Sans KR) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
+    bubbleOx: 0,             // 말풍선 단독 이동 (960×720 좌표 · 말풍선을 끌면 옮겨짐 · 기본 자리 기준 상대 · 리본과 완전 별개)
+    bubbleOy: 0,
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
@@ -957,6 +1042,19 @@
   }
   const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
   const worldLoading = {};  // 진행 중인 Promise (중복 요청 방지)
+  // 🐾 KINTO · TORI · TIKO (친구들 탭 1포즈 누끼) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
+  const cutLoaded = {};
+  const cutLoading = {};
+  function ensureCutLoaded(key) {
+    if (!CUTOUTS[key] || cutLoaded[key]) return Promise.resolve();
+    if (cutLoading[key]) return cutLoading[key];
+    cutLoading[key] = loadImage(CUTOUTS[key].src).then(function (im) {
+      if (im) images.poses[key + '_CUT'] = im;
+      else console.warn('[card] 세계 스프라이트 로드 실패:', CUTOUTS[key].src);
+      cutLoaded[key] = true; dirty = true;
+    });
+    return cutLoading[key];
+  }
   function ensureWorldLoaded(world) {
     if (world === 'oddling' || worldLoaded[world]) return Promise.resolve();
     if (worldLoading[world]) return worldLoading[world];
@@ -977,7 +1075,7 @@
       jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
     });
     WORLDS.oddling.chars.forEach(function (who) {
-      if (DINO[who]) return;   // 🦕 공룡 5종은 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded
+      if (DINO[who] || CUTOUTS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded · ensureCutLoaded
       POSES[who].forEach(function (p) {
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
@@ -2362,6 +2460,15 @@
     state.ribbonOy = cy - baseY;
     return { cx: cx, cy: cy };
   }
+  // 말풍선 단독 이동( bubbleOx/bubbleOy )을 캔버스 안으로 clamp — 기본 자리 기준 상대값으로 되돌려 쓸 수 있게
+  function clampBubbleTo(bx, by, w, h, tail) {
+    const bs = Math.abs(Math.sin(BUBBLE_ROT)), bc = Math.cos(BUBBLE_ROT);
+    const halfH = (h / 2) * bc + (w / 2) * bs;
+    const cx = clamp(bx + (state.bubbleOx || 0), w / 2 + 8, STAGE_W - w / 2 - 8);
+    const cy = clamp(by + (state.bubbleOy || 0), halfH + 8, STAGE_H - halfH - 8 - tail);
+    state.bubbleOx = cx - bx; state.bubbleOy = cy - by;
+    return { cx: cx, cy: cy };
+  }
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
     if (!text) { lastRibbon = null; return; } // 문구가 비어 있으면 리본 없이 깔끔하게
@@ -2371,7 +2478,7 @@
     if (!lines.length) lines = [text];
     ctx.save();
     let fs = 52 * (state.ribbonScale || 1);
-    const fontStr = function (s) { return '400 ' + s + 'px ' + FONT_DISPLAY; };
+    const fontStr = function (s) { return '400 ' + s + 'px ' + cuteFontCss(state.ribbonFont, FONT_DISPLAY); };
     ctx.font = fontStr(fs);
     let tw = 0;
     for (let i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
@@ -2530,12 +2637,14 @@
     const text = bubbleText(m);
     ctx.save();
     let fs = 34 * (state.bubbleScale || 1);
-    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    const bubbleFam = cuteFontCss(state.bubbleFont, FONT_TEXT);
+    const bubbleFont = function (s) { return '800 ' + s + 'px ' + bubbleFam; };
+    ctx.font = bubbleFont(fs);
     let tw = ctx.measureText(text).width;
     const maxTW = STAGE_W - 28 - 54; // 말풍선이 스테이지 밖으로 나가지 않게 긴 글씨는 줄여서
     if (tw > maxTW) {
       fs = Math.max(18, Math.floor(fs * maxTW / tw));
-      ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+      ctx.font = bubbleFont(fs);
       tw = ctx.measureText(text).width;
     }
     const w = Math.round(tw + 54), h = Math.round(fs * 1.94);
@@ -2550,19 +2659,37 @@
       by = above; // 기본: 캐릭터 머리 바로 위 — 꼬리 끝이 머리를 살짝 가리킨다
     } else {
       // v2026-12-29: 캐릭터가 커서(＋·핀치) 머리 위 여백이 사라지면 예전엔 y=150 으로 내려붙어 얼굴·턱·손을 덮었다
-      //   → 얼굴·손·소품을 가리지 않게 캐릭터 옆 빈 공간으로 비켜 놓는다 (리본·액자와 겹침이 적은 쪽 선택 · 꼬리는 캐릭터 쪽 끝으로)
+      //   → 얼굴·손·소품을 가리지 않게 캐릭터 옆 빈 공간으로 비켜 놓는다 (액자와 겹침이 적은 쪽 선택 · 꼬리는 캐릭터 쪽 끝으로)
+      //   ⚠ 리본을 끌어도 말풍선은 따라가지 않는다(실폰 버그) — 겹침은 오직 리본 '제자리'(ribbonBaseY) 기준으로만 피한다
       const GAP = 10;
-      const rib = lastRibbon;
-      const ribRect = rib ? { x0: rib.x - rib.w / 2, x1: rib.x + rib.w / 2, y0: rib.y - rib.h / 2, y1: rib.y + rib.h / 2 } : null;
       const fg = frameGeomNow();
       const fc = Math.abs(Math.cos(fg.rot)), fs2 = Math.abs(Math.sin(fg.rot));
       const fhw = (fg.halfW || fg.size / 2) * fc + (fg.halfH || fg.size / 2) * fs2;
       const fhh = (fg.halfW || fg.size / 2) * fs2 + (fg.halfH || fg.size / 2) * fc;
       const frameRect = { x0: fg.cx - fhw, x1: fg.cx + fhw, y0: fg.cy - fhh, y1: fg.cy + fhh };
-      const sideY = Math.max(h / 2 + 10, (ribRect ? ribRect.y1 : 0) + 8 + h / 2);
+      const EDGE_PAD = 8;
+      const bsin = Math.abs(Math.sin(BUBBLE_ROT)), bcos = Math.cos(BUBBLE_ROT);
+      const halfBH = (h / 2) * bcos + (w / 2) * bsin;
+      const loBy = EDGE_PAD + halfBH;
+      const hiBy = Math.max(loBy, STAGE_H - EDGE_PAD - halfBH - TAIL);
+      const clampBy = function (y) { return clamp(y, loBy, hiBy); };
+      // 리본 '제자리' 영역 (드래그 위치 무관) — 기본 자리에서 리본이 차지하는 y 구간만 피한다
+      const rb = lastRibbon;
+      const ribHomeY = rb ? ribbonBaseY(rb.fs, rb.h) : 0;
+      const ribHomeRect = rb ? { x0: STAGE_W / 2 - rb.w / 2, x1: STAGE_W / 2 + rb.w / 2, y0: ribHomeY - rb.h / 2, y1: ribHomeY + rb.h / 2 } : null;
+      const yAfterRib = clampBy((ribHomeRect ? ribHomeRect.y1 + 8 : EDGE_PAD) + halfBH);
+      // 캐릭터 머리 높이 옆 — 말풍선 윗변을 머리 꼭대기 근처에 맞춘다
+      const yAtHead = clampBy(Math.max(m.topY + halfBH + 4, yAfterRib));
+      // 사진 프레임 아래(프레임 하단 + 8px) — 사이 여백이 모자라 프레임을 덮게 될 때의 깔끔한 대안
+      const yBelowFrame = clampBy(frameRect.y1 + 8 + halfBH);
+      const leftX = clamp(m.cx - m.halfW - GAP - w / 2, bxMin, bxMax);
+      const rightX = clamp(m.cx + m.halfW + GAP + w / 2, bxMin, bxMax);
       const cands = [
-        { side: 'left',  bx: clamp(m.cx - m.halfW - GAP - w / 2, bxMin, bxMax), by: sideY, tailC: w / 2 - 42 },
-        { side: 'right', bx: clamp(m.cx + m.halfW + GAP + w / 2, bxMin, bxMax), by: sideY, tailC: -(w / 2 - 42) },
+        { side: 'left',  bx: leftX,  by: yAtHead,     tailC: w / 2 - 42 },
+        { side: 'right', bx: rightX, by: yAtHead,     tailC: -(w / 2 - 42) },
+        { side: 'left',  bx: leftX,  by: yBelowFrame, tailC: w / 2 - 42 },
+        { side: 'right', bx: rightX, by: yBelowFrame, tailC: -(w / 2 - 42) },
+        { side: 'center', bx: clamp(m.cx - 2, bxMin, bxMax), by: yAfterRib, tailC: -25 },
         cTop,
       ];
       const mRect = { x0: m.cx - m.halfW, x1: m.cx + m.halfW, y0: m.topY - 4, y1: m.bottomY };
@@ -2574,14 +2701,18 @@
       let best = cTop, bestScore = Infinity;
       for (let i = 0; i < cands.length; i++) {
         const c = cands[i];
-        const r = { x0: c.bx - w / 2, x1: c.bx + w / 2, y0: c.by - h / 2, y1: c.by + h / 2 };
+        // 회전한 말풍선 + 꼬리까지 포함한 실제 차지 영역으로 겹침을 잰다
+        const r = { x0: c.bx - w / 2, x1: c.bx + w / 2, y0: c.by - halfBH, y1: c.by + halfBH + TAIL };
         const score = ovArea(r, mRect) * 1000
-          + (ribRect ? ovArea(r, ribRect) * 6 : 0)
+          + (ribHomeRect ? ovArea(r, ribHomeRect) * 20 : 0)
           + ovArea(r, frameRect) * 4;
         if (score < bestScore - 1) { bestScore = score; best = c; }
       }
       bx = best.bx; by = best.by; tailC = best.tailC; side = best.side;
     }
+    // 말풍선 단독 이동 — 리본을 어디로 끌든 말풍선은 캐릭터 기준 제자리에 (끌었을 때만 옮겨짐)
+    const pb = clampBubbleTo(bx, by, w, h, TAIL);
+    bx = pb.cx; by = pb.cy;
     ctx.translate(bx + bnoise(tick, 71) * 0.9, by + bnoise(tick, 73) * 0.9);
     ctx.rotate(BUBBLE_ROT + bnoise(tick, 79) * 0.008);
     ctx.scale(pop, pop);
@@ -2605,11 +2736,11 @@
     ctx.beginPath(); ctx.moveTo(tA, tbY + 0.6); ctx.lineTo(tP, tTip); ctx.lineTo(tB, tbY + 0.6);
     ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.lineJoin = 'round'; ctx.stroke();
     ctx.fillStyle = '#5A4034'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    ctx.font = bubbleFont(fs);
     // 말풍선 글자는 종이 조각 정중앙에 똑바로
     ctx.fillText(text, 0, -0.5);
     ctx.restore();
-    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim(), side: side };
+    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim(), side: side, ox: state.bubbleOx, oy: state.bubbleOy };
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
@@ -2674,7 +2805,6 @@
     // v2 버그 수정: 콘페티는 모두 리본·사진 액자·캐릭터 뒤(배경 쪽)로 — 얼굴·사진을 가리지 않는다
     drawConfetti(ctx, tick, theme, false);
     drawConfetti(ctx, tick, theme, true);
-    drawRibbon(ctx, tick, theme);
 
     drawFrame(ctx, {
       cx: FRAME_GEO.cx + state.frameOx + bnoise(tick, 23) * 1.0,
@@ -2688,7 +2818,10 @@
     });
 
     const m = drawMascot(ctx, tick);
+    // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 리본 순서로 그린다
+    //   · 리본 문구가 캐릭터 머리에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
     drawBubble(ctx, tick, m);
+    drawRibbon(ctx, tick, theme);
     const tagNom = drawNameSticker(ctx, tick, m, theme);
 
     ctx.restore();
@@ -2965,6 +3098,7 @@
 
   function bindStage() {
     const c = stage.canvas;
+    function kindAt(t) { return t && t.kind ? t.kind : null; }
     let tapOpenGuardUntil = 0; // 인라인 편집을 연 직후 합성 mousedown 이 포커스를 빼앗지 못하게 막는 보호 시간
     c.addEventListener('pointerdown', function (e) {
       try { c.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
@@ -2976,13 +3110,15 @@
         const wasBarOpen = frameBarOpen();
         // 바가 열려 있을 때 프레임/이름표/테이프 위 어디든 잡고 끌면 프레임 전체 이동 (짧은 탭일 때만 pointerup 에서 이름표 편집·바 닫기)
         // 리본은 톡(<8px) = 글씨 편집 · 끌면(≥8px) = 리본 자리 이동
-        const frameGrab = wasBarOpen && target === 'photo' && kind !== 'ribbon';
+        const frameGrab = wasBarOpen && target === 'photo' && kind !== 'ribbon' && kind !== 'bubble';
         if (kind === 'ribbon') target = 'ribbon';
+        // 말풍선도 독립 드래그: 톡(<6px) = 글씨 편집 · 6px 이상 끌면 말풍선만 단독 이동 (리본·캐릭터는 제자리)
+        if (kind === 'bubble') target = 'bubble';
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
         if (kind !== 'frame' && !frameGrab) closeFrameBar();
         tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
-            fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy } };
+            fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy, box: state.bubbleOx, boy: state.bubbleOy } };
         if (!target) { drag = null; return; }
         // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
         drag = { target: target, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
@@ -3013,9 +3149,12 @@
         }
         return;
       }
-      if (tap && tap.id === e.pointerId && !tap.moved && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= TAP_SLOP) {
-        tap.moved = true;
-        c.style.cursor = '';
+      if (tap && tap.id === e.pointerId && !tap.moved) {
+        const slop = (kindAt(tap) === 'bubble') ? 6 : TAP_SLOP;
+        if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) >= slop) {
+          tap.moved = true;
+          c.style.cursor = '';
+        }
       }
       const prev = pointers.get(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -3039,6 +3178,15 @@
         } else if (drag.target === 'ribbon') {
           // 리본을 끌어 옮긴다 (짧은 탭이면 pointerup 에서 기존처럼 글씨 편집 열림)
           state.ribbonOx += dx; state.ribbonOy += dy; clampRibbon();
+        } else if (drag.target === 'bubble') {
+          // 말풍선만 단독으로 끌어 옮긴다 (리본·캐릭터는 그대로 · 짧은 탭이면 글씨 편집)
+          const lb = lastBubble;
+          if (lb) {
+            const baseX = lb.x - (state.bubbleOx || 0), baseY = lb.y - (state.bubbleOy || 0);
+            state.bubbleOx = (state.bubbleOx || 0) + dx; state.bubbleOy = (state.bubbleOy || 0) + dy;
+            const r2 = clampBubbleTo(baseX, baseY, lb.w, lb.h, lb.tail || 18);
+            lb.x = r2.cx; lb.y = r2.cy; lb.ox = state.bubbleOx; lb.oy = state.bubbleOy;
+          }
         }
         dirty = true;
       } else if (pointers.size === 2 && drag.pinchStart > 0) {
@@ -3062,6 +3210,7 @@
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (state.ribbonOx !== cur.orig.rox || state.ribbonOy !== cur.orig.roy) { state.ribbonOx = cur.orig.rox; state.ribbonOy = cur.orig.roy; clampRibbon(); dirty = true; }
+          if (state.bubbleOx !== cur.orig.box || state.bubbleOy !== cur.orig.boy) { state.bubbleOx = cur.orig.box; state.bubbleOy = cur.orig.boy; dirty = true; }
           if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
         }
@@ -3233,7 +3382,7 @@
     if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
     if (inline) closeInline(false);
     closeFrameBar(); // 사진 틀 크기 바와 글씨 편집은 동시에 열지 않는다
-    inline = { kind: kind, original: inlineValueOf(kind), rh: null };
+    inline = { kind: kind, original: inlineValueOf(kind), rh: null, openedAt: (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
     if (kind === 'ribbon') els.input.removeAttribute('maxlength'); // 리본은 줄바꿈 제외 40자·2줄 규칙을 normalizeRibbon 이 다듬는다
     else els.input.setAttribute('maxlength', String(INLINE_LIMITS[kind].maxlen));
     els.input.setAttribute('enterkeyhint', kind === 'ribbon' ? 'enter' : 'done');
@@ -3246,6 +3395,8 @@
     els.wrap.setAttribute('data-kind', kind);
     els.wrap.classList.remove('for-ribbon', 'for-name', 'for-bubble');
     els.wrap.classList.add('for-' + kind);
+    syncInlineFontUI();       // 🎨 글씨체 칩 — 지금 리본·말풍선에 골라 둔 글씨체 표시
+    applyInlineInputFont();   // 입력칸도 고른 글씨체로 미리보기
     positionInline();
     if (kind === 'ribbon' && lastRibbon) inline.rh = lastRibbon.h;
     try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); }
@@ -3254,6 +3405,7 @@
   // ✨ 리본 프리셋 칩 — 탭하면 그 문구를 리본 입력칸에 넣고 커서를 끝으로 옮겨 바로 이어서 수정하게
   function applyRibbonPreset(text) {
     if (!inline || inline.kind !== 'ribbon') return;
+    if (isOpeningTapGuard()) return;   // 편집을 열은 그 탭의 합성 click 이 칩에 떨어지는 것을 무시
     const els = inlineEls();
     if (!els.input) return;
     const val = normalizeRibbon(text);
@@ -3265,6 +3417,46 @@
     const pos = val.length;
     try { els.input.setSelectionRange(pos, pos); } catch (e2) { /* noop */ }
   }
+  // 🎨 글씨체 칩(기본 · 주아 · 개구 · 동글 · 감자꽃) — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보인다
+  //   · 누르면 그 폰트 1파일만 FontFace.load() 로 불러 등록(OD Jua/OD Gaegu/OD Dongle/OD Gamja) → 캔버스 미리보기·사진·영상 출력에 모두 적용
+  function fontFieldOf(kind) { return kind === 'bubble' ? state.bubbleFont : (kind === 'ribbon' ? state.ribbonFont : ''); }
+  // 편집 바가 막 열렸을 때(500ms) 그 탭의 합성 click 이 바로 그 자리에 뜨는 칩(프리셋·글씨체)을 잘못 놀러는 것을 막는다
+  function isOpeningTapGuard() {
+    if (!inline || !inline.openedAt) return false;
+    return (typeof performance !== 'undefined' ? performance.now() : Date.now()) - inline.openedAt < 500;
+  }
+  function syncInlineFontUI() {
+    const box = document.getElementById('inline-fonts');
+    if (!box) return;
+    const cur = inline ? fontFieldOf(inline.kind) : '';
+    box.querySelectorAll('.inline-font').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-font') === cur ? 'true' : 'false');
+    });
+  }
+  function applyInlineInputFont() {
+    const els = inlineEls();
+    if (!els.input || !inline) return;
+    if (inline.kind === 'ribbon') els.input.style.fontFamily = state.ribbonFont ? cuteFontCss(state.ribbonFont, FONT_DISPLAY) : '';
+    else if (inline.kind === 'bubble') els.input.style.fontFamily = state.bubbleFont ? cuteFontCss(state.bubbleFont, FONT_TEXT) : '';
+    else els.input.style.fontFamily = '';
+  }
+  function setFontField(kind, id) {
+    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    if (id && !CUTE_FONTS[id]) id = '';
+    if (kind === 'ribbon') state.ribbonFont = id; else state.bubbleFont = id;
+    syncInlineFontUI();
+    applyInlineInputFont();
+    dirty = true;
+    if (inline && inline.kind === kind) positionInline();
+  }
+  function applyFontChoice(id) {
+    if (!inline) return;
+    const kind = inline.kind;
+    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    if (isOpeningTapGuard()) return;   // 편집을 열은 그 탭의 합성 click 이 글씨체 칩에 떨어지는 것을 무시
+    if (!id) { setFontField(kind, ''); return; }
+    loadCuteFont(id).then(function (ok) { if (ok) setFontField(kind, id); });
+  }
   function closeInline(cancel) {
     if (!inline) return;
     const cur = inline;
@@ -3273,6 +3465,7 @@
     const els = inlineEls();
     if (els.wrap) els.wrap.hidden = true;
     if (els.input && document.activeElement === els.input) els.input.blur();
+    if (els.input) els.input.style.fontFamily = '';
     dirty = true;
   }
   function bindInline() {
@@ -3327,6 +3520,11 @@
     els.wrap.addEventListener('pointerdown', function (e) {
       if (e.target !== els.input) e.preventDefault();
     });
+    // 터치 탭 뒤 브라우저가 보내는 합성 mousedown 도 막는다 — 편집 바가 바로 그 자리에 열려 그 위에 칩(프리셋·글씨체)이 있어도
+    // 합성 mousedown 이 포커스를 body 로 옮겨 입력창 blur → 편집이 닫히는 일이 없다 (실폰 리본 톡 편집 버그 수정)
+    els.wrap.addEventListener('mousedown', function (e) {
+      if (e.target !== els.input) e.preventDefault();
+    });
     function bindSizeBtn(btn, dir) {
       if (!btn) return;
       // pointerdown 에서 바로 처리 · click 은 키보드 Enter(detail 0)만 — 바가 웅촉일 때 다른 버튼에 떨어진 click 무시
@@ -3349,6 +3547,14 @@
       if (!b) return;
       e.preventDefault(); e.stopPropagation();
       applyRibbonPreset(b.textContent || '');
+    });
+    // 🎨 글씨체 칩(리본·말풍선 편집 중에만 보임) — 누르면 그 폰트 1파일만 FontFace.load() 로 불러 적용 (기본 = 기존 글씨체)
+    const fontBox = document.getElementById('inline-fonts');
+    if (fontBox) fontBox.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.inline-font') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      applyFontChoice(b.getAttribute('data-font') || '');
     });
     // 리본 편집 바 왼쪽 ✥ 손잡이를 끌면 편집 중에도 리본 자리가 따라 움직인다
     const grip = els.grip;
@@ -4634,6 +4840,7 @@
     dirty = true;
     const worldP = ensureWorldLoaded(world);
     if (DINO[pick]) return worldP.then(function () { return ensureDinoLoaded(pick); });   // 🦕 공룡 딥링크·칩 진입: 4포즈 스프라이트 로드까지 기다린다
+    if (CUTOUTS[pick]) return Promise.all([worldP, ensureCutLoaded(pick)]).then(function () { return undefined; });   // 🐾 킨토·토리·티코 딥링크: 1포즈 누끼 로드까지 기다린다
     return worldP;
   }
   // ?world=bbik&char=jinsang 딥링크 — 세계·캐릭터 자동 선택 (없는 값은 무시)
@@ -4686,6 +4893,7 @@
     buildPoseChips();
     clampChar();
     if (DINO[who]) ensureDinoLoaded(who);   // 🦕 공룡 칩을 누르면 그때 4포즈 스프라이트를 lazy load
+    if (CUTOUTS[who]) ensureCutLoaded(who);   // 🐾 킨토·토리·티코 칩을 누르면 그때 1포즈 누끼를 lazy load
     dirty = true;
   }
   function setTheme(key) {
@@ -5127,9 +5335,11 @@
         ribbonText: rt, hasRibbon: rt !== '',
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
+        ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont,
         frameOx: state.frameOx, frameOy: state.frameOy,
         frameRot: state.frameRot, frameShape: state.frameShape,
         ribbonOx: state.ribbonOx, ribbonOy: state.ribbonOy, ribbonLines: lastRibbon ? lastRibbon.lines : 0,
+        bubbleOx: state.bubbleOx, bubbleOy: state.bubbleOy,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy, charRot: state.char.rot, charRotSteps: state.char.rotSteps,
@@ -5184,6 +5394,8 @@
         kind: shareState.kind, visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
+    get fonts() { return { list: Object.keys(CUTE_FONTS), loaded: Object.assign({}, fontFacesLoaded), ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont }; },
+    get cutouts() { return { keys: Object.keys(CUTOUTS), loaded: Object.assign({}, cutLoaded), bbox: { kinto: POSES.kinto[0].bbox, tori: POSES.tori[0].bbox, tiko: POSES.tiko[0].bbox } }; },
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
     get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },

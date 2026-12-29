@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229m">
+<link rel="stylesheet" href="styles.css?v=20261229n">
 </head>
 <body>
 
@@ -76,6 +76,14 @@
           <button class="inline-preset" type="button" tabindex="-1" data-preset="1" data-i18n="preset_1">생일 축하해!</button>
           <button class="inline-preset" type="button" tabindex="-1" data-preset="2" data-i18n="preset_2">오늘도 화이팅!</button>
           <button class="inline-preset" type="button" tabindex="-1" data-preset="3" data-i18n="preset_3">항상 고마워요!</button>
+        </div>
+        <!-- 🎨 글씨체 칩 — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보임 · 평소 0px · 누르면 그 폰트 1파일만 FontFace.load() 로 불러와 미리보기·사진·영상 모두 적용 -->
+        <div id="inline-fonts" class="inline-fonts" role="group" aria-label="글씨체" data-i18n-aria="fontAria">
+          <button class="inline-font" type="button" tabindex="-1" data-font="" aria-pressed="true" data-i18n="font_default">기본</button>
+          <button class="inline-font" type="button" tabindex="-1" data-font="jua" aria-pressed="false" data-i18n="font_jua">주아</button>
+          <button class="inline-font" type="button" tabindex="-1" data-font="gaegu" aria-pressed="false" data-i18n="font_gaegu">개구</button>
+          <button class="inline-font" type="button" tabindex="-1" data-font="dongle" aria-pressed="false" data-i18n="font_dongle">동글</button>
+          <button class="inline-font" type="button" tabindex="-1" data-font="gamja" aria-pressed="false" data-i18n="font_gamja">감자꽃</button>
         </div>
       </div>
       <!-- 사진 틀(액자)을 톡! 누를 때만 보이는 작은 크림 종이 플로팅 바 — 크기(－/＋) · 회전(↺/↻) · 모양 5종 — 평소 hidden -->
@@ -236,6 +244,6 @@
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261229m"></script>
+<script src="app.js?v=20261229n"></script>
 </body>
 </html>
