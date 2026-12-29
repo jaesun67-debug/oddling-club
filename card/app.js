@@ -125,7 +125,8 @@
       modalGuide: '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
       modalShare: '📤 카톡·친구에게 보내기',
-      modalKakao: '💬 카카오톡으로 초대하기', topKakao: '💬 카카오톡으로 초대하기', kakaoAria: '카카오톡으로 초대하기',
+      modalKakao: '💬 이 카드를 카톡으로 보내기', kakaoCardAria: '이 카드를 카카오톡으로 보내기',
+      kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
@@ -220,7 +221,8 @@
       modalGuide: '👇 Press and hold the photo to save it to your gallery!',
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
       modalShare: '📤 Send to KakaoTalk · Friends',
-      modalKakao: '💬 Invite on KakaoTalk', topKakao: '💬 Invite on KakaoTalk', kakaoAria: 'Invite on KakaoTalk',
+      modalKakao: '💬 Send this card on KakaoTalk', kakaoCardAria: 'Send this card on KakaoTalk',
+      kakaoCardUploading: '💬 Sending to KakaoTalk…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
@@ -315,7 +317,8 @@
       modalGuide: '👇 ¡Mantén pulsada la foto para guardarla en tu galería!',
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
       modalShare: '📤 Enviar a KakaoTalk · amigos',
-      modalKakao: '💬 Invitar por KakaoTalk', topKakao: '💬 Invitar por KakaoTalk', kakaoAria: 'Invitar por KakaoTalk',
+      modalKakao: '💬 Enviar esta tarjeta por KakaoTalk', kakaoCardAria: 'Enviar esta tarjeta por KakaoTalk',
+      kakaoCardUploading: '💬 Enviando a KakaoTalk…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
@@ -410,7 +413,8 @@
       modalGuide: '👇 写真を長押ししてギャラリーに保存してください！',
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
       modalShare: '📤 KakaoTalk・友だちに送る',
-      modalKakao: '💬 カカオトークで招待', topKakao: '💬 カカオトークで招待', kakaoAria: 'カカオトークで招待',
+      modalKakao: '💬 このカードをカカオトークで送る', kakaoCardAria: 'このカードをカカオトークで送る',
+      kakaoCardUploading: '💬 カカオトークに送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
@@ -505,7 +509,8 @@
       modalGuide: '👇 长按照片保存到相册吧！',
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
       modalShare: '📤 发送到 KakaoTalk · 朋友',
-      modalKakao: '💬 用 KakaoTalk 邀请', topKakao: '💬 用 KakaoTalk 邀请', kakaoAria: '用 KakaoTalk 邀请',
+      modalKakao: '💬 用 KakaoTalk 发送这张卡', kakaoCardAria: '用 KakaoTalk 发送这张卡',
+      kakaoCardUploading: '💬 正在发送到 KakaoTalk…', kakaoCardFallback: '卡片上传失败，将改用洪米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
@@ -3922,9 +3927,12 @@
     title: '캐릭터로 인사하기',
     description: '귀여운 캐릭터로 신년 인사하세요!',
     imageUrl: 'https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg',
+    imageWidth: 854, imageHeight: 480,   // 홍미 새해 표지 원본 16:9 — 카톡이 1:1로 자르지 않게 비율 명시
     button: '나도 만들기 →',
     url: 'https://oddlingclub.com/card/'
   };
+  // 내 카드(1280×960 JPEG · 4:3) — 사진 모달의 카톡 버튼이 올리는 진짜 카드 크기
+  const KAKAO_CARD_W = EXPORT_W, KAKAO_CARD_H = EXPORT_H;
   function kakaoInit() {
     try {
       if (!window.Kakao || typeof window.Kakao.init !== 'function') return false;
@@ -3940,23 +3948,126 @@
       if (photoModalOpen()) setModalStatus(t('shareFail')); else setStatus(t('shareFail'), true);
     });
   }
-  function onKakaoInviteClick() {
+  // 카톡 피드 템플릿 — imageWidth/imageHeight 를 명시해야 카톡이 1:1 로 자르지 않고 원본 비율 그대로 띄운다
+  function kakaoFeedTemplate(imageUrl, imageWidth, imageHeight) {
+    return {
+      objectType: 'feed',
+      content: {
+        title: KAKAO_SHARE.title,
+        description: KAKAO_SHARE.description,
+        imageUrl: imageUrl,
+        imageWidth: imageWidth,
+        imageHeight: imageHeight,
+        link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
+      },
+      buttons: [{
+        title: KAKAO_SHARE.button,
+        link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
+      }]
+    };
+  }
+  // 홍미 기본 표지(854×480)로 카톡 피드 보내기 — uploadImage 미지원·실패 시 폴백
+  function sendKakaoDefaultPoster() {
+    return window.Kakao.Share.sendDefault(kakaoFeedTemplate(KAKAO_SHARE.imageUrl, KAKAO_SHARE.imageWidth, KAKAO_SHARE.imageHeight));
+  }
+
+  // 💬 이 카드를 카톡으로 보내기 — 1탭 진짜 카드 카톡 공유 (Kakao.Share.uploadImage → sendDefault)
+  //   ① 1280×960 JPEG(내 카드)를 카카오 서버에 업로드 → res.infos.original.url
+  //   ② sendDefault 피드: 그 URL · imageWidth 1280 · imageHeight 960 (4:3) · 제목/설명 · [나도 만들기 →]
+  //   · 카카오 이미지 업로드 한도: 5MB 이하 · 최대 100일 보관 후 자동 삭제 (공식 문서) · 우리 서버 저장 0
+  //   · PC(팝업 방식)는 클릭 즉시 빈 창('sharer')을 미리 잡아 둬 await 뒤 팝업 차단을 피한다
+  //   · SDK 미지원·업로드 실패 → 홍미 기본 표지(854×480)로 폴백 + 정직한 안내 · SDK 자체가 없으면 링크 복사
+  let kakaoCardBusy = false;
+  const kakaoCardInfo = { lastUrl: '', lastW: 0, lastH: 0, fallback: false, error: '' };
+  function modalKakaoCardFile() {
+    const els = photoModalEls();
+    let blob = photoModalState.cardBlob || null;
+    if (!blob) {
+      const src = els.img && els.img.getAttribute('src');
+      if (src && src.indexOf('data:image/') === 0) blob = dataUrlToBlob(src);
+    }
+    if (!blob || !blob.size) return null;
+    try { return new File([blob], photoModalState.fileName || 'oddling_card.jpg', { type: 'image/jpeg' }); }
+    catch (e) { return null; }
+  }
+  function onKakaoCardClick() {
+    if (kakaoCardBusy) return;
+    const btn = photoModalEls().kakao;
     if (!kakaoInit() || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== 'function') { kakaoFallback(); return; }
+    const file = modalKakaoCardFile();
+    if (!file) { kakaoFallback(); return; }
+
+    // PC(데스크톱 팝업 방식)만 — 클릭과 같은 호출 스택에서 빈 창을 미리 열어 둔다 (await 뒤 팝업 차단 방지)
+    const desktopPopup = !isMobileDevice() && !isInAppBrowser();
+    let preWin = null;
+    if (desktopPopup) {
+      try { preWin = window.open('', 'sharer', 'width=480,height=700,scrollbars=yes,resizable=1'); } catch (e) { preWin = null; }
+      if (!preWin) {   // 이미 팝업이 막힌 설정 — 정직하게 안내 + 링크 복사
+        setModalStatus(t('kakaoCardBlocked'));
+        copyText(SHARE_URL);
+        return;
+      }
+    }
+    function closePre() { try { if (preWin && !preWin.closed) preWin.close(); } catch (e) { /* noop */ } }
+
+    kakaoCardBusy = true;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    setModalStatus(t('kakaoCardUploading'));
+    function done() {
+      kakaoCardBusy = false;
+      if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+    }
+
+    if (typeof window.Kakao.Share.uploadImage !== 'function') {   // uploadImage 미지원 → 홍미 기본 표지로 폴백
+      let ok = true, ret;
+      try { ret = sendKakaoDefaultPoster(); } catch (e) { ok = false; ret = null; }
+      if (desktopPopup && !ret) ok = false;
+      done();
+      if (!ok) { closePre(); setModalStatus(t('kakaoCardBlocked')); copyText(SHARE_URL); return; }
+      kakaoCardInfo.fallback = true;
+      setModalStatus(t('kakaoCardFallback'));
+      return;
+    }
+
+    // FileList 로 전달 (SDK 공식 시그니처) — DataTransfer 미지원 구형 브라우저는 File 배열로 시도
+    let fileList = null;
     try {
-      window.Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: {
-          title: KAKAO_SHARE.title,
-          description: KAKAO_SHARE.description,
-          imageUrl: KAKAO_SHARE.imageUrl,
-          link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
-        },
-        buttons: [{
-          title: KAKAO_SHARE.button,
-          link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
-        }]
-      });
-    } catch (e) { kakaoFallback(); }
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileList = dt.files;
+    } catch (e) { fileList = null; }
+    const payload = fileList && fileList.length ? fileList : [file];
+
+    window.Kakao.Share.uploadImage({ file: payload }).then(function (res) {
+      const info = res && res.infos && res.infos.original ? res.infos.original : null;
+      const url = info && typeof info.url === 'string' ? info.url : '';
+      if (!url) throw new Error('Kakao uploadImage: no original.url');
+      const w = Number(info.width) || KAKAO_CARD_W, h = Number(info.height) || KAKAO_CARD_H;
+      kakaoCardInfo.lastUrl = url; kakaoCardInfo.lastW = w; kakaoCardInfo.lastH = h; kakaoCardInfo.fallback = false; kakaoCardInfo.error = '';
+      let ret;
+      try { ret = window.Kakao.Share.sendDefault(kakaoFeedTemplate(url, w, h)); } catch (e2) { ret = null; }
+      done();
+      if (desktopPopup && !ret) {   // 그사이 팝업이 차단됨 → 정직한 안내
+        closePre();
+        setModalStatus(t('kakaoCardBlocked'));
+        copyText(SHARE_URL);
+        return;
+      }
+      setModalStatus('');
+    }).catch(function (err) {
+      console.warn('[card] 카톡 이미지 업로드 실패 — 홍미 기본 표지로 폴백', err && (err.name || err.code || err.message || err));
+      kakaoCardInfo.fallback = true; kakaoCardInfo.error = String((err && (err.code || err.message)) || err || '');
+      let ret = null;
+      try { ret = sendKakaoDefaultPoster(); } catch (e3) { ret = null; }
+      done();
+      if (desktopPopup && !ret) {   // 팝업 차단됨 → 정직하게 안내 + 링크 복사
+        closePre();
+        setModalStatus(t('kakaoCardBlocked'));
+        copyText(SHARE_URL);
+        return;
+      }
+      setModalStatus(t('kakaoCardFallback'));
+    });
   }
   // 빈 액자(사진 없음) 탭 → 사진 업로드(#photo-input) 열기
   function openPhotoPicker() {
@@ -4165,7 +4276,7 @@
     if (els.guide) els.guide.textContent = t('modalGuide');
     if (els.close) els.close.textContent = t('modalClose');
     if (els.x) els.x.setAttribute('aria-label', t('modalCloseAria'));
-    if (els.kakao) els.kakao.textContent = t('modalKakao');
+    if (els.kakao) { els.kakao.textContent = t('modalKakao'); els.kakao.setAttribute('aria-label', t('kakaoCardAria')); }
     // 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 를 지원하는 스마트폰에서만 표시 (PC·미지원 인앱은 자동 숨김)
     photoModalState.shareBlob = null; photoModalState.shareFile = null;
     if (els.share) {
@@ -4200,7 +4311,7 @@
     if (!els.modal) return;
     if (els.x) els.x.addEventListener('click', closePhotoModal);
     if (els.close) els.close.addEventListener('click', closePhotoModal);
-    if (els.kakao) els.kakao.addEventListener('click', onKakaoInviteClick);
+    if (els.kakao) els.kakao.addEventListener('click', onKakaoCardClick);
     // 📤 모달 안 카톡·친구 보내기 — navigator.share({files}) · 실패·취소는 거짓 토스트 없이 모달 유지
     if (els.share) els.share.addEventListener('click', function () {
       const f = photoModalState.shareFile;
@@ -5225,9 +5336,6 @@
     // 상단 📤 공유 버튼 (페이지 링크 공유 / 복사)
     const topShareBtn = document.getElementById('top-share-btn');
     if (topShareBtn) topShareBtn.addEventListener('click', onTopShareClick);
-    // 상단 💬 카카오톡으로 초대하기 (카카오 JS SDK · Kakao.Share)
-    const topKakaoBtn = document.getElementById('top-kakao-btn');
-    if (topKakaoBtn) topKakaoBtn.addEventListener('click', onKakaoInviteClick);
   }
 
   // ============================================================
@@ -5371,6 +5479,7 @@
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
   window.__unifiedDebug = {
     get ready() { return window.__unifiedReady === true; },
+    get kakaoCard() { return Object.assign({}, kakaoCardInfo); },
     get fps() { return FPS; },
     get tick() { return curTick(); },
     get lang() { return lang; },
@@ -5435,7 +5544,8 @@
       const img = els.img;
       const out = { open: open, inApp: photoModalState.inApp, autoDownload: photoModalState.autoDownload, fileName: photoModalState.fileName,
         shareVisible: !!(els.share && !els.share.hidden), shareBlob: !!photoModalState.shareBlob, shareLabel: els.share ? els.share.textContent : '',
-        shareBtnInModalHtml: !!els.share };
+        shareBtnInModalHtml: !!els.share,
+        kakaoLabel: els.kakao ? els.kakao.textContent : '', kakaoDisabled: !!(els.kakao && els.kakao.disabled), kakaoBusy: kakaoCardBusy };
       if (!open || !els.modal) return out;
       const r = els.modal.getBoundingClientRect();
       const ir = img ? img.getBoundingClientRect() : null;

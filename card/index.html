@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229r">
+<link rel="stylesheet" href="styles.css?v=20261229s">
 </head>
 <body>
 
@@ -37,9 +37,6 @@
     <div class="top-right">
       <button id="top-share-btn" class="top-share-btn" type="button" aria-label="축하 카드 페이지 링크 공유하기">
         <span id="top-share-label">📤 공유</span>
-      </button>
-      <button id="top-kakao-btn" class="top-share-btn top-kakao-btn" type="button" aria-label="카카오톡으로 초대하기" data-i18n-aria="kakaoAria">
-        <span id="top-kakao-label" data-i18n="topKakao">💬 카카오톡으로 초대하기</span>
       </button>
       <div class="lang-pick" id="lang-pick">
         <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
@@ -242,14 +239,14 @@
   <div class="photo-modal-actions">
     <!-- 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 지원 스마트폰에서만 표시 (PC·미지원 인앱 자동 숨김 · JS 가 hidden 해제) -->
     <button id="photo-modal-share" class="photo-modal-share" type="button" hidden data-i18n="modalShare">📤 카톡·친구에게 보내기</button>
-    <!-- 💬 카카오톡으로 초대하기 — 카카오 JS SDK(Kakao.Share)로 홍미 새해 인사 카드 보내기 -->
-    <button id="photo-modal-kakao" class="photo-modal-share photo-modal-kakao" type="button" data-i18n="modalKakao" data-i18n-aria="kakaoAria" aria-label="카카오톡으로 초대하기">💬 카카오톡으로 초대하기</button>
+    <!-- 💬 이 카드를 카톡으로 보내기 — Kakao.Share.uploadImage 1탭(내가 만든 진짜 카드 + [나도 만들기 →]) · 실패 시 홍미 기본 표지 폴백 -->
+    <button id="photo-modal-kakao" class="photo-modal-share photo-modal-kakao" type="button" data-i18n="modalKakao" data-i18n-aria="kakaoCardAria" aria-label="이 카드를 카카오톡으로 보내기">💬 이 카드를 카톡으로 보내기</button>
     <button id="photo-modal-close" class="photo-modal-close" type="button" data-i18n="modalClose">✕ 닫기</button>
   </div>
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229r"></script>
+<script src="app.js?v=20261229s"></script>
 </body>
 </html>
