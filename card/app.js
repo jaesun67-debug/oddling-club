@@ -775,7 +775,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229aa';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ab';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -4341,6 +4341,27 @@
     wrap.style.left = Math.round(left) + 'px';
     wrap.style.top = Math.round(top) + 'px';
   }
+  // 인라인 편집을 열 때 입력칸에 채우는 '지금 카드에 보이는 글씨' — 직접 쓴 적이 없어도 테마 기본 인사(리본)·포즈 기본 대사(말풍선)는
+  //   진짜 글씨처럼 채워 둔다 → 그 중간을 톡 찍어 "정미년 " 같은 말을 끼워 넣을 수 있다 (2026-12-29 제보 수정)
+  //   · 이름표의 점선 '이름' 안내는 글씨가 아니라 placeholder 로만 둔다 (state.name 그대로)
+  function inlineOpenText(kind) {
+    if (kind === 'ribbon') return ribbonText();   // state.message 가 비면 테마 기본 인사('2027 새해 복 많이 받으세요!') — 카드에 보이는 그대로
+    if (kind === 'bubble') {
+      const cb = state.customBubble || '';
+      if (cb.trim()) return cb;
+      const d = lastMascot ? sayOf(lastMascot.pose) : '';
+      // 말풍선 글씨 한도(24자) 안의 기본 대사만 채운다 — 한도를 넘는 기본 대사(일부 외국어)는 예전처럼 placeholder 로만 보인다
+      return (d && d.length <= INLINE_LIMITS.bubble.maxlen) ? d : '';
+    }
+    return inlineValueOf(kind);
+  }
+  // 인라인 입력칸 커서를 맨 끝에 '접힌 상태(선택 없음)'로 조용히 놓는다 — 전체 선택(.select()) 금지!
+  //   · 예전엔 열리는 순간 전체가 선택돼 글자를 치면 기존 문구가 통째로 덮였다('꼭 처음부터 다시 써야 돼' 제보)
+  function placeInlineCaretAtEnd(input) {
+    if (!input) return;
+    const end = String(input.value == null ? '' : input.value).length;
+    try { input.setSelectionRange(end, end); } catch (e) { /* noop */ }
+  }
   function openInline(kind) {
     if (!INLINE_LIMITS[kind]) return;
     if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
@@ -4358,7 +4379,7 @@
     else if (kind === 'name') els.input.placeholder = t('namePh');
     else els.input.placeholder = (lastMascot && !(state.customBubble || '').trim()) ? sayOf(lastMascot.pose) : '';
     els.input.setAttribute('aria-label', t(kind === 'ribbon' ? 'msgAria' : kind === 'name' ? 'nameAria' : 'bubbleAria'));
-    els.input.value = inlineValueOf(kind);
+    els.input.value = inlineOpenText(kind);   // ✏️ 기존 글씨(카드에 보이는 그대로)를 채워 둔다 — 비우거나 전체 선택하지 않는다
     els.wrap.hidden = false;
     els.wrap.setAttribute('data-kind', kind);
     els.wrap.classList.remove('for-ribbon', 'for-name', 'for-bubble');
@@ -4369,7 +4390,19 @@
     positionInline();
     if (kind === 'ribbon' && lastRibbon) inline.rh = lastRibbon.h;
     try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); }
-    try { els.input.select(); } catch (e2) { /* noop */ }
+    // ✏️ 기존 글씨는 그대로 두고 커서만 맨 끝에 조용히 놓는다 (전체 선택 금지 → 입력칸 안 원하는 글자 사이를 톡/드래그해 커서를 옮겨 중간 삽입·수정)
+    placeInlineCaretAtEnd(els.input);
+    // 모바일 브라우저는 키보드가 붙는 순간 전체 선택·맨 앞 커서를 뒤늦게 다시 만들 수 있어 잠깐 뒤 한 번 더 확인한다.
+    //   · 사용자가 그 전에 입력칸을 직접 만졌으면(userCaret) 커서를 건드리지 않는다.
+    const opened = inline;
+    const caretGuard = function () {
+      if (inline !== opened || opened.userCaret) return;
+      const inp = inlineEls().input;
+      if (!inp || document.activeElement !== inp) return;
+      const end = inp.value.length;
+      if (inp.selectionStart !== end || inp.selectionEnd !== end) placeInlineCaretAtEnd(inp);
+    };
+    opened.caretTimers = [setTimeout(caretGuard, 80), setTimeout(caretGuard, 350)];
   }
   // ✨ 리본 프리셋 칩 — 탭하면 그 문구를 리본 입력칸에 넣고 커서를 끝으로 옮겨 바로 이어서 수정하게
   function applyRibbonPreset(text) {
@@ -4470,6 +4503,7 @@
     if (!inline) return;
     const cur = inline;
     inline = null;
+    if (cur.caretTimers) { cur.caretTimers.forEach(function (id) { clearTimeout(id); }); cur.caretTimers = null; }
     if (cancel) setInlineValue(cur.kind, cur.original);
     const els = inlineEls();
     if (els.wrap) els.wrap.hidden = true;
@@ -4484,6 +4518,11 @@
   function bindInline() {
     const els = inlineEls();
     if (!els.wrap || !els.input) return;
+    // 사용자가 입력칸을 직접 만졌으면(탭으로 커서 옮기기·드래그·타이핑) 열 때의 자동 커서 배치를 더는 하지 않는다
+    const markUserCaret = function () { if (inline) inline.userCaret = true; };
+    els.input.addEventListener('pointerdown', markUserCaret);
+    els.input.addEventListener('keydown', markUserCaret);
+    els.input.addEventListener('input', markUserCaret);
     els.input.addEventListener('input', function () {
       if (!inline) return;
       const kind = inline.kind;
