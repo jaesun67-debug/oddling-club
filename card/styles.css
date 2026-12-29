@@ -257,6 +257,39 @@ body{
 .inline-font[data-font="gaegu"]{font-family:"OD Gaegu",var(--font)}
 .inline-font[data-font="dongle"]{font-family:"OD Dongle",var(--font)}
 .inline-font[data-font="gamja"]{font-family:"OD Gamja",var(--font)}
+/* 🎀 리본 모양 칩 6종 + 🎨 글씨 색깔 스와치 5종 — 리본(for-ribbon)·말풍선(for-bubble) 편집이 열렸을 때만 (평소 0px · 평소 화면은 1px도 건드리지 않는다) */
+.inline-stylebar{
+  order:-3;flex:1 0 100%;
+  display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;
+  padding:0 2px 2px;
+}
+.inline-edit.for-ribbon .inline-stylebar,
+.inline-edit.for-bubble .inline-stylebar{display:flex}
+.inline-edit.for-bubble .inline-shapes,
+.inline-edit.for-bubble .inline-style-sep{display:none}
+.inline-shapes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;min-width:0}
+.inline-shape{
+  flex:none;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px 0 5px;border-radius:999px;
+  border:1.5px solid #E3D2B2;background:#FFF6E2;color:#7A5B36;
+  font:inherit;font-weight:800;font-size:10.5px;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(174,145,107,.35);
+}
+.inline-shape svg{display:block;width:15px;height:15px;pointer-events:none}
+.inline-shape[aria-checked="true"]{background:#FFE7C2;border-color:#E2B96A;color:#8A4F1D;box-shadow:inset 0 1px 0 #FFF8E6}
+.inline-shape:active{transform:translateY(1px);box-shadow:none;background:#FFEFD0}
+@media (hover:hover){ .inline-shape:hover{background:#FFF1D6} }
+.inline-style-sep{flex:none;width:1.5px;height:18px;border-radius:2px;background:#E9D9BB;margin:0 2px}
+.inline-colors{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.inline-color{
+  flex:none;width:23px;height:23px;padding:0;border-radius:50%;
+  border:2px solid rgba(90,60,30,.30);background:var(--sw,#4a2c1c);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(174,145,107,.35);
+}
+.inline-color[data-color="#ffffff"]{border-color:#BFA57F}
+.inline-color[aria-checked="true"]{box-shadow:0 0 0 2px #FFFDF8, 0 0 0 3.5px #D9952B}
+.inline-color:active{transform:translateY(1px)}
+@media (hover:hover){ .inline-color:hover{filter:brightness(1.06)} }
 /* ✓ 완료 버튼 — 데스크톱 인라인 편집에서는 숨김(Enter·바깥 탭으로 닫힘) · 모바일 키보드 위 편집 바(.is-dock)에서만 보임 */
 .inline-done{display:none}
 /* ---------- 📱 모바일 텍스트 편집 패널 (캡컷식 패널 전환) — 리본·말풍선·이름표를 톡 찍으면 아래 .panel 자리가 통째로 텍스트 편집 모드로 바뀐다 ----------
@@ -297,11 +330,22 @@ body{
 }
 .inline-edit.is-dock .inline-fonts::-webkit-scrollbar{display:none}
 .inline-edit.is-dock .inline-font{flex:none;height:26px;padding:0 9px;font-size:11.5px}
+/* 리본 모양 칩 줄 + 색깔 스와치 줄 — 모바일에서는 두 줄 모두 한눈에 보이게 (스크롤 없이 · 리본·말풍선일 때만 · 기본 규칙 그대로) */
+.inline-edit.is-dock .inline-stylebar{
+  order:3;flex:1 0 100%;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:4px 6px;padding:0;overflow:visible;
+}
+.inline-edit.is-dock .inline-shapes{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:4px}
+.inline-edit.is-dock .inline-shape{height:28px;padding:0 6px 0 4px;gap:2px;font-size:10.5px}
+.inline-edit.is-dock .inline-shape svg{width:14px;height:14px}
+.inline-edit.is-dock .inline-style-sep{display:none}
+.inline-edit.is-dock .inline-colors{flex:none;gap:7px}
+.inline-edit.is-dock .inline-color{width:27px;height:27px}
 /* 한 줄 조작 바: －/＋ 크기 · 리본 프리셋 4칩(가로 스크롤) · ✓ 완료 */
-.inline-edit.is-dock .inline-size{order:3;flex:none;gap:4px}
+.inline-edit.is-dock .inline-size{order:4;flex:none;gap:4px}
 .inline-edit.is-dock .inline-size-btn{width:34px;height:34px;border-radius:10px;font-size:16px}
 .inline-edit.is-dock .inline-presets{
-  order:4;flex:1 1 0;min-width:0;
+  order:5;flex:1 1 0;min-width:0;
   flex-wrap:nowrap;justify-content:flex-start;gap:4px;
   padding:0;overflow-x:auto;overflow-y:hidden;
   scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
@@ -310,7 +354,7 @@ body{
 .inline-edit.is-dock .inline-preset{flex:none;height:34px;padding:0 11px;font-size:12px}
 .inline-edit.is-dock .inline-done{
   display:inline-flex;align-items:center;justify-content:center;
-  order:5;flex:none;margin-left:auto;height:34px;padding:0 14px;border-radius:10px;
+  order:6;flex:none;margin-left:auto;height:34px;padding:0 14px;border-radius:10px;
   border:1.5px solid #E39AAF;background:linear-gradient(180deg,#FFE3EA,#FBD2DC);color:#8D3850;
   font:inherit;font-size:13px;font-weight:900;letter-spacing:-.2px;line-height:1;
   white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;

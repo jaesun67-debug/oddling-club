@@ -81,7 +81,7 @@
       charRotLeftAria: '캐릭터 왼쪽으로 10도 회전', charRotRightAria: '캐릭터 오른쪽으로 10도 회전',
       charRotLeftTitle: '왼쪽으로 10°', charRotRightTitle: '오른쪽으로 10°', flipAria: '캐릭터 좌우 뒤집기',
       nameDefault: '뽀야',
-      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본은 끌면 옮겨지고 톡 누르면 그 자리에서 두 줄까지 글씨를 고칠 수 있어요. 사진 틀을 톡 누르면 크기·회전·모양 바가 떠요.',
+      stageAria: '축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요. 위쪽 리본은 끌면 옮겨지고 톡 누르면 그 자리에서 세 줄까지 글씨를 고칠 수 있어요. 사진 틀을 톡 누르면 크기·회전·모양 바가 떠요.',
       stageSecAria: '축하 카드 미리보기', panelAria: '카드 만들기',
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
       poseStripAria: '동작 포즈',
@@ -129,6 +129,8 @@
       kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
+      rshapeAria: '리본 모양', rshape_paper: '종이', rshape_pill: '알약', rshape_gold: '금박', rshape_cloud: '구름', rshape_festive: '축제', rshape_none: '없음',
+      textColorAria: '글씨 색깔', color_brown: '기본 브라운', color_black: '검정', color_red: '새해 빨강', color_white: '흰색 (어두운 외곽선 자동)', color_gold: '골드',
       editDone: '✓ 완료',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
@@ -178,7 +180,7 @@
       charRotLeftAria: 'Rotate character left 10°', charRotRightAria: 'Rotate character right 10°',
       charRotLeftTitle: 'Left 10°', charRotRightTitle: 'Right 10°', flipAria: 'Flip character left–right',
       nameDefault: 'Boya',
-      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Drag the ribbon to move it, or tap it to edit up to two lines right there. Tap the photo frame to open its size, rotate and shape bar.',
+      stageAria: 'Card preview. Drag the photo or the character to move it; pinch or scroll to resize. Drag the ribbon to move it, or tap it to edit up to three lines right there. Tap the photo frame to open its size, rotate and shape bar.',
       stageSecAria: 'Card preview', panelAria: 'Make your card',
       mascotStripAria: 'Choose a character — swipe sideways',
       poseStripAria: 'Pose',
@@ -226,6 +228,8 @@
       kakaoCardUploading: '💬 Sending to KakaoTalk…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      rshapeAria: 'Ribbon shape', rshape_paper: 'Paper', rshape_pill: 'Pill', rshape_gold: 'Gold', rshape_cloud: 'Cloud', rshape_festive: 'Party', rshape_none: 'None',
+      textColorAria: 'Text color', color_brown: 'Classic brown', color_black: 'Black', color_red: 'New Year red', color_white: 'White (dark outline added)', color_gold: 'Gold',
       editDone: '✓ Done',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
@@ -275,7 +279,7 @@
       charRotLeftAria: 'Girar el personaje a la izquierda 10°', charRotRightAria: 'Girar el personaje a la derecha 10°',
       charRotLeftTitle: 'Izquierda 10°', charRotRightTitle: 'Derecha 10°', flipAria: 'Voltear el personaje',
       nameDefault: 'Boya',
-      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Arrastra la cinta para moverla o tócala para editar hasta dos líneas ahí mismo. Toca el marco de la foto para abrir la barra de tamaño, giro y forma.',
+      stageAria: 'Vista previa de la tarjeta. Arrastra la foto o el personaje para moverlos; pellizca o usa la rueda para cambiar el tamaño. Arrastra la cinta para moverla o tócala para editar hasta tres líneas ahí mismo. Toca el marco de la foto para abrir la barra de tamaño, giro y forma.',
       stageSecAria: 'Vista previa de la tarjeta', panelAria: 'Crear tu tarjeta',
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
       poseStripAria: 'Pose',
@@ -323,6 +327,8 @@
       kakaoCardUploading: '💬 Enviando a KakaoTalk…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      rshapeAria: 'Forma de la cinta', rshape_paper: 'Papel', rshape_pill: 'Píldora', rshape_gold: 'Oro', rshape_cloud: 'Nube', rshape_festive: 'Fiesta', rshape_none: 'Ninguna',
+      textColorAria: 'Color del texto', color_brown: 'Marrón clásico', color_black: 'Negro', color_red: 'Rojo de Año Nuevo', color_white: 'Blanco (contorno oscuro automático)', color_gold: 'Dorado',
       editDone: '✓ Listo',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
@@ -372,7 +378,7 @@
       charRotLeftAria: 'キャラを左に10度回す', charRotRightAria: 'キャラを右に10度回す',
       charRotLeftTitle: '左へ10°', charRotRightTitle: '右へ10°', flipAria: 'キャラを左右反転',
       nameDefault: 'ポヤ',
-      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンはドラッグで移動、タップでその場で2行まで文字を直せます。写真の枠をタップすると大きさ・回転・形のバーが出ます。',
+      stageAria: 'お祝いカードのプレビュー。写真やキャラクターをドラッグで移動、ピンチやホイールで大きさを調整できます。リボンはドラッグで移動、タップでその場で3行まで文字を直せます。写真の枠をタップすると大きさ・回転・形のバーが出ます。',
       stageSecAria: 'お祝いカードのプレビュー', panelAria: 'カードを作る',
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
       poseStripAria: 'ポーズ',
@@ -420,6 +426,8 @@
       kakaoCardUploading: '💬 カカオトークに送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
+      rshapeAria: 'リボンの形', rshape_paper: '紙', rshape_pill: '丸', rshape_gold: '金箔', rshape_cloud: '雲', rshape_festive: 'お祭り', rshape_none: 'なし',
+      textColorAria: '文字の色', color_brown: 'ベーシックブラウン', color_black: '黒', color_red: '新年レッド', color_white: '白（濃い縁取り自動）', color_gold: 'ゴールド',
       editDone: '✓ 完了',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
@@ -469,7 +477,7 @@
       charRotLeftAria: '角色向左旋转10度', charRotRightAria: '角色向右旋转10度',
       charRotLeftTitle: '向左10°', charRotRightTitle: '向右10°', flipAria: '左右翻转角色',
       nameDefault: '波雅',
-      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。拖动丝带可移动，轻点可当场修改最多两行文字。轻点相框可打开大小、旋转、形状调节条。',
+      stageAria: '祝福卡片预览。拖动照片或角色可移动，双指或滚轮可缩放。拖动丝带可移动，轻点可当场修改最多三行文字。轻点相框可打开大小、旋转、形状调节条。',
       stageSecAria: '祝福卡片预览', panelAria: '制作卡片',
       mascotStripAria: '选择角色 — 横向滑动',
       poseStripAria: '动作姿势',
@@ -517,6 +525,8 @@
       kakaoCardUploading: '💬 正在发送到 KakaoTalk…', kakaoCardFallback: '卡片上传失败，将改用洪米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
+      rshapeAria: '丝带形状', rshape_paper: '纸', rshape_pill: '胶囊', rshape_gold: '金箔', rshape_cloud: '云', rshape_festive: '节日', rshape_none: '无',
+      textColorAria: '文字颜色', color_brown: '经典棕', color_black: '黑色', color_red: '新年红', color_white: '白色（自动深色描边）', color_gold: '金色',
       editDone: '✓ 完成',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
@@ -981,6 +991,8 @@
     char: { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°)
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
     ribbonFont: '',          // 리본 글씨체 — '' = 기본(Do Hyeon) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
+    ribbonShape: 'paper',    // 리본 모양 6종: paper(기본 크림 종이띠) | pill | gold | cloud | festive | none
+    ribbonColor: '#4a2c1c',  // 리본 글씨 색 5종 (인라인 색 스와치): #4a2c1c #1a1a1a #c93838 #ffffff #d49a1a
     ribbonOx: 0,             // 리본 이동 (960×720 좌표 · 리본을 끌면 옮겨짐 · 기본 자리 기준 상대)
     ribbonOy: 0,
     frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
@@ -992,6 +1004,7 @@
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleFont: '',          // 말풍선 글씨체 — '' = 기본(Noto Sans KR) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
+    bubbleColor: '#4a2c1c',  // 말풍선 글씨 색 5종 (리본과 같은 색 스와치)
     bubbleOx: 0,             // 말풍선 단독 이동 (960×720 좌표 · 말풍선을 끌면 옮겨짐 · 기본 자리 기준 상대 · 리본과 완전 별개)
     bubbleOy: 0,
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
@@ -1003,7 +1016,7 @@
 
   // 리본 글씨 — 사용자가 메시지 칸(또는 리본 톡 편집)에 직접 쓴 문구를 앞에 '{name}아/야,' 를 붙이지 않고 그대로 표시.
   //   비어 있으면 테마별 기본 인사(이름 없이, 5개 국어): newyear '2027 새해 복 많이 받으세요!' 등.
-  //   · 최대 2줄(엔터로 줄바꿈) · 줄바꿈을 뺀 글자 수 40자까지 — normalizeRibbon 이 항상 이 규칙으로 다듬는다.
+  //   · 최대 3줄(엔터로 줄바꿈) · 줄바꿈을 뺀 글자 수 60자까지 — normalizeRibbon 이 항상 이 규칙으로 다듬는다.
   function ribbonText() {
     const m = String(state.message || '').replace(/\r/g, '');
     if (m.trim()) return m;
@@ -1012,16 +1025,16 @@
   }
   function normalizeRibbon(raw) {
     const s = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n');
-    const lines = s.split('\n').slice(0, 2); // 최대 2줄
+    const lines = s.split('\n').slice(0, 3); // 최대 3줄
     let out = '', count = 0;
     for (let i = 0; i < lines.length; i++) {
       if (i > 0) out += '\n';
       const ln = lines[i];
       for (let j = 0; j < ln.length; j++) {
-        if (count >= 40) break; // 줄바꿈 제외 40자까지
+        if (count >= 60) break; // 줄바꿈 제외 60자까지
         out += ln[j]; count++;
       }
-      if (count >= 40) break;
+      if (count >= 60) break;
     }
     return out;
   }
@@ -2468,7 +2481,7 @@
   function clampRibbon() {
     const r = lastRibbon;
     const w = r ? r.w : 400, h = r ? r.h : 100, fs = r ? r.fs : 52;
-    const baseY = ribbonBaseY(fs, h);
+    const baseY = (r && r.homeY != null) ? r.homeY : ribbonBaseY(fs, h);
     const cx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
     const cy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
     state.ribbonOx = cx - STAGE_W / 2;
@@ -2484,77 +2497,259 @@
     state.bubbleOx = cx - bx; state.bubbleOy = cy - by;
     return { cx: cx, cy: cy };
   }
+  // ============================================================
+  // 4-0. 리본 모양 6종 · 글씨 색깔 5종 (2026-12-29)
+  //   · paper(기본 크림 종이띠) · pill(둥근 알약) · gold(금박·반짝이 띠) · cloud(몽글 구름 띠) · festive(별·하트 축제 띠) · none(테두리 없이 글씨만)
+  //   · 글씨 색 5종: #4a2c1c(기본) · #1a1a1a · #c93838 · #ffffff(어두운 외곽선 자동) · #d49a1a — 리본·말풍선 공통
+  // ============================================================
+  const RIBBON_SHAPES = ['paper', 'pill', 'gold', 'cloud', 'festive', 'none'];
+  const TEXT_COLORS = ['#4a2c1c', '#1a1a1a', '#c93838', '#ffffff', '#d49a1a'];
+  function drawMiniHeart(ctx, x, y, s) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + s * 0.95);
+    ctx.bezierCurveTo(x - s * 1.45, y + s * 0.05, x - s * 0.85, y - s * 1.05, x, y - s * 0.30);
+    ctx.bezierCurveTo(x + s * 0.85, y - s * 1.05, x + s * 1.45, y + s * 0.05, x, y + s * 0.95);
+    ctx.closePath(); ctx.fill();
+  }
+  function hexLum(hex) {
+    const m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return 0;
+    const n = parseInt(m[1], 16);
+    return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  }
+  // 글씨 한 줄 — 흰색은 어두운 외곽선 자동(리본·말풍선 공통), 골드·투명(none) 리본은 읽히게 보조 외곽선
+  function paintCardText(ctx, line, x, y, fs, color, bg) {
+    const c = String(color || '').toLowerCase();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    let strokeCol = '', lw = 0;
+    if (c === '#ffffff') { strokeCol = 'rgba(42,26,16,0.92)'; lw = Math.max(3, fs * 0.14); }
+    else if (c === '#d49a1a') {
+      if (bg === 'none') { strokeCol = 'rgba(42,26,16,0.62)'; lw = Math.max(2, fs * 0.10); }
+      else { strokeCol = 'rgba(86,50,10,0.55)'; lw = Math.max(1.5, fs * 0.065); }
+    } else if (bg === 'none') {
+      strokeCol = hexLum(c) > 0.75 ? 'rgba(42,26,16,0.62)' : 'rgba(255,252,244,0.68)';
+      lw = Math.max(2, fs * 0.10);
+    }
+    if (lw > 0) { ctx.lineWidth = lw; ctx.strokeStyle = strokeCol; ctx.strokeText(line, x, y); }
+    ctx.fillStyle = color; ctx.fillText(line, x, y);
+  }
+  // 구름 실루엣 합집합 — 같은 색 원·둥근 사각형을 차례로 그려 하나의 몽글 구름 모양으로 (테두리·그림자 패스에도 그대로 사용)
+  function fillCloudUnion(ctx, W, H, fill) {
+    const rb = H * 0.235;
+    ctx.fillStyle = fill;
+    const nT = Math.max(3, Math.round(W / (rb * 2.15)));
+    const xL = -W / 2 + rb, xR = W / 2 - rb;
+    for (let i = 0; i <= nT; i++) {
+      const cx = xL + (xR - xL) * i / nT;
+      const r1 = rb * (i % 2 === 0 ? 1.0 : 0.82);
+      ctx.beginPath(); ctx.arc(cx, -H / 2 + rb, r1, 0, Math.PI * 2); ctx.fill();
+    }
+    const rb2 = rb * 0.86;
+    const nB = Math.max(3, Math.round(W / (rb * 2.6)));
+    const xL2 = -W / 2 + rb2, xR2 = W / 2 - rb2;
+    for (let i = 0; i <= nB; i++) {
+      const cx = xL2 + (xR2 - xL2) * i / nB;
+      const r2 = rb2 * (i % 2 === 0 ? 1.0 : 0.8);
+      ctx.beginPath(); ctx.arc(cx, H / 2 - rb2, r2, 0, Math.PI * 2); ctx.fill();
+    }
+    rr(ctx, -W / 2 + rb * 1.05, -H / 2 + rb, W - rb * 2.1, H - rb * 2, Math.min(rb, H * 0.2)); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-W / 2 + rb * 0.92, 0, rb * 0.92, Math.max(2, (H - rb * 1.6) / 2), 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W / 2 - rb * 0.92, 0, rb * 0.92, Math.max(2, (H - rb * 1.6) / 2), 0, 0, Math.PI * 2); ctx.fill();
+  }
   function drawRibbon(ctx, tick, theme) {
     const text = ribbonText();
     if (!text) { lastRibbon = null; return; } // 문구가 비어 있으면 리본 없이 깔끔하게
-    // 최대 2줄(엔터 줄바꿈) — 끝의 빈 둘째 줄은 접는다
-    let lines = text.replace(/\r/g, '').split('\n').slice(0, 2);
+    // 최대 3줄(엔터 줄바꿈 2번) — 끝의 빈 줄은 접는다
+    let lines = text.replace(/\r/g, '').split('\n').slice(0, 3);
     while (lines.length > 1 && !lines[lines.length - 1].trim()) lines.pop();
     if (!lines.length) lines = [text];
+    const shape = RIBBON_SHAPES.indexOf(state.ribbonShape) >= 0 ? state.ribbonShape : 'paper';
+    const ink = TEXT_COLORS.indexOf(state.ribbonColor) >= 0 ? state.ribbonColor : TEXT_COLORS[0];
     ctx.save();
     let fs = 52 * (state.ribbonScale || 1);
+    const nLines = lines.length;
+    if (nLines >= 3) fs *= 0.78; // 3줄은 한 줄당 글씨를 줄여 리본이 카드를 너무 많이 덮지 않게(깔끔 3줄 정렬)
     const fontStr = function (s) { return '400 ' + s + 'px ' + cuteFontCss(state.ribbonFont, FONT_DISPLAY); };
     ctx.font = fontStr(fs);
     let tw = 0;
     for (let i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     const maxW = 790;
     if (tw > maxW) {
-      // 메시지 최대 40자까지 리본 폭 안에 들어오도록 (최소 18px 까지 줄임)
+      // 긴 문구도 리본 폭 안에 들어오도록 (최소 18px 까지 줄임)
       fs = Math.max(18, Math.floor(fs * maxW / tw));
       ctx.font = fontStr(fs);
       tw = 0;
       for (let i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     }
-    const nLines = lines.length;
-    const lineH = fs * 1.42;
-    const w = Math.round(Math.min(920, tw + 128));
-    const h = Math.round(fs * 1.9 + (nLines - 1) * lineH) + 8;
+    const lineH = fs * (nLines >= 3 ? 1.30 : 1.42);
+    const w = Math.round(Math.min(920, tw + (shape === 'none' ? 36 : 128)));
+    const h = Math.round(fs * (nLines >= 3 ? 1.68 : 1.9) + (nLines - 1) * lineH) + 8;
     const poly = getTornPoly(w, h, 501, 6.5, 22);
+    // 리본 기본 중심 y — 1~2줄은 예전처럼 윗변 고정(76 기준), 3줄은 윗변을 더 위(8)에 붙여 키 큰 리본이 말풍선·액자를 덮지 않게
+    const baseY = (nLines >= 3 ? 8 : 76 - (Math.round(fs * 1.9) + 8) / 2) + h / 2;
     // 리본 드래그 이동(ribbonOx/ribbonOy) + 캔버스 밖으로 나가지 않게 clamp
-    const baseY = ribbonBaseY(fs, h);
     const ccx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
     const ccy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
     state.ribbonOx = ccx - STAGE_W / 2; state.ribbonOy = ccy - baseY;
     const rx = ccx + bnoise(tick, 53) * 1.0, ry = ccy + bnoise(tick, 59) * 1.0 + Math.sin(tick * 0.42 + 0.5) * 3;
-    lastRibbon = { x: rx, y: ry, w: w, h: h, fs: fs, lines: nLines, ox: state.ribbonOx, oy: state.ribbonOy, text: text };
+    lastRibbon = { x: rx, y: ry, w: w, h: h, fs: fs, lines: nLines, ox: state.ribbonOx, oy: state.ribbonOy, text: text, shape: shape, ink: ink, homeY: baseY };
     ctx.translate(rx, ry);
     ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
-    ctx.save();
-    ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-    tracePolyLocal(ctx, poly, tick, 501, 1.0);
-    if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
-      // 따뜻한 골드→코랄 종이 그라데이션 (새해 테마)
-      const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-      gr.addColorStop(0, theme.ribbonGrad[0]);
-      gr.addColorStop(0.5, theme.ribbonGrad[1]);
-      gr.addColorStop(1, theme.ribbonGrad[0]);
-      ctx.fillStyle = gr;
-    } else {
-      ctx.fillStyle = theme.ribbon;
-    }
-    ctx.fill();
-    ctx.restore();
-    tracePolyLocal(ctx, poly, tick, 501, 1.0);
-    ctx.lineWidth = 2.5; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
-    // 양끝 별 + 반짝이 (ribbonStar 가 있으면 별 주변에 작은 반짝이 점도 함께)
-    const sCol = theme.ribbonStar || theme.ribbonEdge;
-    ctx.fillStyle = sCol;
-    drawMiniStar(ctx, -w / 2 + fs * 0.62, 1, fs * 0.30);
-    drawMiniStar(ctx, w / 2 - fs * 0.62, 1, fs * 0.30);
-    if (theme.ribbonStar) {
-      const twk = 0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1);
-      const sp = [[-w / 2 + fs * 0.27, -fs * 0.20, fs * 0.11], [-w / 2 + fs * 0.31, fs * 0.30, fs * 0.08], [-w / 2 + fs * 1.00, -fs * 0.28, fs * 0.09],
-        [w / 2 - fs * 0.27, -fs * 0.20, fs * 0.11], [w / 2 - fs * 0.31, fs * 0.30, fs * 0.08], [w / 2 - fs * 1.00, -fs * 0.28, fs * 0.09]];
-      for (let i = 0; i < sp.length; i++) {
-        ctx.globalAlpha = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.7));
-        drawMiniStar(ctx, sp[i][0], sp[i][1], sp[i][2] * (0.8 + 0.35 * twk));
+
+    if (shape === 'paper') {
+      // ---- paper: 기존 크림 종이띠 (기본) ----
+      ctx.save();
+      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
+      tracePolyLocal(ctx, poly, tick, 501, 1.0);
+      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
+        // 따뜻한 골드→코랄 종이 그라데이션 (새해 테마)
+        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+        gr.addColorStop(0, theme.ribbonGrad[0]);
+        gr.addColorStop(0.5, theme.ribbonGrad[1]);
+        gr.addColorStop(1, theme.ribbonGrad[0]);
+        ctx.fillStyle = gr;
+      } else {
+        ctx.fillStyle = theme.ribbon;
+      }
+      ctx.fill();
+      ctx.restore();
+      tracePolyLocal(ctx, poly, tick, 501, 1.0);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
+      // 양끝 별 + 반짝이 (ribbonStar 가 있으면 별 주변에 작은 반짝이 점도 함께)
+      const sCol = theme.ribbonStar || theme.ribbonEdge;
+      ctx.fillStyle = sCol;
+      drawMiniStar(ctx, -w / 2 + fs * 0.62, 1, fs * 0.30);
+      drawMiniStar(ctx, w / 2 - fs * 0.62, 1, fs * 0.30);
+      if (theme.ribbonStar) {
+        const twk = 0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1);
+        const sp = [[-w / 2 + fs * 0.27, -fs * 0.20, fs * 0.11], [-w / 2 + fs * 0.31, fs * 0.30, fs * 0.08], [-w / 2 + fs * 1.00, -fs * 0.28, fs * 0.09],
+          [w / 2 - fs * 0.27, -fs * 0.20, fs * 0.11], [w / 2 - fs * 0.31, fs * 0.30, fs * 0.08], [w / 2 - fs * 1.00, -fs * 0.28, fs * 0.09]];
+        for (let i = 0; i < sp.length; i++) {
+          ctx.globalAlpha = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.7));
+          drawMiniStar(ctx, sp[i][0], sp[i][1], sp[i][2] * (0.8 + 0.35 * twk));
+        }
+        ctx.globalAlpha = 1;
+      }
+    } else if (shape === 'pill') {
+      // ---- pill: 깔끔한 둥근 알약 배너 ----
+      const rad = nLines >= 3 ? Math.min(h / 2, fs * 1.05) : h / 2;
+      ctx.save();
+      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
+      rr(ctx, -w / 2, -h / 2, w, h, rad);
+      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
+        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+        gr.addColorStop(0, theme.ribbonGrad[0]); gr.addColorStop(0.5, theme.ribbonGrad[1]); gr.addColorStop(1, theme.ribbonGrad[0]);
+        ctx.fillStyle = gr;
+      } else ctx.fillStyle = theme.ribbon;
+      ctx.fill();
+      ctx.restore();
+      ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.clip();
+      const gl = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(0.42, 'rgba(255,255,255,0.10)');
+      gl.addColorStop(0.43, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(110,60,25,0.07)');
+      ctx.fillStyle = gl; ctx.fillRect(-w / 2, -h / 2, w, h);
+      ctx.restore();
+      rr(ctx, -w / 2, -h / 2, w, h, rad);
+      ctx.lineWidth = 3; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
+      // 양끝 작은 점 2개
+      ctx.fillStyle = theme.ribbonEdge;
+      const dotX = Math.min(fs * 0.55, w * 0.18);
+      ctx.beginPath(); ctx.arc(-w / 2 + dotX, 0, fs * 0.10, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w / 2 - dotX, 0, fs * 0.10, 0, Math.PI * 2); ctx.fill();
+    } else if (shape === 'gold') {
+      // ---- gold: 화려한 금박·반짝이 띠 (양끝 갈매기 노치 + 금빛 광택 + 반짝이는 별) ----
+      const notch = Math.min(h * 0.34, w * 0.07);
+      const goldTrace = function () {
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2);
+        ctx.lineTo(w / 2 - notch, 0); ctx.lineTo(w / 2, h / 2);
+        ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2 + notch, 0);
+        ctx.closePath();
+      };
+      const gg = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+      gg.addColorStop(0, '#E2AC38'); gg.addColorStop(0.14, '#FFF2AF'); gg.addColorStop(0.32, '#E3AD39');
+      gg.addColorStop(0.5, '#FFF7CC'); gg.addColorStop(0.68, '#DDA32C'); gg.addColorStop(0.86, '#FFF0A6'); gg.addColorStop(1, '#C88E1C');
+      ctx.save();
+      ctx.shadowColor = 'rgba(80,45,10,0.38)'; ctx.shadowBlur = 15; ctx.shadowOffsetY = 7;
+      goldTrace(); ctx.fillStyle = gg; ctx.fill();
+      ctx.restore();
+      ctx.save(); goldTrace(); ctx.clip();
+      ctx.globalAlpha = 0.38; ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.moveTo(-w * 0.5, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.24, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.06, h * 0.55); ctx.lineTo(-w * 0.5 - w * 0.18, h * 0.55); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 0.26;
+      ctx.beginPath(); ctx.moveTo(-w * 0.5 + w * 0.34, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.44, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.26, h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.16, h * 0.55); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      goldTrace(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.4; ctx.strokeStyle = '#A97412'; ctx.stroke();
+      goldTrace(); ctx.lineJoin = 'round'; ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,250,214,0.85)'; ctx.stroke();
+      // 양끝 · 안쪽 반짝이 별 (12fps 반짝임)
+      const gx = -w / 2 + notch + fs * 0.20;
+      const spk = [[gx, -h * 0.16, fs * 0.21], [gx + fs * 0.46, h * 0.20, fs * 0.12], [gx + fs * 0.05, h * 0.26, fs * 0.09],
+        [-gx, -h * 0.16, fs * 0.21], [-gx - fs * 0.46, h * 0.20, fs * 0.12], [-gx - fs * 0.05, h * 0.26, fs * 0.09]];
+      for (let i = 0; i < spk.length; i++) {
+        ctx.globalAlpha = 0.5 + 0.45 * (0.5 + 0.5 * Math.sin(tick * 0.62 + i * 1.5));
+        ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#FFF3B0';
+        const k = 0.85 + 0.3 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.9));
+        drawMiniStar(ctx, spk[i][0], spk[i][1], spk[i][2] * k);
       }
       ctx.globalAlpha = 1;
+    } else if (shape === 'cloud') {
+      // ---- cloud: 몽글몽글 구름 띠 (둥근 뭉게들 합집합 실루엣 + 소프트한 하늘빛 테두리) ----
+      const ow = 3;
+      ctx.save();
+      ctx.shadowColor = 'rgba(60,45,30,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
+      fillCloudUnion(ctx, w + ow * 2, h + ow * 2, '#9CB4D2');
+      ctx.restore();
+      fillCloudUnion(ctx, w + ow * 2, h + ow * 2, '#9CB4D2'); // 그림자 번짐 덮기
+      const cg = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(0.55, '#FBFDFF'); cg.addColorStop(1, '#E2ECF9');
+      fillCloudUnion(ctx, w, h, cg);
+      // 아래쪽 옅은 구름결 곡선
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = '#C9DAEE'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      const yb = h / 2 - Math.min(fs * 0.16, 10);
+      ctx.beginPath(); ctx.moveTo(-w * 0.22, yb); ctx.quadraticCurveTo(0, yb - fs * 0.10, w * 0.22, yb); ctx.stroke();
+      ctx.restore();
+    } else if (shape === 'festive') {
+      // ---- festive: 별·하트 포인트 축제 띠 (종이띠 + 흰 점선 스티치 + 양끝 하트·별) ----
+      ctx.save();
+      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
+      tracePolyLocal(ctx, poly, tick, 501, 1.0);
+      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
+        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+        gr.addColorStop(0, theme.ribbonGrad[0]); gr.addColorStop(0.5, theme.ribbonGrad[1]); gr.addColorStop(1, theme.ribbonGrad[0]);
+        ctx.fillStyle = gr;
+      } else ctx.fillStyle = theme.ribbon;
+      ctx.fill();
+      ctx.restore();
+      tracePolyLocal(ctx, poly, tick, 501, 1.0);
+      ctx.lineWidth = 3; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
+      const stIn = Math.min(fs * 1.12, w * 0.34);
+      ctx.save(); ctx.setLineDash([5.5, 4.5]); ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255,255,255,0.74)';
+      rr(ctx, -w / 2 + stIn, -h / 2 + 7, w - stIn * 2, h - 14, Math.min(14, h * 0.24)); ctx.stroke();
+      ctx.restore();
+      const ey = Math.min(h * 0.30, fs * 0.62);
+      ctx.fillStyle = '#F0526A';
+      drawMiniHeart(ctx, -w / 2 + fs * 0.62, 1, fs * 0.24);
+      drawMiniHeart(ctx, w / 2 - fs * 0.62, 1, fs * 0.24);
+      ctx.fillStyle = '#F5B62E';
+      drawMiniStar(ctx, -w / 2 + fs * 0.60, -ey, fs * 0.14);
+      drawMiniStar(ctx, w / 2 - fs * 0.60, -ey, fs * 0.14);
+      ctx.fillStyle = '#63D6B4';
+      drawMiniStar(ctx, -w / 2 + fs * 0.72, ey, fs * 0.11);
+      drawMiniStar(ctx, w / 2 - fs * 0.72, ey, fs * 0.11);
+      ctx.globalAlpha = 0.55 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1));
+      ctx.fillStyle = '#FFD166';
+      drawMiniStar(ctx, -w / 2 + fs * 0.30, -ey * 0.55, fs * 0.085);
+      drawMiniStar(ctx, w / 2 - fs * 0.30, -ey * 0.55, fs * 0.085);
+      ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // none = 테두리·배경 없이 글씨만 깔끔 투명
+
     ctx.font = fontStr(fs);
     for (let i = 0; i < nLines; i++) {
-      ctx.fillText(lines[i], 0, (i - (nLines - 1) / 2) * lineH + fs * 0.045);
+      paintCardText(ctx, lines[i], 0, (i - (nLines - 1) / 2) * lineH + fs * 0.045, fs, ink, shape);
     }
     ctx.restore();
   }
@@ -2670,8 +2865,17 @@
     const above = m.topY - h / 2 - TAIL - 6;
     const cTop = { side: 'center', bx: clamp(m.cx - 2, bxMin, bxMax), by: 150, tailC: -25 };
     let bx = cTop.bx, by = cTop.by, tailC = -25, side = 'center';
-    if (above >= cTop.by) {
+    // 리본 '제자리' 영역 (드래그 위치 무관) — 머리 위 자리가 리본에 닿는지 먼저 확인 (3줄처럼 리본이 두꺼울 때)
+    const rbNow = lastRibbon;
+    const rbHomeY0 = rbNow ? (rbNow.homeY != null ? rbNow.homeY : ribbonBaseY(rbNow.fs, rbNow.h)) : 0;
+    const rbHome0 = rbNow ? { x0: STAGE_W / 2 - rbNow.w / 2, x1: STAGE_W / 2 + rbNow.w / 2, y0: rbHomeY0 - rbNow.h / 2, y1: rbHomeY0 + rbNow.h / 2 } : null;
+    const bHalf0 = (h / 2) * Math.abs(Math.cos(BUBBLE_ROT)) + (w / 2) * Math.abs(Math.sin(BUBBLE_ROT));
+    const aboveHitsRib = !!(rbHome0 && cTop.bx + w / 2 > rbHome0.x0 && cTop.bx - w / 2 < rbHome0.x1 && (above + bHalf0) > rbHome0.y0 && (above - bHalf0) < rbHome0.y1);
+    if (above >= cTop.by && !aboveHitsRib) {
       by = above; // 기본: 캐릭터 머리 바로 위 — 꼬리 끝이 머리를 살짝 가리킨다
+    } else if (above >= cTop.by && aboveHitsRib && (rbHome0.y1 + bHalf0 + 4) <= (m.topY + 12 - bHalf0)) {
+      // 리본(3줄 등)이 두꺼워 머리 위 자리에 닿으면 → 리본 바로 아래·머리 위에 딱 맞춰 앉힌다 (리본·얼굴 둘 다 안 가림)
+      by = rbHome0.y1 + bHalf0 + 4;
     } else {
       // v2026-12-29: 캐릭터가 커서(＋·핀치) 머리 위 여백이 사라지면 예전엔 y=150 으로 내려붙어 얼굴·턱·손을 덮었다
       //   → 얼굴·손·소품을 가리지 않게 캐릭터 옆 빈 공간으로 비켜 놓는다 (액자와 겹침이 적은 쪽 선택 · 꼬리는 캐릭터 쪽 끝으로)
@@ -2690,7 +2894,7 @@
       const clampBy = function (y) { return clamp(y, loBy, hiBy); };
       // 리본 '제자리' 영역 (드래그 위치 무관) — 기본 자리에서 리본이 차지하는 y 구간만 피한다
       const rb = lastRibbon;
-      const ribHomeY = rb ? ribbonBaseY(rb.fs, rb.h) : 0;
+      const ribHomeY = rb ? (rb.homeY != null ? rb.homeY : ribbonBaseY(rb.fs, rb.h)) : 0;
       const ribHomeRect = rb ? { x0: STAGE_W / 2 - rb.w / 2, x1: STAGE_W / 2 + rb.w / 2, y0: ribHomeY - rb.h / 2, y1: ribHomeY + rb.h / 2 } : null;
       const yAfterRib = clampBy((ribHomeRect ? ribHomeRect.y1 + 8 : EDGE_PAD) + halfBH);
       // 캐릭터 머리 높이 옆 — 말풍선 윗변을 머리 꼭대기 근처에 맞춘다
@@ -2750,12 +2954,12 @@
     ctx.fillStyle = '#FFFDF8'; ctx.fill();
     ctx.beginPath(); ctx.moveTo(tA, tbY + 0.6); ctx.lineTo(tP, tTip); ctx.lineTo(tB, tbY + 0.6);
     ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(190,168,140,0.9)'; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.fillStyle = '#5A4034'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = bubbleFont(fs);
-    // 말풍선 글자는 종이 조각 정중앙에 똑바로
-    ctx.fillText(text, 0, -0.5);
+    // 말풍선 글자는 종이 조각 정중앙에 똑바로 — 글씨 색 스와치 5종(흰색은 어두운 외곽선 자동)
+    const bInk = TEXT_COLORS.indexOf(state.bubbleColor) >= 0 ? state.bubbleColor : TEXT_COLORS[0];
+    paintCardText(ctx, text, 0, -0.5, fs, bInk, 'bubble');
     ctx.restore();
-    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim(), side: side, ox: state.bubbleOx, oy: state.bubbleOy };
+    lastBubble = { x: bx, y: by, w: w, h: h, tail: TAIL, tailTipY: by + h / 2 + TAIL, topY: m.topY, text: text, fs: fs, rot: BUBBLE_ROT, custom: !!(state.customBubble || '').trim(), side: side, ox: state.bubbleOx, oy: state.bubbleOy, ink: bInk };
   }
 
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
@@ -3262,7 +3466,7 @@
   //   · 리본 ↔ 하단 메시지 input · 이름표 ↔ 하단 이름 input · 말풍선 ↔ customBubble
   // ============================================================
   const INLINE_LIMITS = {
-    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 40 },
+    ribbon: { min: 0.70, max: 1.40, step: 0.10, maxlen: 60 },
     name:   { min: 0.75, max: 1.35, step: 0.10, maxlen: 10 },
     bubble: { min: 0.75, max: 1.35, step: 0.10, maxlen: 24 },
   };
@@ -3319,11 +3523,11 @@
     dirty = true;
     if (inline && inline.kind === kind) { const el = inlineEls().input; if (el && el.value !== val) el.value = val; }
   }
-  // 입력칸 높이 — 리본이 두 줄이 되면 textarea 도 두 줄 높이로
+  // 입력칸 높이 — 리본이 두 줄·세 줄이 되면 textarea 도 그만큼 높이로
   function sizeInlineInput() {
     const els = inlineEls();
     if (!inline || !els.input) return;
-    const n = inline.kind === 'ribbon' ? Math.max(1, Math.min(2, els.input.value.split('\n').length)) : 1;
+    const n = inline.kind === 'ribbon' ? Math.max(1, Math.min(3, els.input.value.split('\n').length)) : 1;
     if (useDockEditBar()) {
       // 키보드 위 편집 바 — 글씨 16px 고정(아이폰 자동 확대 방지) · 줄 수에 맞춰 높이만
       els.input.rows = n;
@@ -3466,7 +3670,7 @@
     if (inline) closeInline(false);
     closeFrameBar(); // 사진 틀 크기 바와 글씨 편집은 동시에 열지 않는다
     inline = { kind: kind, original: inlineValueOf(kind), rh: null, openedAt: (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
-    if (kind === 'ribbon') els.input.removeAttribute('maxlength'); // 리본은 줄바꿈 제외 40자·2줄 규칙을 normalizeRibbon 이 다듬는다
+    if (kind === 'ribbon') els.input.setAttribute('maxlength', '60'); // 리본은 최대 3줄·60자 (normalizeRibbon 이 줄 수·글자 수를 함께 다듬는다)
     else els.input.setAttribute('maxlength', String(INLINE_LIMITS[kind].maxlen));
     els.input.setAttribute('enterkeyhint', kind === 'ribbon' ? 'enter' : 'done');
     if (kind === 'ribbon') els.input.placeholder = themeMsgBare(state.theme) || t('msgPh'); // 비우면 리본에 나오는 기본 인사
@@ -3479,6 +3683,7 @@
     els.wrap.classList.remove('for-ribbon', 'for-name', 'for-bubble');
     els.wrap.classList.add('for-' + kind);
     syncInlineFontUI();       // 🎨 글씨체 칩 — 지금 리본·말풍선에 골라 둔 글씨체 표시
+    syncInlineStyleUI();      // 🎀 리본 모양 칩·글씨 색 스와치 — 지금 골라 둔 모양·색 표시
     applyInlineInputFont();   // 입력칸도 고른 글씨체로 미리보기
     positionInline();
     if (kind === 'ribbon' && lastRibbon) inline.rh = lastRibbon.h;
@@ -3532,6 +3737,37 @@
     dirty = true;
     if (inline && inline.kind === kind) positionInline();
   }
+  // ==== 🎀 리본 모양 6종 · 🎨 글씨 색깔 5종 (2026-12-29) — 인라인 편집 바 안의 칩·스와치 ====
+  function colorFieldOf(kind) { return kind === 'bubble' ? state.bubbleColor : (kind === 'ribbon' ? state.ribbonColor : ''); }
+  function syncInlineStyleUI() {
+    const shapesBox = document.getElementById('inline-shapes');
+    if (shapesBox) shapesBox.querySelectorAll('.inline-shape').forEach(function (b) {
+      b.setAttribute('aria-checked', b.getAttribute('data-shape') === state.ribbonShape ? 'true' : 'false');
+    });
+    const colorsBox = document.getElementById('inline-colors');
+    if (!colorsBox) return;
+    const cur = String(inline ? colorFieldOf(inline.kind) : '').toLowerCase();
+    colorsBox.querySelectorAll('.inline-color').forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.getAttribute('data-color')).toLowerCase() === cur ? 'true' : 'false');
+    });
+  }
+  function setRibbonShape(shape) {
+    if (RIBBON_SHAPES.indexOf(shape) < 0) return;
+    if (state.ribbonShape === shape) return;
+    state.ribbonShape = shape;
+    syncInlineStyleUI();
+    dirty = true;
+    if (inline && inline.kind === 'ribbon') positionInline();
+  }
+  function setTextColor(kind, color) {
+    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    color = String(color || '').toLowerCase();
+    if (TEXT_COLORS.indexOf(color) < 0) color = TEXT_COLORS[0];
+    if (kind === 'ribbon') state.ribbonColor = color; else state.bubbleColor = color;
+    syncInlineStyleUI();
+    dirty = true;
+    if (inline && inline.kind === kind) positionInline();
+  }
   function applyFontChoice(id) {
     if (!inline) return;
     const kind = inline.kind;
@@ -3539,6 +3775,15 @@
     if (isOpeningTapGuard()) return;   // 편집을 열은 그 탭의 합성 click 이 글씨체 칩에 떨어지는 것을 무시
     if (!id) { setFontField(kind, ''); return; }
     loadCuteFont(id).then(function (ok) { if (ok) setFontField(kind, id); });
+  }
+  // 모바일 ✓ 완료 — pointerdown 에서 편집 패널이 바로 닫히면, 그 자리에 돌아온 .panel 의 버튼(영상 출력 등)이
+  //   같은 탭의 뒤따르는 click 을 받을 수 있어 — 그 한 번의 click 만 삼킨다 (사용자 탭은 편집을 닫는 데만 쓰인다)
+  function swallowNextTap() {
+    let timer = 0;
+    const eat = function (ev) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); off(); };
+    const off = function () { window.removeEventListener('click', eat, true); if (timer) clearTimeout(timer); timer = 0; };
+    window.addEventListener('click', eat, true);
+    timer = setTimeout(off, 450);
   }
   function closeInline(cancel) {
     if (!inline) return;
@@ -3562,7 +3807,7 @@
       if (!inline) return;
       const kind = inline.kind;
       if (kind === 'ribbon') {
-        // 리본: textarea 최대 2줄·40자(줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
+        // 리본: textarea 최대 3줄·60자(줄바꿈 제외) — 넘치면 다듬고 캐럿 유지
         const raw = els.input.value;
         const norm = normalizeRibbon(raw);
         if (raw !== norm) {
@@ -3584,9 +3829,9 @@
       if (e.isComposing) return; // 한글 조합 중 Enter 는 무시
       if (e.key === 'Enter') {
         if (inline && inline.kind === 'ribbon') {
-          // 엔터 = 둘째 줄 (이미 두 줄이면 닫기)
+          // 엔터 = 다음 줄 (이미 세 줄이면 닫기)
           const v = els.input.value;
-          if ((v.match(/\n/g) || []).length >= 1) { e.preventDefault(); closeInline(false); return; }
+          if ((v.match(/\n/g) || []).length >= 2) { e.preventDefault(); closeInline(false); return; }
           e.preventDefault();
           const s = els.input.selectionStart == null ? v.length : els.input.selectionStart;
           const en = els.input.selectionEnd == null ? s : els.input.selectionEnd;
@@ -3607,7 +3852,7 @@
     if (els.done) {
       els.done.addEventListener('pointerdown', function (e) {
         e.preventDefault(); e.stopPropagation();
-        if (inline) closeInline(false);
+        if (inline) { closeInline(false); swallowNextTap(); }
       });
       els.done.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -3661,6 +3906,26 @@
       if (!b) return;
       e.preventDefault(); e.stopPropagation();
       applyFontChoice(b.getAttribute('data-font') || '');
+    });
+    // 🎀 리본 모양 칩 6종 (리본 편집 중에만 보임) — 누르면 캔버스 리본 모양이 바로 바뀜
+    const shapeBox = document.getElementById('inline-shapes');
+    if (shapeBox) shapeBox.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.inline-shape') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!inline || inline.kind !== 'ribbon') return;
+      if (isOpeningTapGuard()) return;   // 편집을 연 그 탭의 합성 click 무시
+      setRibbonShape(b.getAttribute('data-shape') || 'paper');
+    });
+    // 🎨 글씨 색 스와치 5종 (리본·말풍선 편집 중에만 보임) — 누르면 그 글씨 색이 바로 적용
+    const colorBox = document.getElementById('inline-colors');
+    if (colorBox) colorBox.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.inline-color') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!inline) return;
+      if (isOpeningTapGuard()) return;   // 편집을 연 그 탭의 합성 click 무시
+      setTextColor(inline.kind, b.getAttribute('data-color') || '');
     });
     // 리본 편집 바 왼쪽 ✥ 손잡이를 끌면 편집 중에도 리본 자리가 따라 움직인다
     const grip = els.grip;
@@ -4184,6 +4449,18 @@
   function hideGifKakaoButton() {
     const btn = document.getElementById('btn-gif-kakao');
     if (btn) btn.hidden = true;
+  }
+  // 영상 출력 직후(모바일·인앱) — 노란 카톡 GIF 버튼이 화면 밖으로 밀리지 않게 필요한 만큼만 스크롤해 노출
+  function revealGifKakaoButton() {
+    if (!isMobileDevice() && !isInAppBrowser()) return;
+    const run = function () {
+      const btn = document.getElementById('btn-gif-kakao');
+      if (!btn || btn.hidden) return;
+      try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      catch (e) { try { btn.scrollIntoView(false); } catch (e2) { /* noop */ } }
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(run); });
+    else setTimeout(run, 40);
   }
   function toKakaoFileList(file) {
     try {
@@ -4827,14 +5104,23 @@
     document.getElementById('progress-fill').style.width = '100%';
     document.getElementById('progress-text').textContent =
       fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
-    if (ext === 'mp4') {
+    const inApp = isInAppBrowser();
+    if (inApp) {
+      // 📱 카톡 등 인앱 브라우저: 분홍 파일 공유 버튼은 막혀 있고 빨간 긴 경고는 세로만 차지한다
+      //   → 분홍 공유 버튼·빨간 경고·진행률 줄을 접어, 실제로 동작하는 노란 [💬 움직이는 카드로 카톡 보내기]만 1순위로 바로 노출
+      clearShare();
+      setStatus('');
+      const pr = document.getElementById('progress');
+      if (pr) pr.hidden = true;
+    } else if (ext === 'mp4') {
       setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'MP4' }));
     } else {
       // 3순위 폴백 — MP4 가 안 되는 기기였다는 사실을 솔직히 알린다
       setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'WEBM' }) + ' ' + t('vidWebmWarn'), true);
     }
-    setShareReady(blob, fileName, ext === 'mp4' ? 'video/mp4' : 'video/webm');
+    if (!inApp) setShareReady(blob, fileName, ext === 'mp4' ? 'video/mp4' : 'video/webm');
     showGifKakaoButton();   // 영상 출력 직후 노란 [💬 움직이는 카드로 카톡 보내기] 노출
+    revealGifKakaoButton(); // 모바일·인앱: 노란 버튼이 스크롤 없이 화면 안에 바로 보이게
     dirty = true;
   }
 
@@ -5708,6 +5994,7 @@
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
   window.__unifiedDebug = {
     get ready() { return window.__unifiedReady === true; },
+    get env() { return { inApp: isInAppBrowser(), mobile: isMobileDevice(), mobileShare: isMobileShareDevice() }; },
     get kakaoCard() { return Object.assign({}, kakaoCardInfo); },
     get fps() { return FPS; },
     get tick() { return curTick(); },
@@ -5739,6 +6026,7 @@
         customBubble: state.customBubble, bubbleText: lastBubble ? lastBubble.text : null,
         ribbonScale: state.ribbonScale, frameScale: state.frameScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
         ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont,
+        ribbonShape: state.ribbonShape, ribbonColor: state.ribbonColor, bubbleColor: state.bubbleColor,
         frameOx: state.frameOx, frameOy: state.frameOy,
         frameRot: state.frameRot, frameShape: state.frameShape,
         ribbonOx: state.ribbonOx, ribbonOy: state.ribbonOy, ribbonLines: lastRibbon ? lastRibbon.lines : 0,
@@ -5829,7 +6117,10 @@
     },
     get inlineEdit() {
       const els = inlineEls();
-      const base = { open: !!inline, kind: inline ? inline.kind : null, ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale };
+      const base = { open: !!inline, kind: inline ? inline.kind : null, ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
+        ribbonShape: state.ribbonShape, ribbonColor: state.ribbonColor, bubbleColor: state.bubbleColor,
+        shapesVisible: (function () { const s = document.getElementById('inline-stylebar'); return !!(s && s.getClientRects().length > 0); })(),
+        shapeChips: document.querySelectorAll('#inline-shapes .inline-shape').length, colorSwatches: document.querySelectorAll('#inline-colors .inline-color').length };
       if (!inline || !els.wrap || !els.input) return base;
       const r = els.wrap.getBoundingClientRect();
       const s = stage.canvas.getBoundingClientRect();

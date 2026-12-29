@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229v">
+<link rel="stylesheet" href="styles.css?v=20261229w">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
       <!-- 리본·이름표·말풍선을 톡 누를 때만 열리는 인라인 글씨 편집 (+ 글씨 크기 －/＋) · 리본은 ✥ 손잡이로 끌어 옮기기 -->
       <div id="inline-edit" class="inline-edit" hidden>
         <button id="inline-grip" class="inline-grip" type="button" tabindex="-1" aria-label="리본 옮기기 손잡이" data-i18n-aria="ribbonGripAria" title="끌어서 리본 옮기기" data-i18n-title="ribbonGripTitle">✥</button>
-        <textarea id="inline-input" class="inline-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기"></textarea>
+        <textarea id="inline-input" class="inline-input" rows="1" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기"></textarea>
         <span class="inline-size" role="group" aria-label="글씨 크기">
           <button id="inline-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 작게">－</button>
           <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게">＋</button>
@@ -83,6 +83,25 @@
           <button class="inline-font" type="button" tabindex="-1" data-font="gaegu" aria-pressed="false" data-i18n="font_gaegu">개구</button>
           <button class="inline-font" type="button" tabindex="-1" data-font="dongle" aria-pressed="false" data-i18n="font_dongle">동글</button>
           <button class="inline-font" type="button" tabindex="-1" data-font="gamja" aria-pressed="false" data-i18n="font_gamja">감자꽃</button>
+        </div>
+        <!-- 🎀 리본 모양 6종 + 🎨 글씨 색깔 5종 — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보임 · 평소 0px -->
+        <div id="inline-stylebar" class="inline-stylebar">
+          <div id="inline-shapes" class="inline-shapes" role="radiogroup" aria-label="리본 모양" data-i18n-aria="rshapeAria">
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="true" data-shape="paper" aria-label="종이" data-i18n-aria="rshape_paper" title="종이" data-i18n-title="rshape_paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.1c2.4-.9 4.3.7 6.2 0s3.6-.8 5.8.2v5.8c-2.2-.9-3.9.6-5.9 0s-3.7-.8-5.9.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="rshape_paper">종이</span></button>
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="pill" aria-label="알약" data-i18n-aria="rshape_pill" title="알약" data-i18n-title="rshape_pill"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="4.6" width="12.4" height="6.8" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="4.4" cy="8" r=".85" fill="currentColor"/><circle cx="11.6" cy="8" r=".85" fill="currentColor"/></svg><span data-i18n="rshape_pill">알약</span></button>
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="gold" aria-label="금박" data-i18n-aria="rshape_gold" title="금박" data-i18n-title="rshape_gold"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.6" y="4.8" width="12.8" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.1 1.9l.5 1.35 1.35.5-1.35.5-.5 1.35-.5-1.35-1.35-.5 1.35-.5z" fill="currentColor"/></svg><span data-i18n="rshape_gold">금박</span></button>
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="cloud" aria-label="구름" data-i18n-aria="rshape_cloud" title="구름" data-i18n-title="rshape_cloud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 12.1h6.8a2.5 2.5 0 0 0 .3-4.97 3.1 3.1 0 0 0-6-.92A2.7 2.7 0 0 0 4.6 12.1z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg><span data-i18n="rshape_cloud">구름</span></button>
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="festive" aria-label="축제" data-i18n-aria="rshape_festive" title="축제" data-i18n-title="rshape_festive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 11.5S2 9.4 2 6.8a1.85 1.85 0 0 1 3.4-.9 1.85 1.85 0 0 1 3.4.9c0 2.6-3.4 4.7-3.4 4.7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M11.3 3l.85 1.7 1.85.27-1.35 1.3.32 1.85-1.67-.88-1.67.88.32-1.85L8.6 4.97l1.85-.27z" fill="currentColor"/></svg><span data-i18n="rshape_festive">축제</span></button>
+            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="none" aria-label="없음" data-i18n-aria="rshape_none" title="없음" data-i18n-title="rshape_none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.2h10M3 8h10M4.5 10.8h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="rshape_none">없음</span></button>
+          </div>
+          <span class="inline-style-sep" aria-hidden="true"></span>
+          <div id="inline-colors" class="inline-colors" role="radiogroup" aria-label="글씨 색깔" data-i18n-aria="textColorAria">
+            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="true" data-color="#4a2c1c" aria-label="기본 브라운" data-i18n-aria="color_brown" title="기본 브라운" data-i18n-title="color_brown" style="--sw:#4a2c1c"></button>
+            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#1a1a1a" aria-label="검정" data-i18n-aria="color_black" title="검정" data-i18n-title="color_black" style="--sw:#1a1a1a"></button>
+            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#c93838" aria-label="새해 빨강" data-i18n-aria="color_red" title="새해 빨강" data-i18n-title="color_red" style="--sw:#c93838"></button>
+            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#ffffff" aria-label="흰색" data-i18n-aria="color_white" title="흰색" data-i18n-title="color_white" style="--sw:#ffffff"></button>
+            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#d49a1a" aria-label="골드" data-i18n-aria="color_gold" title="골드" data-i18n-title="color_gold" style="--sw:#d49a1a"></button>
+          </div>
         </div>
         <!-- 📱 모바일 키보드 위 편집 바의 ✓ 완료 버튼 (데스크톱 인라인 편집에서는 숨김 · CSS .inline-edit.is-dock 에서만 표시) -->
         <button id="inline-done" class="inline-done" type="button" tabindex="-1" data-i18n="editDone">✓ 완료</button>
@@ -210,14 +229,14 @@
       <span id="progress-text" class="progress-text"></span>
     </div>
 
-    <!-- 상태 줄 + 저장 직후 나타나는 공유 pill -->
+    <!-- 상태 줄 + 저장 직후 나타나는 공유 pill — 노란 카톡 GIF 버튼이 언제나 분홍 공유보다 위(1순위) -->
     <div class="status-row">
       <p id="export-status" class="export-status" aria-live="polite"></p>
+      <!-- 💬 움직이는 카드 GIF → 카톡 1탭 — 영상 출력 직후에만 표시 (480×360 · 2.5초 루프 · <4MB · Kakao.Share.uploadImage → sendDefault) -->
+      <button id="btn-gif-kakao" class="share-btn gif-kakao-btn" type="button" hidden data-i18n="gifKakaoBtn">💬 움직이는 카드로 카톡 보내기</button>
       <button id="btn-share" class="share-btn" type="button" hidden aria-label="방금 만든 카드 공유하기">
         <span id="share-btn-label">📤 공유하기</span>
       </button>
-      <!-- 💬 움직이는 카드 GIF → 카톡 1탭 — 영상 출력 직후에만 표시 (480×360 · 2.5초 루프 · <4MB · Kakao.Share.uploadImage → sendDefault) -->
-      <button id="btn-gif-kakao" class="share-btn gif-kakao-btn" type="button" hidden data-i18n="gifKakaoBtn">💬 움직이는 카드로 카톡 보내기</button>
     </div>
   </section>
 </main>
@@ -246,7 +265,7 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="vendor/gifenc.js?v=20261229v"></script>
-<script src="app.js?v=20261229v"></script>
+<script src="vendor/gifenc.js?v=20261229w"></script>
+<script src="app.js?v=20261229w"></script>
 </body>
 </html>
