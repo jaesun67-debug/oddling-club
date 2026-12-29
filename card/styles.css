@@ -171,7 +171,7 @@ body{
 .frame-size-label{font-size:11px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;pointer-events:none}
 .bar-sep{flex:none;width:1.5px;height:18px;border-radius:2px;background:#E9D9BB}
 .frame-rot{flex:none}
-.frame-shapes{flex:none;display:inline-flex;align-items:center;gap:2px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.frame-shapes{flex:none;display:inline-flex;align-items:center;gap:2px;min-width:0;max-width:132px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .frame-shapes::-webkit-scrollbar{display:none}
 /* 모바일: 모양 10종은 한 줄 가로 슬라이드 — 바가 캔버스 밖으로 나가지 않아 세로 스크롤 0 */
 @media (max-width:979px){
@@ -191,10 +191,10 @@ body{
 .shape-btn:active{transform:translateY(1px)}
 @media (hover:hover){ .shape-btn:hover{background:#FFF1D6} .shape-btn[aria-checked="true"]:hover{background:#FFE7C2} }
 
-/* ---------- 캐릭터 편집 플로팅 바 — 캐릭터를 톡! 누를 때만 스테이지 아래 중앙에 뜸 (평소 hidden · 0px) ----------
+/* ---------- 캐릭터 편집 플로팅 바 — 캐릭터를 톡! 누르면 그 캐릭터 발밑 바로 아래에 뜸 (JS positionCharBar · 평소 hidden · 0px) ----------
    크기(－/＋) · 회전(↺/↻) · 좌우반전(↔) · ✓ 완료 — 사진 틀 바와 같은 크림 종이 패턴 */
 .char-bar{
-  position:absolute;z-index:7;left:50%;bottom:6px;transform:translateX(-50%);
+  position:absolute;z-index:7;left:0;top:0;
   display:flex;align-items:center;gap:4px;
   padding:3px 5px 3px 8px;border-radius:14px;line-height:1.15;
   background:#FFFDF8;border:2px solid #E2CDA6;
@@ -303,6 +303,9 @@ body{
 .inline-font[data-font="gaegu"]{font-family:"OD Gaegu",var(--font)}
 .inline-font[data-font="dongle"]{font-family:"OD Dongle",var(--font)}
 .inline-font[data-font="gamja"]{font-family:"OD Gamja",var(--font)}
+.inline-font[data-font="songmyung"]{font-family:"OD SongMyung",var(--display);font-weight:700}
+.inline-font[data-font="yeonsung"]{font-family:"OD YeonSung",var(--font)}
+.inline-font[data-font="blackhansans"]{font-family:"OD BlackHanSans",var(--font)}
 /* 🎀 리본 모양 칩 6종 + 🎨 글씨 색깔 스와치 5종 — 리본(for-ribbon)·말풍선(for-bubble) 편집이 열렸을 때만 (평소 0px · 평소 화면은 1px도 건드리지 않는다) */
 .inline-stylebar{
   order:-3;flex:1 0 100%;
@@ -310,9 +313,29 @@ body{
   padding:0 2px 2px;
 }
 .inline-edit.for-ribbon .inline-stylebar,
-.inline-edit.for-bubble .inline-stylebar{display:flex}
-.inline-edit.for-bubble .inline-shapes,
-.inline-edit.for-bubble .inline-style-sep{display:none}
+.inline-edit.for-bubble .inline-stylebar,
+.inline-edit.for-name .inline-stylebar{display:flex}
+.inline-edit.for-bubble #inline-shapes,
+.inline-edit.for-name #inline-shapes,
+.inline-edit.for-bubble .inline-style-sep,
+.inline-edit.for-name .inline-style-sep{display:none}
+.inline-edit.for-name .inline-colors{display:none}
+/* 🗨️ 말풍선 모양 3칩 + ↺/↻ 회전 — 말풍선(for-bubble)·사진 말풍선(for-name)에서만 보임 */
+.inline-shapes.bubble-shapes,.inline-stylebar .bubble-rot,.inline-stylebar .bubble-sep{display:none}
+.inline-edit.for-bubble .bubble-shapes,.inline-edit.for-name .bubble-shapes{display:flex}
+.inline-edit.for-bubble .bubble-rot,.inline-edit.for-name .bubble-rot{display:inline-flex}
+.inline-edit.for-bubble .bubble-sep,.inline-edit.for-name .bubble-sep{display:block}
+.inline-edit.is-dock .bubble-sep{display:none}
+.inline-bshape{
+  flex:none;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px 0 5px;border-radius:999px;
+  border:1.5px solid #E3D2B2;background:#FFF6E2;color:#7A5B36;
+  font:inherit;font-weight:800;font-size:10.5px;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(174,145,107,.35);
+}
+.inline-bshape svg{display:block;width:15px;height:15px;pointer-events:none}
+.inline-bshape[aria-checked="true"]{background:#FFE7C2;border-color:#E2B96A;color:#8A4F1D;box-shadow:inset 0 1px 0 #FFF8E6}
+.inline-bshape:active{transform:translateY(1px);box-shadow:none;background:#FFEFD0}
+@media (hover:hover){ .inline-bshape:hover{background:#FFF1D6} }
 .inline-shapes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;min-width:0}
 .inline-shape{
   flex:none;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px 0 5px;border-radius:999px;
@@ -382,9 +405,9 @@ body{
   gap:4px 6px;padding:0;overflow:visible;
 }
 .inline-edit.is-dock .inline-shapes{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:4px}
-.inline-edit.is-dock .inline-shape{height:28px;padding:0 6px 0 4px;gap:2px;font-size:10.5px}
-.inline-edit.is-dock .inline-shape svg{width:14px;height:14px}
-.inline-edit.is-dock .inline-style-sep{display:none}
+.inline-edit.is-dock .inline-shape,.inline-edit.is-dock .inline-bshape{height:28px;padding:0 6px 0 4px;gap:2px;font-size:10.5px}
+.inline-edit.is-dock .inline-shape svg,.inline-edit.is-dock .inline-bshape svg{width:14px;height:14px}
+.inline-edit.is-dock .inline-style-sep,.inline-edit.is-dock .bubble-sep{display:none}
 .inline-edit.is-dock .inline-colors{flex:none;gap:7px}
 .inline-edit.is-dock .inline-color{width:27px;height:27px}
 /* 한 줄 조작 바: －/＋ 크기 · 리본 프리셋 4칩(가로 스크롤) · ✓ 완료 */
@@ -465,17 +488,29 @@ textarea.txt.two-lines{padding-top:3px}
 .txt:focus{border-color:#79B89F;box-shadow:0 0 0 3px #E0F2E9}
 .txt::placeholder{color:#88776A;font-weight:500;font-size:13.5px}
 
-/* ①-2. 세계 탭 — 친구들 · 삑삑이 · 생존 · 동화 (아주 작은 4칸 알약 바 · 캐릭터 칩 바로 위) */
+/* ①-2. 캐릭터 카테고리 탭 — 풀폭 1줄 가로 스크롤 (복·인기 · 코믹 · 힐링 동물 · 오드링 · 공룡 · 동화 · 삑삑이) · 더 보기·스티커 없음 */
+.tabs-row{display:flex;align-items:center;min-width:0;height:33px}
 .world-tabs{
-  display:flex;align-items:center;gap:2px;min-width:0;
-  padding:2px;border-radius:999px;
+  flex:1 1 auto;min-width:0;height:33px;
+  display:flex;align-items:center;gap:3px;
+  padding:2px 3px;border-radius:999px;
   background:#F3EADB;border:1.5px solid #E7D9C1;
+  overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;scroll-padding-left:3px;
+  touch-action:pan-x;
 }
+.world-tabs::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){ .world-tabs{scroll-snap-type:none} }
+.tabs-row.dragging .world-tabs,.tabs-row.scrolling .world-tabs{scroll-snap-type:none}
+.tabs-row.dragging .world-tabs{cursor:grabbing}
+.tabs-row.dragging{-webkit-user-select:none;user-select:none}
 .world-tab{
-  flex:1 1 auto;min-width:0;height:27px;padding:0 5px;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:25px;padding:0 10px;border-radius:999px;
   border:1.5px solid transparent;background:transparent;color:#6B5648;
   font:inherit;font-weight:800;font-size:12px;letter-spacing:-.3px;line-height:1.1;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  white-space:nowrap;cursor:pointer;scroll-snap-align:start;
   -webkit-tap-highlight-color:transparent;
   transition:background-color .12s ease, color .12s ease, border-color .12s ease, box-shadow .12s ease;
 }
@@ -485,23 +520,15 @@ textarea.txt.two-lines{padding-top:3px}
   box-shadow:0 1.5px 0 #EAC1CA;
 }
 @media (hover:hover){ .world-tab:hover{background:rgba(255,252,246,.6)} .world-tab[aria-selected="true"]:hover{background:#FFFCF6} }
-.panel[data-world="bbik"] .world-tab[aria-selected="true"]{background:#E4F7F1;border-color:#56d8c6;color:#0f5a54}
-.panel[data-world="saengjon"] .world-tab[aria-selected="true"]{background:#101c30;border-color:#5fe3ff;color:#9bedff}
-.panel[data-world="fairy"] .world-tab[aria-selected="true"]{background:#FBF3FF;border-color:#b391e6;color:#5a3a8c}
-/* 4세계 탭 접기 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 */
-.world-more{display:inline-flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto}
-.world-more[hidden]{display:none}
-.world-more-btn{
-  flex:0 0 auto;height:27px;padding:0 7px;border-radius:999px;
-  border:1.5px dashed #DCCDB4;background:transparent;color:#8A7560;
-  font:inherit;font-weight:800;font-size:11px;letter-spacing:-.3px;line-height:1.1;
-  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-.world-more-btn:active{transform:translateY(1px)}
-@media (hover:hover){ .world-more-btn:hover{background:#FFFCF6;color:#5B4636} }
-/* ✨ 세계 탭 줄 + 스티커 알약 — 탭 오른쪽에 나란히 (0px 스크롤 · 겹침 0 · Row 4 는 배경 점 6개로 이미 꽉 차 있어 이 줄 오른쪽이 가장 깔끔하다) */
-.tabs-row{display:flex;align-items:center;gap:5px;min-width:0}
-.tabs-row .world-tabs{flex:1 1 auto;min-width:0}
+.panel[data-world="comic"] .world-tab[aria-selected="true"]{background:#FFF4D9;border-color:#E2B24B;color:#7A4E10;box-shadow:0 1.5px 0 #EAD19A}
+.panel[data-world="healing"] .world-tab[aria-selected="true"]{background:#EEF7E4;border-color:#9CCB7A;color:#3E6A22;box-shadow:0 1.5px 0 #CDE3B5}
+.panel[data-world="oddling"] .world-tab[aria-selected="true"]{background:#FBF3FF;border-color:#B391E6;color:#5A3A8C;box-shadow:0 1.5px 0 #DCC8F2}
+.panel[data-world="dino"] .world-tab[aria-selected="true"]{background:#EAF3FC;border-color:#83B6E1;color:#234B69;box-shadow:0 1.5px 0 #BFD8EE}
+.panel[data-world="fairy"] .world-tab[aria-selected="true"]{background:#FBEFF5;border-color:#E38FB5;color:#8A3A5E;box-shadow:0 1.5px 0 #F0C4D6}
+.panel[data-world="bbik"] .world-tab[aria-selected="true"]{background:#E4F7F1;border-color:#56D8C6;color:#0F5A54;box-shadow:0 1.5px 0 #A9E2D8}
+/* ✨ 스티커 알약 — 탭 줄에서 빠져 동작 포즈 줄 오른쪽 끝(배경 줄 바로 위)에 고정 */
+.row-pose{display:flex;align-items:center;gap:4px;min-width:0}
+.row-pose .pose-wrap{flex:1 1 auto;min-width:0}
 .sticker-toggle{
   flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;
   height:31px;padding:0 9px 0 7px;border-radius:999px;
@@ -785,11 +812,11 @@ body.sticker-drawer-open .panel{visibility:hidden}
   box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #7FB3E0;
 }
 
-/* ④ 🖼️ 배경 칩 줄 — 11종 가로 스크롤 (작은 썸네일 + 이름) · 캐릭터 조절 바는 캐릭터 톡! 때만 스테이지 위에 뜬다 */
+/* ④ 🖼️ 배경 칩 줄 — 11종 텍스트 알약 가로 스크롤 (그림 0! · 신규 5종 맨 앞) */
 .row-bgs{gap:0;min-width:0}
 .bg-wrap{position:relative;min-width:0;flex:1 1 auto}
 .bg-strip{
-  display:flex;align-items:center;gap:6px;min-width:0;
+  display:flex;align-items:center;gap:5px;min-width:0;
   overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;
   padding:1px 26px 3px 1px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -802,14 +829,14 @@ body.sticker-drawer-open .panel{visibility:hidden}
   pointer-events:none;border-radius:0 16px 16px 0;transition:opacity .15s ease;
 }
 .bg-wrap.at-end::after{opacity:0}
-.bg-wrap.scrollable .bg-strip{padding-left:26px;scroll-padding-left:26px}
+.bg-wrap.scrollable .bg-strip{padding-left:22px;scroll-padding-left:22px}
 .bg-wrap.dragging .bg-strip,.bg-wrap.scrolling .bg-strip{scroll-snap-type:none}
 @media (hover:hover) and (pointer:fine){ .bg-strip{scroll-snap-type:none} }
 .bg-wrap.dragging .bg-strip{cursor:grabbing}
 .bg-wrap.dragging{-webkit-user-select:none;user-select:none}
 .bg-chip{
-  flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;
-  padding:2px 11px 2px 3px;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;
+  padding:0 10px;border-radius:999px;
   border:2px solid #ECE1CF;background:#FFFCF6;color:var(--ink);
   font:inherit;font-weight:700;font-size:12px;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;
   box-shadow:var(--shadow-chip);-webkit-tap-highlight-color:transparent;scroll-snap-align:start;
@@ -820,20 +847,7 @@ body.sticker-drawer-open .panel{visibility:hidden}
   background:var(--pink-soft);border-color:#ED91A5;color:#8D3850;
   box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 #EAC1CA;
 }
-.bg-thumb{
-  flex:none;width:44px;height:30px;border-radius:9px;overflow:hidden;
-  display:grid;place-items:center;background-size:cover;background-position:center;
-  box-shadow:inset 0 0 0 1.5px rgba(120,80,40,.14);
-}
-.bg-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
-.bg-chip[aria-checked="true"] .bg-thumb{box-shadow:0 0 0 2px var(--pink)}
 .bg-nm{display:block;line-height:1.1;pointer-events:none}
-.th-newyear{background:radial-gradient(circle at 30% 24%, #FFF0BE 0%, #F6B05C 26%, #8B4A86 55%, #1C2A66 100%);box-shadow:inset 0 0 0 1.5px rgba(246,200,110,.70)}
-.th-newyear svg{width:19px;height:19px;filter:drop-shadow(0 0 1.5px rgba(255,224,150,.95))}
-.th-spring{background:radial-gradient(circle at 30% 24%, #FFF4DA 0%, #FFD3DD 34%, #F9AFC5 68%, #F7C9A8 100%);box-shadow:inset 0 0 0 1.5px rgba(244,164,188,.75)}
-.th-spring svg{width:17px;height:17px;filter:drop-shadow(0 1px 1px rgba(190,90,110,.40))}
-.th-winter{background:radial-gradient(circle at 30% 24%, #FFFFFF 0%, #D9EEFC 36%, #B9DEF2 66%, #CBEBE2 100%);box-shadow:inset 0 0 0 1.5px rgba(132,186,228,.85)}
-.th-winter svg{width:17px;height:17px;filter:drop-shadow(0 1px 1px rgba(64,116,160,.50))}
 @media (hover:hover){
   .bg-chip:hover{background:#F8F0E4}
   .bg-chip[aria-checked="true"]:hover{background:var(--pink-soft)}
@@ -954,9 +968,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .pose-chip{height:36px;padding:0 9px;font-size:13px}
   .mini{height:36px}
   .mini.mini.rot{min-width:23px}
-  .row-bgs .bg-chip{height:40px;font-size:13px;padding:2px 12px 2px 3px}
-  .row-bgs .bg-thumb{width:52px;height:34px}
-  .row-bgs .bg-nm{font-size:12.5px}
+  .row-bgs .bg-chip{height:36px;font-size:13px;padding:0 13px}
   .bg-dots{gap:5px}
   .bg-dot{width:18px;height:18px}
   .bg-dot[data-theme="spring"] .bg-ico,.bg-dot[data-theme="winter"] .bg-ico{width:11px;height:11px}
@@ -1094,7 +1106,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   /* 행 높이 고정 — 캐릭터/포즈 선택·드래그·회전 중 1px도 변하지 않게 */
   .row-input{height:38px}
   .row-input .photo-btn{height:38px}
-  .world-tabs{min-height:33px}
+  .tabs-row{height:33px}
+  .world-tabs{min-height:33px;height:33px}
   .sticker-toggle{height:31px;padding:0 8px 0 6px}
   .mascot-wrap{height:40px}
   .mascot-chip{height:38px;padding:2px 11px 2px 3px}
@@ -1104,9 +1117,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .pose-strip{padding:1px 1px 2px}
   .pose-chip{height:36px}
   .row-bgs{height:40px}
-  .row-bgs .bg-strip{padding-bottom:2px}
-  .row-bgs .bg-chip{height:36px;font-size:12px}
-  .row-bgs .bg-thumb{width:44px;height:30px}
+  .row-bgs .bg-strip{padding-bottom:2px;gap:4px}
+  .row-bgs .bg-chip{height:31px;font-size:11.5px;padding:0 9px;letter-spacing:-.4px}
   .row-bgs .strip-nav{width:22px;height:22px;font-size:14px}
   .row-adjust{height:32px}
   .mini{height:30px}
