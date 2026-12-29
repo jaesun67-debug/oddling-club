@@ -224,6 +224,61 @@ body{
   .char-done{height:31px;padding:0 12px;font-size:13px}
 }
 
+/* ---------- 🐾 2026-12-29 ai: 왼쪽 친구(투샷 모드) 편집 바 — 왼쪽 친구 발밑 바로 아래 정렬 (JS positionLeftBar · 평소 hidden = 0px)
+   －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료 — 좁은 폰에선 자연스럽게 두 줄로 접힌다 ---------- */
+.left-bar{
+  position:absolute;z-index:8;left:0;top:0;
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px 4px;
+  padding:3px 5px 3px 8px;border-radius:14px;line-height:1.15;
+  background:#FFFDF8;border:2px solid #E2CDA6;
+  box-shadow:0 6px 16px rgba(90,60,30,.26), inset 0 1px 0 #FFFFFF;
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  max-width:calc(100% - 8px);
+}
+.left-bar-label{font-size:11px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;pointer-events:none;flex:none}
+.left-bar .inline-size-btn{width:30px;height:30px;font-size:15px}
+.left-bar .inline-size-btn.rot{font-weight:800;letter-spacing:0;padding:0 2px}
+.left-bar .inline-size-btn.flip{padding:0 2px;font-size:16px;font-weight:900;letter-spacing:0}
+.left-bar .inline-size-btn.flip[aria-pressed="true"]{background:var(--pink-soft);border-color:#EDA6B5;color:#8D3850;box-shadow:inset 0 1px 2px rgba(140,60,80,.08)}
+.left-bar .char-done{height:30px;padding:0 10px;font-size:12.5px}
+.left-txt-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:30px;padding:0 10px;border-radius:10px;
+  border:1.5px solid #E3D2B2;background:linear-gradient(180deg,#FFF8E8,#FFF1D4);color:#7A4E12;
+  font:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;line-height:1;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 0 rgba(190,160,105,.35);
+}
+.left-txt-btn:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .left-txt-btn:hover{filter:brightness(.99)} }
+@media (max-width:979px){
+  .left-bar{gap:2px 3px;padding:2px 3px}
+  .left-bar-label{display:none}
+  .left-bar .inline-size-btn{width:29px;height:29px;font-size:14px}
+  .left-bar .char-done,.left-txt-btn{height:29px;padding:0 8px;font-size:12px}
+}
+/* 빈 사진 액자 선택 카드 — [📷 내 사진 올리기] | [🐾 캐릭터 넣기] (액자 아래 · 평소 hidden) */
+.left-choice{
+  position:absolute;z-index:9;left:0;top:0;
+  display:flex;align-items:center;gap:5px;
+  padding:4px;border-radius:16px;line-height:1.15;
+  background:#FFFDF8;border:2px solid #E2CDA6;
+  box-shadow:0 8px 20px rgba(90,60,30,.30), inset 0 1px 0 #FFFFFF;
+  max-width:calc(100% - 8px);-webkit-tap-highlight-color:transparent;
+}
+.left-choice-btn{
+  flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;
+  height:38px;padding:0 12px;border-radius:12px;
+  font:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.3px;line-height:1;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.left-choice-btn.photo{background:linear-gradient(180deg,#E7F6EE,#CDEBDD);border:1.5px solid #AAD7C2;color:#285D4B;box-shadow:0 2px 0 #A9CEBC}
+.left-choice-btn.char{background:linear-gradient(180deg,#F3ECFF,#E3D6FA);border:1.5px solid #B391E6;color:#5A3A8C;box-shadow:0 2px 0 #C9B4E8}
+.left-choice-btn:active{transform:translateY(1px);box-shadow:none}
+@media (max-width:979px){
+  .left-choice-btn{height:36px;padding:0 10px;font-size:13px}
+}
+
 /* ---------- 인라인 글씨 편집 — 리본·이름표·말풍선을 톡 누를 때만 보임 (평소엔 숨김) ---------- */
 .inline-edit{
   position:absolute;z-index:6;display:flex;align-items:center;flex-wrap:wrap;gap:4px;
@@ -475,6 +530,19 @@ body.inline-dock-kb .stage-col{max-width:min(100%, calc(var(--dock-card-h, 9999p
 }
 .bg-photo-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(110,80,20,.10), 0 1px 0 #DFC17A}
 .bg-photo-btn.is-on{border-color:#E0A100;box-shadow:inset 0 1px 0 #FFFFFF, 0 0 0 2px #FFE58A, 0 2px 0 #DFC17A}
+/* 🐾 2026-12-29 ai: 왼쪽 자리 2모드 전환 알약 — 라벤더(오드링색) · 눌림(친구 모드)이면 진한 테두리 */
+.left-toggle{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:46px;padding:0 10px;border-radius:999px;
+  border:2px solid #B391E6;background:linear-gradient(180deg,#F5EEFF,#E6DAFB);color:#5A3A8C;
+  font:inherit;font-weight:800;font-size:13px;letter-spacing:-.35px;line-height:1.1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+  box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 #C9B4E8;
+  transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+}
+.left-toggle:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(90,58,140,.12), 0 1px 0 #C9B4E8}
+.left-toggle.is-on,.left-toggle[aria-pressed="true"]{background:linear-gradient(180deg,#E8DAFF,#D2BEFA);border-color:#8A62D6;box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #E8DAFF, 0 2px 0 #8A62D6}
+@media (hover:hover){ .left-toggle:hover{filter:brightness(1.01)} }
 .txt{
   width:100%;min-width:0;height:46px;font:inherit;font-size:14.5px;font-weight:500;
   letter-spacing:-.4px;padding:0 8px;border-radius:var(--radius-input);
@@ -610,6 +678,52 @@ body.sticker-drawer-open .panel{visibility:hidden}
 }
 .sticker-done:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-done:hover{filter:brightness(.98)} }
+/* ---------- 🐾 2026-12-29 ai: 왼쪽 친구 고르기 서랍 — ⇄ 캐릭터 변경을 누르면 .panel 자리를 통째로 덮는다 (스티커 서랍과 같은 패턴) ----------
+ *   · position:fixed · 열려 있는 동안 .panel 은 visibility:hidden · 탭 7종 가로 스크롤 + 얼굴 칩 그리드(세로 스크롤은 서랍 안에서만) */
+.left-picker{
+  position:fixed;z-index:96;left:0;top:0;width:320px;height:280px;
+  display:flex;flex-direction:column;gap:5px;
+  padding:8px 9px;border-radius:var(--radius-panel);
+  background:var(--paper);border:2px solid var(--line);
+  box-shadow:var(--shadow-panel), 0 -6px 22px rgba(70,45,20,.14);
+  -webkit-tap-highlight-color:transparent;
+}
+body.left-picker-open{overflow:hidden}
+body.left-picker-open .panel{visibility:hidden}
+.left-picker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
+.left-picker-title{flex:1 1 auto;min-width:0;font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.left-picker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
+.left-picker-close:active{transform:translateY(1px);box-shadow:none}
+.left-picker-tabs{
+  flex:none;display:flex;align-items:center;gap:3px;height:30px;padding:2px 3px;
+  border-radius:999px;background:#F3EADB;border:1.5px solid #E7D9C1;
+  overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+}
+.left-picker-tabs::-webkit-scrollbar{display:none}
+.lp-tab{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;
+  border:1.5px solid transparent;background:transparent;color:#6B5648;
+  font:inherit;font-weight:800;font-size:11.5px;letter-spacing:-.3px;line-height:1.1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lp-tab[aria-selected="true"]{background:#FBF3FF;border-color:#B391E6;color:#5A3A8C;box-shadow:0 1.5px 0 #DCC8F2}
+.lp-tab:active{transform:translateY(1px)}
+.left-picker-grid{
+  flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min-content;gap:4px;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1px;
+}
+.lp-chip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;height:54px;padding:2px 2px 3px;border-radius:13px;
+  border:1.5px solid #ECE1CF;background:#FFFCF6;color:var(--ink);
+  font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;line-height:1.05;white-space:nowrap;cursor:pointer;
+  box-shadow:var(--shadow-chip);-webkit-tap-highlight-color:transparent;
+}
+.lp-chip .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lp-chip .face{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(120,80,40,.14)}
+.lp-chip .face img{width:26px;height:26px;object-fit:contain;display:block}
+.lp-chip[aria-checked="true"]{background:var(--pink-soft);border-color:#ED91A5;color:#8D3850}
+.lp-chip:active{transform:translateY(1px);box-shadow:none}
 /* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
 .card-foot{
   flex:none;display:flex;justify-content:center;align-items:center;gap:5px;
@@ -1106,6 +1220,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   /* 행 높이 고정 — 캐릭터/포즈 선택·드래그·회전 중 1px도 변하지 않게 */
   .row-input{height:38px}
   .row-input .photo-btn{height:38px}
+  .row-input .left-toggle{height:38px;padding:0 8px;font-size:12.5px}
   .tabs-row{height:33px}
   .world-tabs{min-height:33px;height:33px}
   .sticker-toggle{height:31px;padding:0 8px 0 6px}

@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229ah">
+<link rel="stylesheet" href="styles.css?v=20261229ai">
 </head>
 <body>
 
@@ -164,6 +164,30 @@
         <span class="bar-sep" aria-hidden="true"></span>
         <button id="char-done" class="char-done" type="button" tabindex="-1" aria-label="캐릭터 편집 끝내기" data-i18n-aria="charDoneAria" data-i18n="editDone">✓ 완료</button>
       </div>
+      <!-- 🐾 왼쪽 친구(투샷 모드)를 톡! 누를 때만 보이는 크림 종이 플로팅 바 — －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료 — 평소 hidden -->
+      <div id="left-bar" class="left-bar" role="group" aria-label="왼쪽 친구 편집" data-i18n-aria="leftBarAria" hidden>
+        <span class="left-bar-label" data-i18n="leftLabel" aria-hidden="true">친구</span>
+        <span class="inline-size" role="group" aria-label="친구 크기" data-i18n-aria="leftSizeAria">
+          <button id="left-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="친구 작게" data-i18n-aria="leftSmaller">－</button>
+          <button id="left-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="친구 크게" data-i18n-aria="leftBigger">＋</button>
+        </span>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <span class="inline-size" role="group" aria-label="친구 회전" data-i18n-aria="leftRotAria">
+          <button id="left-rot-l" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="친구 왼쪽으로 10도 회전" data-i18n-aria="leftRotLeftAria" title="왼쪽으로 10°" data-i18n-title="charRotLeftTitle">↺</button>
+          <button id="left-rot-r" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="친구 오른쪽으로 10도 회전" data-i18n-aria="leftRotRightAria" title="오른쪽으로 10°" data-i18n-title="charRotRightTitle">↻</button>
+        </span>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <button id="left-flip" class="inline-size-btn flip" type="button" tabindex="-1" aria-pressed="false" aria-label="캐릭터 좌우 뒤집기" data-i18n-aria="flipAria" title="캐릭터 좌우 뒤집기" data-i18n-title="flipAria">↔</button>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <button id="left-change" class="left-txt-btn" type="button" tabindex="-1" aria-label="왼쪽 친구 바꾸기 — 캐릭터 고르기" data-i18n-aria="leftChangeAria" data-i18n="leftChange">⇄ 캐릭터 변경</button>
+        <button id="left-tophoto" class="left-txt-btn" type="button" tabindex="-1" aria-label="사진 모드로 돌아가기 — 내 사진 액자로" data-i18n-aria="leftToPhotoAria" data-i18n="leftToPhoto">✕ 사진으로 돌아가기</button>
+        <button id="left-done" class="char-done" type="button" tabindex="-1" aria-label="왼쪽 친구 편집 끝내기" data-i18n-aria="leftDoneAria" data-i18n="editDone">✓ 완료</button>
+      </div>
+      <!-- 빈 사진 액자를 톡! 누르면 나오는 선택 카드 — [📷 내 사진 올리기] | [🐾 캐릭터 넣기] -->
+      <div id="left-choice" class="left-choice" role="group" aria-label="왼쪽 자리에 무엇을 넣을까요?" data-i18n-aria="leftChoiceAria" hidden>
+        <button id="left-choice-photo" class="left-choice-btn photo" type="button" data-i18n="choicePhoto">📷 내 사진 올리기</button>
+        <button id="left-choice-char" class="left-choice-btn char" type="button" data-i18n="choiceChar">🐾 캐릭터 넣기</button>
+      </div>
     </div>
   </section>
 
@@ -177,6 +201,8 @@
       </label>
       <button id="bg-photo-btn" class="btn photo-btn bg-photo-btn" type="button" data-i18n="bgPhotoBtn" data-i18n-aria="bgPhotoAria" aria-label="배경 사진 고르기">🖼️ 배경 사진</button>
       <input id="bg-input" class="sr-file-input" type="file" accept="image/*" tabindex="-1" aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
+      <!-- 🐾 2026-12-29 ai: 왼쪽 자리 2모드 전환 — 사진 액자 ↔ 친구 투샷(투명 누끼 · 액자 0px) -->
+      <button id="left-toggle" class="left-toggle" type="button" aria-pressed="false" aria-label="왼쪽에 친구 넣기 — 사진 대신 캐릭터를 나란히 세워요" data-i18n-aria="leftToggleAria" title="왼쪽에 친구 넣기" data-i18n-title="leftToggleAria"><span data-i18n="leftToggle">🐾 친구</span></button>
     </div>
 
     <!-- ①-2. 캐릭터 카테고리 탭 — 풀폭 1줄 가로 스크롤 (복·인기 · 코믹 · 힐링 동물 · 오드링 · 공룡 · 동화 · 삑삑이)
@@ -358,6 +384,16 @@
   <a href="../privacy.html" data-i18n="privacyPolicy">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../terms.html" data-i18n="termsOfUse">이용약관</a><span aria-hidden="true">·</span><span>© RIO STUDIO</span>
 </footer>
 
+<!-- ============ 🐾 왼쪽 친구 고르기 서랍 — ⇄ 캐릭터 변경을 누르면 .panel 자리를 덮는다 (스티커 서랍과 같은 패턴 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB) ============ -->
+<div id="left-picker" class="left-picker" role="dialog" aria-label="왼쪽 친구 고르기" data-i18n-aria="pickerAria" hidden>
+  <div class="left-picker-head">
+    <span class="left-picker-title" data-i18n="pickerTitle">🐾 왼쪽 친구 고르기</span>
+    <button id="left-picker-close" class="left-picker-close" type="button" aria-label="닫기" data-i18n-aria="pickerCloseAria" title="닫기" data-i18n-title="pickerCloseAria">✕</button>
+  </div>
+  <div id="left-picker-tabs" class="left-picker-tabs" role="tablist" aria-label="캐릭터 탭 고르기" data-i18n-aria="worldTabsAria"></div>
+  <div id="left-picker-grid" class="left-picker-grid" role="radiogroup" aria-label="왼쪽 친구 고르기" data-i18n-aria="pickerAria"></div>
+</div>
+
 <!-- ============ 📷 사진 출력 결과 모달 — 실제 <img>(data:image/png;base64) 를 전체 화면 크림 종이 위에 ============ -->
 <!-- 인앱 WebView(카톡·네이버·인스타·페이스북) 에서는 blob: 다운로드가 막히므로, 사진을 꾹 눌러 저장·공유하는 길을 바로 보여 준다 -->
 <div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-guide" hidden>
@@ -378,6 +414,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229ah"></script>
+<script src="app.js?v=20261229ai"></script>
 </body>
 </html>

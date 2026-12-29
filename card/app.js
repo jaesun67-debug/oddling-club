@@ -208,6 +208,23 @@
       charSizeAria: '캐릭터 크기',
       charRotAria: '캐릭터 회전',
       charDoneAria: '캐릭터 편집 끝내기',
+      // ===== 20261229ai: 왼쪽 자리 투샷 모드 (2마리 투명 누끼 · 5개 국어) =====
+      leftToggle: '🐾 친구',
+      leftToggleAria: '왼쪽에 친구 넣기 — 사진 대신 캐릭터를 나란히 세워요',
+      leftBarAria: '왼쪽 친구 편집',
+      leftLabel: '친구',
+      leftSizeAria: '친구 크기',
+      leftSmaller: '친구 작게', leftBigger: '친구 크게',
+      leftRotAria: '친구 회전',
+      leftRotLeftAria: '친구 왼쪽으로 10도 회전', leftRotRightAria: '친구 오른쪽으로 10도 회전',
+      leftChange: '⇄ 캐릭터 변경', leftChangeAria: '왼쪽 친구 바꾸기 — 캐릭터 고르기',
+      leftToPhoto: '✕ 사진으로 돌아가기', leftToPhotoAria: '사진 모드로 돌아가기 — 내 사진 액자로',
+      leftDoneAria: '왼쪽 친구 편집 끝내기',
+      leftChoiceAria: '왼쪽 자리에 무엇을 넣을까요?',
+      choicePhoto: '📷 내 사진 올리기', choiceChar: '🐾 캐릭터 넣기',
+      pickerAria: '왼쪽 친구 고르기',
+      pickerTitle: '🐾 왼쪽 친구 고르기',
+      pickerCloseAria: '닫기',
       bgPrevAria: '이전 배경',
       bgNextAria: '다음 배경',
       bgHanokAria: '배경: 신년 한옥',
@@ -397,6 +414,22 @@
       charSizeAria: 'Character size',
       charRotAria: 'Character rotation',
       charDoneAria: 'Finish editing character',
+      leftToggle: '🐾 Pal',
+      leftToggleAria: 'Add a pal on the left — stand a character beside your photo',
+      leftBarAria: 'Edit left pal',
+      leftLabel: 'Pal',
+      leftSizeAria: 'Pal size',
+      leftSmaller: 'Smaller pal', leftBigger: 'Bigger pal',
+      leftRotAria: 'Pal rotation',
+      leftRotLeftAria: 'Rotate pal left 10 degrees', leftRotRightAria: 'Rotate pal right 10 degrees',
+      leftChange: '⇄ Change pal', leftChangeAria: 'Change the left pal — pick a character',
+      leftToPhoto: '✕ Back to photo', leftToPhotoAria: 'Back to photo mode — my photo frame',
+      leftDoneAria: 'Finish editing left pal',
+      leftChoiceAria: 'What goes on the left?',
+      choicePhoto: '📷 Upload my photo', choiceChar: '🐾 Add a character',
+      pickerAria: 'Pick a pal for the left',
+      pickerTitle: '🐾 Pick a left pal',
+      pickerCloseAria: 'Close',
       bgPrevAria: 'Previous background',
       bgNextAria: 'Next background',
       bgHanokAria: 'Background: New Year Hanok',
@@ -586,6 +619,22 @@
       charSizeAria: 'Tamaño del personaje',
       charRotAria: 'Rotación del personaje',
       charDoneAria: 'Terminar de editar el personaje',
+      leftToggle: '🐾 Amigo',
+      leftToggleAria: 'Pon un amigo a la izquierda — un personaje junto a tu foto',
+      leftBarAria: 'Editar amigo izquierdo',
+      leftLabel: 'Amigo',
+      leftSizeAria: 'Tamaño del amigo',
+      leftSmaller: 'Amigo más pequeño', leftBigger: 'Amigo más grande',
+      leftRotAria: 'Rotación del amigo',
+      leftRotLeftAria: 'Girar amigo a la izquierda 10 grados', leftRotRightAria: 'Girar amigo a la derecha 10 grados',
+      leftChange: '⇄ Cambiar', leftChangeAria: 'Cambiar el amigo izquierdo — elegir personaje',
+      leftToPhoto: '✕ Volver a foto', leftToPhotoAria: 'Volver al modo foto — mi foto enmarcada',
+      leftDoneAria: 'Terminar de editar el amigo izquierdo',
+      leftChoiceAria: '¿Qué ponemos a la izquierda?',
+      choicePhoto: '📷 Subir mi foto', choiceChar: '🐾 Poner un personaje',
+      pickerAria: 'Elige un amigo para la izquierda',
+      pickerTitle: '🐾 Elige un amigo',
+      pickerCloseAria: 'Cerrar',
       bgPrevAria: 'Fondo anterior',
       bgNextAria: 'Fondo siguiente',
       bgHanokAria: 'Fondo: Hanok de Año Nuevo',
@@ -775,6 +824,22 @@
       charSizeAria: 'キャラクターの大きさ',
       charRotAria: 'キャラクターの回転',
       charDoneAria: 'キャラクター編集を終える',
+      leftToggle: '🐾 なかま',
+      leftToggleAria: '左になかまを入れる — 写真の代わりにキャラを並べます',
+      leftBarAria: '左のなかま編集',
+      leftLabel: 'なかま',
+      leftSizeAria: 'なかまの大きさ',
+      leftSmaller: 'なかまを小さく', leftBigger: 'なかまを大きく',
+      leftRotAria: 'なかまの回転',
+      leftRotLeftAria: 'なかまを左に10度回す', leftRotRightAria: 'なかまを右に10度回す',
+      leftChange: '⇄ 変更', leftChangeAria: '左のなかまを変える — キャラを選ぶ',
+      leftToPhoto: '✕ 写真にもどる', leftToPhotoAria: '写真モードにもどる — 写真のフレーム',
+      leftDoneAria: '左のなかま編集を終える',
+      leftChoiceAria: '左に何を入れますか？',
+      choicePhoto: '📷 写真を選ぶ', choiceChar: '🐾 キャラを入れる',
+      pickerAria: '左のなかまを選ぶ',
+      pickerTitle: '🐾 左のなかまを選ぶ',
+      pickerCloseAria: '閉じる',
       bgPrevAria: '前の背景',
       bgNextAria: '次の背景',
       bgHanokAria: '背景：新春韓屋',
@@ -964,6 +1029,22 @@
       charSizeAria: '角色大小',
       charRotAria: '角色旋转',
       charDoneAria: '完成角色编辑',
+      leftToggle: '🐾 朋友',
+      leftToggleAria: '左边放朋友 — 用角色代替照片并排站',
+      leftBarAria: '编辑左边朋友',
+      leftLabel: '朋友',
+      leftSizeAria: '朋友大小',
+      leftSmaller: '朋友小一点', leftBigger: '朋友大一点',
+      leftRotAria: '朋友旋转',
+      leftRotLeftAria: '朋友向左旋转10度', leftRotRightAria: '朋友向右旋转10度',
+      leftChange: '⇄ 换角色', leftChangeAria: '更换左边朋友 — 选角色',
+      leftToPhoto: '✕ 回到照片', leftToPhotoAria: '回到照片模式 — 我的照片相框',
+      leftDoneAria: '完成左边朋友编辑',
+      leftChoiceAria: '左边放什么？',
+      choicePhoto: '📷 上传我的照片', choiceChar: '🐾 放入角色',
+      pickerAria: '选择左边朋友',
+      pickerTitle: '🐾 选左边朋友',
+      pickerCloseAria: '关闭',
       bgPrevAria: '上一个背景',
       bgNextAria: '下一个背景',
       bgHanokAria: '背景：新年韩屋',
@@ -1139,7 +1220,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ah';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ai';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -1162,12 +1243,12 @@
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
-      order: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'],
+      order: ['bbik', 'obok', 'cheolkeok', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'],
       poses: {
         bbik:       { bbox: [134, 20, 305, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
         cheolkeok:  { bbox: [144, 20, 296, 432], say: 'cheolkeok' },
-        boya:       { bbox: [100, 20, 340, 432] },   // 2026-12-29 전신 교체(머리→양발 부츠) — 240×412
+        // 2026-12-29 ai (사장님 #155417): 삑삑이 탭의 중복 1포즈 'boya'(뽀야)는 뺐다 — ?char=boya · 옛 임시저장 · 홈 카드 링크는 전부 복·인기 탭 boya7(7포즈)로 자동 연결 (CHAR_ALIAS)
         parksajang: { bbox: [143, 20, 297, 432] },
         jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
         truckbot:   { bbox: [68, 20, 372, 432] },
@@ -1385,8 +1466,12 @@
     { key: 'oddling', chars: ['pino', 'ember', 'nimbo', 'sealo', 'lumo', 'kinto', 'tori', 'tiko'] },
     { key: 'dino', chars: ['rex', 'tri', 'brachi', 'stego', 'ptera'] },
     { key: 'fairy', chars: ['alice', 'rabbit', 'red', 'pinocchio', 'dokkaebi', 'jara', 'daltokki', 'littleprince', 'mermaid'] },
-    { key: 'bbik', chars: ['bbik', 'obok', 'cheolkeok', 'boya', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'] },
+    { key: 'bbik', chars: ['bbik', 'obok', 'cheolkeok', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'] },
   ];
+  // 🐾 2026-12-29 ai (사장님 #155417): 옛 1포즈 '뽀야'(삑삑이 탭 boya) → 7포즈 '뽀야'(복·인기 탭 boya7)로 통일
+  //   · 어디로 들어오든(?char=boya 딥링크 · 옛 임시저장 mascot:'boya' · 홈의 삑삑이 뽀야 카드 링크) 항상 7포즈 뽀야가 열린다
+  const CHAR_ALIAS = { boya: 'boya7' };
+  function canonChar(k) { return (k && CHAR_ALIAS[k]) ? CHAR_ALIAS[k] : k; }
   const TAB_BY_KEY = {};
   TABS.forEach(function (tb) {
     TAB_BY_KEY[tb.key] = tb;
@@ -1533,6 +1618,12 @@
   // 캔버스 기본 배치 (960×720 논리 좌표)
   const FRAME_GEO = { cx: 356, cy: 396, size: 400, rot: -0.058, seed: 77 };
   const MASCOT_GEO = { mx: 716, groundY: 628, draw: 392 };
+  // 🐾 2026-12-29 ai: 왼쪽 자리 투샷 모드 — 사진 액자 대신 친구(캐릭터)를 오른쪽 친구와 나란히 세운다 (투명 누끼 · 액자 테두리 0px · 추가 이미지 0KB)
+  //   · 왼쪽 친구 발밑 = 오른쪽 친구와 같은 지면(628 - LAYOUT_LIFT = 554) · 자리는 사진 액자 자리(중심 x 356)의 왼쪽
+  //   · 말풍선은 사진 이름표(photoTag) 엔진을 그대로 재사용 — 앵커 높이는 사진 액자 중심(322)과 같은 groundY - 232
+  const LEFT_GEO = { mx: 300, groundY: 628, draw: 392, bubbleUp: 232 };
+  const LEFT_DEFAULT = 'geumbok';         // 처음 🐾 친구 모드로 바꿀 때 왼쪽에 서는 기본 친구 (금복이)
+  const LEFT_SCALE_MIN = 0.55, LEFT_SCALE_MAX = 1.6;
   // 2026-12-29 첫 진입 기본 배치 — 리본이 하단 여백(투명 흰 글씨, 글자 y596~648)으로 내려오면서
   //   사진 틀·캐릭터(이름표 포함)를 LAYOUT_LIFT 만큼 위로 올려 겹침 0 — 이름표 하단 583, 리본 글자 상단 596
   //   · 새 방문자·↺ 초기화에만 적용 · 예전 임시저장본(legacyLayout)은 저장된 위치 그대로 보존
@@ -1638,6 +1729,8 @@
     isSample: false,
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
     char: { scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°) — 2026-12-29 기본 높이 = LAYOUT_LIFT 위로
+    leftMode: 'photo',      // 🐾 2026-12-29 ai: 왼쪽 자리 2모드 — 'photo' = 내 사진 액자(기본 · 100% 그대로) | 'char' = 친구 투샷(투명 누끼 · 액자 테두리 0px)
+    leftChar: { key: LEFT_DEFAULT, scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 },   // 왼쪽 친구(투샷 모드) 크기·뒤집기·위치·회전 — 오른쪽 캐릭터와 완전 별개
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
     ribbonFont: '',          // 리본 글씨체 — '' = 기본(Do Hyeon) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
     ribbonShape: 'none',     // 리본 모양 6종: none(기본 = 없음/투명) | paper | pill | gold | cloud | festive — 2026-12-29 첫 진입 기본
@@ -1810,7 +1903,8 @@
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
       });
     });
-    jobs.push(loadImage('assets/sample/sample_boya.webp').then(function (im) { images.sample = im; }));
+    // 2026-12-29 ai: 미사용 샘플 사진(assets/sample/sample_boya.webp · 51KB) preload 제거 — 첫 진입은 빈 안내 액자라 쓰지 않는다
+    //   → 투샷 모드 추가분을 상쇄하고도 첫 로딩이 ah 보다 가볍다 (images.sample 은 아무도 안 쓴다)
     return Promise.all(jobs).then(function () {
       if (document.fonts && document.fonts.ready) return document.fonts.ready;
     });
@@ -2392,15 +2486,29 @@
       drawTape(ctx, G.tapes[1][0], G.tapes[1][1], G.tapes[1][2], G.tapes[1][3], G.tapes[1][4], theme.tapes[1], tick, seed + 93, boilAmt);
     }
 
-    // 4) 사진(주인공) 만화 말풍선 — 이름을 넣었을 때만 · 최대 4줄(Enter 줄바꿈) 중앙 정렬, 줄 수만큼 말풍선 높이가 자연스럽게 늘어난다
-    //   2026-12-29: 밋밋한 직사각 종이 이름표 → 오른쪽 캐릭터 말풍선과 한 쌍이 되는 만화 말풍선 (#FFFCF5 + #4A2C1C 손그림 테두리 + 사진 쪽 꼬리 + 그림자)
-    lastPhotoTag = null;
-    const nmRaw = String(opt.name || '').replace(/\r\n?/g, '\n').trim();
-    const tgx = G.tag.x + (state.photoTagOx || 0), tgy = G.tag.y + (state.photoTagOy || 0) - autoTagNudgeNow();   // 2026-12-29: 손가락 드래그 오프셋 + 다줄 리본 자동 비킴(프레임 로컬)
+    // 4) 사진(주인공) 만화 말풍선 — 2026-12-29 ai: 공용 엔진 drawPhotoTagBubble 로 분리 (투샷 모드 왼쪽 친구 말풍선과 100% 같은 코드 · 픽셀 동일)
+    //    · inFrame: 액자 변환(translate+rotate) 안에서 그대로 그린다 — 예전 코드와 변환 순서·픽셀이 100% 같다
+    drawPhotoTagBubble(ctx, { cx: opt.cx, cy: opt.cy, rot: opt.rot, size: size, tag: G.tag, name: opt.name, nameHint: opt.nameHint, tick: tick, inFrame: true });
+    ctx.restore();
+  }
+
+  // ============================================================
+  // 4-A-2b. 🐾 2026-12-29 ai — 만화 말풍선 공용 엔진 (사진 이름표 photoTag · 투샷 모드 왼쪽 친구 말풍선이 같은 코드)
+  //   · 앵커(o.cx,o.cy,o.rot) 기준으로 말풍선을 그리고 lastPhotoTag(스테이지 좌표 bbox)를 채운다
+  //   · 사진 모드: 액자 중심·회전 + 액자 모양별 이름표 자리(G.tag) → 예전과 같은 픽셀 (100% 무손상)
+  //   · 투샷 모드: 왼쪽 친구 앵커 + 사진과 같은 torn 이름표 자리 → 친구 아래 왼쪽 자리 · 꼬리는 친구 몸통을 향한다
+  // ============================================================
+  function drawPhotoTagBubble(ctx, o) {
+    const size = o.size, tick = o.tick || 0;
+    if (!String(o.name || '').trim() && !o.nameHint) return;
+    const tgx = o.tag.x + (state.photoTagOx || 0), tgy = o.tag.y + (state.photoTagOy || 0) - autoTagNudgeNow();   // 손가락 드래그 오프셋 + 다줄 리본 자동 비킴
     // 2026-12-29 ah: 사진 만화 말풍선도 모양 3종(round·cloud·shout) + 회전(↺/↻ ±10°) — 캐릭터 말풍선과 같은 결
-    const tgrot = G.tag.rot + photoTagRotNow();
+    const tgrot = o.tag.rot + photoTagRotNow();
     const tgShape = resolveBubbleShape(state.photoTagShape);
-    const gtagR = { x: G.tag.x, y: G.tag.y, rot: tgrot };
+    const gtagR = { x: o.tag.x, y: o.tag.y, rot: tgrot };
+    ctx.save();
+    if (!o.inFrame) { ctx.translate(o.cx, o.cy); ctx.rotate(o.rot); }
+    const nmRaw = String(o.name || '').replace(/\r\n?/g, '\n').trim();
     if (nmRaw) {
       const nmLines = nmRaw.split('\n').slice(0, 4);
       const nsc = state.nameScale || 1;
@@ -2442,9 +2550,9 @@
         ctx.fillText(nmLines[i], 0, ly);
       }
       ctx.restore();
-      const bb = photoTagBBox(tgx, tgy, tgrot, opt, w, h, tail);
+      const bb = photoTagBBox(tgx, tgy, tgrot, o, w, h, tail);
       lastPhotoTag = { x: bb.x, y: bb.y, w: bb.w, h: bb.h, cx: bb.cx, cy: bb.cy, tagW: w, tagH: h, fs: tagFs, bubble: true, tail: tail, shape: tgShape, rot: tgrot };
-    } else if (opt.nameHint) {
+    } else if (o.nameHint) {
       // 🏷️ 빈 사진 말풍선 자리 — 2026-12-29: 이름을 쓰지 않으면 말풍선 배경을 아예 그리지 않는다(사진 얼굴·옷 가림 0).
       //   · 미리보기 전용(opts.stamp 가 아닐 때만) — 반투명 크림 말풍선 + 점선 브라운 테두리 + 진한 글씨(#6B4423) + 5개 국어 '💬 이름·대사'.
       //   · 저장 사진·영상·GIF (opts.stamp === true)에는 찍히지 않는다.
@@ -2486,11 +2594,12 @@
       ctx.fillStyle = '#6B4423'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(hintTxt, 0, 1);
       ctx.restore();
-      const bb = photoTagBBox(tgx, tgy, tgrot, opt, w, h, tail);
+      const bb = photoTagBBox(tgx, tgy, tgrot, o, w, h, tail);
       lastPhotoTag = { x: bb.x, y: bb.y, w: bb.w, h: bb.h, cx: bb.cx, cy: bb.cy, tagW: w, tagH: h, fs: hfs, hint: true, bubble: true, tail: tail, shape: tgShape, rot: tgrot };
     }
     ctx.restore();
   }
+
 
   const grainTiles = (function () {
     function tile(seed, size) {
@@ -3715,6 +3824,92 @@
     };
   }
 
+  // ============================================================
+  // 🐾 4-D. 2026-12-29 ai — 왼쪽 친구 (투샷 모드) — 오른쪽 drawMascot 과 같은 스프라이트·같은 지면, 완전 별개 상태
+  //   · state.leftChar { key, scale, flip, ox, oy, rotSteps } — 오른쪽 캐릭터(state.mascot·state.char)와 독립
+  //   · 모든 탭 49마리 + 포즈팩을 그대로 — 추가 이미지 0KB (기존 스프라이트·lazy loader 재사용)
+  //   · 왼쪽 친구의 액자(동그라미·네모 테두리)는 0px — 투명 누끼 그대로 배경 위에 선다
+  // ============================================================
+  let lastLeft = null;
+  function poseForTickLeft(tick) {
+    const key = state.leftChar.key;
+    const list = POSES[key] || POSES.hongmi;
+    let seq = AUTO_SEQ[key];
+    if (!seq || !seq.length) seq = (THEMES[state.theme] && THEMES[state.theme].poses) || [];
+    seq = seq.filter(function (i) { return i < list.length; });
+    if (!seq.length) seq = list.map(function (_, i) { return i; });
+    let cycle = 0;
+    for (let i = 0; i < seq.length; i++) cycle += holdFrames(list[seq[i]]);
+    const ct = ((tick % cycle) + cycle) % cycle;
+    let acc = 0;
+    for (let i = 0; i < seq.length; i++) {
+      const h = holdFrames(list[seq[i]]);
+      if (ct < acc + h) return { idx: seq[i], pose: list[seq[i]], off: ct - acc, frozen: false };
+      acc += h;
+    }
+    return { idx: seq[0], pose: list[seq[0]], off: 0, frozen: false };
+  }
+  function drawLeftChar(ctx, tick) {
+    if (state.leftMode !== 'char') { lastLeft = null; return null; }
+    const L = state.leftChar;
+    const sel = poseForTickLeft(tick);
+    const pose = sel.pose;
+    const img = poseImg(L.key, pose.code);
+    const DRAW = LEFT_GEO.draw, K = DRAW / 440;
+    const sc = L.scale, flip = L.flip, crot = L.rot || 0;
+    const mx = LEFT_GEO.mx + L.ox, groundY = LEFT_GEO.groundY + L.oy - autoLiftFrameNow();
+    const bob = Math.sin(tick * 0.44 + 1.9);      // 오른쪽 친구와 살짝 다른 박자
+    const hop = -(0.35 + Math.abs(bob)) * pose.hop * 0.5;
+    const sway = bob * pose.sway * (Math.PI / 180);
+    const bx = bnoise(tick, 151) * 1.1, by = bnoise(tick, 157) * 1.1, br = bnoise(tick, 163) * 0.005;
+
+    groundShadow(ctx, mx + 6, groundY + 10, Math.max(40, 146 * sc), Math.max(14, 26 * sc));
+
+    ctx.save();
+    ctx.translate(mx + bx, groundY + hop + by);
+    ctx.rotate(crot);
+    ctx.rotate(sway + br);
+    ctx.scale(flip * sc, sc);
+    if (img) {
+      const b = pose.bbox;
+      ctx.drawImage(img, -((b[0] + b[2]) / 2) * K, -b[3] * K, DRAW, DRAW);
+    }
+    ctx.restore();
+
+    const bh = (pose.bbox[3] - pose.bbox[1]) * K * sc;
+    const halfW0 = Math.max(90, ((pose.bbox[2] - pose.bbox[0]) / 2) * K * sc);
+    const cs = Math.cos(crot), sn = Math.sin(crot);
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    const corners = [[-halfW0, -bh], [halfW0, -bh], [halfW0, 0], [-halfW0, 0]];
+    for (let i = 0; i < corners.length; i++) {
+      const rx = corners[i][0] * cs - corners[i][1] * sn;
+      const ry = corners[i][0] * sn + corners[i][1] * cs;
+      if (rx < minX) minX = rx; if (rx > maxX) maxX = rx;
+      if (ry < minY) minY = ry; if (ry > maxY) maxY = ry;
+    }
+    lastLeft = {
+      key: L.key, pose: pose, idx: sel.idx, off: sel.off, frozen: sel.frozen,
+      mx: mx, cx: mx, groundY: groundY, topY: groundY + hop + minY, hop: hop,
+      staticTopY: groundY + minY, staticBottomY: Math.max(groundY + maxY, groundY + 12),
+      halfW: Math.max(90, Math.max(-minX, maxX)), bottomY: Math.max(groundY + hop + maxY, groundY + 12), tick: tick,
+      shadowBottom: groundY + 10 + Math.max(14, 26 * sc), rot: crot, flipped: flip === -1,
+    };
+    return lastLeft;
+  }
+  // 왼쪽 친구 만화 말풍선 — 사진 이름표(photoTag) 엔진 100% 재사용 (둥근/구름/외침 3종 + ↺/↻ 회전 + 자유 드래그)
+  //   · 앵커 중심 = 왼쪽 친구 몸 아래(groundY - 232 = 사진 액자 중심 높이) · 말풍선 자리 = 앵커 왼쪽 아래(발밑 왼쪽)
+  //   · 긴 대사(최대 4줄·60자)도 카드 왼쪽 밖으로 잘리지 않게 이름표 가로 오프셋은 액자 모양(torn)의 -0.30 → -0.16 으로 당겨 왼쪽 친구 아래 가운데에 앉힌다
+  function drawLeftBubble(ctx, tick, lc, stamp) {
+    if (!lc) return;
+    const size = FRAME_GEO.size;
+    const tag = frameShapeLayout('torn', size).tag;
+    const ltag = { x: -size * 0.16, y: tag.y, rot: tag.rot };
+    drawPhotoTagBubble(ctx, {
+      cx: lc.cx, cy: lc.groundY - LEFT_GEO.bubbleUp, rot: 0, size: size, tag: ltag,
+      name: state.name, nameHint: !!(lc && !String(state.name || '').trim() && !stamp), tick: tick,
+    });
+  }
+
   let lastBubble = null;
   let bubblePick = -1;     // 2026-12-29: 말풍선 옆자리 후보 중 직전에 고른 index (좌↔우 떨림 방지)
   let lastBubbleCands = null;
@@ -3865,11 +4060,17 @@
       //   → 얼굴·손·소품을 가리지 않게 캐릭터 옆 빈 공간으로 비켜 놓는다 (액자와 겹침이 적은 쪽 선택 · 꼬리는 캐릭터 쪽 끝으로)
       //   ⚠ 리본을 끌어도 말풍선은 따라가지 않는다(실폰 버그) — 겹침은 오직 리본 '제자리'(ribbonBaseY) 기준으로만 피한다
       const GAP = 10;
-      const fg = frameGeomNow();
-      const fc = Math.abs(Math.cos(fg.rot)), fs2 = Math.abs(Math.sin(fg.rot));
-      const fhw = (fg.halfW || fg.size / 2) * fc + (fg.halfH || fg.size / 2) * fs2;
-      const fhh = (fg.halfW || fg.size / 2) * fs2 + (fg.halfH || fg.size / 2) * fc;
-      const frameRect = { x0: fg.cx - fhw, x1: fg.cx + fhw, y0: fg.cy - fhh, y1: fg.cy + fhh };
+      let frameRect;
+      if (state.leftMode === 'char' && lastLeft) {
+        // 🐾 2026-12-29 ai: 투샷 모드 — 안 보이는 사진 틀 대신 왼쪽 친구 상자를 장애물로 (오른쪽 친구 말풍선이 왼쪽 친구를 덜 가리게)
+        frameRect = { x0: lastLeft.cx - lastLeft.halfW, x1: lastLeft.cx + lastLeft.halfW, y0: lastLeft.staticTopY, y1: lastLeft.bottomY };
+      } else {
+        const fg = frameGeomNow();
+        const fc = Math.abs(Math.cos(fg.rot)), fs2 = Math.abs(Math.sin(fg.rot));
+        const fhw = (fg.halfW || fg.size / 2) * fc + (fg.halfH || fg.size / 2) * fs2;
+        const fhh = (fg.halfW || fg.size / 2) * fs2 + (fg.halfH || fg.size / 2) * fc;
+        frameRect = { x0: fg.cx - fhw, x1: fg.cx + fhw, y0: fg.cy - fhh, y1: fg.cy + fhh };
+      }
       const EDGE_PAD = 8;
       const bsin = Math.abs(Math.sin(brot)), bcos = Math.cos(brot);
       const halfBH = (h / 2) * bcos + (w / 2) * bsin;
@@ -4077,17 +4278,26 @@
     // 2026-12-29: 리본 레이아웃을 먼저 확정 → 말풍선 클램프 · 다줄 자동 lift 가 같은 프레임에서 같은 수치를 쓴다
     ribbonLayout(ctx);
     const liftF = autoLiftFrameNow();   // 리본 2~3줄일 때 사진 틀을 추가로 올리는 값 (1줄 = 0 · LAYOUT_LIFT=74 그대로)
-    drawFrame(ctx, {
-      cx: FRAME_GEO.cx + state.frameOx + bnoise(tick, 23) * 1.0,
-      cy: FRAME_GEO.cy + state.frameOy - liftF + bnoise(tick, 29) * 1.0,
-      // 사진 틀 중심 기준 확대·축소 — 테이프·이름표 스티커·사진 내용물까지 함께 스케일 (미리보기·PNG·영상 공통)
-      size: FRAME_GEO.size * (state.frameScale || 1),
-      rot: FRAME_GEO.rot + (state.frameRot || 0) + bnoise(tick, 33) * 0.0035,
-      shape: state.frameShape,
-      seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
-      theme: theme, photo: state.photo, transform: state.photoTr, name: state.photo ? state.name : '',
-      nameHint: !!(state.photo && !String(state.name || '').trim() && !(opts && opts.stamp)),   // 2026-12-29: 빈 이름표 자리 점선 힌트(미리보기 전용 · 저장물에는 안 찍힘)
-    });
+    lastPhotoTag = null;
+    let lc = null;
+    if (state.leftMode === 'char') {
+      // 🐾 2026-12-29 ai: 투샷 모드 — 왼쪽 액자(동그라미·네모 테두리) 0px · 왼쪽 친구를 투명 누끼로 세우고 그 친구의 말풍선(photoTag 엔진)을 그린다
+      lc = drawLeftChar(ctx, tick);
+      drawLeftBubble(ctx, tick, lc, !!(opts && opts.stamp));
+    } else {
+      lastLeft = null;   // 🐾 사진 모드에는 왼쪽 친구 없음 (투샷에서 돌아오면 이전 박스 남지 않게)
+      drawFrame(ctx, {
+        cx: FRAME_GEO.cx + state.frameOx + bnoise(tick, 23) * 1.0,
+        cy: FRAME_GEO.cy + state.frameOy - liftF + bnoise(tick, 29) * 1.0,
+        // 사진 틀 중심 기준 확대·축소 — 테이프·이름표 스티커·사진 내용물까지 함께 스케일 (미리보기·PNG·영상 공통)
+        size: FRAME_GEO.size * (state.frameScale || 1),
+        rot: FRAME_GEO.rot + (state.frameRot || 0) + bnoise(tick, 33) * 0.0035,
+        shape: state.frameShape,
+        seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
+        theme: theme, photo: state.photo, transform: state.photoTr, name: state.photo ? state.name : '',
+        nameHint: !!(state.photo && !String(state.name || '').trim() && !(opts && opts.stamp)),   // 2026-12-29: 빈 이름표 자리 점선 힌트(미리보기 전용 · 저장물에는 안 찍힘)
+      });
+    }
 
     const m = drawMascot(ctx, tick);
     // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 이름표 → 리본 순서로 그린다
@@ -4115,7 +4325,7 @@
         y: STAGE_H / 2 + panY + zoom * (tagNom.y - STAGE_H / 2),
         w: tagNom.w * zoom, h: tagNom.h * zoom,
       } : null;
-      drawStamp(ctx, m, canvas, sr);
+      drawStamp(ctx, m, canvas, sr, lc || lastLeft);
     }
     return m;
   }
@@ -4180,7 +4390,7 @@
   // 2026-12-29: 카톡 썸네일에서 글씨가 작아 보여 꼬리표 전체를 기존(11.5px·24h·pad10·margin8) 대비 1.25배로 확대
   const STAMP_FS = 14.4, STAMP_H = 30, STAMP_PADX = 12.5, STAMP_MARGIN = 10;
   let lastStamp = null, stampW = 0;
-  function stampLayout(m, sr) {
+  function stampLayout(m, sr, ml) {
     if (!stampW) {
       const probe = document.createElement('canvas').getContext('2d');
       probe.font = '800 ' + STAMP_FS + 'px ' + FONT_TEXT;
@@ -4194,6 +4404,12 @@
       const x0 = m.cx - m.halfW - 4, x1 = m.cx + m.halfW + 4;
       const y0 = m.topY - 4, y1 = Math.max(m.bottomY, m.shadowBottom || 0) + 6;
       if (r.x < x1 && r.x + r.w > x0 && r.y < y1 && r.y + r.h > y0) return true;
+      // 🐾 2026-12-29 ai: 투샷 모드 왼쪽 친구가 아래로 내려오면 꼬리표도 피한다
+      if (ml) {
+        const lx0 = ml.cx - ml.halfW - 4, lx1 = ml.cx + ml.halfW + 4;
+        const ly0 = ml.topY - 4, ly1 = Math.max(ml.bottomY, ml.shadowBottom || 0) + 6;
+        if (r.x < lx1 && r.x + r.w > lx0 && r.y < ly1 && r.y + r.h > ly0) return true;
+      }
       if (sr && r.x < sr.x + sr.w + 6 && r.x + r.w > sr.x - 6 && r.y < sr.y + sr.h + 6 && r.y + r.h > sr.y - 6) return true;
       return false;
     };
@@ -4210,8 +4426,8 @@
     if (badBr && !badBl) { side = 'bl'; r = bl; }
     return { x: r.x, y: r.y, w: r.w, h: r.h, side: side };
   }
-  function drawStamp(ctx, m, canvas, sr) {
-    const r = stampLayout(m, sr);
+  function drawStamp(ctx, m, canvas, sr, ml) {
+    const r = stampLayout(m, sr, ml);
     lastStamp = { x: r.x, y: r.y, w: r.w, h: r.h, side: r.side,
       canvasW: canvas ? canvas.width : 0, canvasH: canvas ? canvas.height : 0 };
     ctx.save();
@@ -5285,6 +5501,8 @@
       // 2026-12-29 ah: 플로팅 바(캐릭터 편집 바 · 사진 틀 바)가 열려 있으면 항상 그 대상 바로 아래에 따라온다
       if (charBarOpen()) positionCharBar();
       if (frameBarOpen()) positionFrameBar();
+      if (leftBarOpen()) positionLeftBar();
+      if (leftChoiceOpen()) positionLeftChoice();
       // 리본이 한 줄↔두 줄로 높이가 바뀌면 리본 편집 바가 새 자리로 따라간다
       if (inline && inline.kind === 'ribbon' && lastRibbon && inline.rh !== lastRibbon.h) { inline.rh = lastRibbon.h; positionInline(); }
       // 영상 녹화 중에는 화면 밖 전용 캔버스에 꼬리표 포함 장면을 그려 그걸 녹화한다
@@ -5310,6 +5528,16 @@
     return { cx: FRAME_GEO.cx + state.frameOx, cy: FRAME_GEO.cy + state.frameOy - autoLiftFrameNow(), size: size, rot: rot, halfW: L.halfW, halfH: L.halfH };
   }
   function hitTarget(p) {
+    // 🐾 2026-12-29 ai: 투샷 모드 — 사진 액자는 안 보이므로 왼쪽 친구 → 오른쪽 친구 순으로 잡는다
+    if (state.leftMode === 'char') {
+      if (lastLeft && Math.abs(p.x - lastLeft.cx) <= lastLeft.halfW + 16 &&
+          p.y >= lastLeft.topY - 12 && p.y <= lastLeft.bottomY + 12) return 'leftchar';
+      if (lastMascot) {
+        if (Math.abs(p.x - lastMascot.cx) <= lastMascot.halfW + 16 &&
+            p.y >= lastMascot.topY - 12 && p.y <= lastMascot.bottomY + 12) return 'mascot';
+      }
+      return null;
+    }
     const g = frameGeomNow();
     const dx = p.x - g.cx, dy = p.y - g.cy;
     const c = Math.cos(-g.rot), s = Math.sin(-g.rot);
@@ -5347,6 +5575,70 @@
     dirty = true;
   }
   function stepCharRot(dir) { setCharRotSteps((state.char.rotSteps || 0) + dir); }
+  // ============================================================
+  // 🐾 2026-12-29 ai — 왼쪽 친구(투샷 모드) 조작: 크기·회전·뒤집기·이동 · 캐릭터 바꾸기 · 사진 모드로 돌아가기
+  //   · 오른쪽 캐릭터(state.char)와 완전 별개 상태(state.leftChar) — 미는 대로 오른쪽 친구는 제자리
+  // ============================================================
+  function clampLeftChar() {
+    const L = state.leftChar;
+    const halfW = 185 * L.scale;
+    const cx = clamp(LEFT_GEO.mx + L.ox, halfW * 0.55 + 10, STAGE_W - halfW - 10);
+    L.ox = cx - LEFT_GEO.mx;
+    const lift = autoLiftFrameNow();   // 화면상 발 위치 기준으로 430~712 클램프 (다줄 리본 lift 포함 — 사진 틀과 같은 lift)
+    L.oy = clamp(LEFT_GEO.groundY + L.oy - lift, 430, 712) + lift - LEFT_GEO.groundY;
+  }
+  function setLeftCharScale(s) { state.leftChar.scale = clamp(s, LEFT_SCALE_MIN, LEFT_SCALE_MAX); clampLeftChar(); dirty = true; }
+  function setLeftCharRotSteps(n) {
+    const nv = clamp(n, -CHAR_ROT_STEPS_MAX, CHAR_ROT_STEPS_MAX);
+    if (nv === (state.leftChar.rotSteps || 0)) return;
+    state.leftChar.rotSteps = nv;
+    state.leftChar.rot = Math.round(nv * CHAR_ROT_STEP * 1e6) / 1e6;
+    dirty = true;
+  }
+  function stepLeftRot(dir) { setLeftCharRotSteps((state.leftChar.rotSteps || 0) + dir); }
+  // 왼쪽 친구 스프라이트 lazy load — 오른쪽 캐릭터와 같은 로더를 그대로 쓴다 (추가 이미지 0KB)
+  function ensureLeftCharLoaded(key) {
+    if (!key || !POSES[key]) return Promise.resolve();
+    if (DINO[key]) return ensureDinoLoaded(key);
+    if (CUTOUTS[key]) return ensureCutLoaded(key);
+    if (LUCKY[key]) return ensureLuckyLoaded(key);
+    if (PACKS[key]) return ensurePackLoaded(key);
+    const w = WORLD_OF[key], W = WORLDS[w];
+    if (W && W.order && !images.poses[key + '_CUT']) {
+      return loadImage(W.poses[key].src).then(function (im) { if (im) { images.poses[key + '_CUT'] = im; dirty = true; } });
+    }
+    return Promise.resolve();
+  }
+  function setLeftCharKey(key) {
+    if (!POSES[key]) return;
+    state.leftChar.key = key;
+    state.leftChar.ox = 0; state.leftChar.oy = -LAYOUT_LIFT; state.leftChar.scale = 1; state.leftChar.flip = 1; state.leftChar.rotSteps = 0; state.leftChar.rot = 0;
+    ensureLeftCharLoaded(key);
+    dirty = true;
+  }
+  // 왼쪽 자리 모드 전환 — 'photo'(내 사진 액자 · 기본 · 100% 그대로) ↔ 'char'(친구 투샷 · 액자 0px)
+  function setLeftMode(mode) {
+    const next = mode === 'char' ? 'char' : 'photo';
+    if (state.leftMode === next) return;
+    state.leftMode = next;
+    if (next === 'char') {
+      ensureLeftCharLoaded(state.leftChar.key);
+      closeFrameBar(); closeCharBar();
+    } else {
+      closeLeftBar(); closeLeftPicker();
+    }
+    syncLeftModeUI();
+    dirty = true;
+  }
+  function syncLeftModeUI() {
+    const on = state.leftMode === 'char';
+    const btn = document.getElementById('left-toggle');
+    if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('is-on', on); }
+    const panel = document.querySelector('.panel');
+    if (panel) panel.setAttribute('data-left', state.leftMode);
+  }
+  // 말풍선(photoTag)을 끌 때 회전 보정용 — 사진 모드는 액자 회전, 투샷 모드는 앵커 회전 0
+  function photoTagAnchorRot() { return state.leftMode === 'char' ? 0 : frameGeomNow().rot; }
   // 사진 틀 회전 (↺/↻ ±10° 스텝 · ±180° 한도 · FRAME_GEO.rot 기준 상대)
   function setFrameRotSteps(n) {
     const nv = clamp(n, -FRAME_ROT_STEPS_MAX, FRAME_ROT_STEPS_MAX);
@@ -5408,6 +5700,7 @@
       if (Math.abs(q.x - r.x) <= r.w / 2 + 10 && Math.abs(q.y - r.y) <= r.h / 2 + 10) return 'ribbon';
     }
     const fg = frameGeomNow();
+    if (state.leftMode === 'char') return null;   // 🐾 투샷 모드에서는 사진 틀이 안 보인다
     const fdx = q.x - fg.cx, fdy = q.y - fg.cy;
     const fc = Math.cos(-fg.rot), fs = Math.sin(-fg.rot);
     const flx = fdx * fc - fdy * fs, fly = fdx * fs + fdy * fc;
@@ -5443,15 +5736,18 @@
         // 2026-12-29 ag: 캐릭터 톡(<8px) = 캐릭터 편집 바 토글 · 끌면(≥8px) = 이동 · 바깥 탭 = 닫힘
         const charHit = !stkHit && kind === null && target === 'mascot';
         if (!charHit) closeCharBar();
-        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, mascotHit: charHit, stickerId: stkHit ? stkHit.id : null, moved: false,
+        // 🐾 2026-12-29 ai: 왼쪽 친구 톡(<8px) = 왼쪽 친구 편집 바 토글 · 끌면(≥8px) = 이동 · 바깥 탭 = 닫힘
+        const leftHit = !stkHit && kind === null && target === 'leftchar';
+        if (!leftHit) closeLeftBar();
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, mascotHit: charHit, leftHit: leftHit, stickerId: stkHit ? stkHit.id : null, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
             fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy, box: state.bubbleOx, boy: state.bubbleOy,
-            ptx: state.photoTagOx, pty: state.photoTagOy,
+            ptx: state.photoTagOx, pty: state.photoTagOy, lox: state.leftChar.ox, loy: state.leftChar.oy,
             sx: stkHit ? stkHit.x : 0, sy: stkHit ? stkHit.y : 0 } };
         if (!target) { drag = null; return; }
         // 사진 틀 바(frameBar)가 열려 있을 때 프레임 위를 끌면 안쪽 사진 대신 사진 틀 전체(테이프·액자·이름표·사진)를 이동
         drag = { target: target, sticker: stkHit || null, pinchStart: 0, baseScale: state.char.scale, baseZoom: state.photoTr.zoom,
-          frameMove: frameGrab, frameBaseScale: state.frameScale, stickerBaseSize: stkHit ? stkHit.size : 0 };
+          frameMove: frameGrab, frameBaseScale: state.frameScale, baseLeftScale: state.leftChar.scale, stickerBaseSize: stkHit ? stkHit.size : 0 };
         c.classList.add('grabbing');
         c.style.cursor = '';
       } else if (pointers.size === 2) {
@@ -5467,6 +5763,7 @@
         drag.baseScale = state.char.scale;
         drag.baseZoom = state.photoTr.zoom;
         drag.frameBaseScale = state.frameScale;
+        drag.baseLeftScale = state.leftChar.scale;
         drag.stickerBaseSize = drag.sticker ? drag.sticker.size : 0;
       }
     });
@@ -5507,6 +5804,9 @@
           }
         } else if (drag.target === 'mascot') {
           state.char.ox += dx; state.char.oy += dy; clampChar();
+        } else if (drag.target === 'leftchar') {
+          // 🐾 2026-12-29 ai: 왼쪽 친구만 독립적으로 끌어 옮긴다 (오른쪽 친구·사진 틀은 제자리)
+          state.leftChar.ox += dx; state.leftChar.oy += dy; clampLeftChar();
         } else if (drag.target === 'ribbon') {
           // 리본을 끌어 옮긴다 (짧은 탭이면 pointerup 에서 기존처럼 글씨 편집 열림)
           state.ribbonOx += dx; state.ribbonOy += dy; clampRibbon();
@@ -5521,8 +5821,8 @@
           }
         } else if (drag.target === 'name') {
           // 2026-12-29: 사진(주인공) 만화 말풍선 손가락 드래그 — 프레임 로컬 좌표(회전 반영)로 옮긴다 · 사진 틀을 따라 함께 움직임
-          const fgN = frameGeomNow();
-          const cN = Math.cos(-fgN.rot), sN = Math.sin(-fgN.rot);
+          //   2026-12-29 ai: 투샷 모드는 앵커 회전 0 (photoTagAnchorRot) — 왼쪽 친구 말풍선도 그대로 따로 끌어 옮긴다
+          const cN = Math.cos(-photoTagAnchorRot()), sN = Math.sin(-photoTagAnchorRot());
           state.photoTagOx = (state.photoTagOx || 0) + dx * cN - dy * sN;
           state.photoTagOy = (state.photoTagOy || 0) + dx * sN + dy * cN;
           clampPhotoTag();
@@ -5539,6 +5839,7 @@
       } else if (pointers.size === 2 && drag.pinchStart > 0) {
         const ratio = pointerDist() / drag.pinchStart;
         if (drag.target === 'mascot') setCharScale(drag.baseScale * ratio);
+        else if (drag.target === 'leftchar') setLeftCharScale((drag.baseLeftScale || 1) * ratio);
         else if (drag.target === 'photo' && drag.frameMove) setFrameScale((drag.frameBaseScale || 1) * ratio);
         else if (drag.target === 'photo') setPhotoZoom(drag.baseZoom * ratio);
         else if (drag.target === 'sticker' && drag.sticker && drag.stickerBaseSize) {
@@ -5562,6 +5863,7 @@
           // 탭 순간의 미세한 손가락 흔들림이 사진·캐릭터를 살짝 옮기지 않게 원위치
           if (state.photoTr.tx !== cur.orig.tx || state.photoTr.ty !== cur.orig.ty) { state.photoTr.tx = cur.orig.tx; state.photoTr.ty = cur.orig.ty; dirty = true; }
           if (state.char.ox !== cur.orig.ox || state.char.oy !== cur.orig.oy) { state.char.ox = cur.orig.ox; state.char.oy = cur.orig.oy; dirty = true; }
+          if (state.leftChar.ox !== cur.orig.lox || state.leftChar.oy !== cur.orig.loy) { state.leftChar.ox = cur.orig.lox; state.leftChar.oy = cur.orig.loy; clampLeftChar(); dirty = true; }
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (state.ribbonOx !== cur.orig.rox || state.ribbonOy !== cur.orig.roy) { state.ribbonOx = cur.orig.rox; state.ribbonOy = cur.orig.roy; clampRibbon(); dirty = true; }
           if (state.bubbleOx !== cur.orig.box || state.bubbleOy !== cur.orig.boy) { state.bubbleOx = cur.orig.box; state.bubbleOy = cur.orig.boy; dirty = true; }
@@ -5576,10 +5878,11 @@
             selectSticker(cur.stickerId);
           }
           else if (cur.kind === 'frame') {
-            if (!state.photo) openPhotoPicker(); // 빈 안내 액자 탭 → 사진 업로드
+            if (!state.photo) openLeftChoice();   // 🐾 2026-12-29 ai: 빈 안내 액자 탭 → [📷 내 사진 올리기] | [🐾 캐릭터 넣기] 고르기
             else toggleFrameBar();              // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           }
           else if (cur.mascotHit) { toggleCharBar(); }   // 2026-12-29 ag: 캐릭터 톡 → 편집 바 (다시 톡 = 닫기)
+          else if (cur.leftHit) { toggleLeftBar(); }     // 🐾 2026-12-29 ai: 왼쪽 친구 톡 → 왼쪽 친구 편집 바
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
           else if (stickersOpen) {
             // 서랍이 열린 채 빈 캔버스를 톡 → 선택 해제 (서랍은 그대로)
@@ -5601,6 +5904,7 @@
       if (stickerHitAt(wp)) return;   // 스티커 위에서 휠을 굴려도 사진·캐릭터가 확대되지 않게
       const target = hitTarget(wp);
       if (target === 'mascot') setCharScale(state.char.scale * z);
+      else if (target === 'leftchar') setLeftCharScale(state.leftChar.scale * z);
       else setPhotoZoom(state.photoTr.zoom * z);
     }, { passive: false });
     c.addEventListener('dblclick', function (e) {
@@ -5611,6 +5915,7 @@
       const t = hitTarget(dp);
       if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
       else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = state.legacyLayout ? 0 : -LAYOUT_LIFT; state.char.rot = 0; state.char.rotSteps = 0; clampChar(); dirty = true; }
+      else if (t === 'leftchar') { state.leftChar.scale = 1; state.leftChar.ox = 0; state.leftChar.oy = state.legacyLayout ? 0 : -LAYOUT_LIFT; state.leftChar.rot = 0; state.leftChar.rotSteps = 0; clampLeftChar(); dirty = true; }
     });
   }
 
@@ -6230,7 +6535,7 @@
   }
   // 2026-12-29 ah: 자유 드래그 완화 — 말풍선 중심이 액자 둘레 ±size*0.80 안에서 자유롭게 (액자 밖으로 살짝 나가도 됨 · 예전 ±0.40)
   function clampPhotoTag() {
-    const size = FRAME_GEO.size * (state.frameScale || 1);
+    const size = state.leftMode === 'char' ? FRAME_GEO.size : FRAME_GEO.size * (state.frameScale || 1);   // 투샷 모드 왼쪽 친구 말풍선은 액자 크기와 무관하게 400 기준
     const lim = size * 0.80;
     state.photoTagOx = clamp(Number(state.photoTagOx) || 0, -lim, lim);
     state.photoTagOy = clamp(Number(state.photoTagOy) || 0, -lim, lim);
@@ -6476,6 +6781,258 @@
       closeCharBar();
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCharBar(); });
+  }
+
+  // ============================================================
+  // 6-C-3. 🐾 2026-12-29 ai — 왼쪽 친구(투샷 모드) 톡! 편집 바 · 빈 액자 선택 · 친구 고르기 서랍
+  //   · 왼쪽 친구를 톡 → 왼쪽 친구 바로 아래 정렬: －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료
+  //   · 빈 사진 액자 탭 → [📷 내 사진 올리기] | [🐾 캐릭터 넣기]
+  //   · ⇄ 캐릭터 변경 → .panel 자리를 덮는 친구 고르기 서랍 (7탭 · 49마리 + 포즈팩 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB)
+  // ============================================================
+  function leftBarEls() {
+    return {
+      bar: document.getElementById('left-bar'),
+      minus: document.getElementById('left-minus'), plus: document.getElementById('left-plus'),
+      rotL: document.getElementById('left-rot-l'), rotR: document.getElementById('left-rot-r'),
+      flip: document.getElementById('left-flip'), change: document.getElementById('left-change'),
+      tophoto: document.getElementById('left-tophoto'), done: document.getElementById('left-done'),
+    };
+  }
+  function leftBarOpen() { const els = leftBarEls(); return !!(els.bar && !els.bar.hidden); }
+  function syncLeftBarUI() {
+    const els = leftBarEls();
+    if (els.flip) els.flip.setAttribute('aria-pressed', state.leftChar.flip === -1 ? 'true' : 'false');
+  }
+  function positionLeftBar() {
+    const els = leftBarEls();
+    const bar = els.bar;
+    if (!bar || bar.hidden) return;
+    const r = stage.canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const bw = bar.offsetWidth || 260, bh = bar.offsetHeight || 37;
+    const pad = Math.max(6, r.width * 0.02);
+    const m = lastLeft;
+    const ax = m ? clamp(m.cx, 0, STAGE_W) : LEFT_GEO.mx;
+    const ay = m ? m.groundY : LEFT_GEO.groundY - LAYOUT_LIFT;   // 발밑(groundY) 바로 아래 — 크기·회전을 눌러도 바가 안 움직인다
+    const p = stageView(ax, ay);
+    const left = clamp(p.x - bw / 2, pad, Math.max(pad, r.width - bw - pad));
+    const top = clamp(p.y + 3, pad, Math.max(pad, r.height - bh - pad));
+    bar.style.left = Math.round(left) + 'px';
+    bar.style.top = Math.round(top) + 'px';
+  }
+  function openLeftBar() {
+    const els = leftBarEls();
+    if (!els.bar) return;
+    if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
+    if (inline) closeInline(false);
+    closeFrameBar(); closeCharBar();
+    if (stickersOpen) closeStickerDrawer();
+    closeLeftPicker();
+    els.bar.hidden = false;
+    syncLeftBarUI();
+    positionLeftBar();
+  }
+  function closeLeftBar() {
+    const els = leftBarEls();
+    if (!els.bar || els.bar.hidden) return;
+    els.bar.hidden = true;
+  }
+  function toggleLeftBar() {
+    const els = leftBarEls();
+    if (!els.bar) return;
+    if (els.bar.hidden) openLeftBar(); else closeLeftBar();
+  }
+  function bindLeftBar() {
+    const els = leftBarEls();
+    if (!els.bar) return;
+    function bindBtn(btn, fn) {
+      if (!btn) return;
+      btn.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) fn(); });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindBtn(els.minus, function () { setLeftCharScale(state.leftChar.scale / 1.12); });
+    bindBtn(els.plus, function () { setLeftCharScale(state.leftChar.scale * 1.12); });
+    bindBtn(els.rotL, function () { stepLeftRot(-1); });
+    bindBtn(els.rotR, function () { stepLeftRot(1); });
+    bindBtn(els.flip, function () { state.leftChar.flip = -state.leftChar.flip; syncLeftBarUI(); dirty = true; });
+    bindBtn(els.change, function () { openLeftPicker(); });
+    bindBtn(els.tophoto, function () { setLeftMode('photo'); });
+    bindBtn(els.done, function () { closeLeftBar(); });
+    els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    const stageCanvas = document.getElementById('stage');
+    document.addEventListener('pointerdown', function (e) {
+      if (els.bar.hidden) return;
+      if (els.bar.contains(e.target)) return;
+      if (stageCanvas && e.target === stageCanvas) return;
+      closeLeftBar();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLeftBar(); });
+  }
+
+  // ---- 빈 사진 액자 선택 — [📷 내 사진 올리기] | [🐾 캐릭터 넣기] (액자 아래에 붙는 작은 크림 카드) ----
+  function leftChoiceEls() {
+    return { bar: document.getElementById('left-choice'), photo: document.getElementById('left-choice-photo'), char: document.getElementById('left-choice-char') };
+  }
+  function leftChoiceOpen() { const e = leftChoiceEls(); return !!(e.bar && !e.bar.hidden); }
+  function positionLeftChoice() {
+    const els = leftChoiceEls();
+    const bar = els.bar;
+    if (!bar || bar.hidden) return;
+    const r = stage.canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const bw = bar.offsetWidth || 220, bh = bar.offsetHeight || 40;
+    const pad = Math.max(6, r.width * 0.02);
+    const g = frameGeomNow();
+    const L = frameShapeLayout(state.frameShape, g.size);
+    const p = stageView(g.cx, g.cy + L.halfH);   // 빈 사진 액자 아랫쪽 중앙
+    const left = clamp(p.x - bw / 2, pad, Math.max(pad, r.width - bw - pad));
+    const top = clamp(p.y + 4, pad, Math.max(pad, r.height - bh - pad));
+    bar.style.left = Math.round(left) + 'px';
+    bar.style.top = Math.round(top) + 'px';
+  }
+  function openLeftChoice() {
+    const els = leftChoiceEls();
+    if (!els.bar) return;
+    if (videoInfo.active) return;
+    if (inline) closeInline(false);
+    closeFrameBar(); closeCharBar(); closeLeftBar();
+    els.bar.hidden = false;
+    positionLeftChoice();
+  }
+  function closeLeftChoice() {
+    const els = leftChoiceEls();
+    if (!els.bar || els.bar.hidden) return;
+    els.bar.hidden = true;
+  }
+  function bindLeftChoice() {
+    const els = leftChoiceEls();
+    if (!els.bar) return;
+    function bindTap(btn, fn) {
+      if (!btn) return;
+      btn.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) fn(); });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindTap(els.photo, function () { closeLeftChoice(); openPhotoPicker(); });
+    bindTap(els.char, function () { closeLeftChoice(); setLeftMode('char'); openLeftBar(); });
+    els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    const stageCanvas = document.getElementById('stage');
+    document.addEventListener('pointerdown', function (e) {
+      if (els.bar.hidden) return;
+      if (els.bar.contains(e.target)) return;
+      if (stageCanvas && e.target === stageCanvas) return;
+      closeLeftChoice();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLeftChoice(); });
+  }
+
+  // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(49마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
+  let leftPickerOpen = false, leftPickerTab = 'popular';
+  function leftPickerEls() {
+    return { drawer: document.getElementById('left-picker'), tabs: document.getElementById('left-picker-tabs'), grid: document.getElementById('left-picker-grid'), close: document.getElementById('left-picker-close') };
+  }
+  function positionLeftPicker() {
+    const els = leftPickerEls();
+    const d = els.drawer;
+    if (!d || d.hidden) return;
+    const panel = document.querySelector('.panel');
+    if (!panel) return;
+    const pr = panel.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    const left = Math.round(pr.left);
+    const top = Math.max(4, Math.round(pr.top));
+    let w = Math.round(pr.width);
+    let h = Math.round(pr.bottom - top);
+    if (vh) h = Math.min(h, vh - top - 4);
+    if (vw) w = Math.min(w, vw - 8);
+    d.style.left = left + 'px';
+    d.style.top = top + 'px';
+    d.style.width = Math.max(120, w) + 'px';
+    d.style.height = Math.max(120, h) + 'px';
+  }
+  function renderLeftPicker() {
+    const els = leftPickerEls();
+    if (!els.drawer) return;
+    if (els.tabs) {
+      els.tabs.innerHTML = '';
+      TABS.forEach(function (tb) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'lp-tab'; b.setAttribute('role', 'tab');
+        b.setAttribute('data-world', tb.key);
+        const on = tb.key === leftPickerTab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        b.textContent = t('world_' + tb.key);
+        b.addEventListener('click', function () { leftPickerTab = tb.key; renderLeftPicker(); });
+        els.tabs.appendChild(b);
+      });
+      const cur = els.tabs.querySelector('.lp-tab[aria-selected="true"]');
+      if (cur && els.tabs.scrollWidth > els.tabs.clientWidth + 1) {
+        const sr = els.tabs.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+        if (cr.left < sr.left || cr.right > sr.right) els.tabs.scrollLeft += (cr.left + cr.right) / 2 - (sr.left + sr.right) / 2;
+      }
+    }
+    if (els.grid) {
+      els.grid.innerHTML = '';
+      displayKeysOf(leftPickerTab).forEach(function (key) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'lp-chip'; b.setAttribute('role', 'radio');
+        b.setAttribute('data-mascot', key);
+        const on = key === state.leftChar.key;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        const face = document.createElement('span');
+        const ow = OWNER_OF[key] || 'oddling';
+        face.className = 'face ' + (ow === 'oddling' ? ('face-' + key) : ('face-w-' + ow));
+        const img = document.createElement('img');
+        img.src = mascotFaceSrc(leftPickerTab, key); img.alt = ''; img.width = 28; img.height = 28; img.draggable = false;
+        face.appendChild(img);
+        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t('name_' + key);
+        b.appendChild(face); b.appendChild(nm);
+        b.addEventListener('click', function () {
+          setLeftCharKey(key);
+          closeLeftPicker();
+          if (!leftBarOpen()) openLeftBar();
+        });
+        els.grid.appendChild(b);
+      });
+      els.grid.scrollTop = 0;
+    }
+  }
+  function openLeftPicker() {
+    if (videoInfo.active) return;
+    if (inline) closeInline(false);
+    closeFrameBar(); closeCharBar(); closeLeftBar();
+    if (stickersOpen) closeStickerDrawer();
+    leftPickerOpen = true;
+    leftPickerTab = WORLD_OF[state.leftChar.key] || DEFAULT_TAB;
+    const els = leftPickerEls();
+    if (els.drawer) els.drawer.hidden = false;
+    if (document.body) document.body.classList.add('left-picker-open');
+    renderLeftPicker();
+    positionLeftPicker();
+    dirty = true;
+  }
+  function closeLeftPicker() {
+    if (!leftPickerOpen) return;
+    leftPickerOpen = false;
+    const els = leftPickerEls();
+    if (els.drawer) els.drawer.hidden = true;
+    if (document.body) document.body.classList.remove('left-picker-open');
+    dirty = true;
+  }
+  function bindLeftPicker() {
+    const els = leftPickerEls();
+    if (els.close) els.close.addEventListener('click', function () { closeLeftPicker(); });
+    if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    document.addEventListener('pointerdown', function (e) {
+      if (!leftPickerOpen) return;
+      if (els.drawer && els.drawer.contains(e.target)) return;
+      if (stage.canvas && e.target === stage.canvas) return;
+      closeLeftPicker();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leftPickerOpen) closeLeftPicker(); });
   }
 
   // ============================================================
@@ -8139,6 +8696,7 @@
     refreshStripScrolls();
   }
   function setWorld(world, charKey) {
+    charKey = canonChar(charKey);   // 2026-12-29 ai: boya → boya7
     if (WORLD_KEYS.indexOf(world) < 0) world = DEFAULT_TAB;
     const changed = state.world !== world;
     state.world = world;
@@ -8172,6 +8730,7 @@
       world = q.get('world'); char = q.get('char');
     } catch (e) { /* noop */ }
     if (char) {
+      char = canonChar(char);   // 2026-12-29 ai: ?char=boya → boya7 (복·인기 7포즈 뽀야)
       const ct = WORLD_OF[char];
       if (ct) world = ct;           // 캐릭터가 속한 탭을 따른다
       else char = null;             // /card/ 에서 빠진 옛 키(생존 리오·로이 등) → 캐릭터 무시
@@ -8201,6 +8760,7 @@
   }
 
   function setMascot(who) {
+    who = canonChar(who);
     if (!POSES[who]) return;
     const prevLabels = POSES[state.mascot].map(function (p) { return p.labelKey; }).join('|');
     const nextLabels = POSES[who].map(function (p) { return p.labelKey; }).join('|');
@@ -8306,6 +8866,7 @@
     state.photoName = (meta && meta.name) || '';
     state.isSample = !!(meta && meta.sample);
     state.photoTr = { zoom: 1, tx: 0, ty: 0 };
+    if (state.leftMode === 'char') setLeftMode('photo');   // 🐾 2026-12-29 ai: 사진을 고르면 왼쪽 자리가 사진 모드로 돌아온다
     dirty = true;
   }
 
@@ -8572,6 +9133,12 @@
         handlePickedPhotoFile(f, bgInput, true);
       });
     }
+    // 🐾 2026-12-29 ai: 왼쪽 자리 2모드 — [📷 내 사진] | [🖼️ 배경 사진] 옆의 작은 🐾 친구 알약 (사진 ↔ 친구 투샷 전환)
+    const leftToggleBtn = document.getElementById('left-toggle');
+    if (leftToggleBtn) leftToggleBtn.addEventListener('click', function () {
+      setLeftMode(state.leftMode === 'char' ? 'photo' : 'char');
+    });
+    syncLeftModeUI();
     // 자동 포즈
     document.getElementById('pose-auto').addEventListener('click', function () {
       state.auto = true; syncPoseChips(); dirty = true;
@@ -8663,6 +9230,8 @@
     if (untouchedName) state.name = t('nameDefault').slice(0, 10);   // '' — 기본 이름표 없음 (직접 쓴 이름은 언어를 바꿔도 그대로)
     buildPoseChips();
     syncStickerUI();   // ✨ 스티커 서랍 문구·칩 이름도 새 언어로
+    if (leftPickerOpen) renderLeftPicker();   // 🐾 왼쪽 친구 고르기 서랍도 새 언어로
+    syncLeftModeUI();
     updateLangPill();
     renderTopShareBtn();
     renderShareLabel();
@@ -8843,6 +9412,9 @@
       bubbleOx: draftRound(s.bubbleOx, 100), bubbleOy: draftRound(s.bubbleOy, 100),
       bubbleShape: s.bubbleShape, bubbleRotSteps: s.bubbleRotSteps | 0,
       photoTagShape: s.photoTagShape, photoTagRotSteps: s.photoTagRotSteps | 0,
+      // 🐾 2026-12-29 ai: 왼쪽 자리 투샷 모드 (모드 + 왼쪽 친구 상태)
+      leftMode: s.leftMode === 'char' ? 'char' : 'photo',
+      leftChar: { key: s.leftChar.key, scale: draftRound(s.leftChar.scale, 1000), flip: s.leftChar.flip === -1 ? -1 : 1, ox: draftRound(s.leftChar.ox, 100), oy: draftRound(s.leftChar.oy, 100), rotSteps: s.leftChar.rotSteps | 0 },
       // ✨ 미니 스티커 8종 (최대 8개) — kind · 위치 · 크기 · 회전 그대로 저장·복원
       stickers: (s.stickers || []).slice(0, STICKER_MAX).map(function (st) {
         return { kind: st.kind, x: draftRound(st.x, 10), y: draftRound(st.y, 10), size: draftRound(st.size, 10), rot: draftRound(st.rot, 1000) };
@@ -8943,13 +9515,14 @@
   function applyDraftState(s) {
     if (!s || typeof s !== 'object') throw new Error('bad-draft');
     // 2026-12-29 ah: 탭이 7개 카테고리로 바뀜 — 저장된 캐릭터의 새 탭을 우선 (옛 저장본 world:'oddling' + mascot:'hongmi' → 'popular')
-    let world = (s.mascot && WORLD_OF[s.mascot]) ? WORLD_OF[s.mascot] : (WORLD_KEYS.indexOf(s.world) >= 0 ? s.world : DEFAULT_TAB);
+    let world = (s.mascot && WORLD_OF[canonChar(s.mascot)]) ? WORLD_OF[canonChar(s.mascot)] : (WORLD_KEYS.indexOf(s.world) >= 0 ? s.world : DEFAULT_TAB);
     const wKeys = worldKeysOf(world);
-    const mascot = wKeys.indexOf(s.mascot) >= 0 ? s.mascot : wKeys[0];
+    const canonMascot = canonChar(s.mascot);
+    const mascot = wKeys.indexOf(canonMascot) >= 0 ? canonMascot : wKeys[0];
     state.worldChar = {};
     if (s.worldChar && typeof s.worldChar === 'object') {
       Object.keys(s.worldChar).forEach(function (w) {
-        const sc = s.worldChar[w];
+        const sc = canonChar(s.worldChar[w]);
         const tw = WORLD_OF[sc] || (WORLD_KEYS.indexOf(w) >= 0 ? w : null);
         if (tw && worldKeysOf(tw).indexOf(sc) >= 0) state.worldChar[tw] = sc;
       });
@@ -8976,6 +9549,19 @@
       rotSteps: cSteps, rot: Math.round(cSteps * CHAR_ROT_STEP * 1e6) / 1e6,
     };
     clampChar();
+    // 🐾 2026-12-29 ai: 왼쪽 자리 투샷 모드 복원 — 예전 저장본에는 없음(leftMode 없음) → 사진 모드 그대로
+    state.leftMode = s.leftMode === 'char' ? 'char' : 'photo';
+    { const lc = (s.leftChar && typeof s.leftChar === 'object') ? s.leftChar : {};
+      const lSteps = clamp(Math.round(draftNum(lc.rotSteps, 0)), -CHAR_ROT_STEPS_MAX, CHAR_ROT_STEPS_MAX);
+      state.leftChar = {
+        key: (lc.key && POSES[lc.key]) ? lc.key : LEFT_DEFAULT,
+        scale: clamp(draftNum(lc.scale, 1), LEFT_SCALE_MIN, LEFT_SCALE_MAX), flip: lc.flip === -1 ? -1 : 1,
+        ox: draftNum(lc.ox, 0), oy: draftNum(lc.oy, -LAYOUT_LIFT),
+        rotSteps: lSteps, rot: Math.round(lSteps * CHAR_ROT_STEP * 1e6) / 1e6,
+      };
+      clampLeftChar();
+      if (state.leftMode === 'char') ensureLeftCharLoaded(state.leftChar.key);
+    }
     state.ribbonScale = clamp(draftNum(s.ribbonScale, 1), INLINE_LIMITS.ribbon.min, INLINE_LIMITS.ribbon.max);
     state.ribbonFont = CUTE_FONTS[s.ribbonFont] ? s.ribbonFont : '';
     state.ribbonShape = resolveRibbonShape(s.ribbonShape);   // 2026-12-29 ag: 새 5종 + 예전 paper/pill/gold/cloud/festive 매핑 폴백
@@ -9038,6 +9624,7 @@
     if (state.bubbleFont && CUTE_FONTS[state.bubbleFont]) loadCuteFont(state.bubbleFont);
     syncBgDotUI();
     syncStickerUI();
+    syncLeftModeUI();
     dirty = true;
     return { bgOn: !!s.customBgOn };
   }
@@ -9111,6 +9698,9 @@
     if (inline) closeInline(true);
     closeFrameBar();
     closeCharBar();
+    closeLeftBar();
+    closeLeftChoice();
+    closeLeftPicker();
     if (stickersOpen) closeStickerDrawer();
     openLangMenu(false);
     // 3) 내 배경 objectURL 해제
@@ -9127,6 +9717,8 @@
     state.photo = null; state.photoName = ''; state.isSample = false;
     state.photoTr = { zoom: 1, tx: 0, ty: 0 };
     state.char = { scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 };
+    state.leftMode = 'photo';
+    state.leftChar = { key: LEFT_DEFAULT, scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 };   // 🐾 2026-12-29 ai: 투샷 모드 초기화
     state.legacyLayout = false;
     state.ribbonScale = 1.0; state.ribbonFont = ''; state.ribbonShape = 'none'; state.ribbonColor = '#ffffff'; state.ribbonDock = 'bottom'; state.ribbonOx = 0; state.ribbonOy = 0;
     state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = -LAYOUT_LIFT;
@@ -9148,6 +9740,7 @@
     if (flipBtn) flipBtn.setAttribute('aria-pressed', 'false');
     syncBgDotUI();
     syncStickerUI();
+    syncLeftModeUI();
     const shareBtn = document.getElementById('btn-share');
     if (shareBtn) shareBtn.hidden = true;
     setStatus(showMsg ? t('resetDone') : '');
@@ -9168,6 +9761,9 @@
     bindInline();
     bindFrameBar();
     bindCharBar();
+    bindLeftBar();
+    bindLeftChoice();
+    bindLeftPicker();
     bindStickerDrawer();
     initStickerPreviews();
     bindPhotoModal();
@@ -9211,8 +9807,8 @@
     window.addEventListener('pagehide', draftFlushNow);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') draftFlushNow(); });
 
-    window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); positionCharBar(); positionStickerDrawer(); });
-    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); positionCharBar(); positionStickerDrawer(); }).observe(stage.canvas);
+    window.addEventListener('resize', function () { resizeStage(); positionInline(); positionFrameBar(); positionCharBar(); positionLeftBar(); positionLeftChoice(); positionLeftPicker(); positionStickerDrawer(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { resizeStage(); positionInline(); positionFrameBar(); positionCharBar(); positionLeftBar(); positionLeftChoice(); positionLeftPicker(); positionStickerDrawer(); }).observe(stage.canvas);
     if (window.visualViewport) {
       // 폰 키보드가 올라올 때 visualViewport 가 줄어든다 — 편집 바를 키보드 바로 위에 다시 붙이고(흔들림·가림 0) 페이지가 밀렸으면 맨 위로
       window.visualViewport.addEventListener('resize', function () {
@@ -9290,6 +9886,8 @@
         photoW: state.photo ? (state.photo.naturalWidth || state.photo.width || 0) : 0, photoH: state.photo ? (state.photo.naturalHeight || state.photo.height || 0) : 0,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy, charRot: state.char.rot, charRotSteps: state.char.rotSteps,
+        leftMode: state.leftMode, leftKey: state.leftChar.key, leftScale: state.leftChar.scale, leftFlip: state.leftChar.flip,
+        leftOx: state.leftChar.ox, leftOy: state.leftChar.oy, leftRot: state.leftChar.rot || 0, leftRotSteps: state.leftChar.rotSteps || 0,
         frameRotSteps: state.frameRotSteps,
         photoZoom: state.photoTr.zoom, photoTx: state.photoTr.tx, photoTy: state.photoTr.ty,
         recordingLock: !!(state.rec && state.rec.active), musicOn: state.musicOn,
@@ -9418,6 +10016,42 @@
       const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
       return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
         flipPressed: els.flip ? els.flip.getAttribute('aria-pressed') : null });
+    },
+    // 🐾 2026-12-29 ai: 왼쪽 친구(투샷 모드) — 박스·편집바·빈 액자 선택·친구 고르기 서랍 점검용
+    get leftChar() {
+      if (!lastLeft) return null;
+      const L = lastLeft;
+      return { key: L.key, cx: L.cx, groundY: L.groundY, topY: L.topY, staticTopY: L.staticTopY, staticBottomY: L.staticBottomY, halfW: L.halfW, bottomY: L.bottomY,
+        shadowBottom: L.shadowBottom, rot: L.rot || 0, flipped: !!L.flipped, poseCode: L.pose ? L.pose.code : null, poseSay: L.pose ? sayOf(L.pose) : '', off: L.off, hop: L.hop };
+    },
+    get leftBar() {
+      const els = leftBarEls();
+      const open = leftBarOpen();
+      const base = { open: open, key: state.leftChar.key, scale: state.leftChar.scale, rot: state.leftChar.rot, rotSteps: state.leftChar.rotSteps || 0, flip: state.leftChar.flip };
+      if (!open || !els.bar) return base;
+      const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
+      return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
+        flipPressed: els.flip ? els.flip.getAttribute('aria-pressed') : null,
+        labels: { change: els.change ? els.change.textContent : '', tophoto: els.tophoto ? els.tophoto.textContent : '', done: els.done ? els.done.textContent : '' } });
+    },
+    get leftChoice() {
+      const els = leftChoiceEls();
+      const open = leftChoiceOpen();
+      const base = { open: open, photoLabel: els.photo ? els.photo.textContent : '', charLabel: els.char ? els.char.textContent : '' };
+      if (!open || !els.bar) return base;
+      const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
+      return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) } });
+    },
+    get leftPicker() {
+      const els = leftPickerEls();
+      const open = leftPickerOpen;
+      const base = { open: open, tab: leftPickerTab,
+        tabs: els.tabs ? Array.from(els.tabs.querySelectorAll('.lp-tab')).map(function (b) { return { k: b.getAttribute('data-world'), label: b.textContent, on: b.getAttribute('aria-selected') }; }) : [],
+        chips: els.grid ? Array.from(els.grid.querySelectorAll('.lp-chip')).map(function (b) { return { k: b.getAttribute('data-mascot'), label: b.querySelector('.nm').textContent, on: b.getAttribute('aria-checked') }; }) : [] };
+      if (!open || !els.drawer) return base;
+      const r = els.drawer.getBoundingClientRect();
+      return Object.assign(base, { rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
+        title: (els.drawer.querySelector('.left-picker-title') || {}).textContent || '' });
     },
     get packs() {
       return { keys: Object.keys(PACKS), loaded: Object.assign({}, packLoaded),
