@@ -87,7 +87,7 @@
       mascotStripAria: '캐릭터 고르기 — 옆으로 밀어서 고르세요',
       poseStripAria: '동작 포즈',
       auto: '✨ 자동', charLabel: '캐릭터', charSmaller: '캐릭터 작게', charBigger: '캐릭터 크게',
-      flip: '↔️', bgAria: '배경',
+      flip: '↔', bgAria: '배경',
       bgCheerAria: '배경: 무지개 마을', bgBirthdayAria: '배경: 버섯 궁전', bgPraiseAria: '배경: 마법의 숲',
       bgNewyearAria: '배경: 2027 새해 해돋이',
       bgSpringAria: '배경: 벚꽃 피크닉', bgWinterAria: '배경: 겨울 눈꽃 마을',
@@ -133,7 +133,7 @@
       kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
-      rshapeAria: '리본 모양', rshape_paper: '종이', rshape_pill: '알약', rshape_gold: '금박', rshape_cloud: '구름', rshape_festive: '축제', rshape_none: '없음',
+      rshapeAria: '리본 모양', rshape_glass: '유리', rshape_cinema: '영화자막', rshape_editorial: '골드선', rshape_neon: '네온', rshape_sunset: '선셋', rshape_none: '없음',
       textColorAria: '글씨 색깔', color_brown: '기본 브라운', color_black: '검정', color_red: '새해 빨강', color_white: '흰색 (어두운 외곽선 자동)', color_gold: '골드',
       editDone: '✓ 완료',
       stickerToggle: '스티커', stickerToggleAria: '스티커 — 카드에 귀여운 미니 스티커 붙이기',
@@ -186,6 +186,63 @@
       ps_bokdwaji: '올해 부자 되세요! 대박!', ps_geumbok: '복 다 끌어와요! 대박!',
       ps_maltese: '올해도 행복만 가득!', ps_panda: '복주머니 받아 가세요!', ps_tiger: '어흥! 2027 대박 나세요!', ps_penguin: '아장아장 좋은 일만!',
       ps_otter: '복 조개 받아 가세요!', ps_capybara: '올해도 맘 편히 힐링!', ps_quokka: '행복만 가득하세요!', ps_fennec: '반짝반짝 빛나는 한 해!',
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      charBarAria: '캐릭터 편집',
+      charSizeAria: '캐릭터 크기',
+      charRotAria: '캐릭터 회전',
+      charDoneAria: '캐릭터 편집 끝내기',
+      bgPrevAria: '이전 배경',
+      bgNextAria: '다음 배경',
+      bgHanokAria: '배경: 한옥 눈밤',
+      bgOceanAria: '배경: 바다 일출',
+      bgGoldenAria: '배경: 금빛 야경',
+      bgCafeAria: '배경: 아늑한 카페',
+      bgPartyAria: '배경: 파티 불꽃',
+      theme_hanok: '한옥 눈밤',
+      theme_ocean: '바다 일출',
+      theme_golden: '금빛 야경',
+      theme_cafe: '아늑한 카페',
+      theme_party: '파티 불꽃',
+      themeMsg_hanok: '{name}, 포근한 눈밤 보내세요!',
+      themeMsgBare_hanok: '포근한 눈밤 보내세요!',
+      themeMsg_ocean: '{name}, 새해 첫 일출처럼 힘차게!',
+      themeMsgBare_ocean: '새해 첫 일출처럼 힘차게!',
+      themeMsg_golden: '{name}, 금빛처럼 반짝이는 한 해!',
+      themeMsgBare_golden: '금빛처럼 반짝이는 한 해!',
+      themeMsg_cafe: '{name}, 따뜻한 커피 한 잔의 여유!',
+      themeMsgBare_cafe: '따뜻한 커피 한 잔의 여유!',
+      themeMsg_party: '{name}, 오늘은 신나게 파티해요!',
+      themeMsgBare_party: '오늘은 신나게 파티해요!',
+      name_boya7: '뽀야',
+      name_babyember: '아기 엠버',
+      tag_boya7: 'BOYA',
+      tag_babyember: '아기 엠버',
+      pl_boya_hi: '안녕!',
+      pl_boya_happy: '쩌돈!',
+      pl_boya_shy: '응?',
+      pl_boya_pout: '삐짐!',
+      pl_boya_sleepy: '졸림',
+      pl_boya_thanks: '고마워!',
+      pl_boya_candy: '사탕',
+      pl_em_ok: 'OK',
+      pl_em_lol: 'ㅋㅋ',
+      pl_em_shock: '깜짝',
+      pl_em_angry: '흥!',
+      pl_em_sleepy: '졸림',
+      pl_em_cheer: '응원!',
+      ps_boya_hi: '안녕! 만나서 반가워!',
+      ps_boya_happy: '쩌돈! 신난다!',
+      ps_boya_shy: '응…? 뭐야~',
+      ps_boya_pout: '흥! 삐졌어!',
+      ps_boya_sleepy: '하아암… 졸려…',
+      ps_boya_thanks: '고마워! 고마워!',
+      ps_boya_candy: '딸기 사탕 냠냠!',
+      ps_em_ok: 'OK! 잘 부탁해!',
+      ps_em_lol: 'ㅋㅋㅋㅋ',
+      ps_em_shock: '헐! 깜짝이야!',
+      ps_em_angry: '흥! 삐쳤어!',
+      ps_em_sleepy: '하암… 졸려…',
+      ps_em_cheer: '파이팅! 응원해!',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
@@ -211,7 +268,7 @@
       mascotStripAria: 'Choose a character — swipe sideways',
       poseStripAria: 'Pose',
       auto: '✨ Auto', charLabel: 'Character', charSmaller: 'Smaller character', charBigger: 'Bigger character',
-      flip: '↔️', bgAria: 'Background',
+      flip: '↔', bgAria: 'Background',
       bgCheerAria: 'Background: Rainbow Village', bgBirthdayAria: 'Background: Mushroom Palace', bgPraiseAria: 'Background: Magic Forest',
       bgNewyearAria: 'Background: New Year 2027 Sunrise',
       bgSpringAria: 'Background: Cherry Blossom Picnic', bgWinterAria: 'Background: Snowflake Village',
@@ -257,7 +314,7 @@
       kakaoCardUploading: '💬 Sending to KakaoTalk…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
-      rshapeAria: 'Ribbon shape', rshape_paper: 'Paper', rshape_pill: 'Pill', rshape_gold: 'Gold', rshape_cloud: 'Cloud', rshape_festive: 'Party', rshape_none: 'None',
+      rshapeAria: 'Ribbon shape', rshape_glass: 'Glass', rshape_cinema: 'Cinema', rshape_editorial: 'Gold line', rshape_neon: 'Neon', rshape_sunset: 'Sunset', rshape_none: 'None',
       textColorAria: 'Text color', color_brown: 'Classic brown', color_black: 'Black', color_red: 'New Year red', color_white: 'White (dark outline added)', color_gold: 'Gold',
       editDone: '✓ Done',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — add cute mini stickers to the card',
@@ -310,6 +367,63 @@
       ps_bokdwaji: 'Get rich & lucky in 2027!', ps_geumbok: 'Calling all luck to you!',
       ps_maltese: 'All smiles & joy in 2027!', ps_panda: 'Here\'s a lucky pouch!', ps_tiger: 'Roar! Crush it in 2027!', ps_penguin: 'Waddling into good luck!',
       ps_otter: 'Catch a lucky shell!', ps_capybara: 'Stay chill in 2027!', ps_quokka: 'Nothing but big smiles!', ps_fennec: 'Sparkle bright in 2027!',
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      charBarAria: 'Character edit',
+      charSizeAria: 'Character size',
+      charRotAria: 'Character rotation',
+      charDoneAria: 'Finish editing character',
+      bgPrevAria: 'Previous background',
+      bgNextAria: 'Next background',
+      bgHanokAria: 'Background: Hanok Snow Night',
+      bgOceanAria: 'Background: Ocean Sunrise',
+      bgGoldenAria: 'Background: Golden City Night',
+      bgCafeAria: 'Background: Cozy Cafe',
+      bgPartyAria: 'Background: Party Fireworks',
+      theme_hanok: 'Hanok Snow Night',
+      theme_ocean: 'Ocean Sunrise',
+      theme_golden: 'Golden City Night',
+      theme_cafe: 'Cozy Cafe',
+      theme_party: 'Party Fireworks',
+      themeMsg_hanok: '{name}, have a cozy snowy night!',
+      themeMsgBare_hanok: 'Have a cozy snowy night!',
+      themeMsg_ocean: '{name}, shine like the first sunrise!',
+      themeMsgBare_ocean: 'Shine like the first sunrise!',
+      themeMsg_golden: '{name}, sparkle all year long!',
+      themeMsgBare_golden: 'Sparkle all year long!',
+      themeMsg_cafe: '{name}, enjoy a warm cup of coffee!',
+      themeMsgBare_cafe: 'Enjoy a warm cup of coffee!',
+      themeMsg_party: '{name}, let\'s party tonight!',
+      themeMsgBare_party: 'Let\'s party tonight!',
+      name_boya7: 'BOYA',
+      name_babyember: 'Baby Ember',
+      tag_boya7: 'BOYA',
+      tag_babyember: 'Baby Ember',
+      pl_boya_hi: 'Hi!',
+      pl_boya_happy: 'Yay!',
+      pl_boya_shy: 'Huh?',
+      pl_boya_pout: 'Grumpy!',
+      pl_boya_sleepy: 'Sleepy',
+      pl_boya_thanks: 'Thanks!',
+      pl_boya_candy: 'Candy',
+      pl_em_ok: 'OK',
+      pl_em_lol: 'LOL',
+      pl_em_shock: 'Whoa!',
+      pl_em_angry: 'Hmph!',
+      pl_em_sleepy: 'Sleepy',
+      pl_em_cheer: 'Cheer!',
+      ps_boya_hi: 'Hi! Nice to meet you!',
+      ps_boya_happy: 'Jjeo-don! So fun!',
+      ps_boya_shy: 'Huh…? What is it~',
+      ps_boya_pout: 'Hmph! I\'m pouting!',
+      ps_boya_sleepy: 'Yaaawn… sleepy…',
+      ps_boya_thanks: 'Thank you, thank you!',
+      ps_boya_candy: 'Strawberry candy, yum!',
+      ps_em_ok: 'OK! Let\'s do this!',
+      ps_em_lol: 'Hahaha!',
+      ps_em_shock: 'Whoa! You scared me!',
+      ps_em_angry: 'Hmph! I\'m mad!',
+      ps_em_sleepy: 'Yaaawn… sleepy…',
+      ps_em_cheer: 'Fighting! You got this!',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
@@ -335,7 +449,7 @@
       mascotStripAria: 'Elige un personaje — desliza hacia los lados',
       poseStripAria: 'Pose',
       auto: '✨ Auto', charLabel: 'Personaje', charSmaller: 'Personaje más pequeño', charBigger: 'Personaje más grande',
-      flip: '↔️', bgAria: 'Fondo',
+      flip: '↔', bgAria: 'Fondo',
       bgCheerAria: 'Fondo: Aldea Arcoíris', bgBirthdayAria: 'Fondo: Palacio de Champiñones', bgPraiseAria: 'Fondo: Bosque Mágico',
       bgNewyearAria: 'Fondo: Amanecer de Año Nuevo 2027',
       bgSpringAria: 'Fondo: Pícnic de Cerezos en Flor', bgWinterAria: 'Fondo: Aldea de Copos de Nieve',
@@ -381,7 +495,7 @@
       kakaoCardUploading: '💬 Enviando a KakaoTalk…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
-      rshapeAria: 'Forma de la cinta', rshape_paper: 'Papel', rshape_pill: 'Píldora', rshape_gold: 'Oro', rshape_cloud: 'Nube', rshape_festive: 'Fiesta', rshape_none: 'Ninguna',
+      rshapeAria: 'Forma de la cinta', rshape_glass: 'Cristal', rshape_cinema: 'Cine', rshape_editorial: 'Línea dorada', rshape_neon: 'Neón', rshape_sunset: 'Atardecer', rshape_none: 'Ninguna',
       textColorAria: 'Color del texto', color_brown: 'Marrón clásico', color_black: 'Negro', color_red: 'Rojo de Año Nuevo', color_white: 'Blanco (contorno oscuro automático)', color_gold: 'Dorado',
       editDone: '✓ Listo',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — pega mini stickers en tu tarjeta',
@@ -434,6 +548,63 @@
       ps_bokdwaji: '¡Éxito y fortuna en 2027!', ps_geumbok: '¡Trayendo toda la suerte!',
       ps_maltese: '¡Alegría y sonrisas en 2027!', ps_panda: '¡Te regalo mucha suerte!', ps_tiger: '¡Grr! ¡Gran éxito en 2027!', ps_penguin: '¡Pasito a pasito con suerte!',
       ps_otter: '¡Una concha de la suerte!', ps_capybara: '¡Pura calma en 2027!', ps_quokka: '¡Solo sonrisas en 2027!', ps_fennec: '¡Brilla mucho en 2027!',
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      charBarAria: 'Editar personaje',
+      charSizeAria: 'Tamaño del personaje',
+      charRotAria: 'Rotación del personaje',
+      charDoneAria: 'Terminar de editar el personaje',
+      bgPrevAria: 'Fondo anterior',
+      bgNextAria: 'Fondo siguiente',
+      bgHanokAria: 'Fondo: Noche nevada hanok',
+      bgOceanAria: 'Fondo: Amanecer en el mar',
+      bgGoldenAria: 'Fondo: Ciudad dorada',
+      bgCafeAria: 'Fondo: Café acogedor',
+      bgPartyAria: 'Fondo: Fuegos de fiesta',
+      theme_hanok: 'Noche nevada hanok',
+      theme_ocean: 'Amanecer en el mar',
+      theme_golden: 'Ciudad dorada',
+      theme_cafe: 'Café acogedor',
+      theme_party: 'Fuegos de fiesta',
+      themeMsg_hanok: '{name}, ¡que tengas una noche nevada acogedora!',
+      themeMsgBare_hanok: '¡Que tengas una noche nevada acogedora!',
+      themeMsg_ocean: '{name}, ¡brilla como el primer amanecer!',
+      themeMsgBare_ocean: '¡Brilla como el primer amanecer!',
+      themeMsg_golden: '{name}, ¡brilla todo el año!',
+      themeMsgBare_golden: '¡Brilla todo el año!',
+      themeMsg_cafe: '{name}, ¡disfruta un café calentito!',
+      themeMsgBare_cafe: '¡Disfruta un café calentito!',
+      themeMsg_party: '{name}, ¡hoy toca fiesta!',
+      themeMsgBare_party: '¡Hoy toca fiesta!',
+      name_boya7: 'BOYA',
+      name_babyember: 'Bebé Ember',
+      tag_boya7: 'BOYA',
+      tag_babyember: 'Bebé Ember',
+      pl_boya_hi: '¡Hola!',
+      pl_boya_happy: '¡Yupi!',
+      pl_boya_shy: '¿Eh?',
+      pl_boya_pout: '¡Enfadado!',
+      pl_boya_sleepy: 'Sueño',
+      pl_boya_thanks: '¡Gracias!',
+      pl_boya_candy: 'Caramelo',
+      pl_em_ok: 'OK',
+      pl_em_lol: 'Jaja',
+      pl_em_shock: '¡Sorpresa!',
+      pl_em_angry: '¡Hmp!',
+      pl_em_sleepy: 'Sueño',
+      pl_em_cheer: '¡Ánimo!',
+      ps_boya_hi: '¡Hola! ¡Qué alegría!',
+      ps_boya_happy: '¡Yupi! ¡Qué divertido!',
+      ps_boya_shy: '¿Eh…? ¿Qué pasa?',
+      ps_boya_pout: '¡Hmp! ¡Estoy enfadado!',
+      ps_boya_sleepy: 'Uaaah… qué sueño…',
+      ps_boya_thanks: '¡Gracias, gracias!',
+      ps_boya_candy: '¡Caramelo de fresa, ñam!',
+      ps_em_ok: '¡OK! ¡Vamos!',
+      ps_em_lol: '¡Jajaja!',
+      ps_em_shock: '¡Uy! ¡Qué susto!',
+      ps_em_angry: '¡Hmp! ¡Estoy enfadado!',
+      ps_em_sleepy: 'Uaaah… qué sueño…',
+      ps_em_cheer: '¡Ánimo! ¡Tú puedes!',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
@@ -459,7 +630,7 @@
       mascotStripAria: 'キャラクターを選ぶ — 横にスワイプ',
       poseStripAria: 'ポーズ',
       auto: '✨ おまかせ', charLabel: 'キャラ', charSmaller: 'キャラを小さく', charBigger: 'キャラを大きく',
-      flip: '↔️', bgAria: '背景',
+      flip: '↔', bgAria: '背景',
       bgCheerAria: '背景：にじの村', bgBirthdayAria: '背景：きのこのお城', bgPraiseAria: '背景：魔法の森',
       bgNewyearAria: '背景：2027 初日の出',
       bgSpringAria: '背景：さくらのピクニック', bgWinterAria: '背景：雪の結晶の村',
@@ -505,7 +676,7 @@
       kakaoCardUploading: '💬 カカオトークに送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
-      rshapeAria: 'リボンの形', rshape_paper: '紙', rshape_pill: '丸', rshape_gold: '金箔', rshape_cloud: '雲', rshape_festive: 'お祭り', rshape_none: 'なし',
+      rshapeAria: 'リボンの形', rshape_glass: 'ガラス', rshape_cinema: '映画字幕', rshape_editorial: 'ゴールドライン', rshape_neon: 'ネオン', rshape_sunset: 'サンセット', rshape_none: 'なし',
       textColorAria: '文字の色', color_brown: 'ベーシックブラウン', color_black: '黒', color_red: '新年レッド', color_white: '白（濃い縁取り自動）', color_gold: 'ゴールド',
       editDone: '✓ 完了',
       stickerToggle: 'シール', stickerToggleAria: 'シール — カードに可愛いミニシールを貼る',
@@ -558,6 +729,63 @@
       ps_bokdwaji: '今年はお金持ち！大当たり！', ps_geumbok: '福ぜんぶ呼び込みます！',
       ps_maltese: '今年も幸せいっぱい！', ps_panda: '福ぶくろをどうぞ！', ps_tiger: 'ガオー！2027大当たり！', ps_penguin: 'よちよち良いことばかり！',
       ps_otter: '福の貝をどうぞ！', ps_capybara: '今年もゆるっと癒やし！', ps_quokka: '笑顔あふれる一年に！', ps_fennec: 'キラキラ輝く一年に！',
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      charBarAria: 'キャラクター編集',
+      charSizeAria: 'キャラクターの大きさ',
+      charRotAria: 'キャラクターの回転',
+      charDoneAria: 'キャラクター編集を終える',
+      bgPrevAria: '前の背景',
+      bgNextAria: '次の背景',
+      bgHanokAria: '背景：韓屋の雪夜',
+      bgOceanAria: '背景：海の日の出',
+      bgGoldenAria: '背景：金色の夜景',
+      bgCafeAria: '背景：ぬくもりカフェ',
+      bgPartyAria: '背景：パーティー花火',
+      theme_hanok: '韓屋の雪夜',
+      theme_ocean: '海の日の出',
+      theme_golden: '金色の夜景',
+      theme_cafe: 'ぬくもりカフェ',
+      theme_party: 'パーティー花火',
+      themeMsg_hanok: '{name}、あたたかな雪の夜を！',
+      themeMsgBare_hanok: 'あたたかな雪の夜を！',
+      themeMsg_ocean: '{name}、初日の出のように輝こう！',
+      themeMsgBare_ocean: '初日の出のように輝こう！',
+      themeMsg_golden: '{name}、金色に輝く一年を！',
+      themeMsgBare_golden: '金色に輝く一年を！',
+      themeMsg_cafe: '{name}、あたたかいコーヒーでひと息！',
+      themeMsgBare_cafe: 'あたたかいコーヒーでひと息！',
+      themeMsg_party: '{name}、今日はパーティーだ！',
+      themeMsgBare_party: '今日はパーティーだ！',
+      name_boya7: 'ボヤ',
+      name_babyember: 'ベビーエンバー',
+      tag_boya7: 'BOYA',
+      tag_babyember: 'Baby Ember',
+      pl_boya_hi: 'はーい！',
+      pl_boya_happy: 'やったー！',
+      pl_boya_shy: 'え？',
+      pl_boya_pout: 'ぷんぷん！',
+      pl_boya_sleepy: 'ねむねむ',
+      pl_boya_thanks: 'ありがとう！',
+      pl_boya_candy: 'キャンディ',
+      pl_em_ok: 'OK',
+      pl_em_lol: 'わはは',
+      pl_em_shock: 'びっくり！',
+      pl_em_angry: 'ふん！',
+      pl_em_sleepy: 'ねむねむ',
+      pl_em_cheer: 'がんばれ！',
+      ps_boya_hi: 'やっほー！あえてうれしい！',
+      ps_boya_happy: 'やったー！たのしい！',
+      ps_boya_shy: 'え…？なあに？',
+      ps_boya_pout: 'ふん！ぷんぷん！',
+      ps_boya_sleepy: 'ふわぁ…ねむい…',
+      ps_boya_thanks: 'ありがとう、ありがとう！',
+      ps_boya_candy: 'いちごアメ、おいしい！',
+      ps_em_ok: 'OK！まかせて！',
+      ps_em_lol: 'わははは！',
+      ps_em_shock: 'うわっ！びっくり！',
+      ps_em_angry: 'ふん！ぷんぷん！',
+      ps_em_sleepy: 'ふわぁ…ねむい…',
+      ps_em_cheer: 'ファイト！おうえんする！',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
@@ -583,7 +811,7 @@
       mascotStripAria: '选择角色 — 横向滑动',
       poseStripAria: '动作姿势',
       auto: '✨ 自动', charLabel: '角色', charSmaller: '缩小角色', charBigger: '放大角色',
-      flip: '↔️', bgAria: '背景',
+      flip: '↔', bgAria: '背景',
       bgCheerAria: '背景：彩虹小村', bgBirthdayAria: '背景：蘑菇宫殿', bgPraiseAria: '背景：魔法森林',
       bgNewyearAria: '背景：2027 新年日出',
       bgSpringAria: '背景：樱花野餐', bgWinterAria: '背景：雪花小村',
@@ -629,7 +857,7 @@
       kakaoCardUploading: '💬 正在发送到 KakaoTalk…', kakaoCardFallback: '卡片上传失败，将改用洪米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
-      rshapeAria: '丝带形状', rshape_paper: '纸', rshape_pill: '胶囊', rshape_gold: '金箔', rshape_cloud: '云', rshape_festive: '节日', rshape_none: '无',
+      rshapeAria: '丝带形状', rshape_glass: '玻璃', rshape_cinema: '电影字幕', rshape_editorial: '金线', rshape_neon: '霓虹', rshape_sunset: '日落', rshape_none: '无',
       textColorAria: '文字颜色', color_brown: '经典棕', color_black: '黑色', color_red: '新年红', color_white: '白色（自动深色描边）', color_gold: '金色',
       editDone: '✓ 完成',
       stickerToggle: '贴纸', stickerToggleAria: '贴纸 — 在卡片上贴可爱的迷你贴纸',
@@ -682,6 +910,63 @@
       ps_bokdwaji: '2027发大财！大发！', ps_geumbok: '把好运全都招来！',
       ps_maltese: '2027幸福满满！', ps_panda: '送你一个好运福袋！', ps_tiger: '嗷呜！2027发大财！', ps_penguin: '摇摇摆摆好运来！',
       ps_otter: '接住好运小贝壳！', ps_capybara: '2027悠闲治愈每一天！', ps_quokka: '天天开心笑哈哈！', ps_fennec: '2027闪闪发光！',
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      charBarAria: '编辑角色',
+      charSizeAria: '角色大小',
+      charRotAria: '角色旋转',
+      charDoneAria: '完成角色编辑',
+      bgPrevAria: '上一个背景',
+      bgNextAria: '下一个背景',
+      bgHanokAria: '背景：韩屋雪夜',
+      bgOceanAria: '背景：海上日出',
+      bgGoldenAria: '背景：金色夜景',
+      bgCafeAria: '背景：温馨咖啡馆',
+      bgPartyAria: '背景：派对烟火',
+      theme_hanok: '韩屋雪夜',
+      theme_ocean: '海上日出',
+      theme_golden: '金色夜景',
+      theme_cafe: '温馨咖啡馆',
+      theme_party: '派对烟火',
+      themeMsg_hanok: '{name}，祝你有个温暖的雪夜！',
+      themeMsgBare_hanok: '祝你有个温暖的雪夜！',
+      themeMsg_ocean: '{name}，像初升的太阳一样闪闪发光！',
+      themeMsgBare_ocean: '像初升的太阳一样闪闪发光！',
+      themeMsg_golden: '{name}，像金色夜景一样闪耀一整年！',
+      themeMsgBare_golden: '像金色夜景一样闪耀一整年！',
+      themeMsg_cafe: '{name}，来一杯暖暖的咖啡吧！',
+      themeMsgBare_cafe: '来一杯暖暖的咖啡吧！',
+      themeMsg_party: '{name}，今天一起开心派对！',
+      themeMsgBare_party: '今天一起开心派对！',
+      name_boya7: '波雅',
+      name_babyember: '艾伯宝宝',
+      tag_boya7: 'BOYA',
+      tag_babyember: '艾伯宝宝',
+      pl_boya_hi: '你好!',
+      pl_boya_happy: '好耶!',
+      pl_boya_shy: '哦?',
+      pl_boya_pout: '生气!',
+      pl_boya_sleepy: '困困',
+      pl_boya_thanks: '谢谢!',
+      pl_boya_candy: '棒棒糖',
+      pl_em_ok: 'OK',
+      pl_em_lol: '哈哈',
+      pl_em_shock: '吓一跳',
+      pl_em_angry: '哼!',
+      pl_em_sleepy: '困困',
+      pl_em_cheer: '加油!',
+      ps_boya_hi: '你好！见到你很高兴！',
+      ps_boya_happy: '好耶！好开心！',
+      ps_boya_shy: '咦…？怎么啦？',
+      ps_boya_pout: '哼！我生气了！',
+      ps_boya_sleepy: '哈啊…好困…',
+      ps_boya_thanks: '谢谢，谢谢！',
+      ps_boya_candy: '草莓棒棒糖真好吃！',
+      ps_em_ok: 'OK！交给我吧！',
+      ps_em_lol: '哈哈哈哈！',
+      ps_em_shock: '哇！吓我一跳！',
+      ps_em_angry: '哼！我生气了！',
+      ps_em_sleepy: '哈啊…好困…',
+      ps_em_cheer: '加油！我为你打气！',
     },
   };
 
@@ -805,11 +1090,11 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229af';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ag';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
-      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera', 'kinto', 'tori', 'tiko', 'bokdwaji', 'geumbok', 'maltese', 'panda', 'tiger', 'penguin', 'otter', 'capybara', 'quokka', 'fennec'],
+      chars: ['hongmi', 'pino', 'ember', 'nimbo', 'sealo', 'lumo', 'rex', 'tri', 'brachi', 'stego', 'ptera', 'kinto', 'tori', 'tiko', 'bokdwaji', 'geumbok', 'maltese', 'panda', 'tiger', 'penguin', 'otter', 'capybara', 'quokka', 'fennec', 'boya7', 'babyember'],
       faces: { hongmi: 'assets/poses/hongmi_face.webp', pino: 'assets/poses/pino_p23.webp', ember: 'assets/poses/ember_e23.webp', nimbo: 'assets/poses/nimbo_face.webp', sealo: 'assets/poses/sealo_face.webp', lumo: 'assets/poses/lumo_face.webp',
         rex: 'assets/worlds/dino/rex_face.webp?v=' + CARD_VER, tri: 'assets/worlds/dino/tri_face.webp?v=' + CARD_VER, brachi: 'assets/worlds/dino/brachi_face.webp?v=' + CARD_VER,
         stego: 'assets/worlds/dino/stego_face.webp?v=' + CARD_VER, ptera: 'assets/worlds/dino/ptera_face.webp?v=' + CARD_VER,
@@ -818,7 +1103,9 @@
         maltese: 'assets/worlds/oddling/maltese_face.webp?v=' + CARD_VER, panda: 'assets/worlds/oddling/panda_face.webp?v=' + CARD_VER,
         tiger: 'assets/worlds/oddling/tiger_face.webp?v=' + CARD_VER, penguin: 'assets/worlds/oddling/penguin_face.webp?v=' + CARD_VER,
         otter: 'assets/worlds/oddling/otter_face.webp?v=' + CARD_VER, capybara: 'assets/worlds/oddling/capybara_face.webp?v=' + CARD_VER,
-        quokka: 'assets/worlds/oddling/quokka_face.webp?v=' + CARD_VER, fennec: 'assets/worlds/oddling/fennec_face.webp?v=' + CARD_VER },
+        quokka: 'assets/worlds/oddling/quokka_face.webp?v=' + CARD_VER, fennec: 'assets/worlds/oddling/fennec_face.webp?v=' + CARD_VER,
+        // 2026-12-29 ag: 뽀야 7포즈(#029) · 아기 엠버 6포즈(v1.0) — 친구들 탭 승격 (lazy · PACKS)
+        boya7: 'assets/worlds/oddling/boya7_face.webp?v=' + CARD_VER, babyember: 'assets/worlds/oddling/babyember_face.webp?v=' + CARD_VER },
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
@@ -976,6 +1263,47 @@
     AUTO_SEQ[key] = [0, 1];   // 자동 모드: 2포즈 순환
   });
 
+  // ============================================================
+  // 🐶 뽀야 7포즈 (친구들 탭 · 2026-12-29 ag) — 안녕!·쩌돈!·응?·삐짐!·졸림·고마워!·사탕
+  //   · 표정 스티커 6종(downloads/boya_stickers_6pack_0won) + 사탕(downloads/boya_bonus_lollipop_lick_0won) → 440×440 RGBA WebP (card/assets/worlds/oddling/boya7_*.webp)
+  //   · 원본 삑삑이 탭의 뽀야(1포즈 assets/worlds/bbik/boya.webp)는 그대로 — 친구들 탭 전용 키 'boya7'
+  // 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 · 2026-12-29 ag) — OK·ㅋㅋ·깜짝·흥!·졸림·응원! (오리지널 Ember v1.0)
+  //   · 생존 탭의 엠버 v1.0(1포즈 assets/worlds/saengjon/ember_v1.webp)은 그대로 — 친구들 탭 전용 키 'babyember' (뉴엠버 v2 와 이름 구분: '아기 엠버')
+  //   · 둘 다 첫 화면(preload)엔 0 — 친구들 탭에서 이 칩을 누르거나 ?world=oddling&char= 딥링크일 때만 lazy load
+  // ============================================================
+  const PACKS = {
+    boya7: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'boya7_',
+      poses: [
+        { code: 'HI', labelKey: 'boya_hi', sayKey: 'boya_hi', hold: 7, hop: 6, sway: 1.8, bbox: [55, 8, 384, 432] },
+        { code: 'HAPPY', labelKey: 'boya_happy', sayKey: 'boya_happy', hold: 6, hop: 12, sway: 2.4, bbox: [55, 8, 384, 432] },
+        { code: 'SHY', labelKey: 'boya_shy', sayKey: 'boya_shy', hold: 7, hop: 4, sway: 1.6, bbox: [55, 8, 384, 432] },
+        { code: 'POUT', labelKey: 'boya_pout', sayKey: 'boya_pout', hold: 7, hop: 5, sway: 1.4, bbox: [55, 8, 384, 432] },
+        { code: 'SLEEPY', labelKey: 'boya_sleepy', sayKey: 'boya_sleepy', hold: 8, hop: 3, sway: 1.0, bbox: [55, 8, 385, 432] },
+        { code: 'THANKS', labelKey: 'boya_thanks', sayKey: 'boya_thanks', hold: 7, hop: 6, sway: 1.6, bbox: [55, 8, 384, 432] },
+        { code: 'CANDY', labelKey: 'boya_candy', sayKey: 'boya_candy', hold: 7, hop: 8, sway: 2.2, bbox: [130, 23, 309, 431] },
+      ],
+    },
+    babyember: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'babyember_',
+      poses: [
+        { code: 'OK', labelKey: 'em_ok', sayKey: 'em_ok', hold: 7, hop: 5, sway: 1.4, bbox: [46, 31, 393, 409] },
+        { code: 'LOL', labelKey: 'em_lol', sayKey: 'em_lol', hold: 6, hop: 10, sway: 2.0, bbox: [66, 31, 374, 409] },
+        { code: 'SHOCK', labelKey: 'em_shock', sayKey: 'em_shock', hold: 7, hop: 14, sway: 2.0, bbox: [47, 31, 393, 409] },
+        { code: 'ANGRY', labelKey: 'em_angry', sayKey: 'em_angry', hold: 7, hop: 4, sway: 1.2, bbox: [66, 31, 373, 409] },
+        { code: 'SLEEPY', labelKey: 'em_sleepy', sayKey: 'em_sleepy', hold: 8, hop: 3, sway: 1.0, bbox: [67, 31, 373, 409] },
+        { code: 'CHEER', labelKey: 'em_cheer', sayKey: 'em_cheer', hold: 6, hop: 18, sway: 2.6, bbox: [31, 33, 409, 407] },
+      ],
+    },
+  };
+  Object.keys(PACKS).forEach(function (key) {
+    const P = PACKS[key];
+    P.poses.forEach(function (p) { p.src = P.dir + P.prefix + p.code.toLowerCase() + '.webp?v=' + P.v; });
+    WORLD_OF[key] = 'oddling';
+    POSES[key] = P.poses;
+    AUTO_SEQ[key] = P.poses.map(function (_, i) { return i; });
+  });
+
   // 배경 세계 6종 (기본: 2027 새해 해돋이 = newyear) — 배경 점 6개로만 전환
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
   // newyear·spring·winter: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural) — alwaysGreet: 이름이 비어도 기본 인사 리본 표시
@@ -1046,6 +1374,62 @@
       poses: [2, 5, 6, 3, 7, 8, 4, 9],
       melody: 'winter',
       vignette: 'rgba(30,70,110,0.16)',
+    },
+    // ===== 2026-12-29 ag: 신규 고퀄 일러스트 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    hanok: {
+      nameKey: 'hanok', bg: 'assets/bg/bg_hanok.webp', baseFill: '#0E1730',
+      ribbon: '#FFE3A8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#4A2F1C',
+      tag: '#FFD9A0', tagInk: '#5A3315',
+      tapes: ['#F2B569', '#8AA6D8'],
+      confetti: ['#FFFFFF', '#E8F1FF', '#FFD166', '#F6C56B', '#C9DAF7', '#FFFFFF'],
+      shapes: ['flake', 'circle', 'star', 'circle'],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(8,14,40,0.28)',
+    },
+    ocean: {
+      nameKey: 'ocean', bg: 'assets/bg/bg_ocean.webp', baseFill: '#123A44',
+      ribbon: '#FFE0B0', ribbonEdge: '#D9934A', ribbonStar: '#FFF1D0', ink: '#4A2E1C',
+      tag: '#FFE0B8', tagInk: '#5C3416',
+      tapes: ['#F6B56C', '#7FD4CC'],
+      confetti: ['#FFD166', '#FFE9A8', '#FFFFFF', '#8FE3DA', '#F7B267', '#FFF6D8'],
+      shapes: ['circle', 'star', 'rect', 'circle'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'spring',
+      vignette: 'rgba(6,30,40,0.14)',
+    },
+    golden: {
+      nameKey: 'golden', bg: 'assets/bg/bg_golden.webp', baseFill: '#0B1030',
+      ribbon: '#FFE4A8', ribbonEdge: '#D7A14B', ribbonStar: '#FFF5D8', ink: '#4E2F1A',
+      tag: '#FFDCA0', tagInk: '#5B3414',
+      tapes: ['#F2C46B', '#6C7BD6'],
+      confetti: ['#FFD166', '#FFE9A8', '#F7B267', '#FFE4A8', '#FFF6D8', '#E85D75'],
+      shapes: ['star', 'circle', 'star', 'rect'],
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'newyear',
+      vignette: 'rgba(5,7,26,0.26)',
+    },
+    cafe: {
+      nameKey: 'cafe', bg: 'assets/bg/bg_cafe.webp', baseFill: '#3B2A22',
+      ribbon: '#FFE6C4', ribbonEdge: '#C88F55', ribbonStar: '#FFF2DD', ink: '#4E311F',
+      tag: '#FFDDBE', tagInk: '#5E3418',
+      tapes: ['#E7A86C', '#C9B08E'],
+      confetti: ['#FFE2B8', '#FFD1A1', '#E7C08C', '#FFF2DD', '#D9B48A', '#FFFFFF'],
+      shapes: ['circle', 'rect', 'circle', 'star'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(30,16,8,0.16)',
+    },
+    party: {
+      nameKey: 'party', bg: 'assets/bg/bg_party.webp', baseFill: '#1A1030',
+      ribbon: '#FFE2A8', ribbonEdge: '#D99A4E', ribbonStar: '#FFF4D8', ink: '#4E2F1A',
+      tag: '#FFD9A8', tagInk: '#5B3414',
+      tapes: ['#F6C56B', '#F26D6D'],
+      confetti: ['#FFD166', '#F26D6D', '#7FE3C4', '#F7B267', '#FFE9A8', '#E85D75'],
+      shapes: ['star', 'circle', 'rect', 'tri'],
+      poses: [5, 6, 7, 3, 2, 8, 4, 9],
+      melody: 'cheer',
+      vignette: 'rgba(8,6,24,0.28)',
     },
   };
 
@@ -1257,6 +1641,20 @@
     })).then(function () { luckyLoaded[key] = true; dirty = true; });
     return luckyLoading[key];
   }
+  // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 PACKS) — 칩·딥링크 때만 lazy load (첫 화면 0)
+  const packLoaded = {};
+  const packLoading = {};
+  function ensurePackLoaded(key) {
+    if (!PACKS[key] || packLoaded[key]) return Promise.resolve();
+    if (packLoading[key]) return packLoading[key];
+    packLoading[key] = Promise.all(PACKS[key].poses.map(function (p) {
+      return loadImage(p.src).then(function (im) {
+        if (im) images.poses[key + '_' + p.code] = im;
+        else console.warn('[card] 포즈팩 스프라이트 로드 실패:', p.src);
+      });
+    })).then(function () { packLoaded[key] = true; dirty = true; });
+    return packLoading[key];
+  }
   const worldLoaded = {};   // { bbik: true, ... } 로드 완료 표시 (oddling 은 preload 가 이미 로드)
   const worldLoading = {};  // 진행 중인 Promise (중복 요청 방지)
   // 🐾 KINTO · TORI · TIKO (친구들 탭 1포즈 누끼) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
@@ -1285,14 +1683,27 @@
     return worldLoading[world];
   }
 
+  // 🖼️ 배경 이미지 lazy load (2026-12-29 ag) — 첫 화면엔 0KB, 배경 칩을 고를 때(setTheme)·저장본 복원 때 그 1장만 불러온다
+  const themeLoaded = {};
+  const themeLoading = {};
+  function ensureThemeLoaded(key) {
+    const th = THEMES[key];
+    if (!th || !th.bg) return Promise.resolve();
+    if (images.bg[key] || themeLoaded[key]) return Promise.resolve();
+    if (themeLoading[key]) return themeLoading[key];
+    themeLoading[key] = loadImage(th.bg).then(function (im) {
+      if (im) { images.bg[key] = im; themeLoaded[key] = true; dirty = true; }
+      else console.warn('[card] 배경 이미지 로드 실패:', th.bg);
+      delete themeLoading[key];
+    });
+    return themeLoading[key];
+  }
+
   function preload() {
     const jobs = [];
-    Object.keys(THEMES).forEach(function (k) {
-      if (!THEMES[k].bg) return;   // 프로시저럴 테마(newyear)는 이미지 없이 캔버스로 그린다
-      jobs.push(loadImage(THEMES[k].bg).then(function (im) { images.bg[k] = im; }));
-    });
+    // 2026-12-29 ag: 배경 이미지는 preload 하지 않는다 (lazy) — 기본 테마 newyear 는 프로시저럴 0KB
     WORLDS.oddling.chars.forEach(function (who) {
-      if (DINO[who] || CUTOUTS[who] || LUCKY[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 ensureDinoLoaded · ensureCutLoaded · ensureLuckyLoaded
+      if (DINO[who] || CUTOUTS[who] || LUCKY[who] || PACKS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이 · 🐶 뽀야7·🐈‍⬛ 아기엠버 는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 lazy load
       POSES[who].forEach(function (p) {
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp';
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
@@ -2819,7 +3230,16 @@
   //   · none(기본 = 테두리 없이 글씨만) · paper(크림 종이띠) · pill(둥근 알약) · gold(금박·반짝이 띠) · cloud(몽글 구름 띠) · festive(별·하트 축제 띠)
   //   · 글씨 색 5종: #ffffff(기본 = 흰색 · 어두운 외곽선 자동) · #4a2c1c · #1a1a1a · #c93838 · #d49a1a — 리본·말풍선 공통
   // ============================================================
-  const RIBBON_SHAPES = ['paper', 'pill', 'gold', 'cloud', 'festive', 'none'];
+  // 🎀 2026-12-29 ag: 세련된 리본/글씨 스타일 5종 + none(기본) — 순수 Canvas2D (0KB)
+  //   · none(투명 흰 글씨 + 소프트 그림자 · 기본) · glass(반투명 유리 알약) · cinema(다크 영화자막 바)
+  //   · editorial(샴페인 골드 헤어라인 2줄) · neon(따뜻한 골드/핑크 소프트 글로우) · sunset(노을 코랄→골드 그라데이션)
+  const RIBBON_SHAPES = ['glass', 'cinema', 'editorial', 'neon', 'sunset', 'none'];
+  // 예전 임시저장본의 paper/pill/gold/cloud/festive 값 → 새 5종으로 매핑 폴백 (오류 0)
+  const RIBBON_SHAPE_LEGACY = { paper: 'glass', pill: 'glass', gold: 'sunset', cloud: 'glass', festive: 'sunset' };
+  function resolveRibbonShape(v) {
+    if (RIBBON_SHAPES.indexOf(v) >= 0) return v;
+    return RIBBON_SHAPE_LEGACY[v] || 'none';
+  }
   const TEXT_COLORS = ['#4a2c1c', '#1a1a1a', '#c93838', '#ffffff', '#d49a1a'];
   function drawMiniHeart(ctx, x, y, s) {
     ctx.beginPath();
@@ -2839,16 +3259,27 @@
     const c = String(color || '').toLowerCase();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
+    if (bg === 'neon') {
+      // 네온: 어두운 외곽선 대신 따뜻한 골드/핑크 글로우로 번지게 (가독성 + 네온 감성)
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,150,100,0.95)'; ctx.shadowBlur = Math.max(10, fs * 0.32); ctx.shadowOffsetY = 0;
+      ctx.lineWidth = Math.max(1.6, fs * 0.05); ctx.strokeStyle = 'rgba(255,214,160,0.60)';
+      ctx.strokeText(line, x, y);
+      ctx.fillStyle = color; ctx.fillText(line, x, y);
+      ctx.restore();
+      return;
+    }
+    const bare = (bg === 'none' || bg === 'editorial');
     let strokeCol = '', lw = 0;
-    if (c === '#ffffff') { strokeCol = 'rgba(42,26,16,0.92)'; lw = Math.max(3, fs * 0.14); }
+    if (c === '#ffffff') { if (bare) { strokeCol = 'rgba(42,26,16,0.92)'; lw = Math.max(3, fs * 0.14); } }
     else if (c === '#d49a1a') {
-      if (bg === 'none') { strokeCol = 'rgba(42,26,16,0.62)'; lw = Math.max(2, fs * 0.10); }
+      if (bare) { strokeCol = 'rgba(42,26,16,0.62)'; lw = Math.max(2, fs * 0.10); }
       else { strokeCol = 'rgba(86,50,10,0.55)'; lw = Math.max(1.5, fs * 0.065); }
-    } else if (bg === 'none') {
+    } else if (bare) {
       strokeCol = hexLum(c) > 0.75 ? 'rgba(42,26,16,0.62)' : 'rgba(255,252,244,0.68)';
       lw = Math.max(2, fs * 0.10);
     }
-    if (bg === 'none' && c === '#ffffff') {
+    if (bare && c === '#ffffff') {
       // 2026-12-29: 투명(없음) 리본 + 흰 글씨 — 어두운 밤하늘은 물론 밝은 사진·눈밭·벚꽃 위에서도 또렷하게
       //   또렷한 어두운 외곽선 + 은은한 검은 그림자(rgba(0,0,0,0.5))를 함께 그린다
       ctx.save();
@@ -2895,7 +3326,7 @@
     let lines = text.replace(/\r/g, '').split('\n').slice(0, 3);
     while (lines.length > 1 && !lines[lines.length - 1].trim()) lines.pop();
     if (!lines.length) lines = [text];
-    const shape = RIBBON_SHAPES.indexOf(state.ribbonShape) >= 0 ? state.ribbonShape : 'none';
+    const shape = resolveRibbonShape(state.ribbonShape);
     const ink = TEXT_COLORS.indexOf(state.ribbonColor) >= 0 ? state.ribbonColor : '#ffffff';
     let fs = 52 * (state.ribbonScale || 1);
     const nLines = lines.length;
@@ -2915,7 +3346,8 @@
     }
     ctx.restore();
     const lineH = fs * (nLines >= 3 ? 1.22 : 1.42);
-    const w = Math.round(Math.min(920, tw + (shape === 'none' ? 36 : 128)));
+    const padX = shape === 'none' ? 36 : (shape === 'editorial' ? 84 : 128);
+    const w = Math.round(Math.min(920, tw + padX));
     // 1줄: 기존 그대로(fs*1.9+8 = 107) · 2~3줄: 글씨 블록에 꼭 맞춘 높이(위아래 여백 16)
     //   → 리본이 위로 덜 뻗어(2026-12-29 P1-1) 기본 photoTag·캐릭터 이름표를 덮지 않는다
     const h = nLines === 1 ? Math.round(fs * 1.9) + 8 : Math.round(lineH * (nLines - 1) + fs + 16);
@@ -2935,7 +3367,7 @@
     const rl = lastRL;   // renderScene 이 방금 ribbonLayout(ctx) 로 채운 값
     if (!rl) { lastRibbon = null; return; }
     const text = rl.text, lines = rl.lines, shape = rl.shape, ink = rl.ink, fontStr = rl.fontStr;
-    const fs = rl.fs, nLines = rl.nLines, lineH = rl.lineH, w = rl.w, h = rl.h, baseY = rl.baseY;
+    const fs = rl.fs, nLines = rl.nLines, lineH = rl.lineH, w = rl.w, h = rl.h, baseY = rl.baseY, tw = rl.tw;
     const ccx = rl.ccx, ccy = rl.ccy;
     ctx.save();
     const poly = getTornPoly(w, h, 501, 6.5, 22);
@@ -2945,153 +3377,79 @@
     ctx.translate(rx, ry);
     ctx.rotate(-0.012 + bnoise(tick, 61) * 0.0035);
 
-    if (shape === 'paper') {
-      // ---- paper: 기존 크림 종이띠 (기본) ----
+    if (shape === 'glass') {
+      // ---- glass: 은은한 반투명 유리 알약 (rgba(255,255,255,0.22) + 얇은 1.5px 흰 유리 테두리 + 소프트 드롭섀도우) ----
+      const rad = Math.min(h / 2, nLines >= 3 ? fs * 1.1 : h / 2);
       ctx.save();
-      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-      tracePolyLocal(ctx, poly, tick, 501, 1.0);
-      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
-        // 따뜻한 골드→코랄 종이 그라데이션 (새해 테마)
-        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-        gr.addColorStop(0, theme.ribbonGrad[0]);
-        gr.addColorStop(0.5, theme.ribbonGrad[1]);
-        gr.addColorStop(1, theme.ribbonGrad[0]);
-        ctx.fillStyle = gr;
-      } else {
-        ctx.fillStyle = theme.ribbon;
-      }
-      ctx.fill();
+      ctx.shadowColor = 'rgba(15,20,35,0.30)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+      rr(ctx, -w / 2, -h / 2, w, h, rad);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
       ctx.restore();
-      tracePolyLocal(ctx, poly, tick, 501, 1.0);
-      ctx.lineWidth = 2.5; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
-      // 양끝 별 + 반짝이 (ribbonStar 가 있으면 별 주변에 작은 반짝이 점도 함께)
-      const sCol = theme.ribbonStar || theme.ribbonEdge;
-      ctx.fillStyle = sCol;
-      drawMiniStar(ctx, -w / 2 + fs * 0.62, 1, fs * 0.30);
-      drawMiniStar(ctx, w / 2 - fs * 0.62, 1, fs * 0.30);
-      if (theme.ribbonStar) {
-        const twk = 0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1);
-        const sp = [[-w / 2 + fs * 0.27, -fs * 0.20, fs * 0.11], [-w / 2 + fs * 0.31, fs * 0.30, fs * 0.08], [-w / 2 + fs * 1.00, -fs * 0.28, fs * 0.09],
-          [w / 2 - fs * 0.27, -fs * 0.20, fs * 0.11], [w / 2 - fs * 0.31, fs * 0.30, fs * 0.08], [w / 2 - fs * 1.00, -fs * 0.28, fs * 0.09]];
-        for (let i = 0; i < sp.length; i++) {
-          ctx.globalAlpha = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.7));
-          drawMiniStar(ctx, sp[i][0], sp[i][1], sp[i][2] * (0.8 + 0.35 * twk));
-        }
-        ctx.globalAlpha = 1;
-      }
-    } else if (shape === 'pill') {
-      // ---- pill: 깔끔한 둥근 알약 배너 ----
-      const rad = nLines >= 3 ? Math.min(h / 2, fs * 1.05) : h / 2;
       ctx.save();
-      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-      rr(ctx, -w / 2, -h / 2, w, h, rad);
-      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
-        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-        gr.addColorStop(0, theme.ribbonGrad[0]); gr.addColorStop(0.5, theme.ribbonGrad[1]); gr.addColorStop(1, theme.ribbonGrad[0]);
-        ctx.fillStyle = gr;
-      } else ctx.fillStyle = theme.ribbon;
-      ctx.fill();
+      rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.clip();
+      const gg = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      gg.addColorStop(0, 'rgba(255,255,255,0.34)'); gg.addColorStop(0.45, 'rgba(255,255,255,0.06)'); gg.addColorStop(1, 'rgba(255,255,255,0.02)');
+      ctx.fillStyle = gg; ctx.fillRect(-w / 2, -h / 2, w, h);
       ctx.restore();
-      ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.clip();
-      const gl = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(0.42, 'rgba(255,255,255,0.10)');
-      gl.addColorStop(0.43, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(110,60,25,0.07)');
-      ctx.fillStyle = gl; ctx.fillRect(-w / 2, -h / 2, w, h);
-      ctx.restore();
+      rr(ctx, -w / 2 + 0.75, -h / 2 + 0.75, w - 1.5, h - 1.5, Math.max(2, rad - 0.75));
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.80)'; ctx.stroke();
+    } else if (shape === 'cinema') {
+      // ---- cinema: 넷플릭스/픽사 포스터풍 다크 반투명 바 (rgba(15,20,32,0.62) · 얇은 라운드) ----
+      const rad = Math.min(18, h * 0.24);
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
       rr(ctx, -w / 2, -h / 2, w, h, rad);
-      ctx.lineWidth = 3; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
-      // 양끝 작은 점 2개
-      ctx.fillStyle = theme.ribbonEdge;
-      const dotX = Math.min(fs * 0.55, w * 0.18);
-      ctx.beginPath(); ctx.arc(-w / 2 + dotX, 0, fs * 0.10, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(w / 2 - dotX, 0, fs * 0.10, 0, Math.PI * 2); ctx.fill();
-    } else if (shape === 'gold') {
-      // ---- gold: 화려한 금박·반짝이 띠 (양끝 갈매기 노치 + 금빛 광택 + 반짝이는 별) ----
-      const notch = Math.min(h * 0.34, w * 0.07);
-      const goldTrace = function () {
-        ctx.beginPath();
-        ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2);
-        ctx.lineTo(w / 2 - notch, 0); ctx.lineTo(w / 2, h / 2);
-        ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2 + notch, 0);
-        ctx.closePath();
+      ctx.fillStyle = 'rgba(15,20,32,0.62)'; ctx.fill();
+      ctx.restore();
+      rr(ctx, -w / 2 + 0.5, -h / 2 + 0.5, w - 1, h - 1, Math.max(2, rad - 0.5));
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.stroke();
+    } else if (shape === 'editorial') {
+      // ---- editorial: 박스 없이 글씨 위·아래 얇은 샴페인 골드 헤어라인 2줄 (잡지 표지 감성) ----
+      const textTop = -(nLines - 1) / 2 * lineH - fs * 0.58;
+      const textBot = (nLines - 1) / 2 * lineH + fs * 0.58;
+      const ly1 = textTop - Math.max(10, fs * 0.24), ly2 = textBot + Math.max(10, fs * 0.24);
+      const lw = Math.min(w, Math.max(tw + 20, fs * 2.4));
+      const drawRule = function (y) {
+        const g = ctx.createLinearGradient(-lw / 2, 0, lw / 2, 0);
+        g.addColorStop(0, 'rgba(231,201,138,0)'); g.addColorStop(0.12, 'rgba(231,201,138,0.95)');
+        g.addColorStop(0.5, '#F3DFAE'); g.addColorStop(0.88, 'rgba(231,201,138,0.95)'); g.addColorStop(1, 'rgba(231,201,138,0)');
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1.5;
+        ctx.lineWidth = Math.max(1.6, fs * 0.038); ctx.strokeStyle = g; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-lw / 2, y); ctx.lineTo(lw / 2, y); ctx.stroke();
+        ctx.restore();
       };
-      const gg = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-      gg.addColorStop(0, '#E2AC38'); gg.addColorStop(0.14, '#FFF2AF'); gg.addColorStop(0.32, '#E3AD39');
-      gg.addColorStop(0.5, '#FFF7CC'); gg.addColorStop(0.68, '#DDA32C'); gg.addColorStop(0.86, '#FFF0A6'); gg.addColorStop(1, '#C88E1C');
+      drawRule(ly1); drawRule(ly2);
+    } else if (shape === 'neon') {
+      // ---- neon: 밤하늘에 둥실 번지는 따뜻한 골드/핑크 소프트 글로우 ----
       ctx.save();
-      ctx.shadowColor = 'rgba(80,45,10,0.38)'; ctx.shadowBlur = 15; ctx.shadowOffsetY = 7;
-      goldTrace(); ctx.fillStyle = gg; ctx.fill();
-      ctx.restore();
-      ctx.save(); goldTrace(); ctx.clip();
-      ctx.globalAlpha = 0.38; ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath(); ctx.moveTo(-w * 0.5, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.24, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.06, h * 0.55); ctx.lineTo(-w * 0.5 - w * 0.18, h * 0.55); ctx.closePath(); ctx.fill();
-      ctx.globalAlpha = 0.26;
-      ctx.beginPath(); ctx.moveTo(-w * 0.5 + w * 0.34, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.44, -h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.26, h * 0.55); ctx.lineTo(-w * 0.5 + w * 0.16, h * 0.55); ctx.closePath(); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-      goldTrace(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.4; ctx.strokeStyle = '#A97412'; ctx.stroke();
-      goldTrace(); ctx.lineJoin = 'round'; ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,250,214,0.85)'; ctx.stroke();
-      // 양끝 · 안쪽 반짝이 별 (12fps 반짝임)
-      const gx = -w / 2 + notch + fs * 0.20;
-      const spk = [[gx, -h * 0.16, fs * 0.21], [gx + fs * 0.46, h * 0.20, fs * 0.12], [gx + fs * 0.05, h * 0.26, fs * 0.09],
-        [-gx, -h * 0.16, fs * 0.21], [-gx - fs * 0.46, h * 0.20, fs * 0.12], [-gx - fs * 0.05, h * 0.26, fs * 0.09]];
-      for (let i = 0; i < spk.length; i++) {
-        ctx.globalAlpha = 0.5 + 0.45 * (0.5 + 0.5 * Math.sin(tick * 0.62 + i * 1.5));
-        ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#FFF3B0';
-        const k = 0.85 + 0.3 * (0.5 + 0.5 * Math.sin(tick * 0.5 + i * 1.9));
-        drawMiniStar(ctx, spk[i][0], spk[i][1], spk[i][2] * k);
+      ctx.font = fontStr(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.shadowColor = pass === 0 ? 'rgba(255,150,90,0.95)' : 'rgba(255,120,175,0.90)';
+        ctx.shadowBlur = pass === 0 ? Math.max(14, fs * 0.42) : Math.max(24, fs * 0.70);
+        ctx.shadowOffsetY = 0;
+        ctx.lineWidth = Math.max(2.4, fs * 0.09); ctx.strokeStyle = pass === 0 ? 'rgba(255,206,140,0.85)' : 'rgba(255,150,190,0.65)';
+        for (let i = 0; i < nLines; i++) ctx.strokeText(lines[i], 0, (i - (nLines - 1) / 2) * lineH + fs * 0.045);
       }
-      ctx.globalAlpha = 1;
-    } else if (shape === 'cloud') {
-      // ---- cloud: 몽글몽글 구름 띠 (둥근 뭉게들 합집합 실루엣 + 소프트한 하늘빛 테두리) ----
-      const ow = 3;
+      ctx.restore();
+    } else if (shape === 'sunset') {
+      // ---- sunset: 부드러운 노을 코랄→골드 반투명 그라데이션 바 ----
+      const rad = Math.min(h / 2, 30);
       ctx.save();
-      ctx.shadowColor = 'rgba(60,45,30,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-      fillCloudUnion(ctx, w + ow * 2, h + ow * 2, '#9CB4D2');
+      ctx.shadowColor = 'rgba(90,30,20,0.30)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 7;
+      rr(ctx, -w / 2, -h / 2, w, h, rad);
+      const sg = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      sg.addColorStop(0, 'rgba(255,120,105,0.80)'); sg.addColorStop(0.52, 'rgba(255,160,105,0.78)'); sg.addColorStop(1, 'rgba(255,204,120,0.80)');
+      ctx.fillStyle = sg; ctx.fill();
       ctx.restore();
-      fillCloudUnion(ctx, w + ow * 2, h + ow * 2, '#9CB4D2'); // 그림자 번짐 덮기
-      const cg = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(0.55, '#FBFDFF'); cg.addColorStop(1, '#E2ECF9');
-      fillCloudUnion(ctx, w, h, cg);
-      // 아래쪽 옅은 구름결 곡선
-      ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = '#C9DAEE'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-      const yb = h / 2 - Math.min(fs * 0.16, 10);
-      ctx.beginPath(); ctx.moveTo(-w * 0.22, yb); ctx.quadraticCurveTo(0, yb - fs * 0.10, w * 0.22, yb); ctx.stroke();
-      ctx.restore();
-    } else if (shape === 'festive') {
-      // ---- festive: 별·하트 포인트 축제 띠 (종이띠 + 흰 점선 스티치 + 양끝 하트·별) ----
       ctx.save();
-      ctx.shadowColor = 'rgba(70,40,20,0.30)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7;
-      tracePolyLocal(ctx, poly, tick, 501, 1.0);
-      if (theme.ribbonGrad && theme.ribbonGrad.length >= 2) {
-        const gr = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-        gr.addColorStop(0, theme.ribbonGrad[0]); gr.addColorStop(0.5, theme.ribbonGrad[1]); gr.addColorStop(1, theme.ribbonGrad[0]);
-        ctx.fillStyle = gr;
-      } else ctx.fillStyle = theme.ribbon;
-      ctx.fill();
+      rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.clip();
+      const hl = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      hl.addColorStop(0, 'rgba(255,255,255,0.30)'); hl.addColorStop(0.42, 'rgba(255,255,255,0.05)'); hl.addColorStop(1, 'rgba(120,30,20,0.10)');
+      ctx.fillStyle = hl; ctx.fillRect(-w / 2, -h / 2, w, h);
       ctx.restore();
-      tracePolyLocal(ctx, poly, tick, 501, 1.0);
-      ctx.lineWidth = 3; ctx.strokeStyle = theme.ribbonEdge; ctx.stroke();
-      const stIn = Math.min(fs * 1.12, w * 0.34);
-      ctx.save(); ctx.setLineDash([5.5, 4.5]); ctx.lineWidth = 2; ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(255,255,255,0.74)';
-      rr(ctx, -w / 2 + stIn, -h / 2 + 7, w - stIn * 2, h - 14, Math.min(14, h * 0.24)); ctx.stroke();
-      ctx.restore();
-      const ey = Math.min(h * 0.30, fs * 0.62);
-      ctx.fillStyle = '#F0526A';
-      drawMiniHeart(ctx, -w / 2 + fs * 0.62, 1, fs * 0.24);
-      drawMiniHeart(ctx, w / 2 - fs * 0.62, 1, fs * 0.24);
-      ctx.fillStyle = '#F5B62E';
-      drawMiniStar(ctx, -w / 2 + fs * 0.60, -ey, fs * 0.14);
-      drawMiniStar(ctx, w / 2 - fs * 0.60, -ey, fs * 0.14);
-      ctx.fillStyle = '#63D6B4';
-      drawMiniStar(ctx, -w / 2 + fs * 0.72, ey, fs * 0.11);
-      drawMiniStar(ctx, w / 2 - fs * 0.72, ey, fs * 0.11);
-      ctx.globalAlpha = 0.55 + 0.4 * (0.5 + 0.5 * Math.sin(tick * 0.55 + 1.1));
-      ctx.fillStyle = '#FFD166';
-      drawMiniStar(ctx, -w / 2 + fs * 0.30, -ey * 0.55, fs * 0.085);
-      drawMiniStar(ctx, w / 2 - fs * 0.30, -ey * 0.55, fs * 0.085);
-      ctx.globalAlpha = 1;
+      rr(ctx, -w / 2 + 0.75, -h / 2 + 0.75, w - 1.5, h - 1.5, Math.max(2, rad - 0.75));
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,240,220,0.60)'; ctx.stroke();
     }
     // none = 테두리·배경 없이 글씨만 깔끔 투명
 
@@ -4797,7 +5155,10 @@
         if (kind === 'name') target = 'name';
         // 사진 틀 밖을 만지면 크기 바는 닫힌다 (사진 틀 탭은 pointerup 에서 열기/닫기)
         if (kind !== 'frame' && !frameGrab) closeFrameBar();
-        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, stickerId: stkHit ? stkHit.id : null, moved: false,
+        // 2026-12-29 ag: 캐릭터 톡(<8px) = 캐릭터 편집 바 토글 · 끌면(≥8px) = 이동 · 바깥 탭 = 닫힘
+        const charHit = !stkHit && kind === null && target === 'mascot';
+        if (!charHit) closeCharBar();
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, kind: kind, mascotHit: charHit, stickerId: stkHit ? stkHit.id : null, moved: false,
           orig: { tx: state.photoTr.tx, ty: state.photoTr.ty, ox: state.char.ox, oy: state.char.oy,
             fox: state.frameOx, foy: state.frameOy, rox: state.ribbonOx, roy: state.ribbonOy, box: state.bubbleOx, boy: state.bubbleOy,
             ptx: state.photoTagOx, pty: state.photoTagOy,
@@ -4933,6 +5294,7 @@
             if (!state.photo) openPhotoPicker(); // 빈 안내 액자 탭 → 사진 업로드
             else toggleFrameBar();              // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
           }
+          else if (cur.mascotHit) { toggleCharBar(); }   // 2026-12-29 ag: 캐릭터 톡 → 편집 바 (다시 톡 = 닫기)
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
           else if (stickersOpen) {
             // 서랍이 열린 채 빈 캔버스를 톡 → 선택 해제 (서랍은 그대로)
@@ -5200,6 +5562,7 @@
     if (inline && inline.kind === kind) { try { els.input.focus({ preventScroll: true }); } catch (e2) { els.input.focus(); } return; }
     if (inline) closeInline(false);
     closeFrameBar(); // 사진 틀 크기 바와 글씨 편집은 동시에 열지 않는다
+    closeCharBar();  // 캐릭터 편집 바와 글씨 편집은 동시에 열지 않는다
     inline = { kind: kind, original: inlineValueOf(kind), rh: null, openedAt: (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
     if (kind === 'ribbon') els.input.setAttribute('maxlength', '60'); // 리본은 최대 3줄·60자 (normalizeRibbon 이 줄 수·글자 수를 함께 다듬는다)
     else els.input.setAttribute('maxlength', String(INLINE_LIMITS[kind].maxlen));
@@ -5466,7 +5829,7 @@
       e.preventDefault(); e.stopPropagation();
       if (!inline || inline.kind !== 'ribbon') return;
       if (isOpeningTapGuard()) return;   // 편집을 연 그 탭의 합성 click 무시
-      setRibbonShape(b.getAttribute('data-shape') || 'paper');
+      setRibbonShape(b.getAttribute('data-shape') || 'none');
     });
     // 🎨 글씨 색 스와치 5종 (리본·말풍선 편집 중에만 보임) — 누르면 그 글씨 색이 바로 적용
     const colorBox = document.getElementById('inline-colors');
@@ -5590,6 +5953,7 @@
     if (!els.bar) return;
     if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
     if (inline) closeInline(false);
+    closeCharBar();
     if (stickersOpen) closeStickerDrawer();   // ✨ 스티커 서랍이 열려 있으면 닫고 사진 틀 바로 전환
     els.bar.hidden = false;
     positionFrameBar();
@@ -5657,6 +6021,78 @@
       closeFrameBar();
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFrameBar(); });
+  }
+
+  // ============================================================
+  // 6-C-2. 🎯 캐릭터 톡! 편집 바 (2026-12-29 ag) — 캐릭터를 톡! 누르면 스테이지 아래 중앙에 뜸
+  //   · 크기(－/＋) · 회전(↺/↻ ±10°) · 좌우반전(↔) · ✓ 완료 — 평소 hidden (하단 고정 바 없음)
+  //   · 드래그(≥8px)는 이동 · 톡(<8px)은 편집 바 토글 · 바깥 탭 / ✓ 완료 / Escape → 닫힘
+  // ============================================================
+  function charBarEls() {
+    return {
+      bar: document.getElementById('char-bar'),
+      minus: document.getElementById('char-minus'),
+      plus: document.getElementById('char-plus'),
+      rotL: document.getElementById('char-rot-l'),
+      rotR: document.getElementById('char-rot-r'),
+      flip: document.getElementById('char-flip'),
+      done: document.getElementById('char-done'),
+    };
+  }
+  function charBarOpen() {
+    const els = charBarEls();
+    return !!(els.bar && !els.bar.hidden);
+  }
+  function syncCharBarUI() {
+    const els = charBarEls();
+    if (els.flip) els.flip.setAttribute('aria-pressed', state.char.flip === -1 ? 'true' : 'false');
+  }
+  function openCharBar() {
+    const els = charBarEls();
+    if (!els.bar) return;
+    if (videoInfo.active) return; // 영상 녹화 중에는 편집 잠금
+    if (inline) closeInline(false);
+    closeFrameBar();
+    if (stickersOpen) closeStickerDrawer();
+    els.bar.hidden = false;
+    syncCharBarUI();
+  }
+  function closeCharBar() {
+    const els = charBarEls();
+    if (!els.bar || els.bar.hidden) return;
+    els.bar.hidden = true;
+  }
+  function toggleCharBar() {
+    const els = charBarEls();
+    if (!els.bar) return;
+    if (els.bar.hidden) openCharBar(); else closeCharBar();
+  }
+  function bindCharBar() {
+    const els = charBarEls();
+    if (!els.bar) return;
+    function bindBtn(btn, fn) {
+      if (!btn) return;
+      // pointerdown 에서 바로 처리 · click 은 키보드 Enter(detail 0)만 — 연달아 눌러도 빠짐없이
+      btn.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) fn(); });
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
+    bindBtn(els.minus, function () { setCharScale(state.char.scale / 1.12); });
+    bindBtn(els.plus, function () { setCharScale(state.char.scale * 1.12); });
+    bindBtn(els.rotL, function () { stepCharRot(-1); });
+    bindBtn(els.rotR, function () { stepCharRot(1); });
+    bindBtn(els.flip, function () { state.char.flip = -state.char.flip; syncCharBarUI(); dirty = true; });
+    bindBtn(els.done, function () { closeCharBar(); });
+    els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    const stageCanvas = document.getElementById('stage');
+    // 바깥 탭 → 닫힘 (캔버스 안 탭은 bindStage 의 pointerdown/up 판정에 맡김)
+    document.addEventListener('pointerdown', function (e) {
+      if (els.bar.hidden) return;
+      if (els.bar.contains(e.target)) return;
+      if (stageCanvas && e.target === stageCanvas) return;
+      closeCharBar();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCharBar(); });
   }
 
   // ============================================================
@@ -5785,6 +6221,7 @@
     if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
     if (inline) closeInline(false);
     closeFrameBar();
+    closeCharBar();
     stickersOpen = true;
     const els = stickerEls();
     if (els.drawer) els.drawer.hidden = false;
@@ -6668,6 +7105,8 @@
   }
   function exportPng() {
     if (pngBusy || videoInfo.active) return;
+    // 🖼️ lazy 배경 — 아직 안 불러온 배경 1장이 있으면 먼저 불러온 뒤 출력 (빈 배경으로 찍히지 않게)
+    if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportPng(); }); return; }
     pngBusy = true;
     clearShare();   // 사진 출력은 공유 버튼(#btn-share)을 쓰지 않는다 — 이전 파일의 공유 버튼도 내린다
     const fileName = 'oddling_card_' + state.mascot + '.jpg';
@@ -7240,6 +7679,8 @@
 
   function exportVideo() {
     if (videoInfo.active) return;
+    // 🖼️ lazy 배경 — 먼저 불러온 뒤 녹화 시작
+    if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportVideo(); }); return; }
     clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
     hideGifKakaoButton();   // 새 영상이 끝나면 다시 노출
     const force = videoForceMode();
@@ -7337,6 +7778,7 @@
     if (DINO[pick]) return worldP.then(function () { return ensureDinoLoaded(pick); });   // 🦕 공룡 딥링크·칩 진입: 4포즈 스프라이트 로드까지 기다린다
     if (CUTOUTS[pick]) return Promise.all([worldP, ensureCutLoaded(pick)]).then(function () { return undefined; });   // 🐾 킨토·토리·티코 딥링크: 1포즈 누끼 로드까지 기다린다
     if (LUCKY[pick]) return worldP.then(function () { return ensureLuckyLoaded(pick); });   // 🐷 복돼지·🐱 금복이 딥링크: 2포즈 스프라이트 로드까지 기다린다
+    if (PACKS[pick]) return worldP.then(function () { return ensurePackLoaded(pick); });   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 딥링크: 포즈팩 로드까지 기다린다
     return worldP;
   }
   // ?world=bbik&char=jinsang 딥링크 — 세계·캐릭터 자동 선택 (없는 값은 무시)
@@ -7391,16 +7833,31 @@
     if (DINO[who]) ensureDinoLoaded(who);   // 🦕 공룡 칩을 누르면 그때 4포즈 스프라이트를 lazy load
     if (CUTOUTS[who]) ensureCutLoaded(who);   // 🐾 킨토·토리·티코 칩을 누르면 그때 1포즈 누끼를 lazy load
     if (LUCKY[who]) ensureLuckyLoaded(who);   // 🐷 복돼지·🐱 금복이 칩을 누르면 그때 2포즈 스프라이트를 lazy load
+    if (PACKS[who]) ensurePackLoaded(who);   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 칩을 누르면 그때 포즈팩을 lazy load
     dirty = true;
+  }
+  // 고른 배경 칩이 가로 스트립 안에 보이게 가운데로 (세로 스크롤 0)
+  function centerBgChip(key) {
+    const strip = document.getElementById('bg-strip');
+    if (!strip) return;
+    const chip = strip.querySelector('.bg-chip[data-theme="' + key + '"]');
+    if (!chip) return;
+    const sr = strip.getBoundingClientRect(), cr = chip.getBoundingClientRect();
+    if (!sr.width || (cr.left >= sr.left - 1 && cr.right <= sr.right + 1)) return;
+    const delta = (cr.left + cr.right) / 2 - (sr.left + sr.right) / 2;
+    strip.scrollLeft = clamp(strip.scrollLeft + delta, 0, Math.max(0, strip.scrollWidth - strip.clientWidth));
+    refreshStripScrolls();
   }
   function setTheme(key) {
     if (!THEMES[key]) return;
     state.theme = key;
     state.customBgOn = false;   // 기존 배경 점 6개 중 하나를 누르면 원래 배경으로 복귀 (고른 내 배경은 세션 내 보관)
-    document.querySelectorAll('.bg-dot').forEach(function (el) {
+    document.querySelectorAll('.bg-chip').forEach(function (el) {
       el.setAttribute('aria-checked', el.getAttribute('data-theme') === key ? 'true' : 'false');
     });
     syncBgDotUI();   // 내 배경 알약(.is-on) 해제
+    ensureThemeLoaded(key);   // 🖼️ 고른 배경 1장만 그때 lazy load (첫 화면 +0KB)
+    centerBgChip(key);
     dirty = true;
   }
   // 🖼️ 내 배경 — 기기 안에서만 읽는다 (objectURL · 서버 전송 0건 · localStorage 저장 0건)
@@ -7414,7 +7871,7 @@
   function activateCustomBg() {
     if (!state.customBg) return;
     state.customBgOn = true;
-    document.querySelectorAll('.bg-dot').forEach(function (el) {
+    document.querySelectorAll('.bg-chip').forEach(function (el) {
       el.setAttribute('aria-checked', 'false');
     });
     syncBgDotUI();
@@ -7423,7 +7880,7 @@
   function setCustomBg(img, url) {
     if (state.customBgUrl && state.customBgUrl !== url) { try { URL.revokeObjectURL(state.customBgUrl); } catch (e) { /* noop */ } }
     state.customBg = img; state.customBgUrl = url; state.customBgOn = true;
-    document.querySelectorAll('.bg-dot').forEach(function (el) { el.setAttribute('aria-checked', 'false'); });
+    document.querySelectorAll('.bg-chip').forEach(function (el) { el.setAttribute('aria-checked', 'false'); });
     syncBgDotUI();
     dirty = true;
   }
@@ -7712,8 +8169,10 @@
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
     bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
-    // 배경 점 (기존 6개 — 내 배경을 쓰다 눌러도 원래 배경으로 복귀)
-    document.querySelectorAll('.bg-dot[data-theme]').forEach(function (el) {
+    // 🖼️ 배경 칩 11종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
+    bindStripScroll(document.getElementById('bg-wrap'), document.getElementById('bg-strip'),
+      document.getElementById('bg-prev'), document.getElementById('bg-next'));
+    document.querySelectorAll('.bg-chip[data-theme]').forEach(function (el) {
       el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
     });
     // 🖼️ 배경 사진 알약 — 사진이 없으면 선택창, 있으면(다른 배경 쓰는 중) 세션 내 그 사진으로 복귀, 이미 내 배경이면 다시 고르기
@@ -7747,18 +8206,7 @@
       const f = photoInput.files && photoInput.files[0];
       handlePickedPhotoFile(f, photoInput, false);
     });
-    // 캐릭터 조절
-    document.getElementById('char-minus').addEventListener('click', function () { setCharScale(state.char.scale / 1.12); });
-    document.getElementById('char-plus').addEventListener('click', function () { setCharScale(state.char.scale * 1.12); });
-    // 캐릭터 회전 ↺/↻ (±10° 스텝)
-    document.getElementById('char-rot-l').addEventListener('click', function () { stepCharRot(-1); });
-    document.getElementById('char-rot-r').addEventListener('click', function () { stepCharRot(1); });
-    const flipBtn = document.getElementById('char-flip');
-    flipBtn.addEventListener('click', function () {
-      state.char.flip = -state.char.flip;
-      flipBtn.setAttribute('aria-pressed', state.char.flip === -1 ? 'true' : 'false');
-      dirty = true;
-    });
+    // 캐릭터 크기·회전·뒤집기 버튼은 캐릭터 톡! 편집 바(#char-bar · bindCharBar)가 담당한다 (2026-12-29 ag)
     // 출력
     document.getElementById('btn-png').addEventListener('click', exportPng);
     document.getElementById('btn-video').addEventListener('click', exportVideo);
@@ -8142,7 +8590,7 @@
     clampChar();
     state.ribbonScale = clamp(draftNum(s.ribbonScale, 1), INLINE_LIMITS.ribbon.min, INLINE_LIMITS.ribbon.max);
     state.ribbonFont = CUTE_FONTS[s.ribbonFont] ? s.ribbonFont : '';
-    state.ribbonShape = RIBBON_SHAPES.indexOf(s.ribbonShape) >= 0 ? s.ribbonShape : 'paper';
+    state.ribbonShape = resolveRibbonShape(s.ribbonShape);   // 2026-12-29 ag: 새 5종 + 예전 paper/pill/gold/cloud/festive 매핑 폴백
     state.ribbonColor = TEXT_COLORS.indexOf(String(s.ribbonColor || '').toLowerCase()) >= 0 ? String(s.ribbonColor).toLowerCase() : TEXT_COLORS[0];
     // 2026-12-29: 리본 기본 자리 — 새 기본은 하단('bottom')이지만, 예전 임시저장본(ribbonDock 필드 없음)은 하던 자리('top'·윗자리 + 저장된 ribbonOx/Oy) 그대로 보존
     //   · 예전 저장본은 사진 틀·캐릭터 높이도 저장된 값(char.oy·frameOy) 그대로 — legacyLayout = 예전 것 표시
@@ -8270,6 +8718,7 @@
     // 2) 열려 있던 편집 닫기
     if (inline) closeInline(true);
     closeFrameBar();
+    closeCharBar();
     if (stickersOpen) closeStickerDrawer();
     openLangMenu(false);
     // 3) 내 배경 objectURL 해제
@@ -8326,6 +8775,7 @@
     bindZoomGuards();
     bindInline();
     bindFrameBar();
+    bindCharBar();
     bindStickerDrawer();
     initStickerPreviews();
     bindPhotoModal();
@@ -8564,6 +9014,24 @@
       if (!open) return base;
       const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
       return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) } });
+    },
+    get charBar() {
+      const els = charBarEls();
+      const open = charBarOpen();
+      const base = { open: open, scale: state.char.scale, rot: state.char.rot, rotSteps: state.char.rotSteps || 0, flip: state.char.flip };
+      if (!open || !els.bar) return base;
+      const r = els.bar.getBoundingClientRect(), s = stage.canvas.getBoundingClientRect();
+      return Object.assign(base, { rect: { x: Math.round(r.left - s.left), y: Math.round(r.top - s.top), w: Math.round(r.width), h: Math.round(r.height) },
+        flipPressed: els.flip ? els.flip.getAttribute('aria-pressed') : null });
+    },
+    get packs() {
+      return { keys: Object.keys(PACKS), loaded: Object.assign({}, packLoaded),
+        poses: Object.fromEntries(Object.keys(PACKS).map(function (k) { return [k, PACKS[k].poses.map(function (p) { return { code: p.code, label: labelOf(p), say: sayOf(p), src: p.src }; })]; })),
+        images: Object.keys(images.poses).filter(function (k) { return k.indexOf('boya7_') === 0 || k.indexOf('babyember_') === 0; }) };
+    },
+    get bgLoaded() {
+      return { keys: Object.keys(images.bg), themeLoaded: Object.keys(themeLoaded), pending: Object.keys(themeLoading),
+        chips: document.querySelectorAll('.bg-chip').length, thumbsLoaded: Array.from(document.querySelectorAll('.bg-chip img')).filter(function (im) { return im.complete && im.naturalWidth > 0; }).length };
     },
     get inlineEdit() {
       const els = inlineEls();
