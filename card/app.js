@@ -75,7 +75,7 @@
     ko: {
       docTitle: '캐릭터와 사진 찍기 — 이상한 나라의 친구들',
       metaDesc: '사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.',
-      langAria: '언어 선택',
+      langAria: '언어 선택', langNameKo: '한국어',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       photoBtn: '📷 내 사진', bgPhotoBtn: '🖼️ 배경 사진', bgPhotoAria: '배경 사진 고르기',
       kakaoPhotoTip: '💡 갤러리 사진은 바로 돼요! 직접 촬영은 ⋮ → 다른 브라우저로 열기',
@@ -140,6 +140,8 @@
       modalShare: '📤 카톡·친구에게 보내기',
       modalKakao: '💬 이 카드를 카톡으로 보내기', kakaoCardAria: '이 카드를 카카오톡으로 보내기',
       kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
+      modalLine: '💚 LINE으로 보내기', lineAria: 'LINE으로 보내기', modalWa: '💬 WhatsApp으로 보내기', waAria: 'WhatsApp으로 보내기',
+      shareLineMsg: '사진을 저장한 뒤 톡에 보내 보세요! 너도 무료로 새해 카드를 만들어 봐 🎍', shareWaMsg: '사진을 저장한 뒤 톡에 보내 보세요! 너도 무료로 새해 카드를 만들어 봐 🎍',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
       font_songmyung: '송명', font_yeonsung: '연성', font_blackhansans: '블랙한산스',
@@ -153,6 +155,7 @@
       rshapeAria: '리본 모양', rshape_glass: '유리', rshape_cinema: '영화자막', rshape_editorial: '골드선', rshape_neon: '네온', rshape_sunset: '선셋', rshape_none: '없음',
       textColorAria: '글씨 색깔', color_brown: '기본 브라운', color_black: '검정', color_red: '새해 빨강', color_white: '흰색 (어두운 외곽선 자동)', color_gold: '골드',
       editDone: '✓ 완료',
+      inlineInputAria: '카드 글씨 고치기', inlineSizeAria: '글씨 크기', inlineSmallerAria: '글씨 작게', inlineBiggerAria: '글씨 크게',
       stickerToggle: '스티커', stickerToggleAria: '스티커 — 카드에 귀여운 미니 스티커 붙이기',
       stickerDrawerAria: '스티커 서랍', stickerCloseAria: '스티커 서랍 닫기', stickerChipsAria: '스티커 고르기',
       stickerMax: '스티커는 최대 15개까지 붙일 수 있어요!',
@@ -395,11 +398,11 @@
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (JPEG) or a short video (12fps). Your photo stays on this device.',
-      langAria: 'Language',
+      langAria: 'Language', langNameKo: 'Korean',
       homeLink: 'Home', homeAria: 'Home — back to main page',
       photoBtn: '📷 My Photo', bgPhotoBtn: '🖼️ BG Photo', bgPhotoAria: 'Choose a background photo',
       kakaoPhotoTip: '💡 Gallery photos work right away! To take a new photo: ⋮ → Open in browser',
-      gifKakaoBtn: '💬 Send a moving card on KakaoTalk', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t upload the card to KakaoTalk. Please try again in a moment.',
+      gifKakaoBtn: '💬 Share a moving card', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t share the card. Please try again in a moment.',
       namePh: 'Name', nameAria: 'Name (optional)', nameHintPreview: '💬 Add text',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
       frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
@@ -453,13 +456,15 @@
       ps_dokkaebi: 'Hop hop! Let’s play!', ps_jara: 'Come along, little rabbit!', ps_daltokki: 'Pound, pound! Moon rice cakes!', ps_littleprince: 'Will you visit my little star?', ps_mermaid: 'Can you hear the waves?',
       phTitle: 'Tap here to add', phSub: 'your photo!',
       errPng: 'Couldn\'t make the photo. Please try again.',
-      pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
+      pngDone: '✅ Saved to your Downloads folder! Drag it straight into your WhatsApp chat!',
       pngReadyInApp: 'Ready! Press and hold the photo to save it to your gallery!',
       modalGuide: '👇 Press and hold the photo to save it to your gallery!',
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
-      modalShare: '📤 Send to KakaoTalk · Friends',
-      modalKakao: '💬 Send this card on KakaoTalk', kakaoCardAria: 'Send this card on KakaoTalk',
-      kakaoCardUploading: '💬 Sending to KakaoTalk…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
+      modalShare: '📤 Share',
+      modalKakao: '💬 Share this card in a chat', kakaoCardAria: 'Share this card in a chat',
+      kakaoCardUploading: '💬 Sharing…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
+      modalLine: '💚 Share on LINE', lineAria: 'Share on LINE', modalWa: '💬 Share on WhatsApp', waAria: 'Share on WhatsApp',
+      shareLineMsg: 'Save the photo, then attach it in your chat! Make your own free New Year card too 🎍', shareWaMsg: 'Save the photo, then attach it in your chat! Make your own free New Year card too 🎍',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       font_songmyung: 'Songmyung', font_yeonsung: 'Yeonsung', font_blackhansans: 'Black Han Sans',
@@ -473,6 +478,7 @@
       rshapeAria: 'Ribbon shape', rshape_glass: 'Glass', rshape_cinema: 'Cinema', rshape_editorial: 'Gold line', rshape_neon: 'Neon', rshape_sunset: 'Sunset', rshape_none: 'None',
       textColorAria: 'Text color', color_brown: 'Classic brown', color_black: 'Black', color_red: 'New Year red', color_white: 'White (dark outline added)', color_gold: 'Gold',
       editDone: '✓ Done',
+      inlineInputAria: 'Edit card text', inlineSizeAria: 'Text size', inlineSmallerAria: 'Smaller text', inlineBiggerAria: 'Bigger text',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — add cute mini stickers to the card',
       stickerDrawerAria: 'Sticker drawer', stickerCloseAria: 'Close sticker drawer', stickerChipsAria: 'Choose a sticker',
       stickerMax: 'You can add up to 15 stickers!',
@@ -496,13 +502,13 @@
       vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
       vidSavedOnly: '✅ Saved! Open it in your gallery to send it yourself.',
       vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
-      vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — KakaoTalk needs MP4.',
+      vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — WhatsApp works best with MP4.',
       errRecStart: 'Couldn\'t start recording: {e}',
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
       errPhotoSize: 'Please choose a photo under 40 MB.',
       errPhotoOpen: 'Couldn\'t open this photo. Please pick one from your gallery!',
-      shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
-      shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends', shareAria: 'Send the card you just made to KakaoTalk or friends',
+      shareBtnPhoto: '📤 Send Photo · WhatsApp', shareBtnVideo: '📤 Send Video · WhatsApp',
+      shareAriaPhoto: 'Send the photo you just made to WhatsApp or friends', shareAriaVideo: 'Send the video you just made to WhatsApp or friends', shareAria: 'Send the card you just made to WhatsApp or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG', tag_truckbot: 'TRUCK BOT',
@@ -513,9 +519,9 @@
       tag_otter: 'OTTER', tag_capybara: 'CAPYBARA', tag_quokka: 'QUOKKA', tag_fennec: 'FENNEC',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'Snap a cute photo & send it! 👇',
-      linkCopied: '✓ Link copied! Paste it into KakaoTalk or a text',
+      linkCopied: '✓ Link copied! Paste it into WhatsApp or a text',
       shareFail: 'Couldn\'t copy the link. Press and hold the address to copy it.',
-      shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery to KakaoTalk!',
+      shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery on WhatsApp!',
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
@@ -714,11 +720,11 @@
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (JPEG) o video (12fps). Tu foto se queda en este dispositivo.',
-      langAria: 'Idioma',
+      langAria: 'Idioma', langNameKo: 'Coreano',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
       photoBtn: '📷 Mi foto', bgPhotoBtn: '🖼️ Fondo', bgPhotoAria: 'Elegir foto de fondo',
       kakaoPhotoTip: '💡 ¡Las fotos de la galería funcionan al instante! Para hacer una foto: ⋮ → Abrir en el navegador',
-      gifKakaoBtn: '💬 Enviar una tarjeta animada por KakaoTalk', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo subir la tarjeta a KakaoTalk. Inténtalo de nuevo en un momento.',
+      gifKakaoBtn: '💬 Compartir una tarjeta animada', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo compartir la tarjeta. Inténtalo de nuevo en un momento.',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)', nameHintPreview: '💬 Texto',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
       frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
@@ -772,13 +778,15 @@
       ps_dokkaebi: '¡Boing-boing! ¡A jugar!', ps_jara: '¡Ven, conejito!', ps_daltokki: '¡Pum, pum! ¡Pastelitos de luna!', ps_littleprince: '¿Vienes a mi pequeña estrella?', ps_mermaid: '¿Oyes las olas del mar?',
       phTitle: '¡Toca aquí para poner', phSub: 'tu foto!',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
-      pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
+      pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de WhatsApp!',
       pngReadyInApp: '¡Listo! Mantén pulsada la foto para guardarla en tu galería.',
       modalGuide: '👇 ¡Mantén pulsada la foto para guardarla en tu galería!',
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
-      modalShare: '📤 Enviar a KakaoTalk · amigos',
-      modalKakao: '💬 Enviar esta tarjeta por KakaoTalk', kakaoCardAria: 'Enviar esta tarjeta por KakaoTalk',
-      kakaoCardUploading: '💬 Enviando a KakaoTalk…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
+      modalShare: '📤 Compartir',
+      modalKakao: '💬 Compartir esta tarjeta en un chat', kakaoCardAria: 'Compartir esta tarjeta en un chat',
+      kakaoCardUploading: '💬 Compartiendo…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
+      modalLine: '💚 Compartir por LINE', lineAria: 'Compartir por LINE', modalWa: '💬 Compartir por WhatsApp', waAria: 'Compartir por WhatsApp',
+      shareLineMsg: '¡Guarda la foto y adjúntala en tu chat! ¡Crea tu propia tarjeta de Año Nuevo gratis! 🎍', shareWaMsg: '¡Guarda la foto y adjúntala en tu chat! ¡Crea tu propia tarjeta de Año Nuevo gratis! 🎍',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       font_songmyung: 'Songmyung', font_yeonsung: 'Yeonsung', font_blackhansans: 'Black Han Sans',
@@ -792,6 +800,7 @@
       rshapeAria: 'Forma de la cinta', rshape_glass: 'Cristal', rshape_cinema: 'Cine', rshape_editorial: 'Línea dorada', rshape_neon: 'Neón', rshape_sunset: 'Atardecer', rshape_none: 'Ninguna',
       textColorAria: 'Color del texto', color_brown: 'Marrón clásico', color_black: 'Negro', color_red: 'Rojo de Año Nuevo', color_white: 'Blanco (contorno oscuro automático)', color_gold: 'Dorado',
       editDone: '✓ Listo',
+      inlineInputAria: 'Editar el texto de la tarjeta', inlineSizeAria: 'Tamaño del texto', inlineSmallerAria: 'Texto más pequeño', inlineBiggerAria: 'Texto más grande',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — pega mini stickers en tu tarjeta',
       stickerDrawerAria: 'Cajón de stickers', stickerCloseAria: 'Cerrar cajón de stickers', stickerChipsAria: 'Elegir sticker',
       stickerMax: '¡Puedes pegar hasta 15 stickers!',
@@ -815,13 +824,13 @@
       vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
       vidSavedOnly: '✅ ¡Guardado! Ábrelo en tu galería para enviarlo tú mismo.',
       vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
-      vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — KakaoTalk necesita MP4.',
+      vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — WhatsApp necesita MP4.',
       errRecStart: 'No se pudo empezar a grabar: {e}',
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
       errPhotoSize: 'Usa una foto de menos de 40 MB.',
       errPhotoOpen: 'No se pudo abrir esta foto. ¡Elige una desde tu galería!',
-      shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
-      shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos', shareAria: 'Enviar la tarjeta que acabas de crear a KakaoTalk o amigos',
+      shareBtnPhoto: '📤 Enviar foto · WhatsApp', shareBtnVideo: '📤 Enviar vídeo · WhatsApp',
+      shareAriaPhoto: 'Enviar la foto que acabas de crear a WhatsApp o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a WhatsApp o amigos', shareAria: 'Enviar la tarjeta que acabas de crear a WhatsApp o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
       tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG', tag_truckbot: 'TRUCK BOT',
@@ -832,9 +841,9 @@
       tag_otter: 'NUTRIA', tag_capybara: 'CAPIBARA', tag_quokka: 'QUOKKA', tag_fennec: 'FENEC',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '¡Haz una foto linda y envíala! 👇',
-      linkCopied: '✓ ¡Enlace copiado! Pégalo en KakaoTalk o en un mensaje',
+      linkCopied: '✓ ¡Enlace copiado! Pégalo en WhatsApp o en un mensaje',
       shareFail: 'No se pudo copiar el enlace. Mantén pulsada la dirección para copiarla.',
-      shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería a KakaoTalk.',
+      shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería por WhatsApp.',
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
@@ -1033,11 +1042,11 @@
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（JPEG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
-      langAria: '言語',
+      langAria: '言語', langNameKo: '韓国語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
       photoBtn: '📷 自分の写真', bgPhotoBtn: '🖼️ 背景写真', bgPhotoAria: '背景写真を選ぶ',
       kakaoPhotoTip: '💡 ギャラリーの写真はすぐ使えます！撮影は ⋮ → ブラウザで開く',
-      gifKakaoBtn: '💬 動くカードをカカオトークで送る', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをカカオトークにアップロードできませんでした。少ししてからもう一度タップしてください。',
+      gifKakaoBtn: '💬 動くカードをシェア', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをシェアできませんでした。少ししてからもう一度タップしてください。',
       namePh: '名前', nameAria: '名前（任意）', nameHintPreview: '💬 文字',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
       frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
@@ -1091,13 +1100,15 @@
       ps_dokkaebi: 'ぴょんぴょん！いたずらしよ！', ps_jara: 'うさぎさん、一緒に行こう！', ps_daltokki: 'トントン！お月見団子をつこう！', ps_littleprince: 'ぼくの星に遊びにおいでよ！', ps_mermaid: '波の音が聞こえる？',
       phTitle: 'ここをタップして', phSub: '写真を入れてね！',
       errPng: '写真を作れませんでした。もう一度お試しください。',
-      pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
+      pngDone: '✅ ダウンロードフォルダに保存しました！LINEのトークにそのままドラッグ＆ドロップしてください！',
       pngReadyInApp: '完成しました！写真を長押ししてギャラリーに保存してください！',
       modalGuide: '👇 写真を長押ししてギャラリーに保存してください！',
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
-      modalShare: '📤 KakaoTalk・友だちに送る',
-      modalKakao: '💬 このカードをカカオトークで送る', kakaoCardAria: 'このカードをカカオトークで送る',
-      kakaoCardUploading: '💬 カカオトークに送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
+      modalShare: '📤 シェア',
+      modalKakao: '💬 このカードをトークで送る', kakaoCardAria: 'このカードをトークで送る',
+      kakaoCardUploading: '💬 送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
+      modalLine: '💚 LINEで送る', lineAria: 'LINEで送る', modalWa: '💬 WhatsAppで送る', waAria: 'WhatsAppで送る',
+      shareLineMsg: '写真を保存して、LINEのトークに添付してね！あなたも無料で年賀状を作ってみてね 🎍', shareWaMsg: '写真を保存して、トークに添付してね！あなたも無料で年賀状を作ってみてね 🎍',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
       font_songmyung: 'ソンミョン', font_yeonsung: 'ヨンソン', font_blackhansans: 'ブラックハンサンス',
@@ -1111,6 +1122,7 @@
       rshapeAria: 'リボンの形', rshape_glass: 'ガラス', rshape_cinema: '映画字幕', rshape_editorial: 'ゴールドライン', rshape_neon: 'ネオン', rshape_sunset: 'サンセット', rshape_none: 'なし',
       textColorAria: '文字の色', color_brown: 'ベーシックブラウン', color_black: '黒', color_red: '新年レッド', color_white: '白（濃い縁取り自動）', color_gold: 'ゴールド',
       editDone: '✓ 完了',
+      inlineInputAria: 'カードの文字を編集', inlineSizeAria: '文字サイズ', inlineSmallerAria: '文字を小さく', inlineBiggerAria: '文字を大きく',
       stickerToggle: 'シール', stickerToggleAria: 'シール — カードに可愛いミニシールを貼る',
       stickerDrawerAria: 'シール棚', stickerCloseAria: 'シール棚を閉じる', stickerChipsAria: 'シールを選ぶ',
       stickerMax: 'シールは最大15枚まで貼れます！',
@@ -1134,13 +1146,13 @@
       vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
       vidSavedOnly: '✅ 保存完了 · ギャラリーから直接送ってください！',
       vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
-      vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — KakaoTalkにはMP4が必要です。',
+      vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — LINEにはMP4が必要です。',
       errRecStart: '録画を開始できませんでした: {e}',
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
       errPhotoSize: '40MB以下の写真を選んでください。',
       errPhotoOpen: '写真を開けませんでした。ギャラリーから選んでみてください！',
-      shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
-      shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る', shareAria: '作ったばかりのカードをカカオトーク・友達に送る',
+      shareBtnPhoto: '📤 写真をシェア · LINE/友だち', shareBtnVideo: '📤 動画をシェア · LINE/友だち',
+      shareAriaPhoto: '作ったばかりの写真をLINEや友だちに送る', shareAriaVideo: '作ったばかりの動画をLINEや友だちに送る', shareAria: '作ったばかりのカードをLINEや友だちに送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       tag_rex: 'レックス', tag_tri: 'トリ', tag_brachi: 'ブラキ', tag_stego: 'ステゴ', tag_ptera: 'プテラ', tag_cuby: 'キュビ', tag_aura: 'アウラ', tag_bumper: 'バンパー',
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー', tag_truckbot: 'トラックロボ',
@@ -1151,9 +1163,9 @@
       tag_otter: 'カワウソ', tag_capybara: 'カピバラ', tag_quokka: 'クオッカ', tag_fennec: 'フェネック',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: 'かわいい写真を撮って送ってみて！ 👇',
-      linkCopied: '✓ リンクをコピーしました！カカオトーク・メッセージに貼り付けてね',
+      linkCopied: '✓ リンクをコピーしました！LINEやメッセージに貼り付けてね',
       shareFail: 'リンクをコピーできませんでした。アドレスを長押ししてコピーしてください。',
-      shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからカカオトークで送ってください！',
+      shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからLINEで送ってください！',
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
@@ -1352,11 +1364,11 @@
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（JPEG）或视频（12fps）。照片只在你的设备上处理。',
-      langAria: '语言',
+      langAria: '语言', langNameKo: '韩语',
       homeLink: '首页', homeAria: '首页 — 返回主页',
       photoBtn: '📷 我的照片', bgPhotoBtn: '🖼️ 背景照片', bgPhotoAria: '选择背景照片',
       kakaoPhotoTip: '💡 相册照片可直接使用！要现拍请点 ⋮ → 在浏览器中打开',
-      gifKakaoBtn: '💬 用动态卡片发到 KakaoTalk', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片上传到 KakaoTalk 失败。请稍后再点一次。',
+      gifKakaoBtn: '💬 分享动态卡片', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片分享失败。请稍后再点一次。',
       namePh: '名字', nameAria: '名字（选填）', nameHintPreview: '💬 文字',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
       frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
@@ -1395,7 +1407,7 @@
       worldTabsAria: '选择分类', world_popular: '福气·人气', world_comic: '搞笑', world_healing: '治愈动物', world_oddling: '奥德林', world_dino: '恐龙', world_fairy: '童话', world_bbik: 'BBik-bbik-i',
       worldMore: '更多 ▾', worldLess: '收起 ▴', privacyPolicy: '隐私政策', termsOfUse: '使用条款',
       bgCustom: '自选背景',
-      name_hongmi: '红美', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      name_hongmi: '红米', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       name_rex: '雷克斯', name_tri: '特里', name_brachi: '布拉奇', name_stego: '斯特戈', name_ptera: '普特拉', name_cuby: '库比', name_aura: '奥拉', name_bumper: '邦珀',
       name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
@@ -1410,13 +1422,15 @@
       ps_dokkaebi: '蹦蹦！来玩耍吧！', ps_jara: '兔子呀，一起走吧！', ps_daltokki: '咚咚！一起捣月糕吧！', ps_littleprince: '要来我的小星球玩吗？', ps_mermaid: '听见海浪的声音了吗？',
       phTitle: '点击这里', phSub: '添加你的照片！',
       errPng: '照片生成失败，请再试一次。',
-      pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
+      pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 WhatsApp 聊天窗口吧！',
       pngReadyInApp: '完成啦！长按照片保存到相册吧！',
       modalGuide: '👇 长按照片保存到相册吧！',
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
-      modalShare: '📤 发送到 KakaoTalk · 朋友',
-      modalKakao: '💬 用 KakaoTalk 发送这张卡', kakaoCardAria: '用 KakaoTalk 发送这张卡',
-      kakaoCardUploading: '💬 正在发送到 KakaoTalk…', kakaoCardFallback: '卡片上传失败，将改用洪米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
+      modalShare: '📤 分享',
+      modalKakao: '💬 在聊天中分享这张卡', kakaoCardAria: '在聊天中分享这张卡',
+      kakaoCardUploading: '💬 正在分享…', kakaoCardFallback: '卡片上传失败，将改用红米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
+      modalLine: '💚 用 LINE 分享', lineAria: '用 LINE 分享', modalWa: '💬 用 WhatsApp 分享', waAria: '用 WhatsApp 分享',
+      shareLineMsg: '先保存照片，再在聊天里发送吧！你也可以免费做一张新年祝福卡 🎍', shareWaMsg: '先保存照片，再在聊天里发送吧！你也可以免费做一张新年祝福卡 🎍',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       font_songmyung: '宋明', font_yeonsung: '延成', font_blackhansans: '黑韩体',
@@ -1430,6 +1444,7 @@
       rshapeAria: '丝带形状', rshape_glass: '玻璃', rshape_cinema: '电影字幕', rshape_editorial: '金线', rshape_neon: '霓虹', rshape_sunset: '日落', rshape_none: '无',
       textColorAria: '文字颜色', color_brown: '经典棕', color_black: '黑色', color_red: '新年红', color_white: '白色（自动深色描边）', color_gold: '金色',
       editDone: '✓ 完成',
+      inlineInputAria: '修改卡片文字', inlineSizeAria: '文字大小', inlineSmallerAria: '文字变小', inlineBiggerAria: '文字变大',
       stickerToggle: '贴纸', stickerToggleAria: '贴纸 — 在卡片上贴可爱的迷你贴纸',
       stickerDrawerAria: '贴纸抽屉', stickerCloseAria: '关闭贴纸抽屉', stickerChipsAria: '选择贴纸',
       stickerMax: '贴纸最多可以贴 15 个！',
@@ -1453,14 +1468,14 @@
       vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
       vidSavedOnly: '✅ 已保存 · 请在相册中直接发送！',
       vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
-      vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — KakaoTalk需要MP4。',
+      vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — WhatsApp 需要 MP4。',
       errRecStart: '无法开始录制：{e}',
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
       errPhotoSize: '请选择 40MB 以下的照片。',
       errPhotoOpen: '无法打开这张照片。请从相册中选择吧！',
-      shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
-      shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友', shareAria: '把刚做好的卡片发给 KakaoTalk 或朋友',
-      tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
+      shareBtnPhoto: '📤 分享照片 · WhatsApp', shareBtnVideo: '📤 分享视频 · WhatsApp',
+      shareAriaPhoto: '把刚做好的照片发给 WhatsApp 或朋友', shareAriaVideo: '把刚做好的视频发给 WhatsApp 或朋友', shareAria: '把刚做好的卡片发给 WhatsApp 或朋友',
+      tag_hongmi: '红米', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       tag_rex: '雷克斯', tag_tri: '特里', tag_brachi: '布拉奇', tag_stego: '斯特戈', tag_ptera: '普特拉', tag_cuby: '库比', tag_aura: '奥拉', tag_bumper: '邦珀',
       tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔', tag_truckbot: '卡车机器人',
       tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
@@ -1470,12 +1485,12 @@
       tag_otter: '水獭', tag_capybara: '水豚', tag_quokka: '短尾矮袋鼠', tag_fennec: '耳廓狐',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
       shareText: '拍张可爱照片发给朋友吧！ 👇',
-      linkCopied: '✓ 链接已复制！粘贴到 KakaoTalk 或短信里',
+      linkCopied: '✓ 链接已复制！粘贴到 WhatsApp 或短信里',
       shareFail: '链接复制失败，请长按地址手动复制。',
-      shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 KakaoTalk！',
+      shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 WhatsApp！',
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
+      topShareText: '用孩子的照片和 2027 年的幸运小羊红米，做一张新年祝福卡吧！🐑✨',
       resetTitle: '重置', resetAria: '重置 — 清除已保存的草稿，重新做一张卡片',
       resetConfirm: '要清除目前做好的卡片，重新开始吗？', resetDone: '↺ 已回到初始画面。',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
@@ -1790,7 +1805,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ao';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ap';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -5571,11 +5586,14 @@
     const tg = ctx.createLinearGradient(0, -20, 0, 22);
     tg.addColorStop(0, '#FFFBD6'); tg.addColorStop(0.45, '#FFE067'); tg.addColorStop(1, '#F2A81C');
     ctx.save();
-    ctx.font = '900 42px ' + FONT_DISPLAY;
+    // 20261229ap: 해외(en·es·ja·zh)는 한글 대신 현지 표기 — ko '복' / ja·zh '福' / en·es 'LUCK'
+    const bokGlyph = lang === 'ko' ? '복' : ((lang === 'ja' || lang === 'zh') ? '福' : 'LUCK');
+    const bokSmall = bokGlyph === 'LUCK';
+    ctx.font = (bokSmall ? '900 21px ' : '900 42px ') + FONT_DISPLAY;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 6.5; ctx.strokeStyle = '#7C130E'; ctx.strokeText('복', 0, 2.5);
-    ctx.fillStyle = tg; ctx.fillText('복', 0, 2.5);
+    ctx.lineWidth = bokSmall ? 4.5 : 6.5; ctx.strokeStyle = '#7C130E'; ctx.strokeText(bokGlyph, 0, 2.5);
+    ctx.fillStyle = tg; ctx.fillText(bokGlyph, 0, 2.5);
     ctx.restore();
     // 5) 반짝
     stSparkle4(ctx, -30, -31, 7, 0.15, '#FFFFFF', 'rgba(255,240,170,0.9)');
@@ -6539,7 +6557,7 @@
     party_popper: stPartyPopper, trumpet: stTrumpet, balloon: stBalloon, trophy: stTrophy };
 
   // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부, anim)
-  //   · 20261229ao: anim = { idx } 이면 12fps 스톱모션 까딱까딱 (회전 ±0.055rad ≈ ±3.2° · 위아래 ±2.5px · 스티커마다 위상 idx 로 살짝 어긋나게)
+  //   · 20261229ao: anim = { idx } 이면 12fps 스톱모션 까딱까딱 · 20261229ap: 약 1.6배 경쾌하게 (회전 ±0.075rad ≈ ±4.3° · 위아래 ±3.5px · 스티커마다 위상 idx 로 살짝 어긋나게)
   //   · anim = null 이면 정지 (정적 사진 출력 · 선택/드래그 중)
   function drawSticker(ctx, st, tick, sel, anim) {
     const d = STICKER_DEFS[st.kind];
@@ -6551,8 +6569,8 @@
     let rotW = 0, bounceY = 0;
     if (anim) {
       const stepT = Math.floor(tick) / 12;   // 12fps 스텝 (한 프레임 = 1/12초)
-      rotW = 0.055 * Math.sin(stepT * 2.8 + (anim.idx || 0) * 1.9);
-      bounceY = 2.5 * Math.sin(stepT * 3.4 + (anim.idx || 0) * 1.3);
+      rotW = 0.075 * Math.sin(stepT * 4.6 + (anim.idx || 0) * 1.9);
+      bounceY = 3.5 * Math.sin(stepT * 5.4 + (anim.idx || 0) * 1.3);
     }
     ctx.save();
     ctx.translate(st.x, st.y + bounceY);
@@ -8565,6 +8583,43 @@
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
   const SHARE_URL = 'https://oddlingclub.com/card/';
+  // 🌍 20261229ap: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
+  function inviteUrl() {
+    if (lang && lang !== 'ko') return SHARE_URL + '?lang=' + encodeURIComponent(lang);
+    return SHARE_URL;
+  }
+  function langFromQuery() {
+    try {
+      const raw = new URLSearchParams(location.search).get('lang');
+      if (raw) { const v = String(raw).toLowerCase(); if (LANGS.indexOf(v) >= 0) return v; }
+    } catch (e) { /* noop */ }
+    return null;
+  }
+  function syncLangUrl() {
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.get('lang') !== lang) {
+        u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) { /* file:// 등에서는 무시 */ }
+  }
+  // 🌍 언어별 공유 버튼 — ko: 노란 카카오톡 / ja: 초록 LINE / en·es·zh: 초록 WhatsApp (노란 카카오 버튼 숨김)
+  function isWaShareLang() { return lang === 'en' || lang === 'es' || lang === 'zh'; }
+  function lineShareHref() {
+    return 'https://line.me/R/msg/text/?' + encodeURIComponent(t('shareLineMsg') + '\n' + inviteUrl());
+  }
+  function waShareHref() {
+    return 'https://wa.me/?text=' + encodeURIComponent(t('shareWaMsg') + '\n' + inviteUrl());
+  }
+  function syncShareChannels() {
+    const k = document.getElementById('photo-modal-kakao');
+    if (k) k.hidden = lang !== 'ko';
+    const ln = document.getElementById('photo-modal-line');
+    if (ln) { ln.hidden = lang !== 'ja'; ln.href = lineShareHref(); ln.textContent = t('modalLine'); ln.setAttribute('aria-label', t('lineAria')); }
+    const wa = document.getElementById('photo-modal-wa');
+    if (wa) { wa.hidden = !isWaShareLang(); wa.href = waShareHref(); wa.textContent = t('modalWa'); wa.setAttribute('aria-label', t('waAria')); }
+  }
   // 💬 카카오톡 공유(카카오 JS SDK · Kakao.Share) — 카톡으로 초대하기
   //   · KAKAO_JS_KEY 는 공개 클라이언트용 JavaScript 키(프론트에 그대로 들어가는 값) — REST/Admin 키 아님
   //   · SDK 미로드·미초기화·실패 시에는 링크 복사로 조용히 폴백
@@ -8586,7 +8641,21 @@
       return !!(typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized());
     } catch (e) { console.warn('[card] Kakao.init 실패', e && e.message); return false; }
   }
-  window.__oddlingKakaoLoad = kakaoInit;   // 카카오 SDK <script async onload> 훅
+  window.__oddlingKakaoLoad = kakaoInit;   // 카카오 JS SDK 로드 완료 훅
+  // 카카오 JS SDK 는 한국어(ko)일 때만 동적으로 불러온다 — 해외(en·es·ja·zh) 방문은 카카오 외부 요청 0건
+  let kakaoSdkRequested = false;
+  function ensureKakaoSdk() {
+    if (window.Kakao) { kakaoInit(); return; }
+    if (kakaoSdkRequested) return;
+    kakaoSdkRequested = true;
+    try {
+      const s = document.createElement('script');
+      s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+      s.async = true;
+      s.onload = function () { if (window.__oddlingKakaoLoad) window.__oddlingKakaoLoad(); };
+      document.head.appendChild(s);
+    } catch (e) { /* noop */ }
+  }
   function kakaoFallback() {
     copyText(SHARE_URL).then(function () {
       if (photoModalOpen()) setModalStatus(t('linkCopied')); else setStatus(t('linkCopied'));
@@ -8904,7 +8973,7 @@
   }
   function shareFailed(err) {
     if (err && err.name === 'AbortError') return;   // 사용자가 공유 시트를 그냥 닫은 경우
-    copyText(SHARE_URL).then(function () { setStatus(t('linkCopied')); },
+    copyText(inviteUrl()).then(function () { setStatus(t('linkCopied')); },
       function () { setStatus(t('shareFail'), true); });
   }
   // 파일 공유(출력 직후 큰 '📤 공유하기')가 막혀 있을 때 — 링크 복사로 폴백하지 않고 정직한 안내 문구를 즉시 보여 준다
@@ -8938,7 +9007,7 @@
     }
     if (!canFiles) { shareFileBlocked(); return; }
     try {
-      const p = navigator.share({ files: [file], title: title, text: text + '\n' + SHARE_URL });
+      const p = navigator.share({ files: [file], title: title, text: text + '\n' + inviteUrl() });
       if (p && typeof p.catch === 'function') p.catch(shareFileFailed);
     } catch (e) { shareFileFailed(e); }
   }
@@ -9039,6 +9108,8 @@
       close: document.getElementById('photo-modal-close'),
       share: document.getElementById('photo-modal-share'),
       kakao: document.getElementById('photo-modal-kakao'),
+      line: document.getElementById('photo-modal-line'),
+      wa: document.getElementById('photo-modal-wa'),
       x: document.getElementById('photo-modal-x'),
       status: document.getElementById('photo-modal-status'),
     };
@@ -9075,8 +9146,11 @@
           const f = new File([shareBlob], fileName || 'oddling_card.jpg', { type: 'image/jpeg' });
           if (navigator.canShare({ files: [f] })) { photoModalState.shareBlob = shareBlob; photoModalState.shareFile = f; els.share.hidden = false; }
         }
+        // 🌍 해외(en·es·ja·zh): 웹 기본 공유(Share API) 버튼은 navigator.share 가 있으면 파일 공유가 안 돼도 노출 (링크+문구 공유)
+        if (els.share.hidden && lang !== 'ko' && typeof navigator.share === 'function') els.share.hidden = false;
       } catch (e) { els.share.hidden = true; }
     }
+    syncShareChannels();
     setModalStatus('');
     els.modal.hidden = false;
     photoModalState.open = true;
@@ -9103,9 +9177,13 @@
     // 📤 모달 안 카톡·친구 보내기 — navigator.share({files}) · 실패·취소는 거짓 토스트 없이 모달 유지
     if (els.share) els.share.addEventListener('click', function () {
       const f = photoModalState.shareFile;
-      if (!f || typeof navigator.share !== 'function') return;
+      if (typeof navigator.share !== 'function') return;
       try {
-        const p = navigator.share({ files: [f], title: t('shareTitle'), text: t('shareText') + '\n' + SHARE_URL });
+        let payload;
+        if (f) payload = { files: [f], title: t('shareTitle'), text: t('shareText') + '\n' + inviteUrl() };
+        else if (lang !== 'ko') payload = { title: t('shareTitle'), text: t('shareText'), url: inviteUrl() };
+        else return;
+        const p = navigator.share(payload);
         if (p && typeof p.catch === 'function') p.catch(function () { /* 사용자가 취소했거나 막힌 경우 — 아무 안내도 바꾸지 않고 모달 그대로 */ });
       } catch (e) { /* 모달 유지 */ }
     });
@@ -10237,7 +10315,7 @@
     // 💡 카톡 인앱 브라우저에서만 — 📷 내 사진을 누르면 상태 줄에 1줄 친절 팁 (갤러리 사진은 바로 · 직접 촬영은 ⋮ → 다른 브라우저로 열기)
     //   · isKakaoInApp() 이 참일 때만 표시 — 크롬·삼성 인터넷·사파리(iOS)에선 0px · 아무것도 안 뜬다
     photoInput.addEventListener('click', function () {
-      if (isKakaoInApp()) setStatus(t('kakaoPhotoTip'));
+      if (lang === 'ko' && isKakaoInApp()) setStatus(t('kakaoPhotoTip'));   // 20261229ap: ko + 실제 KAKAOTALK UA 일 때만
     });
     photoInput.addEventListener('change', function () {
       const f = photoInput.files && photoInput.files[0];
@@ -10308,6 +10386,9 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+    // 🌍 언어 메뉴의 '한국어' 칸 — 한국어 화면에서만 한글, 다른 언어에서는 현지 표기(Korean / Coreano / 韓国語 / 韩语)
+    const koOpt = document.querySelector('.lang-opt[data-lang="ko"]');
+    if (koOpt) koOpt.textContent = lang === 'ko' ? '한국어' : t('langNameKo');
     document.querySelectorAll('.mascot-chip').forEach(function (el) {
       const nm = t('name_' + el.getAttribute('data-mascot'));
       el.setAttribute('data-name', nm);
@@ -10322,9 +10403,11 @@
     updateLangPill();
     renderTopShareBtn();
     renderShareLabel();
+    if (lang === 'ko') ensureKakaoSdk();   // 카카오 SDK 는 한국어일 때만
+    syncShareChannels();                    // 🌍 언어별 공유 버튼 (ko 카카오 / ja LINE / en·es·zh WhatsApp)
     // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
     if (prevLang !== lang) setStatus('');
-    if (persist !== false) saveLang(lang);
+    if (persist !== false) { saveLang(lang); syncLangUrl(); }   // ?lang= URL 도 함께 동기화 (받는 사람도 같은 언어로)
     dirty = true;
   }
 
@@ -10862,8 +10945,9 @@
     bindLangUI();
     kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
     renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
-    // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
-    applyLang(loadSavedLang(), false);
+    // 🌍 ?lang=ko|en|es|ja|zh URL 파라미터가 localStorage 보다 최우선 — 공유 링크로 받은 사람도 같은 언어로 첫 화면
+    const qLang = langFromQuery();
+    applyLang(qLang || loadSavedLang(), !!qLang);
     // 2026-12-29: 기본 이름표 제거 — 첫 진입 state.name 은 빈칸('')이라 사진을 올려도 '뽀야' 이름표가 따라오지 않는다.
     //   · 사진을 올리면 사진 왼쪽 아래에 얇은 점선 '이름' 자리(미리보기 전용)가 뜨고, 톡! 누르면 그 자리 인라인 편집(최대 4줄·60자)으로 직접 쓸 수 있다.
     //   · 이름을 쓰지 않으면 저장 사진·영상에는 이름표 배경이 아예 그려지지 않는다.

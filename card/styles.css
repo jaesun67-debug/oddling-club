@@ -1184,6 +1184,27 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 .photo-modal-kakao:active{transform:translateY(3px);box-shadow:inset 0 1.5px 2px rgba(140,120,0,.18), 0 2px 0 #D6BE00}
 @media (hover:hover){ .photo-modal-kakao:hover{filter:brightness(1.02)} }
 @media (prefers-reduced-motion:reduce){ .photo-modal-kakao{animation:none} }
+/* 💚 20261229ap: 해외 공유 버튼 — ja = 초록 LINE(#06C755) / en·es·zh = 초록 WhatsApp(#25D366) · 한국어 화면에서는 hidden */
+.photo-modal-line,.photo-modal-wa{
+  display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;
+  min-height:54px;height:56px;border-radius:16px;
+  font-size:16px;font-weight:800;letter-spacing:-.2px;
+  color:#FFFFFF;text-shadow:0 1px 0 rgba(0,80,35,.25);
+  animation:sharePop .22s ease both;
+}
+.photo-modal-line[hidden],.photo-modal-wa[hidden]{display:none}
+.photo-modal-line{
+  background:linear-gradient(180deg,#3EE06B 0%,#06C755 58%,#05B84E 100%);border:2px solid #04A344;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.42), 0 5px 0 #03913C, 0 10px 20px rgba(6,199,85,.28);
+}
+.photo-modal-line:active{transform:translateY(3px);box-shadow:inset 0 1.5px 2px rgba(0,90,40,.18), 0 2px 0 #03913C}
+.photo-modal-wa{
+  background:linear-gradient(180deg,#5AE68D 0%,#25D366 58%,#1FC25C 100%);border:2px solid #1BAE53;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.42), 0 5px 0 #179A48, 0 10px 20px rgba(37,211,102,.28);
+}
+.photo-modal-wa:active{transform:translateY(3px);box-shadow:inset 0 1.5px 2px rgba(0,90,40,.18), 0 2px 0 #179A48}
+@media (hover:hover){ .photo-modal-line:hover,.photo-modal-wa:hover{filter:brightness(1.03)} }
+@media (prefers-reduced-motion:reduce){ .photo-modal-line,.photo-modal-wa{animation:none} }
 .photo-modal-close:active{transform:translateY(1px);box-shadow:none}
 .photo-modal-x{
   position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:2;

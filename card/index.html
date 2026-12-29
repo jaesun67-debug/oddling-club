@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229ao">
+<link rel="stylesheet" href="styles.css?v=20261229ap">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <div class="topbar-inner">
     <a class="brand" href="../" data-i18n-aria="homeAria">
       <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261229ao" alt="" width="34" height="34">
+      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261229ap" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </a>
     <div class="top-right">
@@ -65,10 +65,10 @@
       <!-- 리본·이름표·말풍선을 톡 누를 때만 열리는 인라인 글씨 편집 (+ 글씨 크기 －/＋) · 리본은 ✥ 손잡이로 끌어 옮기기 -->
       <div id="inline-edit" class="inline-edit" hidden>
         <button id="inline-grip" class="inline-grip" type="button" tabindex="-1" aria-label="리본 옮기기 손잡이" data-i18n-aria="ribbonGripAria" title="끌어서 리본 옮기기" data-i18n-title="ribbonGripTitle">✥</button>
-        <textarea id="inline-input" class="inline-input" rows="1" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기"></textarea>
-        <span class="inline-size" role="group" aria-label="글씨 크기">
-          <button id="inline-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 작게">－</button>
-          <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게">＋</button>
+        <textarea id="inline-input" class="inline-input" rows="1" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기" data-i18n-aria="inlineInputAria"></textarea>
+        <span class="inline-size" role="group" aria-label="글씨 크기" data-i18n-aria="inlineSizeAria">
+          <button id="inline-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 작게" data-i18n-aria="inlineSmallerAria">－</button>
+          <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게" data-i18n-aria="inlineBiggerAria">＋</button>
         </span>
         <!-- ✨ 리본 인라인 편집이 열렸을 때만(포즈 ribbon) 바 위에 보이는 프리셋 칩 4개 — 탭하면 리본 입력칸에 채워지고 커서로 바로 수정 -->
         <div id="inline-presets" class="inline-presets" role="group" aria-label="자주 쓰는 문구" data-i18n-aria="presetAria">
@@ -223,27 +223,27 @@
     <div id="mascot-wrap" class="mascot-wrap">
       <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
         <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
-          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">홍미</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
-          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="ember" data-name="뉴엠버">
-          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">뉴엠버</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="nimbo" data-name="님보">
-          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">님보</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="sealo" data-name="씰로">
-          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">씰로</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="lumo" data-name="루모">
-          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261229ao" alt="" width="28" height="28"></span>
+          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261229ap" alt="" width="28" height="28"></span>
           <span class="nm">루모</span>
         </button>
       </div>
@@ -263,7 +263,7 @@
       <button id="sticker-toggle" class="sticker-toggle" type="button" aria-pressed="false" aria-controls="sticker-drawer" aria-label="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-aria="stickerToggleAria" title="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-title="stickerToggleAria"><span class="sticker-toggle-ico" aria-hidden="true">✨</span><span data-i18n="stickerToggle">스티커</span></button>
     </div>
 
-    <!-- ④ 🖼️ 배경 칩 줄 — 24종 텍스트 알약 가로 스크롤 (그림 0! · 20261229ao: 털실 한옥·니트 눈마을·펠트 카페 3 맨 앞 + 한옥~파티 5 + 구름 기차~오락실 5 + 놀이공원·우주정거장·마법 도서관·고양이 카페·딸기 농장 5 + 기존 6) -->
+    <!-- ④ 🖼️ 배경 칩 줄 — 24종 텍스트 알약 가로 스크롤 (그림 0! · 20261229ap: 털실 한옥·니트 눈마을·펠트 카페 3 맨 앞 + 한옥~파티 5 + 구름 기차~오락실 5 + 놀이공원·우주정거장·마법 도서관·고양이 카페·딸기 농장 5 + 기존 6) -->
     <div class="row row-bgs">
       <div id="bg-wrap" class="bg-wrap">
         <div id="bg-strip" class="bg-strip" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
@@ -443,12 +443,15 @@
     <button id="photo-modal-share" class="photo-modal-share" type="button" hidden data-i18n="modalShare">📤 카톡·친구에게 보내기</button>
     <!-- 💬 이 카드를 카톡으로 보내기 — Kakao.Share.uploadImage 1탭(내가 만든 진짜 카드 + [나도 만들기 →]) · 실패 시 홍미 기본 표지 폴백 -->
     <button id="photo-modal-kakao" class="photo-modal-share photo-modal-kakao" type="button" data-i18n="modalKakao" data-i18n-aria="kakaoCardAria" aria-label="이 카드를 카카오톡으로 보내기">💬 이 카드를 카톡으로 보내기</button>
+    <!-- 💚 20261229ap: 일본어 — 초록 LINE 공유 버튼 (사진 저장 안내 + ?lang=ja 링크 1탭 · 한국어 화면에서는 숨김) -->
+    <a id="photo-modal-line" class="photo-modal-share photo-modal-line" href="#" target="_blank" rel="noopener" hidden data-i18n="modalLine" data-i18n-aria="lineAria" aria-label="LINEで送る">💚 LINEで送る</a>
+    <!-- 💬 20261229ap: en·es·zh — 초록 WhatsApp 공유 버튼 (사진 저장 안내 + ?lang=en|es|zh 링크 1탭 · 한국어 화면에서는 숨김) -->
+    <a id="photo-modal-wa" class="photo-modal-share photo-modal-wa" href="#" target="_blank" rel="noopener" hidden data-i18n="modalWa" data-i18n-aria="waAria" aria-label="Share on WhatsApp">💬 Share on WhatsApp</a>
     <button id="photo-modal-close" class="photo-modal-close" type="button" data-i18n="modalClose">✕ 닫기</button>
   </div>
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229ao"></script>
+<script src="app.js?v=20261229ap"></script>
 </body>
 </html>
