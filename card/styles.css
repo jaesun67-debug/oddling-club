@@ -616,7 +616,8 @@ textarea.txt.two-lines{padding-top:3px}
  *   · position:fixed 로 .panel 과 정확히 같은 사각형을 덮는다 (JS positionStickerDrawer 가 left/top/width/height 를 맞춤)
  *   · 열려 있는 동안 .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 그대로 · 세로 스크롤 0px
  *   · [머리 ✨ 스티커 · n/15 · ✕] [스티커 칩 20종 한 격자 4×5 세로 스크롤 · 창 높이 = 2줄 + 3번째 줄 살짝(peek)] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료]
- *   · 20261229am: 1/2 페이지 나누기 삭제 — 20종 전체를 한 격자 세로 스크롤로 한눈에 쭉 (페이지 버튼 0 · 가로 스크롤 0) */
+ *   · 20261229am: 1/2 페이지 나누기 삭제 — 20종 전체를 한 격자 세로 스크롤로 한눈에 쭉 (페이지 버튼 0 · 가로 스크롤 0)
+ *   · 20261229an: 평상시 정적 2줄 안내 숨김 → 모바일 스크롤 창 = 3줄(12개) + 4번째 줄 peek · 안내는 선택/최대(15개)일 때만 한 줄 */
 .sticker-drawer{
   --stk-chip-h:54px;--stk-gap:4px;--stk-peek:18px;
   position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
@@ -635,10 +636,12 @@ body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-close:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
-/* 세로 스크롤 한 격자 — 20종 전체 4열×5줄 (20261229am · 페이지 나누기 삭제)
- *   · 스크롤 창 높이 = 칩 2줄 + 간격 + peek(3번째 줄 윗부분이 살짝 걸려 보인다) → 글로 설명 안 해도 "밑에 더 있네!"
- *   · 세로 스크롤(엄지로 밀기 쉬움) · 가로 스크롤 0 · 라벨 안 잘림 · 위아래 auto 여백으로 머리·조작 줄 사이 가운데 정렬 */
-.sticker-scroll{flex:none;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 2 + var(--stk-gap) + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+/* 세로 스크롤 한 격자 — 20종 전체 4열×5줄 (20261229am 페이지 나누기 삭제 → 20261229an 안내 숨김·3줄 창)
+ *   · 스크롤 창 높이 = 칩 3줄 + 간격×2 + peek(4번째 줄 윗부분이 살짝 걸려 보인다) → 글로 설명 안 해도 "밑에 더 있네!"
+ *   · 세로 스크롤(엄지로 밀기 쉬움) · 가로 스크롤 0 · 라벨 안 잘림 · 위아래 auto 여백으로 머리·조작 줄 사이 가운데 정렬
+ *   · 20261229an: 안내 줄은 평상시 hidden(표시 0) · 선택/최대(15개)일 때만 나타나고(has-hint) 그 자리는 peek 를 내준다 */
+.sticker-scroll{flex:none;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2 + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.sticker-drawer.has-hint .sticker-scroll{height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2)}
 .sticker-scroll::-webkit-scrollbar{display:none}
 @media (min-width:980px){ .sticker-scroll{scrollbar-width:thin;scrollbar-color:#E5D6BF transparent} .sticker-scroll::-webkit-scrollbar{display:block;width:6px} .sticker-scroll::-webkit-scrollbar-thumb{background:#E5D6BF;border-radius:999px} }
 .sticker-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--stk-gap);align-content:start;min-width:0}
@@ -655,6 +658,7 @@ body.sticker-drawer-open .panel{visibility:hidden}
 @media (hover:hover){ .sticker-chip:not(:disabled):hover{background:#FFF4F7;border-color:#F0B8C6} }
 .sticker-prev{display:block;width:32px;height:32px;pointer-events:none}
 .sticker-hint{margin:0;flex:none;min-height:15px;font-size:10.5px;font-weight:700;color:#8A7560;letter-spacing:-.2px;line-height:1.25;text-align:center;word-break:keep-all}
+.sticker-hint[hidden]{display:none}
 .sticker-ctrls{flex:none;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
 .sticker-ctrls.is-empty .sticker-group,
 .sticker-ctrls.is-empty .sticker-cbtn.del{opacity:.42}
@@ -1094,10 +1098,13 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .export-status{font-size:12.5px}
   /* ✨ 스티커 서랍 — 데스크톱은 .panel(356×451) 자리를 다 덮으므로 칩·버튼을 조금 더 크게: 머리·칩은 위, 안내·조작은 아래 */
   .sticker-drawer{justify-content:flex-start;gap:8px;padding:14px 14px 12px;--stk-chip-h:68px;--stk-gap:6px;--stk-peek:22px}
-  /* 데스크톱: 머리 바로 아래에서 격자가 시작 · 안내·조작 줄은 바닥 고정 (좁은 폰은 가운데 정렬 유지) */
-  .sticker-scroll{margin-top:0}
+  /* 데스크톱: 머리 바로 아래에서 격자가 시작 · 안내·조작 줄은 바닥 고정 (좁은 폰은 가운데 정렬 유지)
+   * 20261229an: 안내 숨김(기본)에도 4줄+peek 유지 · 안내가 없을 땐 조작 줄이 바닥을 붙든다 (조작 줄 위치 고정) */
+  .sticker-scroll{height:calc(var(--stk-chip-h) * 4 + var(--stk-gap) * 3 + var(--stk-peek));margin-top:0}
+  .sticker-drawer.has-hint .sticker-scroll{height:calc(var(--stk-chip-h) * 4 + var(--stk-gap) * 3 + var(--stk-peek))}
   .sticker-hint{margin-top:auto}
   .sticker-ctrls{margin-top:0}
+  .sticker-drawer:not(.has-hint) .sticker-ctrls{margin-top:auto}
   .sticker-title{font-size:17px}
   .sticker-count{font-size:11.5px;padding:2px 9px}
   .sticker-close{width:30px;height:30px;font-size:14px}

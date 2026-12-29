@@ -1625,7 +1625,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229am';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229an';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -5070,6 +5070,7 @@
   //   · 2페이지: 폭죽 · 네잎클로버 · 케이크 · 선물 · 돈주머니 · 불꽃 · 엄지척 · 뽀뽀 (8종) + 팡파레 · 트럼펫 · 풍선 · 트로피 (4종 · 2026-12-29 al) = 12종
   //   · 모두 흰 다이컷 테두리 + 그림자 + 젤리 광택 — 서랍 페이지 1 = 4×2(8), 페이지 2 = 4×3(12) 한 화면, 좌우 스와이프·‹ ›·도트로 2페이지
   //   · 20261229am: 서랍 페이지 나누기 삭제 → 20종 전체가 한 격자(4열×5줄) 세로 스크롤 · 최대 15개
+  //   · 20261229an: 평상시 정적 2줄 안내 숨김 → 스크롤 창 3줄 + 4번째 줄 peek (안내는 선택/최대일 때만)
   //   · state.stickers[] (최대 15개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
   // ============================================================
   const STICKER_MAX = 15;
@@ -8006,7 +8007,13 @@
       });
     }
     const cur = selectedSticker();
-    if (els.hint) els.hint.textContent = stickerHintText();
+    // 20261229an: 정적 2줄 안내는 평상시 숨김(오른쪽 위 n / 15 카운터가 있다) · 선택했을 때(stickerSelHint)와 15개 꽉 찼을 때(stickerMax)만 한 줄 표시
+    const showHint = !!cur || full;
+    if (els.hint) {
+      els.hint.textContent = stickerHintText();
+      els.hint.hidden = !showHint;
+    }
+    els.drawer.classList.toggle('has-hint', showHint);
     if (els.ctrls) els.ctrls.classList.toggle('is-empty', !cur);
     [els.minus, els.plus, els.rotL, els.rotR, els.del].forEach(function (b) { if (b) b.disabled = !cur; });
     if (els.toggle) els.toggle.setAttribute('aria-pressed', stickersOpen ? 'true' : 'false');
@@ -10834,6 +10841,7 @@
         toggle: tg ? { x: Math.round(tg.left), y: Math.round(tg.top), w: Math.round(tg.width), h: Math.round(tg.height), pressed: toggle.getAttribute('aria-pressed') } : null,
         countText: (document.getElementById('sticker-count') || {}).textContent || '',
         hintText: (document.getElementById('sticker-hint') || {}).textContent || '',
+        hintHidden: (function () { const h = document.getElementById('sticker-hint'); return h ? !!h.hidden : false; })(),
         chipsDisabled: Array.from(document.querySelectorAll('.sticker-chip')).filter(function (b) { return b.disabled; }).length,
         ctrlsDisabled: Array.from(document.querySelectorAll('#sticker-ctrls button')).filter(function (b) { return b.disabled; }).length,
       };

@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229am">
+<link rel="stylesheet" href="styles.css?v=20261229an">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <div class="topbar-inner">
     <a class="brand" href="../" data-i18n-aria="homeAria">
       <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261229am" alt="" width="34" height="34">
+      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261229an" alt="" width="34" height="34">
       <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
     </a>
     <div class="top-right">
@@ -223,27 +223,27 @@
     <div id="mascot-wrap" class="mascot-wrap">
       <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
         <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
-          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">홍미</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
-          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">피노</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="ember" data-name="뉴엠버">
-          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">뉴엠버</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="nimbo" data-name="님보">
-          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">님보</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="sealo" data-name="씰로">
-          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">씰로</span>
         </button>
         <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="lumo" data-name="루모">
-          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261229am" alt="" width="28" height="28"></span>
+          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261229an" alt="" width="28" height="28"></span>
           <span class="nm">루모</span>
         </button>
       </div>
@@ -350,7 +350,7 @@
     <span id="sticker-count" class="sticker-count">0 / 15</span>
     <button id="sticker-close" class="sticker-close" type="button" aria-label="스티커 서랍 닫기" data-i18n-aria="stickerCloseAria" title="스티커 서랍 닫기" data-i18n-title="stickerCloseAria">✕</button>
   </div>
-  <!-- 20261229am: 페이지 나누기 삭제 — 20종 전체가 한 격자(4열×5줄) 세로 스크롤 · 스크롤 창 = 2줄 + 3번째 줄 살짝(peek) -->
+  <!-- 20261229an: 정적 2줄 안내 숨김 → 스크롤 창 = 3줄(12개) + 4번째 줄 살짝(peek) · 선택/최대일 때만 안내 한 줄 표시 -->
   <div id="sticker-scroll" class="sticker-scroll">
   <div id="sticker-chips" class="sticker-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria">
     <button class="sticker-chip" type="button" data-sticker="crown"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="crown" aria-hidden="true"></canvas><span data-i18n="st_crown">왕관</span></button>
@@ -375,7 +375,7 @@
     <button class="sticker-chip" type="button" data-sticker="trophy"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="trophy" aria-hidden="true"></canvas><span data-i18n="st_trophy">트로피</span></button>
   </div>
   </div>
-  <p id="sticker-hint" class="sticker-hint">스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 15개)</p>
+  <p id="sticker-hint" class="sticker-hint" hidden>스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 15개)</p>
   <div id="sticker-ctrls" class="sticker-ctrls is-empty">
     <span class="sticker-group" role="group" aria-label="스티커 크기" data-i18n-aria="stickerSizeAria">
       <button id="sticker-minus" class="sticker-cbtn" type="button" aria-label="스티커 작게" data-i18n-aria="stickerMinusAria">－</button>
@@ -425,6 +425,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229am"></script>
+<script src="app.js?v=20261229an"></script>
 </body>
 </html>
