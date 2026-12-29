@@ -3339,7 +3339,7 @@
   // ============================================================
   let autoLiftFrame = 0, autoLiftChar = 0;   // 사진 틀 / 캐릭터 각각 — 이름표가 리본에 덮이지 않을 만큼만 따로 올린다 (캐릭터 머리는 덜 올라가 말풍선 자리가 안정적)
   let autoTagNudge = 0;                     // 사진 틀 lift 상한에 걸렸을 때 남는 몫 — 사진 말풍선(photoTag)만 프레임 안에서 살짝 위로(자동 비킴 · 0~30px)
-  const AUTO_LIFT_FRAME_MAX = 74, AUTO_LIFT_CHAR_MAX = 70, AUTO_LIFT_GAP = 8, AUTO_TAG_NUDGE_MAX = 34;
+  const AUTO_LIFT_FRAME_MAX = 74, AUTO_LIFT_CHAR_MAX = 70, AUTO_LIFT_GAP = 10, AUTO_TAG_NUDGE_MAX = 34;
   function autoLiftFrameNow() { return state.legacyLayout ? 0 : autoLiftFrame; }
   function autoLiftCharNow() { return state.legacyLayout ? 0 : autoLiftChar; }
   function autoTagNudgeNow() { return state.legacyLayout ? 0 : autoTagNudge; }
@@ -3358,7 +3358,8 @@
       const targetF = Math.min(ideal, AUTO_LIFT_FRAME_MAX);
       const targetN = clamp(ideal - AUTO_LIFT_FRAME_MAX, 0, AUTO_TAG_NUDGE_MAX);
       if (targetF > autoLiftFrame + 2 || targetF < autoLiftFrame - 12) { autoLiftFrame = targetF; dirty = true; }
-      if (Math.abs(targetN - autoTagNudge) > 2.5 || (targetN === 0 && autoTagNudge !== 0)) { autoTagNudge = targetN; dirty = true; }
+      // 내릴 땐 여유가 8px 넘게 생겼을 때만 · 올릴 땐 0.5px 초과면 바로 — 리본 박스 윗변과 겹침 0 을 지키도록 촘촘히
+      if (targetN > autoTagNudge + 0.5 || targetN < autoTagNudge - 8 || (targetN === 0 && autoTagNudge !== 0)) { autoTagNudge = targetN; dirty = true; }
     }
     // ② 캐릭터 이름표 (이번 프레임에 그린 m 기준 — lastMascot 은 한 프레임 늦다)
     const mm = m || lastMascot;
