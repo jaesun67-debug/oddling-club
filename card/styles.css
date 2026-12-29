@@ -118,23 +118,6 @@ body{
 .lang-opt[aria-checked="true"]{background:var(--pink-soft);color:#8D3850}
 .lang-opt[aria-checked="true"]::after{content:"✓";font-size:11px}
 
-/* ---------- privacy strip (정확히 1줄) ---------- */
-.privacy-strip{
-  flex:none;
-  background:linear-gradient(90deg,#EAF6EF,#F1F8EE 50%,#EAF6EF);
-  border-bottom:1.5px solid #CDE7D9;
-  color:#35634F;
-  font-size:clamp(10px,2.95vw,12px);
-  font-weight:600;
-  letter-spacing:-.3px;
-  text-align:center;
-  padding:5px 8px;
-  line-height:1.35;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
 /* ---------- layout: 한 화면 ---------- */
 .app{
   flex:1 1 auto;min-height:0;width:100%;
@@ -626,7 +609,6 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 /* ---------- 태블릿: 가운데 좁게 ---------- */
 @media (min-width:560px) and (max-width:979px){
   .app{max-width:520px;margin:0 auto}
-  .privacy-strip{font-size:12px}
 }
 
 /* ---------- 데스크톱 1280×800: 캔버스 왼쪽 · 조작판 오른쪽 (한 화면) ---------- */
@@ -641,7 +623,6 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .brand-home-arrow{font-size:13px}
   .brand-text strong{font-size:18px;letter-spacing:-.4px}
   .brand-text small{font-size:12px}
-  .privacy-strip{font-size:12px;padding:6px 12px}
   .app{
     flex-direction:row;align-items:flex-start;justify-content:center;gap:18px;
     padding:12px 18px 12px;
@@ -744,7 +725,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .photo-modal-close:hover,.photo-modal-x:hover{background:#FFF1D6}
 }
 
-/* ---------- 📱 모바일(≤559px) — 미리보기 최대화 · 상단/초록 띠 슬림 · 캔버스 크기 고정(흔들림 0) ---------- */
+/* ---------- 📱 모바일(≤559px) — 미리보기 최대화 · 상단 슬림 · 캔버스 크기 고정(흔들림 0) ---------- */
 @media (max-width:559px){
   /* 상단 헤더 한 줄 슬림 (← 홈 · 로고 · 📤 공유 · 🌐 KO ▾) — 버튼 2개가 한 줄에 겹침 0 */
   .topbar{border-bottom-width:1.5px}
@@ -757,32 +738,38 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .brand-text small{font-size:8.5px}
   .top-share-btn{height:22px;padding:0 8px;font-size:10.5px}
   .lang-btn{height:22px;padding:0 6px;font-size:10.5px}
-  /* 🔒 초록 띠 슬림 */
-  .privacy-strip{padding:2px 6px;font-size:10px;line-height:1.25;border-bottom-width:1px}
 
-  /* 레이아웃 — 좌우 여백 6px (미리보기 폭 = 100% - 12px) */
+  /* 레이아웃 — 좌우 여백 6px (미리보기 폭 = 100% - 12px) · 상단 초록 안내 띠는 삭제됨 */
   .app{padding:3px 0;gap:4px}
-  /* 미리보기 크기 고정: flex-shrink 금지 + 4:3 비율 + 폭 100%-12px · 높이 캡은 svh(툴바 보임 상태 고정값) 기준 → 100dvh 처럼 흔들리지 않음 */
+  /* 미리보기 크기 고정: flex-shrink 금지 + 4:3 비율 + 폭 100%-12px · 높이 캡은 svh(툴바 보임 상태 고정값) 기준 → 100dvh 처럼 흔들리지 않음
+     (초록 띠 삭제 + 조작판 다이어트로 360×640 카톡 인앱에서도 가로 꽉 348×261) */
   .stage-col{
     flex:0 0 auto;
     width:calc(100% - 12px);
-    max-width:calc((100vh - 410px) * 4 / 3);
-    max-width:calc((100svh - 410px) * 4 / 3);
+    max-width:calc((100vh - 345px) * 4 / 3);
+    max-width:calc((100svh - 345px) * 4 / 3);
     margin:0 auto;
   }
   .stage-wrap{flex:0 0 auto;width:100%;aspect-ratio:4/3}
   #stage{flex:0 0 auto;width:100%;height:auto;aspect-ratio:4/3}
 
-  /* 조작판 — 여백·간격만 살짝 컴팩트하게 (칩·버튼 크기는 손가락 그대로) */
-  .panel{margin:0 6px;padding:8px 8px 6px;gap:6px}
+  /* 조작판 — 세로 간격·높이 알뜰 다이어트 (글씨·터치감은 그대로) */
+  .panel{margin:0 6px;padding:6px 8px;gap:4px}
   /* 행 높이 고정 — 캐릭터/포즈 선택·드래그·회전 중 1px도 변하지 않게 */
-  .row-input{height:46px}
+  .row-input{height:40px}
+  .row-input .photo-btn,.row-input .txt{height:40px}
   .world-tabs{min-height:33px}
-  .mascot-wrap{height:46px}
-  .pose-wrap{height:46px}
-  .row-adjust{height:34px}
-  .outputs{height:58px}
-  .export{height:58px}
+  .mascot-wrap{height:40px}
+  .mascot-chip{height:38px;padding:2px 11px 2px 3px}
+  .mascot-chip .face{width:28px;height:28px}
+  .mascot-chip .face img{width:26px;height:26px}
+  .pose-wrap{height:40px}
+  .pose-strip{padding:1px 1px 2px}
+  .pose-chip{height:36px}
+  .row-adjust{height:32px}
+  .mini{height:30px}
+  .outputs{height:48px}
+  .export{height:48px}
   .status-row{min-height:14px}
-  .export-status{min-height:14px}
+  .export-status{min-height:14px;line-height:1.16}
 }
