@@ -1805,7 +1805,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ap';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229aq';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -5586,7 +5586,7 @@
     const tg = ctx.createLinearGradient(0, -20, 0, 22);
     tg.addColorStop(0, '#FFFBD6'); tg.addColorStop(0.45, '#FFE067'); tg.addColorStop(1, '#F2A81C');
     ctx.save();
-    // 20261229ap: 해외(en·es·ja·zh)는 한글 대신 현지 표기 — ko '복' / ja·zh '福' / en·es 'LUCK'
+    // 20261229aq: 해외(en·es·ja·zh)는 한글 대신 현지 표기 — ko '복' / ja·zh '福' / en·es 'LUCK'
     const bokGlyph = lang === 'ko' ? '복' : ((lang === 'ja' || lang === 'zh') ? '福' : 'LUCK');
     const bokSmall = bokGlyph === 'LUCK';
     ctx.font = (bokSmall ? '900 21px ' : '900 42px ') + FONT_DISPLAY;
@@ -6557,7 +6557,7 @@
     party_popper: stPartyPopper, trumpet: stTrumpet, balloon: stBalloon, trophy: stTrophy };
 
   // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부, anim)
-  //   · 20261229ao: anim = { idx } 이면 12fps 스톱모션 까딱까딱 · 20261229ap: 약 1.6배 경쾌하게 (회전 ±0.075rad ≈ ±4.3° · 위아래 ±3.5px · 스티커마다 위상 idx 로 살짝 어긋나게)
+  //   · 20261229ao: anim = { idx } 이면 12fps 스톱모션 까딱까딱 · 20261229aq: 약 1.6배 경쾌하게 (회전 ±0.075rad ≈ ±4.3° · 위아래 ±3.5px · 스티커마다 위상 idx 로 살짝 어긋나게)
   //   · anim = null 이면 정지 (정적 사진 출력 · 선택/드래그 중)
   function drawSticker(ctx, st, tick, sel, anim) {
     const d = STICKER_DEFS[st.kind];
@@ -6616,7 +6616,7 @@
     dirty = true;
   }
 
-  // 20261229ap: lazy 스프라이트가 도착한 '그 순간' 다음 12fps 틱을 기다리지 않고 바로 다시 그린다 — 왼쪽 친구 첫 선택 빈 화면 0ms
+  // 20261229aq: lazy 스프라이트가 도착한 '그 순간' 다음 12fps 틱을 기다리지 않고 바로 다시 그린다 — 왼쪽 친구 첫 선택 빈 화면 0ms
   function renderNow() {
     try {
       if (!stage || !stage.ctx || !stage.canvas || !stage.canvas.width || !stage.canvas.height) return;
@@ -6751,12 +6751,13 @@
     return Promise.resolve();
   }
   function setLeftCharKey(key) {
+    key = canonChar(key);   // 20261229aq: boya → boya7 (옛 키·딥링크가 와도 왼쪽 친구가 비지 않는다)
     if (!POSES[key]) return;
     state.leftChar.key = key;
     state.leftChar.ox = 0; state.leftChar.oy = -LAYOUT_LIFT; state.leftChar.scale = 1; state.leftChar.flip = 1; state.leftChar.rotSteps = 0; state.leftChar.rot = 0;
     ensureLeftCharLoaded(key);
     dirty = true;
-    renderNow();   // 20261229ap: 이미 받아 둔 스프라이트면 그 자리에서 0ms 표시 · 아직 로딩 중이면 onload 콜백이 afterSpriteLoaded() 로 즉시 다시 그린다
+    renderNow();   // 20261229aq: 이미 받아 둔 스프라이트면 그 자리에서 0ms 표시 · 아직 로딩 중이면 onload 콜백이 afterSpriteLoaded() 로 즉시 다시 그린다
   }
   // 왼쪽 자리 모드 전환 — 'photo'(내 사진 액자 · 기본 · 100% 그대로) ↔ 'char'(친구 투샷 · 액자 0px)
   function setLeftMode(mode) {
@@ -7455,12 +7456,33 @@
   }
   // 모바일 ✓ 완료 — pointerdown 에서 편집 패널이 바로 닫히면, 그 자리에 돌아온 .panel 의 버튼(영상 출력 등)이
   //   같은 탭의 뒤따르는 click 을 받을 수 있어 — 그 한 번의 click 만 삼킨다 (사용자 탭은 편집을 닫는 데만 쓰인다)
-  function swallowNextTap() {
-    let timer = 0;
-    const eat = function (ev) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); off(); };
-    const off = function () { window.removeEventListener('click', eat, true); if (timer) clearTimeout(timer); timer = 0; };
+  // 20261229aq: 인자 없음 = 예전 그대로(첫 click 한 번만 삼키고 끝). ms·allowSel 을 주면 ms 동안 계속 삼킨다 —
+  //   실폰 크롬은 pointerdown 핸들러가 UI 를 닫으면 같은 탭의 click 을 '손을 뗀 자리' 요소로 보내고(연속 두 번째 탭도)
+  //   그 자리에 .panel 버튼(🐾 친구 등)이나 방금 열린 편집 바 버튼이 겹쳐 있다 → 그 click 들을 막는다.
+  //   · 코드가 직접 보낸 click (isTrusted === false · 예: openPhotoPicker 의 photo-input.click()) 은 그대로 통과
+  //   · allowSel 안쪽(방금 열린 편집 바·서랍)은 진짜 탭이므로 통과
+  function swallowNextTap(ms, allowSel) {
+    let timer = 0, armed = false;
+    // allowSel 안에서 '새로 시작한' 탭(뒤따르는 pointerdown)만 진짜 탭으로 인정 — 같은 탭의 click(pointerdown 은 닫힌 버튼에서 시작)은 못 통과한다
+    const down = function (ev) {
+      if (!allowSel || ev.isTrusted === false) return;
+      const t = ev.target;
+      if (t && t.closest && t.closest(allowSel)) armed = true;
+    };
+    const eat = function (ev) {
+      if (ev.isTrusted === false) return;
+      const t = ev.target;
+      if (armed && allowSel && t && t.closest && t.closest(allowSel)) return;
+      ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+      if (!allowSel) off();
+    };
+    const off = function () {
+      window.removeEventListener('click', eat, true); window.removeEventListener('pointerdown', down, true);
+      if (timer) clearTimeout(timer); timer = 0;
+    };
     window.addEventListener('click', eat, true);
-    timer = setTimeout(off, 450);
+    if (allowSel) window.addEventListener('pointerdown', down, true);
+    timer = setTimeout(off, ms || 450);
   }
   function closeInline(cancel) {
     if (!inline) return;
@@ -7918,7 +7940,7 @@
     bindBtn(els.rotL, function () { stepCharRot(-1); });
     bindBtn(els.rotR, function () { stepCharRot(1); });
     bindBtn(els.flip, function () { state.char.flip = -state.char.flip; syncCharBarUI(); dirty = true; });
-    bindBtn(els.done, function () { closeCharBar(); });
+    bindBtn(els.done, function () { closeCharBar(); swallowNextTap(500); });   // 20261229aq: 닫히며 그 자리 스테이지로 click 이 떨어지지 않게
     els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     const stageCanvas = document.getElementById('stage');
     // 바깥 탭 → 닫힘 (캔버스 안 탭은 bindStage 의 pointerdown/up 판정에 맡김)
@@ -8004,9 +8026,10 @@
     bindBtn(els.rotL, function () { stepLeftRot(-1); });
     bindBtn(els.rotR, function () { stepLeftRot(1); });
     bindBtn(els.flip, function () { state.leftChar.flip = -state.leftChar.flip; syncLeftBarUI(); dirty = true; });
-    bindBtn(els.change, function () { openLeftPicker(); });
-    bindBtn(els.tophoto, function () { setLeftMode('photo'); });
-    bindBtn(els.done, function () { closeLeftBar(); });
+    // 20261229aq: pointerdown 이 UI 를 바꿔 그 자리에 다른 버튼이 드러나도, 같은 탭 click 이 그 버튼을 누르지 않게 삼킨다
+    bindBtn(els.change, function () { openLeftPicker(); swallowNextTap(500, '#left-picker'); });
+    bindBtn(els.tophoto, function () { setLeftMode('photo'); swallowNextTap(500); });
+    bindBtn(els.done, function () { closeLeftBar(); swallowNextTap(500); });
     els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     const stageCanvas = document.getElementById('stage');
     document.addEventListener('pointerdown', function (e) {
@@ -8047,7 +8070,7 @@
     closeFrameBar(); closeCharBar(); closeLeftBar();
     els.bar.hidden = false;
     positionLeftChoice();
-    ensureLeftCharLoaded(state.leftChar.key);   // 20261229ap: 선택 카드가 뜬 사이 기본 왼쪽 친구 스프라이트를 미리 받아 둔다
+    ensureLeftCharLoaded(state.leftChar.key);   // 20261229aq: 선택 카드가 뜬 사이 기본 왼쪽 친구 스프라이트를 미리 받아 둔다
   }
   function closeLeftChoice() {
     const els = leftChoiceEls();
@@ -8063,8 +8086,10 @@
       btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) fn(); });
       btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
     }
-    bindTap(els.photo, function () { closeLeftChoice(); openPhotoPicker(); });
-    bindTap(els.char, function () { closeLeftChoice(); setLeftMode('char'); openLeftBar(); });
+    // 20261229aq: [🐾 캐릭터 넣기] 를 누르면 왼쪽 편집 바가 바로 그 자리 밑에 열린다 — 같은 탭 click 이 바 버튼(✕ 사진으로 돌아가기/✓ 완료)을
+    //   누르면 왼쪽 친구가 사라진다 → 그 click 을 삼킨다(방금 열린 바 안쪽 진짜 탭·사진 고르기 input.click() 은 통과)
+    bindTap(els.photo, function () { closeLeftChoice(); openPhotoPicker(); swallowNextTap(500, '#left-bar'); });
+    bindTap(els.char, function () { closeLeftChoice(); setLeftMode('char'); openLeftBar(); swallowNextTap(500, '#left-bar'); });
     els.bar.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     const stageCanvas = document.getElementById('stage');
     document.addEventListener('pointerdown', function (e) {
@@ -8139,7 +8164,7 @@
         face.appendChild(img);
         const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t('name_' + key);
         b.appendChild(face); b.appendChild(nm);
-        b.addEventListener('pointerdown', function () { ensureLeftCharLoaded(key); });   // 20261229ap: 누르는 순간 미리 로드 시작 (click 보다 먼저)
+        b.addEventListener('pointerdown', function () { ensureLeftCharLoaded(key); });   // 20261229aq: 누르는 순간 미리 로드 시작 (click 보다 먼저)
         b.addEventListener('click', function () {
           // 🐾 2026-12-29 ak (사장님 UX 제보): 캐릭터 칩을 눌러도 서랍을 닫지 않는다 — 위 스테이지의 왼쪽 친구만 실시간 교체, 서랍은 열어 둔 채로 여러 마리를 연속 비교
           //   · 서랍이 닫힐 때: ✓ 완료 · ✕ 닫기 · 바깥 탭 · Escape → 그때 왼쪽 친구 편집 바로 돌아간다
@@ -8154,7 +8179,7 @@
       els.grid.scrollTop = 0;
     }
   }
-  // 20261229ap: 왼쪽 친구 고르기 서랍을 열면 그 탭 캐릭터 스프라이트를 미리 받아 둔다 — 첫 탭(선택 → ✓ 완료)에서 빈 화면 0
+  // 20261229aq: 왼쪽 친구 고르기 서랍을 열면 그 탭 캐릭터 스프라이트를 미리 받아 둔다 — 첫 탭(선택 → ✓ 완료)에서 빈 화면 0
   //   · 같은 lazy 로더(ensureLeftCharLoaded)를 그대로 재사용 · 추가 이미지 0KB · 로드되는 즉시 afterSpriteLoaded() 로 그려진다
   function preloadLeftPickerTab(world) {
     if (!world) return;
@@ -8192,7 +8217,13 @@
     };
     if (els.close) els.close.addEventListener('click', function () { closeAndReturn(); });
     if (els.done) {
-      els.done.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); closeAndReturn(); });
+      els.done.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        closeAndReturn();
+        // 20261229aq: [✓ 완료] 자리는 서랍이 닫히는 순간 그 아래 .panel 첫 줄의 [🐾 친구] 알약과 겹친다 —
+        //   실폰 크롬이 같은 탭 click 을 그 알약으로 보내면 leftMode 가 photo 로 되돌아가 왼쪽 친구가 사라진다 → 500ms 동안 click 을 삼킨다
+        swallowNextTap(500, '#left-bar');
+      });
       els.done.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) closeAndReturn(); });
       els.done.addEventListener('mousedown', function (e) { e.preventDefault(); });
     }
@@ -8610,7 +8641,7 @@
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
   const SHARE_URL = 'https://oddlingclub.com/card/';
-  // 🌍 20261229ap: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
+  // 🌍 20261229aq: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
   function inviteUrl() {
     if (lang && lang !== 'ko') return SHARE_URL + '?lang=' + encodeURIComponent(lang);
     return SHARE_URL;
@@ -10328,7 +10359,7 @@
     // 🐾 2026-12-29 ai: 왼쪽 자리 2모드 — [📷 내 사진] | [🖼️ 배경 사진] 옆의 작은 🐾 친구 알약 (사진 ↔ 친구 투샷 전환)
     const leftToggleBtn = document.getElementById('left-toggle');
     if (leftToggleBtn) {
-      // 20261229ap: 🐾 친구 알약을 누르는 순간 왼쪽 친구 스프라이트를 미리 받기 시작 (click 보다 먼저)
+      // 20261229aq: 🐾 친구 알약을 누르는 순간 왼쪽 친구 스프라이트를 미리 받기 시작 (click 보다 먼저)
       leftToggleBtn.addEventListener('pointerdown', function () { if (state.leftMode !== 'char') ensureLeftCharLoaded(state.leftChar.key); });
       leftToggleBtn.addEventListener('click', function () {
         setLeftMode(state.leftMode === 'char' ? 'photo' : 'char');
@@ -10346,7 +10377,7 @@
     // 💡 카톡 인앱 브라우저에서만 — 📷 내 사진을 누르면 상태 줄에 1줄 친절 팁 (갤러리 사진은 바로 · 직접 촬영은 ⋮ → 다른 브라우저로 열기)
     //   · isKakaoInApp() 이 참일 때만 표시 — 크롬·삼성 인터넷·사파리(iOS)에선 0px · 아무것도 안 뜬다
     photoInput.addEventListener('click', function () {
-      if (lang === 'ko' && isKakaoInApp()) setStatus(t('kakaoPhotoTip'));   // 20261229ap: ko + 실제 KAKAOTALK UA 일 때만
+      if (lang === 'ko' && isKakaoInApp()) setStatus(t('kakaoPhotoTip'));   // 20261229aq: ko + 실제 KAKAOTALK UA 일 때만
     });
     photoInput.addEventListener('change', function () {
       const f = photoInput.files && photoInput.files[0];
@@ -10756,7 +10787,7 @@
     { const lc = (s.leftChar && typeof s.leftChar === 'object') ? s.leftChar : {};
       const lSteps = clamp(Math.round(draftNum(lc.rotSteps, 0)), -CHAR_ROT_STEPS_MAX, CHAR_ROT_STEPS_MAX);
       state.leftChar = {
-        key: (lc.key && POSES[lc.key]) ? lc.key : LEFT_DEFAULT,
+        key: (lc.key && POSES[canonChar(lc.key)]) ? canonChar(lc.key) : LEFT_DEFAULT,   // 20261229aq: 옛 저장본 boya → boya7
         scale: clamp(draftNum(lc.scale, 1), LEFT_SCALE_MIN, LEFT_SCALE_MAX), flip: lc.flip === -1 ? -1 : 1,
         ox: draftNum(lc.ox, 0), oy: draftNum(lc.oy, -LAYOUT_LIFT),
         rotSteps: lSteps, rot: Math.round(lSteps * CHAR_ROT_STEP * 1e6) / 1e6,
@@ -11006,7 +11037,7 @@
           if (m) lastMascot = m;
           draftBaseline();   // 복원·딥링크 반영 뒤 상태를 기준선으로 — 딥링크 진입이 저장본을 덮어쓰지 않는다
           window.__unifiedReady = true;
-          // 20261229ap: 기본 왼쪽 친구(금복이) 스프라이트는 첫 화면이 그려진 뒤 유휴 시간에 미리 받아 둔다 — 처음 🐾 친구를 눌러도 0ms 표시
+          // 20261229aq: 기본 왼쪽 친구(금복이) 스프라이트는 첫 화면이 그려진 뒤 유휴 시간에 미리 받아 둔다 — 처음 🐾 친구를 눌러도 0ms 표시
           const warmLeftDefault = function () { try { if (state.leftMode !== 'char') ensureLeftCharLoaded(LEFT_DEFAULT); } catch (e) { /* noop */ } };
           if (typeof requestIdleCallback === 'function') requestIdleCallback(warmLeftDefault, { timeout: 2500 }); else setTimeout(warmLeftDefault, 1200);
         });
