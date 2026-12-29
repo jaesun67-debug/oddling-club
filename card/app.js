@@ -70,7 +70,7 @@
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       photoBtn: '📷 내 사진', bgPhotoBtn: '🖼️ 배경 사진', bgPhotoAria: '배경 사진 고르기',
       gifKakaoBtn: '💬 움직이는 카드로 카톡 보내기', gifBuilding: '🎞️ 움직이는 카드 만드는 중…', gifBuildFail: '움직이는 카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.', gifUploadFail: '카드를 카톡에 올리지 못했어요. 잠시 후 다시 눌러 주세요.',
-      namePh: '이름', nameAria: '이름 (선택)',
+      namePh: '이름', nameAria: '이름 (선택)', nameHintPreview: '💬 이름·대사',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
       frameSizeLabel: '사진 틀', frameSizeAria: '사진 틀 크기', frameMinusAria: '사진 틀 작게', framePlusAria: '사진 틀 크게',
       frameRotAria: '사진 틀 회전', frameRotLeftAria: '사진 틀 왼쪽으로 10도 회전', frameRotRightAria: '사진 틀 오른쪽으로 10도 회전',
@@ -154,8 +154,8 @@
       vidWebmWarn: '⚠️ 이 기기는 MP4 미지원이라 WebM으로 저장됐어요 — 카카오톡에는 MP4가 필요해요.',
       errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
       errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
-      errPhotoSize: '25MB 이하 사진을 넣어 주세요.',
-      errPhotoOpen: '이 사진은 열 수 없어요. JPG·PNG로 다시 시도해 주세요.',
+      errPhotoSize: '40MB 이하 사진을 넣어 주세요.',
+      errPhotoOpen: '사진을 열지 못했어요. 갤러리에서 골라 보세요!',
       shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
       shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기',
       tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
@@ -188,7 +188,7 @@
       homeLink: 'Home', homeAria: 'Home — back to main page',
       photoBtn: '📷 My Photo', bgPhotoBtn: '🖼️ BG Photo', bgPhotoAria: 'Choose a background photo',
       gifKakaoBtn: '💬 Send a moving card on KakaoTalk', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t upload the card to KakaoTalk. Please try again in a moment.',
-      namePh: 'Name', nameAria: 'Name (optional)',
+      namePh: 'Name', nameAria: 'Name (optional)', nameHintPreview: '💬 Add text',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
       frameSizeLabel: 'Photo frame', frameSizeAria: 'Photo frame size', frameMinusAria: 'Smaller photo frame', framePlusAria: 'Bigger photo frame',
       frameRotAria: 'Rotate photo frame', frameRotLeftAria: 'Rotate photo frame left 10°', frameRotRightAria: 'Rotate photo frame right 10°',
@@ -272,8 +272,8 @@
       vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — KakaoTalk needs MP4.',
       errRecStart: 'Couldn\'t start recording: {e}',
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
-      errPhotoSize: 'Please choose a photo under 25 MB.',
-      errPhotoOpen: 'Couldn\'t open this photo. Please try a JPG or PNG.',
+      errPhotoSize: 'Please choose a photo under 40 MB.',
+      errPhotoOpen: 'Couldn\'t open this photo. Please pick one from your gallery!',
       shareBtnPhoto: '📤 Send Photo · KakaoTalk/Friends', shareBtnVideo: '📤 Send Video · KakaoTalk/Friends',
       shareAriaPhoto: 'Send the photo you just made to KakaoTalk or friends', shareAriaVideo: 'Send the video you just made to KakaoTalk or friends',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
@@ -306,7 +306,7 @@
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
       photoBtn: '📷 Mi foto', bgPhotoBtn: '🖼️ Fondo', bgPhotoAria: 'Elegir foto de fondo',
       gifKakaoBtn: '💬 Enviar una tarjeta animada por KakaoTalk', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo subir la tarjeta a KakaoTalk. Inténtalo de nuevo en un momento.',
-      namePh: 'Nombre', nameAria: 'Nombre (opcional)',
+      namePh: 'Nombre', nameAria: 'Nombre (opcional)', nameHintPreview: '💬 Texto',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
       frameSizeLabel: 'Marco', frameSizeAria: 'Tamaño del marco', frameMinusAria: 'Marco más pequeño', framePlusAria: 'Marco más grande',
       frameRotAria: 'Girar el marco', frameRotLeftAria: 'Girar el marco a la izquierda 10°', frameRotRightAria: 'Girar el marco a la derecha 10°',
@@ -390,8 +390,8 @@
       vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — KakaoTalk necesita MP4.',
       errRecStart: 'No se pudo empezar a grabar: {e}',
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
-      errPhotoSize: 'Usa una foto de menos de 25 MB.',
-      errPhotoOpen: 'No se pudo abrir esta foto. Prueba con JPG o PNG.',
+      errPhotoSize: 'Usa una foto de menos de 40 MB.',
+      errPhotoOpen: 'No se pudo abrir esta foto. ¡Elige una desde tu galería!',
       shareBtnPhoto: '📤 Enviar foto · KakaoTalk/amigos', shareBtnVideo: '📤 Enviar vídeo · KakaoTalk/amigos',
       shareAriaPhoto: 'Enviar la foto que acabas de crear a KakaoTalk o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a KakaoTalk o amigos',
       tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
@@ -424,7 +424,7 @@
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
       photoBtn: '📷 自分の写真', bgPhotoBtn: '🖼️ 背景写真', bgPhotoAria: '背景写真を選ぶ',
       gifKakaoBtn: '💬 動くカードをカカオトークで送る', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをカカオトークにアップロードできませんでした。少ししてからもう一度タップしてください。',
-      namePh: '名前', nameAria: '名前（任意）',
+      namePh: '名前', nameAria: '名前（任意）', nameHintPreview: '💬 文字',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
       frameSizeLabel: '写真の枠', frameSizeAria: '写真の枠のサイズ', frameMinusAria: '写真の枠を小さく', framePlusAria: '写真の枠を大きく',
       frameRotAria: '写真の枠を回す', frameRotLeftAria: '写真の枠を左に10度回す', frameRotRightAria: '写真の枠を右に10度回す',
@@ -508,8 +508,8 @@
       vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — KakaoTalkにはMP4が必要です。',
       errRecStart: '録画を開始できませんでした: {e}',
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
-      errPhotoSize: '25MB以下の写真を選んでください。',
-      errPhotoOpen: 'この写真を開けませんでした。JPG・PNG でお試しください。',
+      errPhotoSize: '40MB以下の写真を選んでください。',
+      errPhotoOpen: '写真を開けませんでした。ギャラリーから選んでみてください！',
       shareBtnPhoto: '📤 写真をカカオトーク・友達に送る', shareBtnVideo: '📤 動画をカカオトーク・友達に送る',
       shareAriaPhoto: '作ったばかりの写真をカカオトーク・友達に送る', shareAriaVideo: '作ったばかりの動画をカカオトーク・友達に送る',
       tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
@@ -542,7 +542,7 @@
       homeLink: '首页', homeAria: '首页 — 返回主页',
       photoBtn: '📷 我的照片', bgPhotoBtn: '🖼️ 背景照片', bgPhotoAria: '选择背景照片',
       gifKakaoBtn: '💬 用动态卡片发到 KakaoTalk', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片上传到 KakaoTalk 失败。请稍后再点一次。',
-      namePh: '名字', nameAria: '名字（选填）',
+      namePh: '名字', nameAria: '名字（选填）', nameHintPreview: '💬 文字',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
       frameSizeLabel: '相框', frameSizeAria: '相框大小', frameMinusAria: '缩小相框', framePlusAria: '放大相框',
       frameRotAria: '旋转相框', frameRotLeftAria: '相框向左旋转10度', frameRotRightAria: '相框向右旋转10度',
@@ -626,8 +626,8 @@
       vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — KakaoTalk需要MP4。',
       errRecStart: '无法开始录制：{e}',
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
-      errPhotoSize: '请选择 25MB 以下的照片。',
-      errPhotoOpen: '无法打开这张照片，请改用 JPG 或 PNG。',
+      errPhotoSize: '请选择 40MB 以下的照片。',
+      errPhotoOpen: '无法打开这张照片。请从相册中选择吧！',
       shareBtnPhoto: '📤 把照片发给 KakaoTalk·朋友', shareBtnVideo: '📤 把视频发给 KakaoTalk·朋友',
       shareAriaPhoto: '把刚做好的照片发给 KakaoTalk 或朋友', shareAriaVideo: '把刚做好的视频发给 KakaoTalk 或朋友',
       tag_hongmi: '红美', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
@@ -775,7 +775,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ab';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ac';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -1769,7 +1769,9 @@
       ctx.restore();
     } else if (opt.nameHint) {
       // 🏷️ 빈 이름표 자리 — 2026-12-29: 이름을 쓰지 않으면 이름표 배경(종이 스티커)을 아예 그리지 않는다(사진 얼굴·옷 가림 0).
-      //   · 미리보기 전용(opts.stamp 가 아닐 때만) — 얇은 점선 테두리와 '이름'(namePh) 안내만. 저장 사진·영상에는 찍히지 않는다.
+      //   · 미리보기 전용(opts.stamp 가 아닐 때만) — 2026-12-29 보강: 배경 사진 위에서도 또렷하게 보이도록
+      //     반투명 크림 배경(rgba(255,252,244,0.78)) + 2px 점선 테두리(rgba(140,96,52,0.72)) + 진한 글씨(#6B4423) + 5개 국어 '💬 이름·대사'.
+      //   · 저장 사진·영상·GIF (opts.stamp === true)에는 찍히지 않는다.
       //   · 톡! 누르면 그 자리에서 인라인 편집(최대 4줄·60자)으로 사용자가 직접 이름표를 쓸 수 있다.
       const tg = G.tag;
       const nsc = state.nameScale || 1;
@@ -1777,25 +1779,31 @@
       ctx.save();
       ctx.translate(tg.x, tg.y); ctx.rotate(tg.rot);
       ctx.font = '800 ' + hfs + 'px ' + FONT_TEXT;
-      const hintTxt = t('namePh');
+      const hintTxt = t('nameHintPreview');
       let htw = ctx.measureText(hintTxt).width;
-      const hMax = size * 0.6;
+      const hMax = size * 0.64;
       if (htw > hMax && htw > 0) {
         hfs = Math.max(8, Math.floor(hfs * hMax / htw));
         ctx.font = '800 ' + hfs + 'px ' + FONT_TEXT;
         htw = ctx.measureText(hintTxt).width;
       }
       const w = Math.round(htw + size * 0.115 * nsc), h = Math.round(size * 0.14 * nsc);
+      // 반투명 크림 배경 — 어떤 배경 사진 위에서도 글씨가 읽힌다
       ctx.save();
-      ctx.globalAlpha = 0.62;
-      ctx.setLineDash([Math.max(4, size * 0.022), Math.max(3, size * 0.016)]);
-      ctx.lineWidth = Math.max(1.5, size * 0.0075);
-      ctx.strokeStyle = theme.tagInk;
+      rr(ctx, -w / 2, -h / 2, w, h, Math.min(12, h * 0.38));
+      ctx.fillStyle = 'rgba(255, 252, 244, 0.78)';
+      ctx.fill();
+      ctx.restore();
+      // 또렷한 2px 점선 테두리
+      ctx.save();
+      ctx.setLineDash([Math.max(5, size * 0.022), Math.max(3, size * 0.016)]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(140, 96, 52, 0.72)';
       rr(ctx, -w / 2, -h / 2, w, h, Math.min(12, h * 0.38));
       ctx.stroke();
       ctx.restore();
-      ctx.globalAlpha = 0.42;
-      ctx.fillStyle = theme.tagInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      // 진한 갈색 글씨
+      ctx.fillStyle = '#6B4423'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(hintTxt, 0, 2);
       // 인라인 편집 터치 영역 — 이름표와 같은 규칙(프레임 회전·이름표 회전 반영)
       const c0 = Math.cos(tg.rot), s0 = Math.sin(tg.rot);
@@ -6666,6 +6674,141 @@
     return api;
   }
 
+  // ============================================================
+  // 8-C. 📷 사진 파일 로더 — 3단 안전 복구 (#photo-input · #bg-input 공통 · 2026-12-29)
+  //   · 안드로이드 삼성/크롬/카톡 인앱 카메라 원본(12~50MP · 4~30MB · EXIF 회전) 대응
+  //   · ① createImageBitmap(EXIF from-image + 1400px 리사이즈) → ② objectURL Image → ③ FileReader dataURL
+  //   · 결과는 긴 변 ≤1400px 캔버스(naturalWidth/Height 부여) — drawImage·임시저장 압축 모두 그대로 호환
+  //   · 100% 기기 안에서만 처리 (서버 전송 0건)
+  // ============================================================
+  const PHOTO_FILE_MAX = 40 * 1024 * 1024;   // 40MB (고화소 카메라 JPG 대응 · 기존 25MB)
+  const PHOTO_LOAD_MAX = 1400;               // 로딩 시 긴 변 최대 px (출력 1280×960 보다 여유 · 모바일 메모리 보호)
+  let photoLoadSeq = 0, bgLoadSeq = 0;       // 최신 선택만 반영 (이전 선택의 늦은 완료 무시)
+  let userPickedPhoto = false;               // 카메라에서 새 사진을 고름 → 늦게 끝난 임시저장 복원이 덮어쓰지 않게
+  let userPickedBg = false;                  // 배경 사진도 동일
+
+  // 그릴 수 있는 원본(ImageBitmap·Image·canvas) → 긴 변 ≤ PHOTO_LOAD_MAX 캔버스
+  function photoDownscale(src, w, h) {
+    const sw = w || src.width || src.naturalWidth || 0, sh = h || src.height || src.naturalHeight || 0;
+    if (!sw || !sh) return null;
+    const k = Math.min(1, PHOTO_LOAD_MAX / Math.max(sw, sh));
+    const tw = Math.max(1, Math.round(sw * k)), th = Math.max(1, Math.round(sh * k));
+    const cv = document.createElement('canvas');
+    cv.width = tw; cv.height = th;
+    let ctx = null;
+    try { ctx = cv.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return null;
+    ctx.drawImage(src, 0, 0, tw, th);
+    try { cv.naturalWidth = tw; cv.naturalHeight = th; } catch (e) { /* noop */ }
+    return cv;
+  }
+  function photoBitmapToCanvas(bmp) {
+    if (!bmp) return null;
+    const w = bmp.width || 0, h = bmp.height || 0;
+    let out = null;
+    if (w && h) { try { out = photoDownscale(bmp, w, h); } catch (e) { out = null; } }
+    try { if (out && bmp.close) bmp.close(); } catch (e) { /* noop */ }
+    return out;
+  }
+  // ① createImageBitmap — EXIF 회전 반영 + 디코딩 단계에서 1400px 로 축소 (가장 메모리 안전)
+  function photoLoadStageBitmap(f) {
+    return new Promise(function (resolve, reject) {
+      if (typeof createImageBitmap !== 'function') { reject(new Error('no-createImageBitmap')); return; }
+      let p;
+      try {
+        p = createImageBitmap(f, { imageOrientation: 'from-image', resizeWidth: PHOTO_LOAD_MAX, resizeQuality: 'high' });
+      } catch (e) { reject(e); return; }
+      Promise.resolve(p).then(function (bmp) {
+        const out = photoBitmapToCanvas(bmp);
+        if (out) resolve(out); else reject(new Error('bitmap-draw'));
+      }, function () {
+        // 옵션(리사이즈) 미지원 구형 WebView → 옵션 없이 한 번 더
+        let p2;
+        try { p2 = createImageBitmap(f); } catch (e2) { reject(e2 || new Error('bitmap-load')); return; }
+        Promise.resolve(p2).then(function (bmp) {
+          const out = photoBitmapToCanvas(bmp);
+          if (out) resolve(out); else reject(new Error('bitmap-draw'));
+        }, function (e2) { reject(e2 || new Error('bitmap-load')); });
+      });
+    });
+  }
+  // ② objectURL → Image → 1400px 축소
+  function photoLoadStageObjectURL(f) {
+    return new Promise(function (resolve, reject) {
+      let url = '';
+      try { url = URL.createObjectURL(f); } catch (e) { reject(e); return; }
+      if (!url) { reject(new Error('no-objecturl')); return; }
+      const img = new Image();
+      img.onload = function () {
+        let out = null;
+        try { out = photoDownscale(img, img.naturalWidth || img.width, img.naturalHeight || img.height); } catch (e) { out = null; }
+        try { URL.revokeObjectURL(url); } catch (e) { /* noop */ }
+        if (out) resolve(out); else reject(new Error('objurl-draw'));
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } reject(new Error('objurl-load')); };
+      img.src = url;
+    });
+  }
+  // ③ FileReader.readAsDataURL → Image → 1400px 축소 (최후 폴백)
+  function photoLoadStageFileReader(f) {
+    return new Promise(function (resolve, reject) {
+      if (typeof FileReader === 'undefined') { reject(new Error('no-filereader')); return; }
+      let fr;
+      try { fr = new FileReader(); } catch (e) { reject(e); return; }
+      fr.onload = function () {
+        const dataUrl = String(fr.result || '');
+        if (!dataUrl) { reject(new Error('filereader-empty')); return; }
+        const img = new Image();
+        img.onload = function () {
+          let out = null;
+          try { out = photoDownscale(img, img.naturalWidth || img.width, img.naturalHeight || img.height); } catch (e) { out = null; }
+          if (out) resolve(out); else reject(new Error('filereader-draw'));
+        };
+        img.onerror = function () { reject(new Error('filereader-load')); };
+        img.src = dataUrl;
+      };
+      fr.onerror = function () { reject(fr.error || new Error('filereader-error')); };
+      fr.onabort = function () { reject(new Error('filereader-abort')); };
+      try { fr.readAsDataURL(f); } catch (e) { reject(e); }
+    });
+  }
+  // 3단 순차 복구 — 모두 실패해야 reject (원인은 console.warn 에만 남긴다 · 화면 문구는 깔끔하게)
+  function loadImageFileRobust(f) {
+    return photoLoadStageBitmap(f).catch(function (e1) {
+      return photoLoadStageObjectURL(f).catch(function (e2) {
+        return photoLoadStageFileReader(f).catch(function (e3) {
+          const err = new Error('photo-load-failed');
+          err.cause = [String((e1 && e1.message) || e1), String((e2 && e2.message) || e2), String((e3 && e3.message) || e3)];
+          try { console.warn('[card] 사진 열기 3단 모두 실패:', err.cause.join(' / ')); } catch (e) { /* noop */ }
+          throw err;
+        });
+      });
+    });
+  }
+  // 고른 파일 처리 (사진·배경 공통) — 타입·용량 검사 → 3단 로더 → 성공/실패 뒤에만 input.value 클리어
+  function handlePickedPhotoFile(f, input, isBg) {
+    if (!f || !input) return;
+    // 빈 MIME(type === '') 은 일부 안드로이드 카메라 인텐트에서 오므로 허용한다
+    if (f.type && f.type.indexOf('image/') !== 0) { setStatus(t('errPhotoType'), true); input.value = ''; return; }
+    if (f.size > PHOTO_FILE_MAX) { setStatus(t('errPhotoSize'), true); input.value = ''; return; }
+    const seq = isBg ? ++bgLoadSeq : ++photoLoadSeq;
+    // 카메라에서 돌아온 직후 — 늦게 끝난 임시저장 복원이 새 사진을 덮어쓰지 않게 표시
+    if (isBg) userPickedBg = true; else userPickedPhoto = true;
+    loadImageFileRobust(f).then(function (img) {
+      if (seq !== (isBg ? bgLoadSeq : photoLoadSeq)) return;   // 그사이 다른 사진을 골랐다 — 최신 선택이 처리한다
+      if (isBg) setCustomBg(img, '');
+      else setPhoto(img, { name: f.name || '' });
+      setStatus('');
+      // 동기 클리어 금지 — 로딩이 끝난 뒤에만 비운다 (인앱 WebView 파일 참조 보호 · 같은 사진 재선택 가능)
+      try { input.value = ''; } catch (e) { /* noop */ }
+    }).catch(function () {
+      if (seq !== (isBg ? bgLoadSeq : photoLoadSeq)) return;
+      if (isBg) userPickedBg = false; else userPickedPhoto = false;
+      setStatus(t('errPhotoOpen'), true);
+      try { input.value = ''; } catch (e) { /* noop */ }
+    });
+  }
+
   function bindUI() {
     // 캐릭터 얼굴 칩 (가로 스와이프 줄) — 칩은 세계 탭마다 다시 그리므로 스트립에 위임
     const mascotStrip = document.getElementById('mascot-strip');
@@ -6697,16 +6840,10 @@
         if (state.customBg && !state.customBgOn) { activateCustomBg(); return; }
         bgInput.click();
       });
+      // 📷 사진·🖼️ 배경 공통 처리 — 3단 안전 로더 · input.value 클리어는 로딩 후 (2026-12-29)
       bgInput.addEventListener('change', function () {
         const f = bgInput.files && bgInput.files[0];
-        if (!f) return;
-        if (f.type && f.type.indexOf('image/') !== 0) { setStatus(t('errPhotoType'), true); bgInput.value = ''; return; }
-        const url = URL.createObjectURL(f);       // 기기 안 objectURL — 서버 전송 0건
-        const img = new Image();
-        img.onload = function () { setCustomBg(img, url); setStatus(''); };
-        img.onerror = function () { URL.revokeObjectURL(url); setStatus(t('errPhotoOpen'), true); };
-        img.src = url;
-        bgInput.value = '';
+        handlePickedPhotoFile(f, bgInput, true);
       });
     }
     // 자동 포즈
@@ -6719,18 +6856,7 @@
     const photoInput = document.getElementById('photo-input');
     photoInput.addEventListener('change', function () {
       const f = photoInput.files && photoInput.files[0];
-      if (!f) return;
-      if (f.type && f.type.indexOf('image/') !== 0) { setStatus(t('errPhotoType'), true); photoInput.value = ''; return; }
-      if (f.size > 25 * 1024 * 1024) { setStatus(t('errPhotoSize'), true); photoInput.value = ''; return; }
-      const url = URL.createObjectURL(f);
-      const img = new Image();
-      img.onload = function () { URL.revokeObjectURL(url); setPhoto(img, { name: f.name }); setStatus(''); };
-      img.onerror = function () {
-        URL.revokeObjectURL(url);
-        setStatus(t('errPhotoOpen'), true);
-      };
-      img.src = url;
-      photoInput.value = '';
+      handlePickedPhotoFile(f, photoInput, false);
     });
     // 캐릭터 조절
     document.getElementById('char-minus').addEventListener('click', function () { setCharScale(state.char.scale / 1.12); });
@@ -7043,6 +7169,9 @@
     draftLastSig = JSON.stringify(draftStateSnapshot());
     draftWatchNext = 0;
     draftReady = true;
+    // 복원이 끝나기 전에 카메라에서 사진을 막 골랐다면 — 기준선에 묻히지 않고 바로 임시저장한다
+    if (userPickedPhoto && state.photo) { draftPhotoDirty = true; draftLastPhotoRef = null; draftSchedule(); }
+    if (userPickedBg && state.customBg) { draftBgDirty = true; draftLastBgRef = null; draftSchedule(); }
   }
 
   // ---- 이미지: 1024px JPEG 로 압축해 IndexedDB 에 (localStorage 5MB 한도 회피) ----
@@ -7182,6 +7311,8 @@
         rec = JSON.parse(raw);
       } catch (e) { rec = null; }
       if (!rec || typeof rec !== 'object' || !rec.state || typeof rec.state !== 'object') { resolve(false); return; }
+      // 이미 카메라에서 사진·배경을 고른 뒤라면 — 복원이 새 사진을 지우거나 덮어쓰지 않게 건너뛴다
+      if (userPickedPhoto || userPickedBg) { resolve(false); return; }
       draftRestoring = true;
       const epoch = draftEpoch;
       let meta;
@@ -7196,6 +7327,7 @@
           if (!r) return;
           try { URL.revokeObjectURL(r.url); } catch (e) { /* noop */ }
           if (epoch !== draftEpoch) return;
+          if (userPickedPhoto) return;   // 카메라에서 막 고른 사진이 있으면 늦게 끝난 복원이 덮어쓰지 않는다
           state.photo = r.img;
           state.isSample = false;
           dirty = true;
@@ -7204,7 +7336,7 @@
       if (rec.hasBg) {
         jobs.push(idbGet('bg').then(blobToImage).then(function (r) {
           if (!r) return;
-          if (epoch !== draftEpoch) { try { URL.revokeObjectURL(r.url); } catch (e) { /* noop */ } return; }
+          if (epoch !== draftEpoch || userPickedBg) { try { URL.revokeObjectURL(r.url); } catch (e) { /* noop */ } return; }
           if (meta.bgOn) setCustomBg(r.img, r.url);
           else { state.customBg = r.img; state.customBgUrl = r.url; state.customBgOn = false; syncBgDotUI(); }
           dirty = true;
@@ -7232,6 +7364,7 @@
     draftReady = false;
     draftRestoring = true;
     draftPhotoDirty = false; draftBgDirty = false; draftImgQueued = false;
+    userPickedPhoto = false; userPickedBg = false;
     // 1) 저장본 삭제 (localStorage + IndexedDB)
     try { localStorage.removeItem(DRAFT_LS_KEY); } catch (e) { /* noop */ }
     try { idbClear().catch(function () {}); } catch (e) { /* noop */ }
@@ -7392,6 +7525,7 @@
         ribbonOx: state.ribbonOx, ribbonOy: state.ribbonOy, ribbonLines: lastRibbon ? lastRibbon.lines : 0,
         bubbleOx: state.bubbleOx, bubbleOy: state.bubbleOy,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
+        photoW: state.photo ? (state.photo.naturalWidth || state.photo.width || 0) : 0, photoH: state.photo ? (state.photo.naturalHeight || state.photo.height || 0) : 0,
         auto: state.auto, poseIdx: state.poseIdx,
         flip: state.char.flip, charScale: state.char.scale, charOx: state.char.ox, charOy: state.char.oy, charRot: state.char.rot, charRotSteps: state.char.rotSteps,
         frameRotSteps: state.frameRotSteps,

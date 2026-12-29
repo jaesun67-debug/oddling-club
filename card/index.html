@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229ab">
+<link rel="stylesheet" href="styles.css?v=20261229ac">
 </head>
 <body>
 
@@ -142,10 +142,10 @@
     <!-- ① 캔버스 바로 아래 첫 줄 — [📷 내 사진] | [🖼️ 배경 사진] 50:50 반반 알약 2개 (메시지 입력칸은 삭제 · 리본·말풍선·이름표를 카드에서 톡! 편집) -->
     <div class="row row-input">
       <label class="btn photo-btn" for="photo-input"><span data-i18n="photoBtn">📷 내 사진</span>
-        <input id="photo-input" type="file" accept="image/*" hidden>
+        <input id="photo-input" class="sr-file-input" type="file" accept="image/*" tabindex="-1">
       </label>
       <button id="bg-photo-btn" class="btn photo-btn bg-photo-btn" type="button" data-i18n="bgPhotoBtn" data-i18n-aria="bgPhotoAria" aria-label="배경 사진 고르기">🖼️ 배경 사진</button>
-      <input id="bg-input" type="file" accept="image/*" hidden aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
+      <input id="bg-input" class="sr-file-input" type="file" accept="image/*" tabindex="-1" aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
     </div>
 
     <!-- ①-2. 세계 탭 — 기본은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침 · 탭을 누를 때 그 세계 캐릭터만 lazy load)
@@ -300,6 +300,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229ab"></script>
+<script src="app.js?v=20261229ac"></script>
 </body>
 </html>
