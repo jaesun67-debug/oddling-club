@@ -615,8 +615,10 @@ textarea.txt.two-lines{padding-top:3px}
 /* ---------- ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!) ----------
  *   · position:fixed 로 .panel 과 정확히 같은 사각형을 덮는다 (JS positionStickerDrawer 가 left/top/width/height 를 맞춤)
  *   · 열려 있는 동안 .panel 은 visibility:hidden 으로 자리만 유지 → 위 카드는 그대로 · 세로 스크롤 0px
- *   · [머리 ✨ 스티커 · n/8 · ✕] [스티커 칩 1페이지 4×2(8) · 2페이지 4×3(12)] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료] */
+ *   · [머리 ✨ 스티커 · n/15 · ✕] [스티커 칩 20종 한 격자 4×5 세로 스크롤 · 창 높이 = 2줄 + 3번째 줄 살짝(peek)] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료]
+ *   · 20261229am: 1/2 페이지 나누기 삭제 — 20종 전체를 한 격자 세로 스크롤로 한눈에 쭉 (페이지 버튼 0 · 가로 스크롤 0) */
 .sticker-drawer{
+  --stk-chip-h:54px;--stk-gap:4px;--stk-peek:18px;
   position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
   display:flex;flex-direction:column;justify-content:center;gap:5px;
   padding:8px 9px;border-radius:var(--radius-panel);
@@ -628,26 +630,21 @@ body.sticker-drawer-open{overflow:hidden}
 body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
 .sticker-title{font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap}
-/* ✨ 2페이지 전환 — 머리 줄 안에 ‹ ● ○ › (0px 세로 증가 · 페이지 1 = 4×2 · 페이지 2 = 4×3 한 화면) */
-.sticker-pager{margin-left:auto;display:inline-flex;align-items:center;gap:2px;flex:none}
-.sticker-page-btn{width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#6B4A3A;font:inherit;font-size:14px;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
-.sticker-page-btn:disabled{opacity:.3;cursor:default;box-shadow:none}
-.sticker-page-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
-@media (hover:hover){ .sticker-page-btn:not(:disabled):hover{background:#FFF1D6} }
-.sticker-dots{display:inline-flex;align-items:center;gap:4px;padding:0 2px}
-.sticker-dot{width:8px;height:8px;padding:0;border-radius:50%;border:1.5px solid #D9A7B4;background:#FFFCF6;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:width .15s ease, background-color .15s ease, border-color .15s ease}
-.sticker-dot.is-on{width:17px;border-radius:999px;background:#E9809A;border-color:#D45E7E}
-.sticker-count{margin-left:0;font-size:10.5px;font-weight:800;color:#8D3850;background:var(--pink-soft);border:1.5px solid #F3BECA;border-radius:999px;padding:1px 7px;line-height:1.25;white-space:nowrap}
+/* 20261229am: 페이지 나누기(‹ ● ○ ›) 삭제 — 머리 줄은 [✨ 스티커 · (빈칸) · n/15 · ✕] */
+.sticker-count{margin-left:auto;font-size:10.5px;font-weight:800;color:#8D3850;background:var(--pink-soft);border:1.5px solid #F3BECA;border-radius:999px;padding:1px 7px;line-height:1.25;white-space:nowrap}
 .sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-close:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
-/* 좌우 스와이프 2페이지 — 스크롤 컨테이너 높이 = 2페이지 3줄에 맞춤 (서랍 안에 0px 넘침 · 2026-12-29 al) · 페이지 1 = 4×2(8종) · 페이지 2 = 4×3(12종 · 20종) */
-.sticker-pages{flex:none;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
-.sticker-pages::-webkit-scrollbar{display:none}
-.sticker-chips{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0;align-content:start;scroll-snap-align:start;scroll-snap-stop:always}
+/* 세로 스크롤 한 격자 — 20종 전체 4열×5줄 (20261229am · 페이지 나누기 삭제)
+ *   · 스크롤 창 높이 = 칩 2줄 + 간격 + peek(3번째 줄 윗부분이 살짝 걸려 보인다) → 글로 설명 안 해도 "밑에 더 있네!"
+ *   · 세로 스크롤(엄지로 밀기 쉬움) · 가로 스크롤 0 · 라벨 안 잘림 · 위아래 auto 여백으로 머리·조작 줄 사이 가운데 정렬 */
+.sticker-scroll{flex:none;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 2 + var(--stk-gap) + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.sticker-scroll::-webkit-scrollbar{display:none}
+@media (min-width:980px){ .sticker-scroll{scrollbar-width:thin;scrollbar-color:#E5D6BF transparent} .sticker-scroll::-webkit-scrollbar{display:block;width:6px} .sticker-scroll::-webkit-scrollbar-thumb{background:#E5D6BF;border-radius:999px} }
+.sticker-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--stk-gap);align-content:start;min-width:0}
 .sticker-chip{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  min-width:0;height:54px;padding:2px 2px 3px;border-radius:13px;
+  min-width:0;height:var(--stk-chip-h);padding:2px 2px 3px;border-radius:13px;
   border:1.5px solid #ECE1CF;background:#FFFCF6;color:var(--ink);
   font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;line-height:1.05;white-space:nowrap;cursor:pointer;
   box-shadow:var(--shadow-chip);-webkit-tap-highlight-color:transparent;
@@ -657,8 +654,8 @@ body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-chip:disabled{opacity:.38;cursor:default}
 @media (hover:hover){ .sticker-chip:not(:disabled):hover{background:#FFF4F7;border-color:#F0B8C6} }
 .sticker-prev{display:block;width:32px;height:32px;pointer-events:none}
-.sticker-hint{margin:0;margin-top:auto;flex:none;min-height:15px;font-size:10.5px;font-weight:700;color:#8A7560;letter-spacing:-.2px;line-height:1.25;text-align:center;word-break:keep-all}
-.sticker-ctrls{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.sticker-hint{margin:0;flex:none;min-height:15px;font-size:10.5px;font-weight:700;color:#8A7560;letter-spacing:-.2px;line-height:1.25;text-align:center;word-break:keep-all}
+.sticker-ctrls{flex:none;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
 .sticker-ctrls.is-empty .sticker-group,
 .sticker-ctrls.is-empty .sticker-cbtn.del{opacity:.42}
 .sticker-group{flex:none;display:inline-flex;gap:3px}
@@ -1096,15 +1093,15 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
   /* ✨ 스티커 서랍 — 데스크톱은 .panel(356×451) 자리를 다 덮으므로 칩·버튼을 조금 더 크게: 머리·칩은 위, 안내·조작은 아래 */
-  .sticker-drawer{justify-content:flex-start;gap:8px;padding:14px 14px 12px}
+  .sticker-drawer{justify-content:flex-start;gap:8px;padding:14px 14px 12px;--stk-chip-h:68px;--stk-gap:6px;--stk-peek:22px}
+  /* 데스크톱: 머리 바로 아래에서 격자가 시작 · 안내·조작 줄은 바닥 고정 (좁은 폰은 가운데 정렬 유지) */
+  .sticker-scroll{margin-top:0}
+  .sticker-hint{margin-top:auto}
+  .sticker-ctrls{margin-top:0}
   .sticker-title{font-size:17px}
   .sticker-count{font-size:11.5px;padding:2px 9px}
   .sticker-close{width:30px;height:30px;font-size:14px}
-  .sticker-page-btn{width:25px;height:25px;font-size:16px}
-  .sticker-dot{width:9px;height:9px}
-  .sticker-dot.is-on{width:19px}
-  .sticker-chips{gap:6px}
-  .sticker-chip{height:68px;font-size:12.5px;border-radius:15px;gap:2px}
+  .sticker-chip{font-size:12.5px;border-radius:15px;gap:2px}
   .sticker-prev{width:42px;height:42px}
   .sticker-hint{font-size:12px;min-height:17px}
   .sticker-ctrls{gap:6px}

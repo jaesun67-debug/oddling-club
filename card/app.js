@@ -155,8 +155,8 @@
       editDone: '✓ 완료',
       stickerToggle: '스티커', stickerToggleAria: '스티커 — 카드에 귀여운 미니 스티커 붙이기',
       stickerDrawerAria: '스티커 서랍', stickerCloseAria: '스티커 서랍 닫기', stickerChipsAria: '스티커 고르기',
-      stickerMax: '스티커는 최대 8개까지 붙일 수 있어요!',
-      stickerHint: '스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 8개)',
+      stickerMax: '스티커는 최대 15개까지 붙일 수 있어요!',
+      stickerHint: '스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 15개)',
       stickerSelHint: '{name} 스티커 선택됨 — 끌어서 옮기고 아래 －/＋ · ↺/↻ 로 꾸며 보세요',
       stickerSizeAria: '스티커 크기', stickerMinusAria: '스티커 작게', stickerPlusAria: '스티커 크게',
       stickerRotAria: '스티커 회전', stickerRotLeftAria: '스티커 왼쪽으로 10도 회전', stickerRotRightAria: '스티커 오른쪽으로 10도 회전',
@@ -168,7 +168,6 @@
       st_trumpet: '트럼펫',
       st_balloon: '풍선',
       st_trophy: '트로피',
-      stickerPagerAria: '스티커 페이지', stickerPrevAria: '이전 스티커 페이지', stickerNextAria: '다음 스티커 페이지', stickerPage1Aria: '1페이지', stickerPage2Aria: '2페이지', stickerChips2Aria: '스티커 고르기 — 다음 페이지',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -443,8 +442,8 @@
       editDone: '✓ Done',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — add cute mini stickers to the card',
       stickerDrawerAria: 'Sticker drawer', stickerCloseAria: 'Close sticker drawer', stickerChipsAria: 'Choose a sticker',
-      stickerMax: 'You can add up to 8 stickers!',
-      stickerHint: 'Tap a sticker to pop it onto the card! Drag it anywhere with your finger (up to 8)',
+      stickerMax: 'You can add up to 15 stickers!',
+      stickerHint: 'Tap a sticker to pop it onto the card! Drag it anywhere with your finger (up to 15)',
       stickerSelHint: '{name} sticker selected — drag to move, use －/＋ · ↺/↻ below',
       stickerSizeAria: 'Sticker size', stickerMinusAria: 'Smaller sticker', stickerPlusAria: 'Bigger sticker',
       stickerRotAria: 'Rotate sticker', stickerRotLeftAria: 'Rotate sticker left 10°', stickerRotRightAria: 'Rotate sticker right 10°',
@@ -456,7 +455,6 @@
       st_trumpet: 'Trumpet',
       st_balloon: 'Balloon',
       st_trophy: 'Trophy',
-      stickerPagerAria: 'Sticker pages', stickerPrevAria: 'Previous sticker page', stickerNextAria: 'Next sticker page', stickerPage1Aria: 'Page 1', stickerPage2Aria: 'Page 2', stickerChips2Aria: 'Choose a sticker — next page',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -730,8 +728,8 @@
       editDone: '✓ Listo',
       stickerToggle: 'Stickers', stickerToggleAria: 'Stickers — pega mini stickers en tu tarjeta',
       stickerDrawerAria: 'Cajón de stickers', stickerCloseAria: 'Cerrar cajón de stickers', stickerChipsAria: 'Elegir sticker',
-      stickerMax: '¡Puedes pegar hasta 8 stickers!',
-      stickerHint: '¡Toca un sticker para pegarlo en el centro! Arrástralo con el dedo a donde quieras (máx. 8)',
+      stickerMax: '¡Puedes pegar hasta 15 stickers!',
+      stickerHint: '¡Toca un sticker para pegarlo en el centro! Arrástralo con el dedo a donde quieras (máx. 15)',
       stickerSelHint: 'Sticker {name} seleccionado — arrástralo y ajústalo con －/＋ · ↺/↻',
       stickerSizeAria: 'Tamaño del sticker', stickerMinusAria: 'Sticker más pequeño', stickerPlusAria: 'Sticker más grande',
       stickerRotAria: 'Rotar sticker', stickerRotLeftAria: 'Rotar sticker a la izquierda 10°', stickerRotRightAria: 'Rotar sticker a la derecha 10°',
@@ -743,7 +741,6 @@
       st_trumpet: 'Trompeta',
       st_balloon: 'Globo',
       st_trophy: 'Trofeo',
-      stickerPagerAria: 'Páginas de stickers', stickerPrevAria: 'Página anterior de stickers', stickerNextAria: 'Página siguiente de stickers', stickerPage1Aria: 'Página 1', stickerPage2Aria: 'Página 2', stickerChips2Aria: 'Elegir sticker — página siguiente',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -1017,8 +1014,8 @@
       editDone: '✓ 完了',
       stickerToggle: 'シール', stickerToggleAria: 'シール — カードに可愛いミニシールを貼る',
       stickerDrawerAria: 'シール棚', stickerCloseAria: 'シール棚を閉じる', stickerChipsAria: 'シールを選ぶ',
-      stickerMax: 'シールは最大8枚まで貼れます！',
-      stickerHint: 'シールをタップでカード中央にペタッ！指でドラッグしてどこへでも動かせます（最大8枚）',
+      stickerMax: 'シールは最大15枚まで貼れます！',
+      stickerHint: 'シールをタップでカード中央にペタッ！指でドラッグしてどこへでも動かせます（最大15枚）',
       stickerSelHint: '「{name}」シールを選択中 — ドラッグで移動、下の －/＋・↺/↻ で調整',
       stickerSizeAria: 'シールの大きさ', stickerMinusAria: 'シールを小さく', stickerPlusAria: 'シールを大きく',
       stickerRotAria: 'シールを回転', stickerRotLeftAria: 'シールを左に10度回転', stickerRotRightAria: 'シールを右に10度回転',
@@ -1030,7 +1027,6 @@
       st_trumpet: 'トランペット',
       st_balloon: '風船',
       st_trophy: 'トロフィー',
-      stickerPagerAria: 'シールページ', stickerPrevAria: '前のシールページ', stickerNextAria: '次のシールページ', stickerPage1Aria: '1ページ', stickerPage2Aria: '2ページ', stickerChips2Aria: 'シールを選ぶ — 次のページ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -1304,8 +1300,8 @@
       editDone: '✓ 完成',
       stickerToggle: '贴纸', stickerToggleAria: '贴纸 — 在卡片上贴可爱的迷你贴纸',
       stickerDrawerAria: '贴纸抽屉', stickerCloseAria: '关闭贴纸抽屉', stickerChipsAria: '选择贴纸',
-      stickerMax: '贴纸最多可以贴 8 个！',
-      stickerHint: '点一下贴纸就会贴到卡片中央！用手指拖到任何位置（最多 8 个）',
+      stickerMax: '贴纸最多可以贴 15 个！',
+      stickerHint: '点一下贴纸就会贴到卡片中央！用手指拖到任何位置（最多 15 个）',
       stickerSelHint: '已选中「{name}」贴纸 — 拖动移动，用下方 －/＋ · ↺/↻ 调整',
       stickerSizeAria: '贴纸大小', stickerMinusAria: '缩小贴纸', stickerPlusAria: '放大贴纸',
       stickerRotAria: '旋转贴纸', stickerRotLeftAria: '贴纸向左旋转10度', stickerRotRightAria: '贴纸向右旋转10度',
@@ -1317,7 +1313,6 @@
       st_trumpet: '小号',
       st_balloon: '气球',
       st_trophy: '奖杯',
-      stickerPagerAria: '贴纸页', stickerPrevAria: '上一页贴纸', stickerNextAria: '下一页贴纸', stickerPage1Aria: '第1页', stickerPage2Aria: '第2页', stickerChips2Aria: '选择贴纸 — 下一页',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -1630,7 +1625,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229al';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229am';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -5074,13 +5069,13 @@
   //   · 1페이지(기존): 왕관 · 선글라스 · 하트 · 별 · 복 · 꽃 · 리본 · 반짝이
   //   · 2페이지: 폭죽 · 네잎클로버 · 케이크 · 선물 · 돈주머니 · 불꽃 · 엄지척 · 뽀뽀 (8종) + 팡파레 · 트럼펫 · 풍선 · 트로피 (4종 · 2026-12-29 al) = 12종
   //   · 모두 흰 다이컷 테두리 + 그림자 + 젤리 광택 — 서랍 페이지 1 = 4×2(8), 페이지 2 = 4×3(12) 한 화면, 좌우 스와이프·‹ ›·도트로 2페이지
-  //   · state.stickers[] (최대 8개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
+  //   · 20261229am: 서랍 페이지 나누기 삭제 → 20종 전체가 한 격자(4열×5줄) 세로 스크롤 · 최대 15개
+  //   · state.stickers[] (최대 15개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
   // ============================================================
-  const STICKER_MAX = 8;
+  const STICKER_MAX = 15;
   const STICKER_IDS = ['crown', 'shades', 'heart', 'star', 'bok', 'flower', 'bow', 'sparkle',
     'party', 'clover', 'cake', 'gift', 'money', 'fire', 'thumb', 'kiss',
     'party_popper', 'trumpet', 'balloon', 'trophy'];
-  const STICKER_PAGES = 2;
   // w·h = 기본 크기(논리 px) 겸 터치 판정 상자 · rot0 = 붙자마자 살짝 기울인 첫 각도
   const STICKER_DEFS = {
     crown:   { w: 152, h: 119, rot0: -0.10 },
@@ -5110,7 +5105,6 @@
   let stickerSeq = 0;            // 스티커 id 발급기 (임시저장에는 kind·x·y·size·rot 만 저장)
   let stickersOpen = false;      // 스티커 서랍 열림 여부
   let selectedStickerId = null;  // 지금 고른 스티커 id
-  let stickerPage = 0;           // 스티커 서랍 페이지 (0 = 8종 · 1 = 12종) · 좌우 스와이프
 
   // 4각 반짝임 (fill: 색 문자열 또는 [중심, 가운데, 끝] 그라데이션)
   function stSparkle4(ctx, x, y, R, rot, fill, glow) {
@@ -7948,7 +7942,7 @@
   // ============================================================
   // 6-D. ✨ 미니 스티커 서랍 — 탭해서 카드 중앙에 톡! · 손가락으로 끌어 이동 · 고른 스티커만 크기/회전/삭제
   //   · ✨ 스티커 알약(세계 탭 줄 오른쪽) → 하단 .panel 자리를 서랍이 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴!)
-  //   · state.stickers[] 최대 8개 · 자동 임시저장(oddling_card_draft_v1)에 stickers[] 로 저장·복원 · ↺ 초기화 시 비워짐
+  //   · state.stickers[] 최대 15개 · 자동 임시저장(oddling_card_draft_v1)에 stickers[] 로 저장·복원 · ↺ 초기화 시 비워짐
   //   · 사진 출력(1280×960 JPEG) · 영상 저장(MP4/WebM) · GIF 는 renderScene 을 타므로 스티커가 그대로 선명하게 찍힌다
   // ============================================================
   function stickerEls() {
@@ -7956,10 +7950,7 @@
       drawer: document.getElementById('sticker-drawer'),
       toggle: document.getElementById('sticker-toggle'),
       chips: document.getElementById('sticker-chips'),
-      pages: document.getElementById('sticker-pages'),
-      prev: document.getElementById('sticker-prev'),
-      next: document.getElementById('sticker-next'),
-      dots: Array.from(document.querySelectorAll('.sticker-dot')),
+      scroll: document.getElementById('sticker-scroll'),
       count: document.getElementById('sticker-count'),
       hint: document.getElementById('sticker-hint'),
       ctrls: document.getElementById('sticker-ctrls'),
@@ -8008,7 +7999,7 @@
     const full = n >= STICKER_MAX;
     if (els.count) els.count.textContent = n + ' / ' + STICKER_MAX;
     if (els.drawer) {
-      // 2페이지 모두(20종) 한 번에 비활성/활성 — 어느 페이지의 칩이든 최대 8개면 꺼진다
+      // 20종 칩 모두 한 번에 비활성/활성 — 최대 15개가 되면 전부 꺼진다
       els.drawer.querySelectorAll('.sticker-chip').forEach(function (b) {
         b.disabled = full;
         b.setAttribute('aria-disabled', full ? 'true' : 'false');
@@ -8020,28 +8011,6 @@
     [els.minus, els.plus, els.rotL, els.rotR, els.del].forEach(function (b) { if (b) b.disabled = !cur; });
     if (els.toggle) els.toggle.setAttribute('aria-pressed', stickersOpen ? 'true' : 'false');
     if (els.drawer) els.drawer.classList.toggle('has-sel', !!cur);
-    syncStickerPageUI();
-  }
-  // ✨ 2페이지 전환 — ‹ › 버튼·도트·좌우 스와이프 모두 여기로 모인다 (가로 스크롤 컨테이너 scroll-snap)
-  function syncStickerPageUI() {
-    const els = stickerEls();
-    els.dots.forEach(function (d, i) {
-      const on = i === stickerPage;
-      d.classList.toggle('is-on', on);
-      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-    });
-    if (els.prev) els.prev.disabled = stickerPage <= 0;
-    if (els.next) els.next.disabled = stickerPage >= STICKER_PAGES - 1;
-  }
-  function setStickerPage(idx, smooth) {
-    idx = clamp(idx | 0, 0, STICKER_PAGES - 1);
-    stickerPage = idx;
-    const pg = document.getElementById('sticker-pages');
-    if (pg) {
-      const left = idx * pg.clientWidth;
-      try { pg.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'instant' }); } catch (e) { pg.scrollLeft = left; }
-    }
-    syncStickerPageUI();
   }
   // 서랍은 .panel 자리를 정확히 덮는다 (position:fixed · 뷰포트 좌표 — 캡컷식 편집 패널과 같은 방식)
   function positionStickerDrawer() {
@@ -8063,9 +8032,6 @@
     d.style.top = top + 'px';
     d.style.width = Math.max(120, w) + 'px';
     d.style.height = Math.max(120, h) + 'px';
-    // 폭이 바뀌면 현재 페이지 위치를 다시 맞춘다 (회전·리사이즈에도 페이지 안 밀림)
-    const pg = document.getElementById('sticker-pages');
-    if (pg && pg.clientWidth) pg.scrollLeft = stickerPage * pg.clientWidth;
   }
   function openStickerDrawer() {
     if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
@@ -8077,7 +8043,8 @@
     if (els.drawer) els.drawer.hidden = false;
     if (document.body) document.body.classList.add('sticker-drawer-open');
     positionStickerDrawer();
-    setStickerPage(stickerPage, false);
+    // 열 때마다 맨 위(1줄째)부터 — 2줄 + 3번째 줄 살짝(peek)이 첫 화면
+    if (els.scroll) els.scroll.scrollTop = 0;
     syncStickerUI();
     dirty = true;
   }
@@ -8096,7 +8063,8 @@
     const d = STICKER_DEFS[kind];
     if (!d) return null;
     if (state.stickers.length >= STICKER_MAX) { syncStickerUI(); return null; }
-    const offs = [[0, 0], [104, 66], [-108, 70], [110, -64], [-112, -68], [0, 104], [0, -100], [150, 0]];
+    // 15개까지 겹치지 않게 카드 안에 퍼진 15자리 — 1~8은 기존 그대로(가운데 둘레) · 9~15는 카드 바깥 둘레로 넓게 퍼뜨려 서로 안 가림
+    const offs = [[0, 0], [104, 66], [-108, 70], [110, -64], [-112, -68], [0, 104], [0, -100], [150, 0], [-330, 0], [330, 0], [0, 230], [0, -230], [260, 180], [-260, 180], [260, -180]];
     const o = offs[state.stickers.length % offs.length];
     const st = {
       id: ++stickerSeq, kind: kind,
@@ -8178,25 +8146,6 @@
     if (els.rotL) els.rotL.addEventListener('click', function () { stepStickerRot(-1); });
     if (els.rotR) els.rotR.addEventListener('click', function () { stepStickerRot(1); });
     if (els.del) els.del.addEventListener('click', function () { deleteSelectedSticker(); });
-    if (els.prev) els.prev.addEventListener('click', function () { setStickerPage(stickerPage - 1, true); });
-    if (els.next) els.next.addEventListener('click', function () { setStickerPage(stickerPage + 1, true); });
-    els.dots.forEach(function (dot) {
-      dot.addEventListener('click', function () { setStickerPage(parseInt(dot.getAttribute('data-sticker-page'), 10) || 0, true); });
-    });
-    if (els.pages) {
-      // 좌우 스와이프·트랙패드 가로 굴림 → scroll-snap 이 페이지를 맞추면 도트·‹ › 상태도 따라온다
-      let pageRaf = 0;
-      els.pages.addEventListener('scroll', function () {
-        if (pageRaf) return;
-        pageRaf = requestAnimationFrame(function () {
-          pageRaf = 0;
-          const w = els.pages.clientWidth;
-          if (!w) return;
-          const idx = clamp(Math.round(els.pages.scrollLeft / w), 0, STICKER_PAGES - 1);
-          if (idx !== stickerPage) { stickerPage = idx; syncStickerPageUI(); }
-        });
-      }, { passive: true });
-    }
     if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     // 서랍 바깥 탭(캔버스 제외) → 닫힘 · Escape → 닫힘
     document.addEventListener('pointerdown', function (e) {
@@ -10326,7 +10275,7 @@
       // 🐾 2026-12-29 ai: 왼쪽 자리 투샷 모드 (모드 + 왼쪽 친구 상태)
       leftMode: s.leftMode === 'char' ? 'char' : 'photo',
       leftChar: { key: s.leftChar.key, scale: draftRound(s.leftChar.scale, 1000), flip: s.leftChar.flip === -1 ? -1 : 1, ox: draftRound(s.leftChar.ox, 100), oy: draftRound(s.leftChar.oy, 100), rotSteps: s.leftChar.rotSteps | 0 },
-      // ✨ 미니 스티커 8종 (최대 8개) — kind · 위치 · 크기 · 회전 그대로 저장·복원
+      // ✨ 미니 스티커 20종 (최대 15개) — kind · 위치 · 크기 · 회전 그대로 저장·복원
       stickers: (s.stickers || []).slice(0, STICKER_MAX).map(function (st) {
         return { kind: st.kind, x: draftRound(st.x, 10), y: draftRound(st.y, 10), size: draftRound(st.size, 10), rot: draftRound(st.rot, 1000) };
       }),
@@ -10503,7 +10452,7 @@
     state.bubbleRotSteps = clamp(Math.round(draftNum(s.bubbleRotSteps, 0)), -BUBBLE_ROT_STEPS_MAX, BUBBLE_ROT_STEPS_MAX);
     state.photoTagShape = resolveBubbleShape(s.photoTagShape);
     state.photoTagRotSteps = clamp(Math.round(draftNum(s.photoTagRotSteps, 0)), -BUBBLE_ROT_STEPS_MAX, BUBBLE_ROT_STEPS_MAX);
-    // ✨ 미니 스티커 복원 — 이상한 저장본도 검증·클램프 (최대 8개 · 아는 kind 만 · 좌표·크기 안전 범위)
+    // ✨ 미니 스티커 복원 — 이상한 저장본도 검증·클램프 (최대 15개 · 아는 kind 만 · 좌표·크기 안전 범위)
     state.stickers = [];
     selectedStickerId = null;
     if (Array.isArray(s.stickers)) {
@@ -10875,7 +10824,8 @@
       const tg = toggle ? toggle.getBoundingClientRect() : null;
       return {
         open: stickersOpen, selected: selectedStickerId, max: STICKER_MAX,
-        page: stickerPage, pages: STICKER_PAGES, kinds: STICKER_IDS.slice(),
+        kinds: STICKER_IDS.slice(),
+        scroll: (function () { const sc = document.getElementById('sticker-scroll'); return sc ? { top: Math.round(sc.scrollTop), clientH: sc.clientHeight, scrollH: sc.scrollHeight, canScroll: sc.scrollHeight > sc.clientHeight + 1, atEnd: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1 } : null; })(),
         list: state.stickers.map(function (s) {
           const d = STICKER_DEFS[s.kind] || { w: 100, h: 100 };
           return { id: s.id, kind: s.kind, x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: Math.round(s.size * 10) / 10, rot: Math.round((s.rot || 0) * 1000) / 1000, w: Math.round(s.size), h: Math.round(s.size * (d.h / d.w)) };
