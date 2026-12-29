@@ -277,6 +277,43 @@
       ps_em_angry: '흥! 삐쳤어!',
       ps_em_sleepy: '하암… 졸려…',
       ps_em_cheer: '파이팅! 응원해!',
+      // ===== 20261229aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 추가) =====
+      name_ongeulbok: '옹글복', tag_ongeulbok: '옹글복',
+      name_gampposil: '감뽀실', tag_gampposil: '감뽀실',
+      name_bodeumkong: '보듬콩', tag_bodeumkong: '보듬콩',
+      name_kkubeoksoe: '꾸벅쇠', tag_kkubeoksoe: '꾸벅쇠',
+      name_chambokman: '참복만', tag_chambokman: '참복만',
+      name_peolleokssi: '펄럭씨', tag_peolleokssi: '펄럭씨',
+      name_patoge: '파토게', tag_patoge: '파토게',
+      name_seuchimchi: '스침치', tag_seuchimchi: '스침치',
+      name_paru: '파루', tag_paru: '파루',
+      name_ropi: '로피', tag_ropi: '로피',
+      name_ulli: '울리', tag_ulli: '울리',
+      name_leti: '레티', tag_leti: '레티',
+      pl_ob_p1: '뚜껑 들썩', pl_ob_p2: '만세',
+      ps_ob_p1: '복이 넘쳐서 뚜껑이 들썩!', ps_ob_p2: '대박 팡팡!',
+      pl_gp_p1: '엄지척', pl_gp_p2: '세배',
+      ps_gp_p1: '올해는 좋은 감이 딱 와!', ps_gp_p2: '새해 복!',
+      pl_bk_p1: '방긋', pl_bk_p2: '손흔들',
+      ps_bk_p1: '우리 식구 다 같이 행복하자!', ps_bk_p2: '안녕~ 행복하자!',
+      pl_kb_p1: '세배', pl_kb_p2: '점프',
+      ps_kb_p1: '새해 복 많이 받으시소!', ps_kb_p2: '올해도 힘내소!',
+      pl_cm_p1: '참기', pl_cm_p2: '한숨',
+      ps_cm_p1: '아~ 그러셨구나^^', ps_cm_p2: '하아… 됐다 말자',
+      pl_pk_p1: '영업', pl_pk_p2: '퇴근',
+      ps_pk_p1: '어서오세요~ (영혼 퇴근)', ps_pk_p2: '퇴근이다~!!',
+      pl_pt_p1: '씨익', pl_pt_p2: '꿀잠',
+      ps_pt_p1: '약속 취소? 아 아쉽다(개꿀)', ps_pt_p2: '아무도 찾지 마…',
+      pl_sc_p1: '텅장', pl_sc_p2: '월급',
+      ps_sc_p1: '월급 들어… 나갔네?', ps_sc_p2: '드디어 왔다…!',
+      pl_pr_p1: '멍', pl_pr_p2: '하트',
+      ps_pr_p1: '나 지금… 너 생각하느라 멍해졌어.', ps_pr_p2: '좋아해!',
+      pl_rp_p1: '수줍', pl_rp_p2: '윙크',
+      ps_rp_p1: '괜히 꾸며봤어. 너 보러 가는 날이니까.', ps_rp_p2: '왔어!',
+      pl_ul_p1: '꼼지락', pl_ul_p2: '삐짐',
+      ps_ul_p1: '너 앞에서만 왜 자꾸 마음이 꼬이지?', ps_ul_p2: '흥, 몰라!',
+      pl_lt_p1: '포옹', pl_lt_p2: '인사',
+      ps_lt_p1: '네 하루에 도착한 제일 다정한 안부야.', ps_lt_p2: '고마워!',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
@@ -482,6 +519,43 @@
       ps_em_angry: 'Hmph! I\'m mad!',
       ps_em_sleepy: 'Yaaawn… sleepy…',
       ps_em_cheer: 'Fighting! You got this!',
+      // ===== 20261229aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 추가) =====
+      name_ongeulbok: 'Ongeulbok', tag_ongeulbok: 'ONGEULBOK',
+      name_gampposil: 'Gampposil', tag_gampposil: 'GAMPPOSIL',
+      name_bodeumkong: 'Bodeumkong', tag_bodeumkong: 'BODEUMKONG',
+      name_kkubeoksoe: 'Kkubeoksoe', tag_kkubeoksoe: 'KKUBEOKSOE',
+      name_chambokman: 'Chambokman', tag_chambokman: 'CHAMBOKMAN',
+      name_peolleokssi: 'Peolleokssi', tag_peolleokssi: 'PEOLLEOKSSI',
+      name_patoge: 'Patoge', tag_patoge: 'PATOGE',
+      name_seuchimchi: 'Seuchimchi', tag_seuchimchi: 'SEUCHIMCHI',
+      name_paru: 'Paru', tag_paru: 'PARU',
+      name_ropi: 'Ropi', tag_ropi: 'ROPI',
+      name_ulli: 'Ulli', tag_ulli: 'ULLI',
+      name_leti: 'Leti', tag_leti: 'LETI',
+      pl_ob_p1: 'Lid pop', pl_ob_p2: 'Hooray',
+      ps_ob_p1: 'So much luck the lid can\'t sit still!', ps_ob_p2: 'Ka-ching! Hooray!',
+      pl_gp_p1: 'Thumbs-up', pl_gp_p2: 'Bow',
+      ps_gp_p1: 'A good persimmon is coming your way this year!', ps_gp_p2: 'Happy New Year!',
+      pl_bk_p1: 'Smile', pl_bk_p2: 'Wave',
+      ps_bk_p1: 'Let\'s all be happy together, family!', ps_bk_p2: 'Hi~ let\'s be happy!',
+      pl_kb_p1: 'Bow', pl_kb_p2: 'Jump',
+      ps_kb_p1: 'Wishing you lots of luck this new year!', ps_kb_p2: 'Cheer up this year too!',
+      pl_cm_p1: 'Holding it in', pl_cm_p2: 'Sigh',
+      ps_cm_p1: 'Ah~ I see, I see^^', ps_cm_p2: 'Haa… never mind then',
+      pl_pk_p1: 'On duty', pl_pk_p2: 'Off duty',
+      ps_pk_p1: 'Welcome~ (soul already clocked out)', ps_pk_p2: 'Time to go home~!!',
+      pl_pt_p1: 'Smirk', pl_pt_p2: 'Napping',
+      ps_pt_p1: 'Date cancelled? Oh, what a shame (lol yes)', ps_pt_p2: 'Don\'t look for me…',
+      pl_sc_p1: 'Broke', pl_sc_p2: 'Payday',
+      ps_sc_p1: 'My paycheck came in… and left?', ps_sc_p2: 'Finally here…!',
+      pl_pr_p1: 'Zoned out', pl_pr_p2: 'Heart',
+      ps_pr_p1: 'I\'m… zoned out thinking of you.', ps_pr_p2: 'I like you!',
+      pl_rp_p1: 'Shy', pl_rp_p2: 'Wink',
+      ps_rp_p1: 'I dressed up for nothing. Today\'s the day I see you.', ps_rp_p2: 'You\'re here!',
+      pl_ul_p1: 'Squirm', pl_ul_p2: 'Pout',
+      ps_ul_p1: 'Why does my heart keep tangling only in front of you?', ps_ul_p2: 'Hmph, whatever!',
+      pl_lt_p1: 'Hug', pl_lt_p2: 'Hello',
+      ps_lt_p1: 'The sweetest hello that reached your day.', ps_lt_p2: 'Thank you!',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
@@ -687,6 +761,43 @@
       ps_em_angry: '¡Hmp! ¡Estoy enfadado!',
       ps_em_sleepy: 'Uaaah… qué sueño…',
       ps_em_cheer: '¡Ánimo! ¡Tú puedes!',
+      // ===== 20261229aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 추가) =====
+      name_ongeulbok: 'Ongeulbok', tag_ongeulbok: 'ONGEULBOK',
+      name_gampposil: 'Gampposil', tag_gampposil: 'GAMPPOSIL',
+      name_bodeumkong: 'Bodeumkong', tag_bodeumkong: 'BODEUMKONG',
+      name_kkubeoksoe: 'Kkubeoksoe', tag_kkubeoksoe: 'KKUBEOKSOE',
+      name_chambokman: 'Chambokman', tag_chambokman: 'CHAMBOKMAN',
+      name_peolleokssi: 'Peolleokssi', tag_peolleokssi: 'PEOLLEOKSSI',
+      name_patoge: 'Patoge', tag_patoge: 'PATOGE',
+      name_seuchimchi: 'Seuchimchi', tag_seuchimchi: 'SEUCHIMCHI',
+      name_paru: 'Paru', tag_paru: 'PARU',
+      name_ropi: 'Ropi', tag_ropi: 'ROPI',
+      name_ulli: 'Ulli', tag_ulli: 'ULLI',
+      name_leti: 'Leti', tag_leti: 'LETI',
+      pl_ob_p1: 'Tapa saltando', pl_ob_p2: '¡Viva!',
+      ps_ob_p1: '¡Tanta suerte que la tapa no para de saltar!', ps_ob_p2: '¡Chin-chin! ¡Viva!',
+      pl_gp_p1: 'Pulgar arriba', pl_gp_p2: 'Reverencia',
+      ps_gp_p1: '¡Este año llega un buen caqui!', ps_gp_p2: '¡Feliz Año Nuevo!',
+      pl_bk_p1: 'Sonrisa', pl_bk_p2: 'Saludo',
+      ps_bk_p1: '¡Seamos felices todos juntos en familia!', ps_bk_p2: '¡Hola~ seamos felices!',
+      pl_kb_p1: 'Reverencia', pl_kb_p2: 'Salto',
+      ps_kb_p1: '¡Feliz Año Nuevo, con mucho cariño!', ps_kb_p2: '¡Ánimo este año también!',
+      pl_cm_p1: 'Aguante', pl_cm_p2: 'Suspiro',
+      ps_cm_p1: 'Ah~ ya veo, ya veo^^', ps_cm_p2: 'Uff… déjalo estar',
+      pl_pk_p1: 'Trabajando', pl_pk_p2: '¡A casa!',
+      ps_pk_p1: '¡Bienvenido~ (alma ya de salida)', ps_pk_p2: '¡A casa~!!',
+      pl_pt_p1: 'Sonrisita', pl_pt_p2: 'Siesta',
+      ps_pt_p1: '¿Plan cancelado? Qué pena (genial)', ps_pt_p2: 'No me busquéis…',
+      pl_sc_p1: 'Sin blanca', pl_sc_p2: '¡Sueldo!',
+      ps_sc_p1: 'Entró el sueldo… ¿y ya se fue?', ps_sc_p2: '¡Por fin llegó…!',
+      pl_pr_p1: 'Distraído', pl_pr_p2: 'Corazón',
+      ps_pr_p1: 'Estoy… distraído pensando en ti.', ps_pr_p2: '¡Me gustas!',
+      pl_rp_p1: 'Tímido', pl_rp_p2: 'Guiño',
+      ps_rp_p1: 'Me arreglé en vano. Hoy iba a verte.', ps_rp_p2: '¡Llegaste!',
+      pl_ul_p1: 'Inquieto', pl_ul_p2: 'Enfadado',
+      ps_ul_p1: '¿Por qué se me enreda el corazón solo delante de ti?', ps_ul_p2: '¡Hmph, no sé!',
+      pl_lt_p1: 'Abrazo', pl_lt_p2: 'Hola',
+      ps_lt_p1: 'El saludo más tierno que llegó a tu día.', ps_lt_p2: '¡Gracias!',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
@@ -892,6 +1003,43 @@
       ps_em_angry: 'ふん！ぷんぷん！',
       ps_em_sleepy: 'ふわぁ…ねむい…',
       ps_em_cheer: 'ファイト！おうえんする！',
+      // ===== 20261229aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 추가) =====
+      name_ongeulbok: 'オングルボク', tag_ongeulbok: 'オングルボク',
+      name_gampposil: 'ガムポシル', tag_gampposil: 'ガムポシル',
+      name_bodeumkong: 'ポドゥムコン', tag_bodeumkong: 'ポドゥムコン',
+      name_kkubeoksoe: 'クボクセ', tag_kkubeoksoe: 'クボクセ',
+      name_chambokman: 'チャムボクマン', tag_chambokman: 'チャムボクマン',
+      name_peolleokssi: 'ポルロクシ', tag_peolleokssi: 'ポルロクシ',
+      name_patoge: 'パトゲ', tag_patoge: 'パトゲ',
+      name_seuchimchi: 'スチムチ', tag_seuchimchi: 'スチムチ',
+      name_paru: 'パル', tag_paru: 'パル',
+      name_ropi: 'ロピ', tag_ropi: 'ロピ',
+      name_ulli: 'ウリ', tag_ulli: 'ウリ',
+      name_leti: 'レティ', tag_leti: 'レティ',
+      pl_ob_p1: 'フタぴょこ', pl_ob_p2: 'バンザイ',
+      ps_ob_p1: '福があふれてフタがぴょこぴょこ！', ps_ob_p2: '大当たりバンバン！',
+      pl_gp_p1: 'グッド', pl_gp_p2: 'おじぎ',
+      ps_gp_p1: '今年はいい柿がぴったり来るよ！', ps_gp_p2: 'あけましておめでとう！',
+      pl_bk_p1: 'にっこり', pl_bk_p2: '手ふり',
+      ps_bk_p1: '家族みんなで幸せになろう！', ps_bk_p2: 'やっほー、幸せになろうね！',
+      pl_kb_p1: 'おじぎ', pl_kb_p2: 'ジャンプ',
+      ps_kb_p1: '明けましておめでとうございます！', ps_kb_p2: '今年もがんばるぞ！',
+      pl_cm_p1: 'がまん', pl_cm_p2: 'ため息',
+      ps_cm_p1: 'あ〜そういうことね^^', ps_cm_p2: 'はぁ…もうやめとく',
+      pl_pk_p1: '営業中', pl_pk_p2: '退勤',
+      ps_pk_p1: 'いらっしゃいませ〜（魂は退勤）', ps_pk_p2: '退勤だ〜！！',
+      pl_pt_p1: 'にやり', pl_pt_p2: 'おひるね',
+      ps_pt_p1: '約束キャンセル？あー残念（やった）', ps_pt_p2: '誰も探さないで…',
+      pl_sc_p1: 'すかんぴん', pl_sc_p2: '給料日',
+      ps_sc_p1: '給料入った…出てった？', ps_sc_p2: 'やっと来た…！',
+      pl_pr_p1: 'ぼんやり', pl_pr_p2: 'ハート',
+      ps_pr_p1: '今…君のこと考えててぼーっとした。', ps_pr_p2: '好きだよ！',
+      pl_rp_p1: 'てれ', pl_rp_p2: 'ウインク',
+      ps_rp_p1: 'なんとなくおめかししたの。君に会う日だから。', ps_rp_p2: '来たね！',
+      pl_ul_p1: 'もじもじ', pl_ul_p2: 'ぷんぷん',
+      ps_ul_p1: '君の前でだけなんで心が絡まるの？', ps_ul_p2: 'ふん、知らない！',
+      pl_lt_p1: 'ハグ', pl_lt_p2: 'こんにちは',
+      ps_lt_p1: 'あなたの一日に届いた一番やさしい挨拶。', ps_lt_p2: 'ありがとう！',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
@@ -1097,6 +1245,43 @@
       ps_em_angry: '哼！我生气了！',
       ps_em_sleepy: '哈啊…好困…',
       ps_em_cheer: '加油！我为你打气！',
+      // ===== 20261229aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 추가) =====
+      name_ongeulbok: '翁勒福', tag_ongeulbok: '翁勒福',
+      name_gampposil: '甘波实', tag_gampposil: '甘波实',
+      name_bodeumkong: '抱豆豆', tag_bodeumkong: '抱豆豆',
+      name_kkubeoksoe: '叩福牛', tag_kkubeoksoe: '叩福牛',
+      name_chambokman: '忍福满', tag_chambokman: '忍福满',
+      name_peolleokssi: '飘乐西', tag_peolleokssi: '飘乐西',
+      name_patoge: '破局蟹', tag_patoge: '破局蟹',
+      name_seuchimchi: '薪光鱼', tag_seuchimchi: '薪光鱼',
+      name_paru: '帕鲁', tag_paru: '帕鲁',
+      name_ropi: '萝比', tag_ropi: '萝比',
+      name_ulli: '乌莉', tag_ulli: '乌莉',
+      name_leti: '蕾蒂', tag_leti: '蕾蒂',
+      pl_ob_p1: '掀盖蹦蹦', pl_ob_p2: '万岁',
+      ps_ob_p1: '福气太满，盖子都蹦起来了！', ps_ob_p2: '大吉大利，砰砰！',
+      pl_gp_p1: '竖拇指', pl_gp_p2: '拜年',
+      ps_gp_p1: '今年好柿子正朝你来！', ps_gp_p2: '新年快乐！',
+      pl_bk_p1: '微笑', pl_bk_p2: '挥手',
+      ps_bk_p1: '我们一家人一起幸福吧！', ps_bk_p2: '嗨~ 一起幸福吧！',
+      pl_kb_p1: '拜年', pl_kb_p2: '跳跳',
+      ps_kb_p1: '新年福气满满！', ps_kb_p2: '今年也要加油！',
+      pl_cm_p1: '忍住', pl_cm_p2: '叹气',
+      ps_cm_p1: '啊~原来是这样^^', ps_cm_p2: '唉…算了算了',
+      pl_pk_p1: '营业中', pl_pk_p2: '下班',
+      ps_pk_p1: '欢迎光临~（灵魂已下班）', ps_pk_p2: '下班啦~！！',
+      pl_pt_p1: '坏笑', pl_pt_p2: '打盹',
+      ps_pt_p1: '约会取消？啊好可惜（太好了）', ps_pt_p2: '谁都别来找我…',
+      pl_sc_p1: '空钱包', pl_sc_p2: '发薪日',
+      ps_sc_p1: '工资到了…又走了？', ps_sc_p2: '终于来了…！',
+      pl_pr_p1: '发呆', pl_pr_p2: '爱心',
+      ps_pr_p1: '我现在…想你想得发呆。', ps_pr_p2: '喜欢你！',
+      pl_rp_p1: '害羞', pl_rp_p2: '眨眼',
+      ps_rp_p1: '白打扮了。今天是去见你的日子。', ps_rp_p2: '来啦！',
+      pl_ul_p1: '扭来扭去', pl_ul_p2: '生气',
+      ps_ul_p1: '为什么只在你面前心就乱成一团？', ps_ul_p2: '哼，不知道！',
+      pl_lt_p1: '抱抱', pl_lt_p2: '你好',
+      ps_lt_p1: '送到你一天里的最温柔的问候。', ps_lt_p2: '谢谢！',
     },
   };
 
@@ -1220,7 +1405,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ai';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229aj';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -1239,7 +1424,14 @@
         boya7: 'assets/worlds/oddling/boya7_face.webp?v=' + CARD_VER, babyember: 'assets/worlds/oddling/babyember_face.webp?v=' + CARD_VER,
         // 2026-12-29 ah: 😂 코믹 4총사 — 뚱냥이 · 울보 병아리 · 선글라스 시바 · 근육 햄스터 (CUTOUTS)
         chonky: 'assets/worlds/oddling/chonky_face.webp?v=' + CARD_VER, chick: 'assets/worlds/oddling/chick_face.webp?v=' + CARD_VER,
-        shiba: 'assets/worlds/oddling/shiba_face.webp?v=' + CARD_VER, hamster: 'assets/worlds/oddling/hamster_face.webp?v=' + CARD_VER },
+        shiba: 'assets/worlds/oddling/shiba_face.webp?v=' + CARD_VER, hamster: 'assets/worlds/oddling/hamster_face.webp?v=' + CARD_VER,
+        // 2026-12-29 aj: 🏆 60배틀 S급 12마리 × 2포즈 = 24컷 (PACKS · 신년 가족 4 · 코믹 4 · 힐링 4 · lazy)
+        ongeulbok: 'assets/worlds/oddling/ongeulbok_face.webp?v=' + CARD_VER, gampposil: 'assets/worlds/oddling/gampposil_face.webp?v=' + CARD_VER,
+        bodeumkong: 'assets/worlds/oddling/bodeumkong_face.webp?v=' + CARD_VER, kkubeoksoe: 'assets/worlds/oddling/kkubeoksoe_face.webp?v=' + CARD_VER,
+        chambokman: 'assets/worlds/oddling/chambokman_face.webp?v=' + CARD_VER, peolleokssi: 'assets/worlds/oddling/peolleokssi_face.webp?v=' + CARD_VER,
+        patoge: 'assets/worlds/oddling/patoge_face.webp?v=' + CARD_VER, seuchimchi: 'assets/worlds/oddling/seuchimchi_face.webp?v=' + CARD_VER,
+        paru: 'assets/worlds/oddling/paru_face.webp?v=' + CARD_VER, ropi: 'assets/worlds/oddling/ropi_face.webp?v=' + CARD_VER,
+        ulli: 'assets/worlds/oddling/ulli_face.webp?v=' + CARD_VER, leti: 'assets/worlds/oddling/leti_face.webp?v=' + CARD_VER },
     },
     bbik: {
       say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
@@ -1443,6 +1635,96 @@
         { code: 'CHEER', labelKey: 'em_cheer', sayKey: 'em_cheer', hold: 6, hop: 18, sway: 2.6, bbox: [31, 33, 409, 407] },
       ],
     },
+    // ============================================================
+    // 🏆 2026-12-29 aj: 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 · PACKS · lazy 0KB 첫 화면)
+    //   · 신년 가족 4(복·인기): 옹글복 · 감뽀실 · 보듬콩 · 꾸벅쇠 / 코믹 4: 참복만 · 펄럭씨 · 파토게 · 스침치 / 힐링 동물 4: 파루 · 로피 · 울리 · 레티
+    //   · 440×440 손찢음 RGBA WebP ≤40KB · 얼굴 96×96 · bbox = 440px 스프라이트 알파 실측값
+    //   · poses[0] = P1(기본) · poses[1] = P2(추가 포즈)
+    // ============================================================
+    ongeulbok: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'ongeulbok_',
+      poses: [
+        { code: 'P1', labelKey: 'ob_p1', sayKey: 'ob_p1', hold: 7, hop: 6, sway: 1.8, bbox: [57, 27, 381, 412] },
+        { code: 'P2', labelKey: 'ob_p2', sayKey: 'ob_p2', hold: 7, hop: 16, sway: 2.4, bbox: [64, 27, 367, 413] },
+      ],
+    },
+    gampposil: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'gampposil_',
+      poses: [
+        { code: 'P1', labelKey: 'gp_p1', sayKey: 'gp_p1', hold: 7, hop: 8, sway: 2.0, bbox: [45, 33, 392, 416] },
+        { code: 'P2', labelKey: 'gp_p2', sayKey: 'gp_p2', hold: 7, hop: 4, sway: 1.2, bbox: [83, 32, 354, 412] },
+      ],
+    },
+    bodeumkong: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'bodeumkong_',
+      poses: [
+        { code: 'P1', labelKey: 'bk_p1', sayKey: 'bk_p1', hold: 7, hop: 5, sway: 1.6, bbox: [29, 114, 411, 327] },
+        { code: 'P2', labelKey: 'bk_p2', sayKey: 'bk_p2', hold: 7, hop: 8, sway: 2.0, bbox: [29, 113, 410, 329] },
+      ],
+    },
+    kkubeoksoe: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'kkubeoksoe_',
+      poses: [
+        { code: 'P1', labelKey: 'kb_p1', sayKey: 'kb_p1', hold: 7, hop: 4, sway: 1.2, bbox: [30, 28, 414, 410] },
+        { code: 'P2', labelKey: 'kb_p2', sayKey: 'kb_p2', hold: 7, hop: 18, sway: 2.6, bbox: [79, 25, 365, 415] },
+      ],
+    },
+    chambokman: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'chambokman_',
+      poses: [
+        { code: 'P1', labelKey: 'cm_p1', sayKey: 'cm_p1', hold: 7, hop: 5, sway: 1.6, bbox: [28, 53, 408, 387] },
+        { code: 'P2', labelKey: 'cm_p2', sayKey: 'cm_p2', hold: 7, hop: 3, sway: 1.0, bbox: [30, 90, 409, 348] },
+      ],
+    },
+    peolleokssi: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'peolleokssi_',
+      poses: [
+        { code: 'P1', labelKey: 'pk_p1', sayKey: 'pk_p1', hold: 7, hop: 6, sway: 1.8, bbox: [109, 28, 328, 412] },
+        { code: 'P2', labelKey: 'pk_p2', sayKey: 'pk_p2', hold: 7, hop: 16, sway: 2.6, bbox: [105, 28, 338, 410] },
+      ],
+    },
+    patoge: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'patoge_',
+      poses: [
+        { code: 'P1', labelKey: 'pt_p1', sayKey: 'pt_p1', hold: 7, hop: 7, sway: 2.0, bbox: [29, 56, 411, 385] },
+        { code: 'P2', labelKey: 'pt_p2', sayKey: 'pt_p2', hold: 7, hop: 3, sway: 0.8, bbox: [29, 41, 412, 393] },
+      ],
+    },
+    seuchimchi: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'seuchimchi_',
+      poses: [
+        { code: 'P1', labelKey: 'sc_p1', sayKey: 'sc_p1', hold: 7, hop: 5, sway: 1.6, bbox: [96, 30, 343, 414] },
+        { code: 'P2', labelKey: 'sc_p2', sayKey: 'sc_p2', hold: 7, hop: 14, sway: 2.4, bbox: [83, 30, 359, 407] },
+      ],
+    },
+    paru: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'paru_',
+      poses: [
+        { code: 'P1', labelKey: 'pr_p1', sayKey: 'pr_p1', hold: 7, hop: 5, sway: 1.4, bbox: [30, 34, 409, 410] },
+        { code: 'P2', labelKey: 'pr_p2', sayKey: 'pr_p2', hold: 7, hop: 10, sway: 2.2, bbox: [29, 37, 413, 408] },
+      ],
+    },
+    ropi: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'ropi_',
+      poses: [
+        { code: 'P1', labelKey: 'rp_p1', sayKey: 'rp_p1', hold: 7, hop: 4, sway: 1.2, bbox: [51, 29, 389, 415] },
+        { code: 'P2', labelKey: 'rp_p2', sayKey: 'rp_p2', hold: 7, hop: 10, sway: 2.2, bbox: [29, 36, 411, 407] },
+      ],
+    },
+    ulli: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'ulli_',
+      poses: [
+        { code: 'P1', labelKey: 'ul_p1', sayKey: 'ul_p1', hold: 7, hop: 6, sway: 2.0, bbox: [27, 32, 411, 411] },
+        { code: 'P2', labelKey: 'ul_p2', sayKey: 'ul_p2', hold: 7, hop: 4, sway: 1.2, bbox: [46, 28, 389, 411] },
+      ],
+    },
+    leti: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'leti_',
+      poses: [
+        { code: 'P1', labelKey: 'lt_p1', sayKey: 'lt_p1', hold: 7, hop: 8, sway: 2.0, bbox: [26, 37, 414, 401] },
+        { code: 'P2', labelKey: 'lt_p2', sayKey: 'lt_p2', hold: 7, hop: 5, sway: 1.4, bbox: [76, 24, 363, 411] },
+      ],
+    },
   };
   Object.keys(PACKS).forEach(function (key) {
     const P = PACKS[key];
@@ -1460,9 +1742,9 @@
   //   · 모든 기존 캐릭터 키 보존 — ?char=... 딥링크는 그 캐릭터가 속한 새 탭으로 자동 활성화
   // ============================================================
   const TABS = [
-    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'babyember'] },
-    { key: 'comic', chars: ['chonky', 'chick', 'shiba', 'hamster'] },
-    { key: 'healing', chars: ['maltese', 'penguin', 'otter', 'capybara', 'quokka', 'fennec'] },
+    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'babyember', 'ongeulbok', 'gampposil', 'bodeumkong', 'kkubeoksoe'] },
+    { key: 'comic', chars: ['chonky', 'chick', 'shiba', 'hamster', 'chambokman', 'peolleokssi', 'patoge', 'seuchimchi'] },
+    { key: 'healing', chars: ['maltese', 'penguin', 'otter', 'capybara', 'quokka', 'fennec', 'paru', 'ropi', 'ulli', 'leti'] },
     { key: 'oddling', chars: ['pino', 'ember', 'nimbo', 'sealo', 'lumo', 'kinto', 'tori', 'tiko'] },
     { key: 'dino', chars: ['rex', 'tri', 'brachi', 'stego', 'ptera'] },
     { key: 'fairy', chars: ['alice', 'rabbit', 'red', 'pinocchio', 'dokkaebi', 'jara', 'daltokki', 'littleprince', 'mermaid'] },
@@ -3827,7 +4109,7 @@
   // ============================================================
   // 🐾 4-D. 2026-12-29 ai — 왼쪽 친구 (투샷 모드) — 오른쪽 drawMascot 과 같은 스프라이트·같은 지면, 완전 별개 상태
   //   · state.leftChar { key, scale, flip, ox, oy, rotSteps } — 오른쪽 캐릭터(state.mascot·state.char)와 독립
-  //   · 모든 탭 49마리 + 포즈팩을 그대로 — 추가 이미지 0KB (기존 스프라이트·lazy loader 재사용)
+  //   · 모든 탭 60마리(20261229aj) + 포즈팩을 그대로 — 추가 이미지 0KB (기존 스프라이트·lazy loader 재사용)
   //   · 왼쪽 친구의 액자(동그라미·네모 테두리)는 0px — 투명 누끼 그대로 배경 위에 선다
   // ============================================================
   let lastLeft = null;
@@ -6787,7 +7069,7 @@
   // 6-C-3. 🐾 2026-12-29 ai — 왼쪽 친구(투샷 모드) 톡! 편집 바 · 빈 액자 선택 · 친구 고르기 서랍
   //   · 왼쪽 친구를 톡 → 왼쪽 친구 바로 아래 정렬: －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료
   //   · 빈 사진 액자 탭 → [📷 내 사진 올리기] | [🐾 캐릭터 넣기]
-  //   · ⇄ 캐릭터 변경 → .panel 자리를 덮는 친구 고르기 서랍 (7탭 · 49마리 + 포즈팩 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB)
+  //   · ⇄ 캐릭터 변경 → .panel 자리를 덮는 친구 고르기 서랍 (7탭 · 60마리 + 포즈팩 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB)
   // ============================================================
   function leftBarEls() {
     return {
@@ -6927,7 +7209,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLeftChoice(); });
   }
 
-  // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(49마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
+  // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(60마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
   let leftPickerOpen = false, leftPickerTab = 'popular';
   function leftPickerEls() {
     return { drawer: document.getElementById('left-picker'), tabs: document.getElementById('left-picker-tabs'), grid: document.getElementById('left-picker-grid'), close: document.getElementById('left-picker-close') };
@@ -10056,7 +10338,7 @@
     get packs() {
       return { keys: Object.keys(PACKS), loaded: Object.assign({}, packLoaded),
         poses: Object.fromEntries(Object.keys(PACKS).map(function (k) { return [k, PACKS[k].poses.map(function (p) { return { code: p.code, label: labelOf(p), say: sayOf(p), src: p.src }; })]; })),
-        images: Object.keys(images.poses).filter(function (k) { return k.indexOf('boya7_') === 0 || k.indexOf('babyember_') === 0; }) };
+        images: Object.keys(images.poses).filter(function (k) { return Object.keys(PACKS).some(function (pk) { return k.indexOf(pk + '_') === 0; }); }) };
     },
     get bgLoaded() {
       return { keys: Object.keys(images.bg), themeLoaded: Object.keys(themeLoaded), pending: Object.keys(themeLoading),
