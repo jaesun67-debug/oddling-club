@@ -655,7 +655,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229o';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229p';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -2891,12 +2891,12 @@
   }
 
   // ============================================================
-  // 4-B. 출력 전용 꼬리표 — 작고 은근한 크림 알약 스탬프 (🐾 Oddling Club · @OddlingClub)
+  // 4-B. 출력 전용 꼬리표 — 작고 은근한 크림 알약 스탬프 (🐾 oddlingclub.com/card)
   //   · 960×720 논리 좌표 기준 → 1920×1440 PNG 에서도 같은 비율로 작게 찍힌다.
   //   · 기본은 우하단. 캐릭터(발·그림자)가 그 자리를 밀고 내려오면 좌하단으로 비킨다.
   //     (좌하단에는 사진 액자 아래 여백이 있어 겹칠 일이 없다)
   // ============================================================
-  const STAMP_TEXT = '🐾 Oddling Club · @OddlingClub';
+  const STAMP_TEXT = '🐾 oddlingclub.com/card';
   const STAMP_FS = 11.5, STAMP_H = 24, STAMP_PADX = 10, STAMP_MARGIN = 8;
   let lastStamp = null, stampW = 0;
   function stampLayout(m, sr) {
