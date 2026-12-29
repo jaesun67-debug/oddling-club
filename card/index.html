@@ -6,24 +6,24 @@
 <title>캐릭터와 사진 찍기 — 이상한 나라의 친구들</title>
 <meta name="description" content="사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.">
 <link rel="canonical" href="https://oddlingclub.com/card/">
-<meta property="og:title" content="캐릭터와 사진 찍기 — 이상한 나라의 친구들">
-<meta property="og:description" content="내 사진 한 장과 귀여운 친구를 한 화면에 넣어 무료로 사진·영상 카드를 만들어 보세요. 사진은 기기 안에서만 처리됩니다.">
+<meta property="og:title" content="캐릭터로 인사하기 — 새해 인사드려요!">
+<meta property="og:description" content="홍미랑 내 사진으로 30초 만에 무료 새해 인사 카드 만들기!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oddlingclub.com/card/">
 <meta property="og:site_name" content="Oddling Club">
-<meta property="og:image" content="https://oddlingclub.com/assets/hero.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="캐릭터와 사진 찍기 — 이상한 나라의 친구들">
+<meta property="og:image" content="https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg">
+<meta property="og:image:width" content="854">
+<meta property="og:image:height" content="480">
+<meta property="og:image:alt" content="한복 입고 인사하는 홍미와 2027 새해 해돋이">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="캐릭터와 사진 찍기 — 이상한 나라의 친구들">
-<meta name="twitter:description" content="내 사진 한 장과 귀여운 친구를 한 화면에 넣어 무료로 사진·영상 카드를 만들어 보세요. 사진은 기기 안에서만 처리됩니다.">
-<meta name="twitter:image" content="https://oddlingclub.com/assets/hero.jpg">
+<meta name="twitter:title" content="캐릭터로 인사하기 — 새해 인사드려요!">
+<meta name="twitter:description" content="홍미랑 내 사진으로 30초 만에 무료 새해 인사 카드 만들기!">
+<meta name="twitter:image" content="https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg">
 <meta name="theme-color" content="#FFFCF6">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229q">
+<link rel="stylesheet" href="styles.css?v=20261229r">
 </head>
 <body>
 
@@ -37,6 +37,9 @@
     <div class="top-right">
       <button id="top-share-btn" class="top-share-btn" type="button" aria-label="축하 카드 페이지 링크 공유하기">
         <span id="top-share-label">📤 공유</span>
+      </button>
+      <button id="top-kakao-btn" class="top-share-btn top-kakao-btn" type="button" aria-label="카카오톡으로 초대하기" data-i18n-aria="kakaoAria">
+        <span id="top-kakao-label" data-i18n="topKakao">💬 카카오톡으로 초대하기</span>
       </button>
       <div class="lang-pick" id="lang-pick">
         <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
@@ -239,11 +242,14 @@
   <div class="photo-modal-actions">
     <!-- 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 지원 스마트폰에서만 표시 (PC·미지원 인앱 자동 숨김 · JS 가 hidden 해제) -->
     <button id="photo-modal-share" class="photo-modal-share" type="button" hidden data-i18n="modalShare">📤 카톡·친구에게 보내기</button>
+    <!-- 💬 카카오톡으로 초대하기 — 카카오 JS SDK(Kakao.Share)로 홍미 새해 인사 카드 보내기 -->
+    <button id="photo-modal-kakao" class="photo-modal-share photo-modal-kakao" type="button" data-i18n="modalKakao" data-i18n-aria="kakaoAria" aria-label="카카오톡으로 초대하기">💬 카카오톡으로 초대하기</button>
     <button id="photo-modal-close" class="photo-modal-close" type="button" data-i18n="modalClose">✕ 닫기</button>
   </div>
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261229q"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
+<script src="app.js?v=20261229r"></script>
 </body>
 </html>

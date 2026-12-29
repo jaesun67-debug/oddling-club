@@ -92,6 +92,15 @@ body{
 .top-share-btn:active{transform:translateY(1px);box-shadow:none}
 .top-share-btn.is-copied{border-color:#8FC7B1;background:var(--mint-soft);color:#2F6B55;box-shadow:0 1px 0 rgba(121,189,164,.4)}
 @media (hover:hover){ .top-share-btn:hover{filter:brightness(.98)} }
+/* ---------- 상단 💬 카카오톡으로 초대하기 pill — 노란 카카오(#FEE500) · 상단 📤 공유 옆 ---------- */
+.top-kakao-btn{border-color:#E0C000;background:#FEE500;color:#3C1E1E;box-shadow:0 1px 0 rgba(190,160,0,.45)}
+.top-kakao-btn:active{box-shadow:none}
+@media (hover:hover){ .top-kakao-btn:hover{filter:brightness(.97)} }
+/* 좁은 휴대폰 — 버튼이 한 줄에 안 들어가면 top-right 안에서 자연스럽게 줄바꿈 (오버플로 0) */
+@media (max-width:559px){
+  .top-right{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+  .top-kakao-btn{padding:0 9px}
+}
 /* ---------- 언어 전환 pill (🌐 KO ▾) — 상단 우측 ---------- */
 .top-right{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
 .lang-pick{position:relative;flex:none}
@@ -723,6 +732,15 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 }
 .photo-modal-share:active{transform:translateY(2px);box-shadow:0 1px 0 #D5758B}
 @media (hover:hover){ .photo-modal-share:hover{filter:brightness(1.03)} }
+/* 💬 모달 하단 카카오톡으로 초대하기 — 노란 카카오(#FEE500) 버튼 (모바일 사진 모달 안 · 항상 표시) */
+.photo-modal-kakao{
+  border:1px solid #E0C000;
+  background:linear-gradient(180deg,#FFEE6B,#FEE500);color:#3C1E1E;
+  text-shadow:none;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), 0 3px 0 #D6BE00, 0 6px 14px rgba(180,155,0,.18);
+}
+.photo-modal-kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #D6BE00}
+@media (hover:hover){ .photo-modal-kakao:hover{filter:brightness(1.02)} }
 .photo-modal-close:active{transform:translateY(1px);box-shadow:none}
 .photo-modal-x{
   position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:2;

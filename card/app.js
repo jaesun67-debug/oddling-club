@@ -118,13 +118,14 @@
       ps_jinsang: '너 2027년 술 마시지 마!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
       ps_kinto: '톡! 금이 가도 더 반짝!', ps_tori: '쿨쿨… 등불 켜 뒀어!', ps_tiko: '앗, 모래시계 또 거꾸로?!',
       ps_dokkaebi: '콩콩! 신나는 장난!', ps_jara: '토끼야, 같이 가자!', ps_daltokki: '쿵덕쿵덕! 달방아 찧자!', ps_littleprince: '내 별에 놀러 올래?', ps_mermaid: '파도 소리 들리니?',
-      phTitle: '사진 자리', phSub: '아래 [📷 사진]으로 넣어 주세요',
+      phTitle: '여기를 눌러', phSub: '내 사진을 넣어 주세요!',
       errPng: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       pngDone: '✅ 다운로드 폴더에 저장됐어요! 카톡방에 그대로 끌어다 놓으세요!',
       pngReadyInApp: '완성됐어요! 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalGuide: '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!',
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
       modalShare: '📤 카톡·친구에게 보내기',
+      modalKakao: '💬 카카오톡으로 초대하기', topKakao: '💬 카카오톡으로 초대하기', kakaoAria: '카카오톡으로 초대하기',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
       fontAria: '글씨체', font_default: '기본', font_jua: '주아', font_gaegu: '개구', font_dongle: '동글', font_gamja: '감자꽃',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
@@ -212,13 +213,14 @@
       ps_jinsang: 'No drinking in 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
       ps_kinto: 'Tap! Even gold cracks shine brighter!', ps_tori: 'Zzz… The lantern is on!', ps_tiko: 'Oops, the hourglass flipped again?!',
       ps_dokkaebi: 'Hop hop! Let’s play!', ps_jara: 'Come along, little rabbit!', ps_daltokki: 'Pound, pound! Moon rice cakes!', ps_littleprince: 'Will you visit my little star?', ps_mermaid: 'Can you hear the waves?',
-      phTitle: 'Your photo', phSub: 'Tap [📷 Add Photo] below',
+      phTitle: 'Tap here to add', phSub: 'your photo!',
       errPng: 'Couldn\'t make the photo. Please try again.',
       pngDone: '✅ Saved to your Downloads folder! Drag it straight into your KakaoTalk chat!',
       pngReadyInApp: 'Ready! Press and hold the photo to save it to your gallery!',
       modalGuide: '👇 Press and hold the photo to save it to your gallery!',
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
       modalShare: '📤 Send to KakaoTalk · Friends',
+      modalKakao: '💬 Invite on KakaoTalk', topKakao: '💬 Invite on KakaoTalk', kakaoAria: 'Invite on KakaoTalk',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
       fontAria: 'Font', font_default: 'Default', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
@@ -306,13 +308,14 @@
       ps_jinsang: '¡Sin alcohol en 2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
       ps_kinto: '¡Tic! ¡Aunque se agriete, brilla más!', ps_tori: 'Zzz… ¡Dejé la luz encendida!', ps_tiko: '¡Ay, el reloj de arena otra vez al revés!',
       ps_dokkaebi: '¡Boing-boing! ¡A jugar!', ps_jara: '¡Ven, conejito!', ps_daltokki: '¡Pum, pum! ¡Pastelitos de luna!', ps_littleprince: '¿Vienes a mi pequeña estrella?', ps_mermaid: '¿Oyes las olas del mar?',
-      phTitle: 'Tu foto', phSub: 'Pulsa [📷 Subir foto] abajo',
+      phTitle: '¡Toca aquí para poner', phSub: 'tu foto!',
       errPng: 'No se pudo crear la foto. Inténtalo de nuevo.',
       pngDone: '✅ ¡Guardado en tu carpeta de Descargas! ¡Arrástralo a tu chat de KakaoTalk!',
       pngReadyInApp: '¡Listo! Mantén pulsada la foto para guardarla en tu galería.',
       modalGuide: '👇 ¡Mantén pulsada la foto para guardarla en tu galería!',
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
       modalShare: '📤 Enviar a KakaoTalk · amigos',
+      modalKakao: '💬 Invitar por KakaoTalk', topKakao: '💬 Invitar por KakaoTalk', kakaoAria: 'Invitar por KakaoTalk',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
       fontAria: 'Tipografía', font_default: 'Básica', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
@@ -400,13 +403,14 @@
       ps_jinsang: '2027年はお酒禁止！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
       ps_kinto: 'トン！ひび割れても、もっとキラキラ！', ps_tori: 'すやすや… ランタンつけておいたよ！', ps_tiko: 'あっ、砂時計また逆さま？！',
       ps_dokkaebi: 'ぴょんぴょん！いたずらしよ！', ps_jara: 'うさぎさん、一緒に行こう！', ps_daltokki: 'トントン！お月見団子をつこう！', ps_littleprince: 'ぼくの星に遊びにおいでよ！', ps_mermaid: '波の音が聞こえる？',
-      phTitle: '写真の場所', phSub: '下の [📷 写真を追加] から入れてね',
+      phTitle: 'ここをタップして', phSub: '写真を入れてね！',
       errPng: '写真を作れませんでした。もう一度お試しください。',
       pngDone: '✅ ダウンロードフォルダに保存しました！KakaoTalkのトークにそのままドラッグ＆ドロップしてください！',
       pngReadyInApp: '完成しました！写真を長押ししてギャラリーに保存してください！',
       modalGuide: '👇 写真を長押ししてギャラリーに保存してください！',
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
       modalShare: '📤 KakaoTalk・友だちに送る',
+      modalKakao: '💬 カカオトークで招待', topKakao: '💬 カカオトークで招待', kakaoAria: 'カカオトークで招待',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
       fontAria: 'フォント', font_default: '基本', font_jua: 'ジュア', font_gaegu: 'ケグ', font_dongle: 'ドングル', font_gamja: 'カムジャ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
@@ -494,13 +498,14 @@
       ps_jinsang: '2027年不许喝酒！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
       ps_kinto: '嗒！就算裂了也更闪亮！', ps_tori: '呼噜…灯笼我点好啦！', ps_tiko: '啊，沙漏又翻倒啦？！',
       ps_dokkaebi: '蹦蹦！来玩耍吧！', ps_jara: '兔子呀，一起走吧！', ps_daltokki: '咚咚！一起捣月糕吧！', ps_littleprince: '要来我的小星球玩吗？', ps_mermaid: '听见海浪的声音了吗？',
-      phTitle: '照片位置', phSub: '点下方 [📷 上传照片] 添加',
+      phTitle: '点击这里', phSub: '添加你的照片！',
       errPng: '照片生成失败，请再试一次。',
       pngDone: '✅ 已保存到“下载”文件夹！直接把它拖进 KakaoTalk 聊天窗口吧！',
       pngReadyInApp: '完成啦！长按照片保存到相册吧！',
       modalGuide: '👇 长按照片保存到相册吧！',
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
       modalShare: '📤 发送到 KakaoTalk · 朋友',
+      modalKakao: '💬 用 KakaoTalk 邀请', topKakao: '💬 用 KakaoTalk 邀请', kakaoAria: '用 KakaoTalk 邀请',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
       fontAria: '字体', font_default: '默认', font_jua: 'Jua', font_gaegu: 'Gaegu', font_dongle: 'Dongle', font_gamja: 'Gamja',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
@@ -1206,18 +1211,18 @@
     rr(ctx, -iw * 0.18, iy - iw * 0.12, iw * 0.36, iw * 0.2, iw * 0.05); ctx.fill();
     ctx.beginPath(); ctx.arc(0, iy + iw * 0.36, iw * 0.21, 0, Math.PI * 2); ctx.fillStyle = '#F3E9D5'; ctx.fill();
     ctx.beginPath(); ctx.arc(0, iy + iw * 0.36, iw * 0.12, 0, Math.PI * 2); ctx.fillStyle = '#CBB594'; ctx.fill();
-    const fs = Math.max(13, Math.round(s * 0.095));
+    // 안내 문구 2줄 (5개 국어) — 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다
+    const l1 = t('phTitle'), l2 = t('phSub');
+    let fs = Math.max(13, Math.round(s * 0.095));
     ctx.fillStyle = '#9A8468'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
-    ctx.fillText(t('phTitle'), 0, s * 0.15);
-    let subFs = Math.round(fs * 0.58);
-    let subText = t('phSub');
-    ctx.font = '600 ' + subFs + 'px ' + FONT_TEXT;
-    const subMax = s * 0.74;
-    while (subFs > 10 && ctx.measureText(subText).width > subMax) {
-      subFs -= 1; ctx.font = '600 ' + subFs + 'px ' + FONT_TEXT;
+    while (fs > 11) {
+      ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+      if (Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) <= s * 0.8) break;
+      fs -= 1;
     }
-    ctx.fillText(subText, 0, s * 0.15 + fs * 1.25);
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    ctx.fillText(l1, 0, s * 0.075);
+    ctx.fillText(l2, 0, s * 0.075 + fs * 1.3);
     ctx.restore();
   }
 
@@ -2814,7 +2819,7 @@
       rot: FRAME_GEO.rot + (state.frameRot || 0) + bnoise(tick, 33) * 0.0035,
       shape: state.frameShape,
       seed: FRAME_GEO.seed, tick: tick, boilAmt: 1.15,
-      theme: theme, photo: state.photo, transform: state.photoTr, name: state.name,
+      theme: theme, photo: state.photo, transform: state.photoTr, name: state.photo ? state.name : '',
     });
 
     const m = drawMascot(ctx, tick);
@@ -3146,7 +3151,7 @@
         // 손을 대지 않은 마우스 이동 — 리본·이름표·말풍선 위에선 I자 커서 (사진 틀은 기본 커서)
         if (pointers.size === 0) {
           const et = editTargetAt(stagePoint(e));
-          c.style.cursor = et === 'ribbon' ? 'move' : ((et && et !== 'frame') ? 'text' : (et === 'frame' && frameBarOpen() ? 'move' : ''));
+          c.style.cursor = et === 'ribbon' ? 'move' : ((et && et !== 'frame') ? 'text' : (et === 'frame' ? (frameBarOpen() ? 'move' : (!state.photo ? 'pointer' : '')) : ''));
         }
         return;
       }
@@ -3212,7 +3217,10 @@
           if (state.frameOx !== cur.orig.fox || state.frameOy !== cur.orig.foy) { state.frameOx = cur.orig.fox; state.frameOy = cur.orig.foy; clampFramePos(); positionFrameBar(); dirty = true; }
           if (state.ribbonOx !== cur.orig.rox || state.ribbonOy !== cur.orig.roy) { state.ribbonOx = cur.orig.rox; state.ribbonOy = cur.orig.roy; clampRibbon(); dirty = true; }
           if (state.bubbleOx !== cur.orig.box || state.bubbleOy !== cur.orig.boy) { state.bubbleOx = cur.orig.box; state.bubbleOy = cur.orig.boy; dirty = true; }
-          if (cur.kind === 'frame') toggleFrameBar(); // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
+          if (cur.kind === 'frame') {
+            if (!state.photo) openPhotoPicker(); // 빈 안내 액자 탭 → 사진 업로드
+            else toggleFrameBar();              // 사진 틀 톡 → 크기 조절 바 (다시 톡 = 닫기)
+          }
           else if (cur.kind) { tapOpenGuardUntil = performance.now() + 400; openInline(cur.kind); }
         }
       }
@@ -3906,6 +3914,55 @@
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
   const SHARE_URL = 'https://oddlingclub.com/card/';
+  // 💬 카카오톡 공유(카카오 JS SDK · Kakao.Share) — 카톡으로 초대하기
+  //   · KAKAO_JS_KEY 는 공개 클라이언트용 JavaScript 키(프론트에 그대로 들어가는 값) — REST/Admin 키 아님
+  //   · SDK 미로드·미초기화·실패 시에는 링크 복사로 조용히 폴백
+  const KAKAO_JS_KEY = 'b16fc742999221899199e9d06a06b15d';
+  const KAKAO_SHARE = {
+    title: '캐릭터로 인사하기',
+    description: '귀여운 캐릭터로 신년 인사하세요!',
+    imageUrl: 'https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg',
+    button: '나도 만들기 →',
+    url: 'https://oddlingclub.com/card/'
+  };
+  function kakaoInit() {
+    try {
+      if (!window.Kakao || typeof window.Kakao.init !== 'function') return false;
+      if (typeof window.Kakao.isInitialized === 'function' && !window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return !!(typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized());
+    } catch (e) { console.warn('[card] Kakao.init 실패', e && e.message); return false; }
+  }
+  window.__oddlingKakaoLoad = kakaoInit;   // 카카오 SDK <script async onload> 훅
+  function kakaoFallback() {
+    copyText(SHARE_URL).then(function () {
+      if (photoModalOpen()) setModalStatus(t('linkCopied')); else setStatus(t('linkCopied'));
+    }, function () {
+      if (photoModalOpen()) setModalStatus(t('shareFail')); else setStatus(t('shareFail'), true);
+    });
+  }
+  function onKakaoInviteClick() {
+    if (!kakaoInit() || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== 'function') { kakaoFallback(); return; }
+    try {
+      window.Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: KAKAO_SHARE.title,
+          description: KAKAO_SHARE.description,
+          imageUrl: KAKAO_SHARE.imageUrl,
+          link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
+        },
+        buttons: [{
+          title: KAKAO_SHARE.button,
+          link: { mobileWebUrl: KAKAO_SHARE.url, webUrl: KAKAO_SHARE.url }
+        }]
+      });
+    } catch (e) { kakaoFallback(); }
+  }
+  // 빈 액자(사진 없음) 탭 → 사진 업로드(#photo-input) 열기
+  function openPhotoPicker() {
+    const pi = document.getElementById('photo-input');
+    if (pi) pi.click();
+  }
   const shareState = { blob: null, name: '', type: '', kind: '' };
   // 출력 직후 큰 공유 버튼 라벨 — 방금 만든 파일 종류에 맞게 (사진: '📤 사진 카톡·친구 보내기' / 영상: '📤 영상 카톡·친구 보내기')
   function renderShareLabel() {
@@ -4082,6 +4139,7 @@
       guide: document.getElementById('photo-modal-guide'),
       close: document.getElementById('photo-modal-close'),
       share: document.getElementById('photo-modal-share'),
+      kakao: document.getElementById('photo-modal-kakao'),
       x: document.getElementById('photo-modal-x'),
       status: document.getElementById('photo-modal-status'),
     };
@@ -4107,6 +4165,7 @@
     if (els.guide) els.guide.textContent = t('modalGuide');
     if (els.close) els.close.textContent = t('modalClose');
     if (els.x) els.x.setAttribute('aria-label', t('modalCloseAria'));
+    if (els.kakao) els.kakao.textContent = t('modalKakao');
     // 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 를 지원하는 스마트폰에서만 표시 (PC·미지원 인앱은 자동 숨김)
     photoModalState.shareBlob = null; photoModalState.shareFile = null;
     if (els.share) {
@@ -4141,6 +4200,7 @@
     if (!els.modal) return;
     if (els.x) els.x.addEventListener('click', closePhotoModal);
     if (els.close) els.close.addEventListener('click', closePhotoModal);
+    if (els.kakao) els.kakao.addEventListener('click', onKakaoInviteClick);
     // 📤 모달 안 카톡·친구 보내기 — navigator.share({files}) · 실패·취소는 거짓 토스트 없이 모달 유지
     if (els.share) els.share.addEventListener('click', function () {
       const f = photoModalState.shareFile;
@@ -5165,6 +5225,9 @@
     // 상단 📤 공유 버튼 (페이지 링크 공유 / 복사)
     const topShareBtn = document.getElementById('top-share-btn');
     if (topShareBtn) topShareBtn.addEventListener('click', onTopShareClick);
+    // 상단 💬 카카오톡으로 초대하기 (카카오 JS SDK · Kakao.Share)
+    const topKakaoBtn = document.getElementById('top-kakao-btn');
+    if (topKakaoBtn) topKakaoBtn.addEventListener('click', onKakaoInviteClick);
   }
 
   // ============================================================
@@ -5269,6 +5332,7 @@
     bindFrameBar();
     bindPhotoModal();
     bindLangUI();
+    kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
     renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
     // 저장된 언어 불러오기 (기본 한국어) — 사진 데이터는 저장하지 않는다
     applyLang(loadSavedLang(), false);
@@ -5282,7 +5346,7 @@
     syncStripHint();
 
     preload().then(function () {
-      if (images.sample) setPhoto(images.sample, { sample: true, name: 'sample_boya.webp' });
+      // 첫 진입 기본값 = 빈 안내 액자(사진 없음) — 뽀야 샘플 사진은 넣지 않는다. 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다.
       resizeStage();
       syncStripHint();
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
