@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <title>캐릭터와 사진 찍기 — 이상한 나라의 친구들</title>
 <meta name="description" content="사진 한 장과 오드링 친구를 한 화면에서 넣고, 동작 포즈를 고른 뒤 사진(JPEG) 또는 영상(12fps)으로 바로 저장하는 축하 카드 체험판. 사진은 기기 안에서만 처리됩니다.">
 <link rel="canonical" href="https://oddlingclub.com/card/">
@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261229ac">
+<link rel="stylesheet" href="styles.css?v=20261229ad">
 </head>
 <body>
 
@@ -248,9 +248,18 @@
 <div id="sticker-drawer" class="sticker-drawer" role="dialog" aria-label="스티커 서랍" data-i18n-aria="stickerDrawerAria" hidden>
   <div class="sticker-head">
     <span class="sticker-title"><span aria-hidden="true">✨</span> <span data-i18n="stickerToggle">스티커</span></span>
+    <div class="sticker-pager" role="group" aria-label="스티커 페이지" data-i18n-aria="stickerPagerAria">
+      <button id="sticker-prev" class="sticker-page-btn" type="button" aria-label="이전 스티커 페이지" data-i18n-aria="stickerPrevAria" title="이전 스티커 페이지" data-i18n-title="stickerPrevAria">‹</button>
+      <span class="sticker-dots">
+        <button class="sticker-dot is-on" type="button" data-sticker-page="0" aria-label="1페이지" data-i18n-aria="stickerPage1Aria" aria-current="true"></button>
+        <button class="sticker-dot" type="button" data-sticker-page="1" aria-label="2페이지" data-i18n-aria="stickerPage2Aria"></button>
+      </span>
+      <button id="sticker-next" class="sticker-page-btn" type="button" aria-label="다음 스티커 페이지" data-i18n-aria="stickerNextAria" title="다음 스티커 페이지" data-i18n-title="stickerNextAria">›</button>
+    </div>
     <span id="sticker-count" class="sticker-count">0 / 8</span>
     <button id="sticker-close" class="sticker-close" type="button" aria-label="스티커 서랍 닫기" data-i18n-aria="stickerCloseAria" title="스티커 서랍 닫기" data-i18n-title="stickerCloseAria">✕</button>
   </div>
+  <div id="sticker-pages" class="sticker-pages">
   <div id="sticker-chips" class="sticker-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria">
     <button class="sticker-chip" type="button" data-sticker="crown"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="crown" aria-hidden="true"></canvas><span data-i18n="st_crown">왕관</span></button>
     <button class="sticker-chip" type="button" data-sticker="shades"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="shades" aria-hidden="true"></canvas><span data-i18n="st_shades">선글라스</span></button>
@@ -260,6 +269,17 @@
     <button class="sticker-chip" type="button" data-sticker="flower"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="flower" aria-hidden="true"></canvas><span data-i18n="st_flower">꽃</span></button>
     <button class="sticker-chip" type="button" data-sticker="bow"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="bow" aria-hidden="true"></canvas><span data-i18n="st_bow">리본</span></button>
     <button class="sticker-chip" type="button" data-sticker="sparkle"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="sparkle" aria-hidden="true"></canvas><span data-i18n="st_sparkle">반짝이</span></button>
+  </div>
+  <div id="sticker-chips-2" class="sticker-chips" role="group" aria-label="스티커 고르기 — 다음 페이지" data-i18n-aria="stickerChips2Aria">
+    <button class="sticker-chip" type="button" data-sticker="party"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="party" aria-hidden="true"></canvas><span data-i18n="st_party">폭죽</span></button>
+    <button class="sticker-chip" type="button" data-sticker="clover"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="clover" aria-hidden="true"></canvas><span data-i18n="st_clover">네잎클로버</span></button>
+    <button class="sticker-chip" type="button" data-sticker="cake"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="cake" aria-hidden="true"></canvas><span data-i18n="st_cake">케이크</span></button>
+    <button class="sticker-chip" type="button" data-sticker="gift"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="gift" aria-hidden="true"></canvas><span data-i18n="st_gift">선물</span></button>
+    <button class="sticker-chip" type="button" data-sticker="money"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="money" aria-hidden="true"></canvas><span data-i18n="st_money">돈주머니</span></button>
+    <button class="sticker-chip" type="button" data-sticker="fire"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="fire" aria-hidden="true"></canvas><span data-i18n="st_fire">불꽃</span></button>
+    <button class="sticker-chip" type="button" data-sticker="thumb"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="thumb" aria-hidden="true"></canvas><span data-i18n="st_thumb">엄지척</span></button>
+    <button class="sticker-chip" type="button" data-sticker="kiss"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="kiss" aria-hidden="true"></canvas><span data-i18n="st_kiss">뽀뽀</span></button>
+  </div>
   </div>
   <p id="sticker-hint" class="sticker-hint">스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 8개)</p>
   <div id="sticker-ctrls" class="sticker-ctrls is-empty">
@@ -300,6 +320,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="app.js?v=20261229ac"></script>
+<script src="app.js?v=20261229ad"></script>
 </body>
 </html>

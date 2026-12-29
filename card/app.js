@@ -143,6 +143,8 @@
       stickerRotAria: '스티커 회전', stickerRotLeftAria: '스티커 왼쪽으로 10도 회전', stickerRotRightAria: '스티커 오른쪽으로 10도 회전',
       stickerDelete: '🗑️ 삭제', stickerDeleteAria: '선택한 스티커 삭제', stickerDone: '✓ 완료', stickerDoneAria: '스티커 붙이기 끝내고 조작판으로 돌아가기',
       st_crown: '왕관', st_shades: '선글라스', st_heart: '하트', st_star: '별', st_bok: '복', st_flower: '꽃', st_bow: '리본', st_sparkle: '반짝이',
+      st_party: '폭죽', st_clover: '네잎클로버', st_cake: '케이크', st_gift: '선물', st_money: '돈주머니', st_fire: '불꽃', st_thumb: '엄지척', st_kiss: '뽀뽀',
+      stickerPagerAria: '스티커 페이지', stickerPrevAria: '이전 스티커 페이지', stickerNextAria: '다음 스티커 페이지', stickerPage1Aria: '1페이지', stickerPage2Aria: '2페이지', stickerChips2Aria: '스티커 고르기 — 다음 페이지',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -261,6 +263,8 @@
       stickerRotAria: 'Rotate sticker', stickerRotLeftAria: 'Rotate sticker left 10°', stickerRotRightAria: 'Rotate sticker right 10°',
       stickerDelete: '🗑️ Delete', stickerDeleteAria: 'Delete the selected sticker', stickerDone: '✓ Done', stickerDoneAria: 'Finish stickers and go back to the panel',
       st_crown: 'Crown', st_shades: 'Shades', st_heart: 'Heart', st_star: 'Star', st_bok: 'Fortune', st_flower: 'Flower', st_bow: 'Bow', st_sparkle: 'Sparkle',
+      st_party: 'Party', st_clover: 'Clover', st_cake: 'Cake', st_gift: 'Gift', st_money: 'Money', st_fire: 'Fire', st_thumb: 'Thumbs Up', st_kiss: 'Kiss',
+      stickerPagerAria: 'Sticker pages', stickerPrevAria: 'Previous sticker page', stickerNextAria: 'Next sticker page', stickerPage1Aria: 'Page 1', stickerPage2Aria: 'Page 2', stickerChips2Aria: 'Choose a sticker — next page',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -379,6 +383,8 @@
       stickerRotAria: 'Rotar sticker', stickerRotLeftAria: 'Rotar sticker a la izquierda 10°', stickerRotRightAria: 'Rotar sticker a la derecha 10°',
       stickerDelete: '🗑️ Borrar', stickerDeleteAria: 'Borrar el sticker seleccionado', stickerDone: '✓ Listo', stickerDoneAria: 'Terminar de pegar stickers y volver al panel',
       st_crown: 'Corona', st_shades: 'Gafas', st_heart: 'Corazón', st_star: 'Estrella', st_bok: 'Fortuna', st_flower: 'Flor', st_bow: 'Lazo', st_sparkle: 'Destellos',
+      st_party: 'Fiesta', st_clover: 'Trébol', st_cake: 'Pastel', st_gift: 'Regalo', st_money: 'Dinero', st_fire: 'Fuego', st_thumb: 'Pulgar', st_kiss: 'Beso',
+      stickerPagerAria: 'Páginas de stickers', stickerPrevAria: 'Página anterior de stickers', stickerNextAria: 'Página siguiente de stickers', stickerPage1Aria: 'Página 1', stickerPage2Aria: 'Página 2', stickerChips2Aria: 'Elegir sticker — página siguiente',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -497,6 +503,8 @@
       stickerRotAria: 'シールを回転', stickerRotLeftAria: 'シールを左に10度回転', stickerRotRightAria: 'シールを右に10度回転',
       stickerDelete: '🗑️ 削除', stickerDeleteAria: '選択したシールを削除', stickerDone: '✓ 完了', stickerDoneAria: 'シール貼りを終えてパネルに戻る',
       st_crown: '王冠', st_shades: 'サングラス', st_heart: 'ハート', st_star: '星', st_bok: '福', st_flower: '花', st_bow: 'リボン', st_sparkle: 'キラキラ',
+      st_party: 'クラッカー', st_clover: '四つ葉', st_cake: 'ケーキ', st_gift: 'プレゼント', st_money: 'お金袋', st_fire: '炎', st_thumb: 'グッド', st_kiss: 'キス',
+      stickerPagerAria: 'シールページ', stickerPrevAria: '前のシールページ', stickerNextAria: '次のシールページ', stickerPage1Aria: '1ページ', stickerPage2Aria: '2ページ', stickerChips2Aria: 'シールを選ぶ — 次のページ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -615,6 +623,8 @@
       stickerRotAria: '旋转贴纸', stickerRotLeftAria: '贴纸向左旋转10度', stickerRotRightAria: '贴纸向右旋转10度',
       stickerDelete: '🗑️ 删除', stickerDeleteAria: '删除选中的贴纸', stickerDone: '✓ 完成', stickerDoneAria: '结束贴纸编辑并返回面板',
       st_crown: '皇冠', st_shades: '墨镜', st_heart: '爱心', st_star: '星星', st_bok: '福', st_flower: '花朵', st_bow: '蝴蝶结', st_sparkle: '闪光',
+      st_party: '彩炮', st_clover: '四叶草', st_cake: '蛋糕', st_gift: '礼物', st_money: '钱袋', st_fire: '火焰', st_thumb: '点赞', st_kiss: '亲吻',
+      stickerPagerAria: '贴纸页', stickerPrevAria: '上一页贴纸', stickerNextAria: '下一页贴纸', stickerPage1Aria: '第1页', stickerPage2Aria: '第2页', stickerChips2Aria: '选择贴纸 — 下一页',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -775,7 +785,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ac';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ad';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -1137,7 +1147,7 @@
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
-    stickers: [],            // ✨ 미니 스티커 8종 — 최대 8개 { id, kind, x, y, size, rot } · 960×720 논리 좌표 (2026-12-29)
+    stickers: [],            // ✨ 미니 스티커 16종(2페이지×8) — 최대 8개 { id, kind, x, y, size, rot } · 960×720 논리 좌표 (2026-12-29)
     rec: null,               // 영상 녹화 중 { active, startTick, seq }
     musicOn: false,
   };
@@ -3381,12 +3391,16 @@
   }
 
   // ============================================================
-  // 4-C. ✨ 미니 스티커 8종 — 순수 Canvas2D 벡터 (파일 0KB · 외부 이미지 0 · 저작권 0)
-  //   · 왕관 · 선글라스 · 하트 · 별 · 복 · 꽃 · 리본 · 반짝이 — 흰 다이컷 테두리 + 그림자 + 젤리 광택
+  // 4-C. ✨ 미니 스티커 16종(2페이지×8) — 순수 Canvas2D 벡터 (파일 0KB · 외부 이미지 0 · 저작권 0)
+  //   · 1페이지(기존): 왕관 · 선글라스 · 하트 · 별 · 복 · 꽃 · 리본 · 반짝이
+  //   · 2페이지(신규): 폭죽 · 네잎클로버 · 케이크 · 선물 · 돈주머니 · 불꽃 · 엄지척 · 뽀뽀 (2026-12-29)
+  //   · 모두 흰 다이컷 테두리 + 그림자 + 젤리 광택 — 서랍은 4×2 한 화면 그대로, 좌우 스와이프·‹ ›·도트로 2페이지
   //   · state.stickers[] (최대 8개) · 좌표는 960×720 논리 좌표 · renderScene 안에서 그리므로 미리보기·사진(1280×960 JPEG)·영상(MP4/WebM)·GIF 모두 그대로 찍힌다
   // ============================================================
   const STICKER_MAX = 8;
-  const STICKER_IDS = ['crown', 'shades', 'heart', 'star', 'bok', 'flower', 'bow', 'sparkle'];
+  const STICKER_IDS = ['crown', 'shades', 'heart', 'star', 'bok', 'flower', 'bow', 'sparkle',
+    'party', 'clover', 'cake', 'gift', 'money', 'fire', 'thumb', 'kiss'];
+  const STICKER_PAGES = 2;
   // w·h = 기본 크기(논리 px) 겸 터치 판정 상자 · rot0 = 붙자마자 살짝 기울인 첫 각도
   const STICKER_DEFS = {
     crown:   { w: 152, h: 119, rot0: -0.10 },
@@ -3397,11 +3411,21 @@
     flower:  { w: 136, h: 136, rot0: 0.0 },
     bow:     { w: 148, h: 110, rot0: 0.05 },
     sparkle: { w: 136, h: 136, rot0: 0.0 },
+    // ---- 2페이지 (2026-12-29 신규 8종) ----
+    party:   { w: 142, h: 133, rot0: -0.06 },
+    clover:  { w: 132, h: 132, rot0: 0.06 },
+    cake:    { w: 128, h: 133, rot0: 0.04 },
+    gift:    { w: 134, h: 134, rot0: -0.05 },
+    money:   { w: 132, h: 132, rot0: 0.05 },
+    fire:    { w: 122, h: 122, rot0: 0.0 },
+    thumb:   { w: 128, h: 128, rot0: -0.08 },
+    kiss:    { w: 146, h: 111, rot0: 0.04 },
   };
   const STICKER_SIZE_MIN = 0.42, STICKER_SIZE_MAX = 2.6, STICKER_SIZE_STEP = 1.15, STICKER_ROT_STEP = Math.PI / 18;
   let stickerSeq = 0;            // 스티커 id 발급기 (임시저장에는 kind·x·y·size·rot 만 저장)
   let stickersOpen = false;      // 스티커 서랍 열림 여부
   let selectedStickerId = null;  // 지금 고른 스티커 id
+  let stickerPage = 0;           // 스티커 서랍 페이지 (0 = 기존 8종 · 1 = 신규 8종) · 4×2 그대로 좌우 스와이프
 
   // 4각 반짝임 (fill: 색 문자열 또는 [중심, 가운데, 끝] 그라데이션)
   function stSparkle4(ctx, x, y, R, rot, fill, glow) {
@@ -3775,13 +3799,580 @@
     ctx.restore();
   }
 
-  const STICKER_ART = { crown: stCrown, shades: stShades, heart: stHeart, star: stStar, bok: stBok, flower: stFlower, bow: stBow, sparkle: stSparkleArt };
+  // ---- 9) 🎉 폭죽 — 빵 터지는 신년 축하 파티폭죽 (100×94 단위 상자 · 리본 스트림 4개 + 색종이)
+  function stPartyConePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-30, 0);
+    ctx.quadraticCurveTo(-6, -11, 22, -20);
+    ctx.lineTo(22, 20);
+    ctx.quadraticCurveTo(-6, 11, -30, 0);
+    ctx.closePath();
+  }
+  function stPartyStream(ctx, i) {
+    if (i === 0) { ctx.beginPath(); ctx.moveTo(7, -22); ctx.bezierCurveTo(4, -33, 14, -41, 23, -36); ctx.bezierCurveTo(30, -32, 32, -40, 27, -45); }
+    else if (i === 1) { ctx.beginPath(); ctx.moveTo(19, -12); ctx.bezierCurveTo(31, -14, 42, -10, 40, -1); ctx.bezierCurveTo(39, 5, 30, 5, 29, -1); }
+    else if (i === 2) { ctx.beginPath(); ctx.moveTo(11, -2); ctx.bezierCurveTo(20, 4, 32, 4, 43, 8); }
+    else { ctx.beginPath(); ctx.moveTo(0, -12); ctx.bezierCurveTo(-4, -24, 4, -30, 10, -27); }
+    ctx.stroke();
+  }
+  function stParty(ctx, tick) {
+    const streams = ['#FF6B93', '#5AB2F0', '#4FCB9C', '#FFC93C'];
+    const confetti = [
+      [-19, -34, 8, 4.6, 0.55, '#FFC93C', 'r'], [0, -39, 3.4, 0, 0, '#FF6B93', 'c'],
+      [34, -40, 7, 4.2, -0.45, '#5AB2F0', 'r'], [45, -28, 3.2, 0, 0, '#4FCB9C', 'c'],
+      [17, -42, 6.4, 4, 0.25, '#FF6B93', 'r'], [-9, -27, 5.6, 3.6, 0.9, '#4FCB9C', 'r'],
+      [44, -18, 5, 3.6, -0.8, '#FFC93C', 'r'], [32, -21, 3, 0, 0, '#FF6B93', 'c'],
+      [-29, -26, 3, 0, 0, '#5AB2F0', 'c'], [39, 2, 6, 3.6, 0.6, '#4FCB9C', 'r'],
+    ];
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF';
+    ctx.lineWidth = 10;
+    for (let i = 0; i < 4; i++) stPartyStream(ctx, i);
+    ctx.save(); ctx.translate(-6, 10); ctx.rotate(-Math.PI / 4);
+    ctx.lineWidth = 13;
+    stPartyConePath(ctx); ctx.stroke(); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(22, 0, 7.5, 22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    for (let i = 0; i < confetti.length; i++) {
+      const c = confetti[i];
+      ctx.beginPath();
+      if (c[6] === 'c') ctx.arc(c[0], c[1], c[2] + 3.4, 0, Math.PI * 2);
+      else { ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(c[4]); ctx.rect(-c[2] / 2 - 3, -c[3] / 2 - 3, c[2] + 6, c[3] + 6); ctx.restore(); }
+      ctx.fill();
+    }
+    ctx.restore();
+    // 2) 리본 스트림
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 4.6;
+    for (let i = 0; i < 4; i++) { ctx.strokeStyle = streams[i]; stPartyStream(ctx, i); }
+    ctx.restore();
+    // 3) 줄무늬 콘
+    ctx.save(); ctx.translate(-6, 10); ctx.rotate(-Math.PI / 4);
+    const cg = ctx.createLinearGradient(0, -20, 0, 20);
+    cg.addColorStop(0, '#FFE47A'); cg.addColorStop(0.45, '#FFC93C'); cg.addColorStop(1, '#F09A0E');
+    stPartyConePath(ctx); ctx.fillStyle = cg; ctx.fill();
+    ctx.save(); stPartyConePath(ctx); ctx.clip();
+    ctx.fillStyle = '#FF5A78';
+    [[-15, 9], [1, 9], [15, 9]].forEach(function (b) {
+      ctx.beginPath(); ctx.moveTo(b[0] - 9, -24); ctx.lineTo(b[0] + 3, -24); ctx.lineTo(b[0] + 9, 24); ctx.lineTo(b[0] - 3, 24); ctx.closePath(); ctx.fill();
+    });
+    ctx.restore();
+    stPartyConePath(ctx); ctx.lineWidth = 2.4; ctx.strokeStyle = '#A86A0E'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(22, 0, 5.5, 17, 0, 0, Math.PI * 2); ctx.fillStyle = '#8E1B38'; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#A86A0E'; ctx.stroke();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-24, -2); ctx.quadraticCurveTo(-4, -8, 13, -13); ctx.stroke(); ctx.restore();
+    ctx.restore();
+    // 4) 색종이
+    for (let i = 0; i < confetti.length; i++) {
+      const c = confetti[i];
+      ctx.save(); ctx.fillStyle = c[5];
+      if (c[6] === 'c') { ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.translate(c[0], c[1]); ctx.rotate(c[4]); rr(ctx, -c[2] / 2, -c[3] / 2, c[2], c[3], 1.6); ctx.fill(); }
+      ctx.restore();
+    }
+    // 5) 반짝
+    stSparkle4(ctx, 30, -32, 5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, -12, -42, 3.2, 0.4, 'rgba(255,255,255,0.9)', null);
+  }
+
+  // ---- 10) 🍀 네잎클로버 — 행운 가득 반짝 네잎클로버 (100×100 단위 상자)
+  function stCloverLeafPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(0, 2);
+    ctx.bezierCurveTo(-10, -4, -27, -12, -27, -24);
+    ctx.bezierCurveTo(-27, -37, -12, -42, -6, -33);
+    ctx.quadraticCurveTo(-2, -27, 0, -27);
+    ctx.quadraticCurveTo(2, -27, 6, -33);
+    ctx.bezierCurveTo(12, -42, 27, -37, 27, -24);
+    ctx.bezierCurveTo(27, -12, 10, -4, 0, 2);
+    ctx.closePath();
+  }
+  function stCloverStemPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(2, 4);
+    ctx.bezierCurveTo(7, 12, 3, 21, 10, 30);
+  }
+  function stClover(ctx, tick) {
+    const S = 1.24;
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.translate(0, 2); ctx.scale(S, S);
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9 / S; ctx.shadowOffsetY = 4.5 / S;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF';
+    ctx.lineWidth = 15;
+    stCloverStemPath(ctx); ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      ctx.save(); ctx.rotate(Math.PI / 4 + i * Math.PI / 2);
+      stCloverLeafPath(ctx); ctx.stroke(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    // 2) 줄기
+    ctx.save();
+    ctx.translate(0, 2); ctx.scale(S, S); ctx.lineCap = 'round';
+    stCloverStemPath(ctx); ctx.strokeStyle = '#1F7A35'; ctx.lineWidth = 7.6; ctx.stroke();
+    stCloverStemPath(ctx); ctx.strokeStyle = '#4CC24E'; ctx.lineWidth = 4.4; ctx.stroke();
+    ctx.restore();
+    // 3) 잎 4장
+    ctx.save(); ctx.translate(0, 2); ctx.scale(S, S);
+    for (let i = 0; i < 4; i++) {
+      ctx.save(); ctx.rotate(Math.PI / 4 + i * Math.PI / 2);
+      const g = ctx.createLinearGradient(0, 2, 0, -40);
+      g.addColorStop(0, '#2E9E42'); g.addColorStop(0.45, '#55CC55'); g.addColorStop(1, '#A9EE78');
+      stCloverLeafPath(ctx); ctx.fillStyle = g; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#1B7D35'; ctx.stroke();
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(225,255,200,0.6)'; ctx.lineWidth = 1.9;
+      ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(0, -20);
+      ctx.moveTo(0, -10); ctx.quadraticCurveTo(-5, -18, -9, -27);
+      ctx.moveTo(0, -10); ctx.quadraticCurveTo(5, -18, 9, -27);
+      ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-13, -27, 6.5, 3.4, -0.55, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#3DB44B'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#1B7D35'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(-1.8, -1.8, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+    ctx.restore();
+    // 4) 반짝
+    stSparkle4(ctx, -34, -30, 7.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,244,170,0.9)');
+    stSparkle4(ctx, 35, -28, 4.8, -0.2, 'rgba(255,255,255,0.92)', null);
+    stSparkle4(ctx, 28, 32, 3.6, 0.3, 'rgba(255,246,180,0.95)', null);
+  }
+
+  // ---- 11) 🎂 케이크 — 생일 축하 딸기 촛불 케이크 (100×104 단위 상자)
+  function stCakeFrostPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-34, 10);
+    ctx.quadraticCurveTo(-34, -4, -22, -4);
+    ctx.lineTo(22, -4);
+    ctx.quadraticCurveTo(34, -4, 34, 10);
+    ctx.lineTo(34, 12);
+    ctx.bezierCurveTo(34, 23, 25, 24, 24, 14);
+    ctx.lineTo(20, 13);
+    ctx.bezierCurveTo(20, 26, 9, 27, 9, 15);
+    ctx.lineTo(5, 13);
+    ctx.bezierCurveTo(5, 25, -5, 26, -6, 15);
+    ctx.lineTo(-10, 13);
+    ctx.bezierCurveTo(-10, 27, -21, 26, -21, 14);
+    ctx.lineTo(-24, 13);
+    ctx.bezierCurveTo(-25, 24, -34, 22, -34, 12);
+    ctx.closePath();
+  }
+  function stCakeFlamePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(0, -46);
+    ctx.bezierCurveTo(5, -40, 7, -35, 7, -31);
+    ctx.bezierCurveTo(7, -27, 4, -24, 0, -24);
+    ctx.bezierCurveTo(-4, -24, -7, -27, -7, -31);
+    ctx.bezierCurveTo(-7, -35, -5, -40, 0, -46);
+    ctx.closePath();
+  }
+  function stCakeBerryPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(0, 12);
+    ctx.bezierCurveTo(-10, 6, -11, -3, -6, -8);
+    ctx.quadraticCurveTo(0, -12, 6, -8);
+    ctx.bezierCurveTo(11, -3, 10, 6, 0, 12);
+    ctx.closePath();
+  }
+  function stCake(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    ctx.beginPath(); ctx.ellipse(0, 44, 42, 9.5, 0, 0, Math.PI * 2); ctx.fill();
+    rr(ctx, -32, 8, 64, 38, 10); ctx.stroke(); ctx.fill();
+    stCakeFrostPath(ctx); ctx.stroke(); ctx.fill();
+    [-20, 20].forEach(function (bx) {
+      ctx.save(); ctx.translate(bx, -12);
+      stCakeBerryPath(ctx); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+      ctx.restore();
+    });
+    rr(ctx, -4.5, -22, 9, 26, 3); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    stCakeFlamePath(ctx); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 접시
+    const pg = ctx.createLinearGradient(0, 36, 0, 54);
+    pg.addColorStop(0, '#FFF4F7'); pg.addColorStop(1, '#F3C6D4');
+    ctx.beginPath(); ctx.ellipse(0, 43, 40, 8.5, 0, 0, Math.PI * 2); ctx.fillStyle = pg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#D596AB'; ctx.stroke();
+    // 3) 케이크 몸통 + 딸기잼 층
+    const bd = ctx.createLinearGradient(0, 8, 0, 46);
+    bd.addColorStop(0, '#FFF7E0'); bd.addColorStop(0.55, '#FFE5B4'); bd.addColorStop(1, '#EFBF7A');
+    rr(ctx, -32, 8, 64, 38, 10); ctx.fillStyle = bd; ctx.fill();
+    ctx.save(); rr(ctx, -32, 8, 64, 38, 10); ctx.clip();
+    ctx.fillStyle = '#FF86A2'; ctx.fillRect(-32, 30, 64, 5.5);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(-32, 35.5, 64, 1.6);
+    ctx.restore();
+    rr(ctx, -32, 8, 64, 38, 10); ctx.lineWidth = 2.4; ctx.strokeStyle = '#BE7E3E'; ctx.stroke();
+    // 4) 딸기 크림 토핑
+    const fg = ctx.createLinearGradient(0, -4, 0, 26);
+    fg.addColorStop(0, '#FFE0EA'); fg.addColorStop(0.5, '#FFAAC5'); fg.addColorStop(1, '#F4709A');
+    stCakeFrostPath(ctx); ctx.fillStyle = fg; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#C94674'; ctx.stroke();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-27, 3); ctx.quadraticCurveTo(-14, 0, 0, 1); ctx.stroke(); ctx.restore();
+    // 5) 딸기 2개
+    [-20, 20].forEach(function (bx) {
+      ctx.save(); ctx.translate(bx, -12); ctx.scale(1.02, 1.02);
+      const bg = ctx.createRadialGradient(-3, -3, 1, 0, 0, 14);
+      bg.addColorStop(0, '#FF9A9A'); bg.addColorStop(0.45, '#F53A54'); bg.addColorStop(1, '#C5122F');
+      stCakeBerryPath(ctx); ctx.fillStyle = bg; ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#9E0E28'; ctx.stroke();
+      ctx.fillStyle = '#FFE79A';
+      [[-4, 1], [4, 1], [0, 5], [-2, -3], [3, -3]].forEach(function (s) {
+        ctx.beginPath(); ctx.ellipse(s[0], s[1], 1.15, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      // 잎사귀 3장 + 꼭지
+      ctx.strokeStyle = '#1F8A3A'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(0, -14); ctx.stroke();
+      const lg2 = ctx.createLinearGradient(0, -12, 0, -5);
+      lg2.addColorStop(0, '#8BE07A'); lg2.addColorStop(1, '#3BAA4B');
+      [[-5.5, -8.5, -0.5], [5.5, -8.5, 0.5], [0, -9.5, 0]].forEach(function (l) {
+        ctx.save(); ctx.translate(l[0] * 0.6, l[1]); ctx.rotate(l[2]);
+        ctx.beginPath(); ctx.ellipse(l[0] * 0.4, 0, 4.4, 2.2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = lg2; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#1F7A35'; ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+    });
+    // 6) 초 + 촛불
+    rr(ctx, -4.5, -22, 9, 26, 3); ctx.fillStyle = '#FFFEFA'; ctx.fill();
+    ctx.save(); rr(ctx, -4.5, -22, 9, 26, 3); ctx.clip();
+    ctx.strokeStyle = '#FF7FA5'; ctx.lineWidth = 4;
+    for (let i = -2; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-8, -22 + i * 9); ctx.lineTo(8, -17 + i * 9); ctx.stroke(); }
+    ctx.restore();
+    rr(ctx, -4.5, -22, 9, 26, 3); ctx.lineWidth = 2.2; ctx.strokeStyle = '#C94674'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0.8, -26); ctx.strokeStyle = '#6B4A2E'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.stroke();
+    const flg = ctx.createLinearGradient(0, -46, 0, -24);
+    flg.addColorStop(0, '#FFE55E'); flg.addColorStop(0.55, '#FFA21F'); flg.addColorStop(1, '#F0561C');
+    stCakeFlamePath(ctx); ctx.fillStyle = flg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#C2480E'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -31, 3, 6, 0, 0, Math.PI * 2); ctx.fillStyle = '#FFFCE0'; ctx.fill();
+    // 7) 반짝
+    stSparkle4(ctx, 33, -30, 6.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, -33, -24, 4, -0.2, 'rgba(255,255,255,0.9)', null);
+  }
+
+  // ---- 12) 🎁 선물 — 빨간 리본 깜짝 선물 상자 (100×100 단위 상자)
+  function stGiftLoopPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-2, -14);
+    ctx.bezierCurveTo(-8, -29, -28, -38, -34, -27);
+    ctx.bezierCurveTo(-39, -17, -18, -9, -2, -13);
+    ctx.closePath();
+  }
+  function stGiftTailPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-2, -12);
+    ctx.lineTo(-17, 2);
+    ctx.lineTo(-7, 1);
+    ctx.lineTo(-3, -4);
+    ctx.closePath();
+  }
+  function stGift(ctx, tick) {
+    function both(c, fn) { fn(c); c.save(); c.scale(-1, 1); fn(c); c.restore(); }
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    both(ctx, function (c) { stGiftTailPath(c); c.stroke(); c.fill(); });
+    rr(ctx, -36, 4, 72, 40, 9); ctx.stroke(); ctx.fill();
+    rr(ctx, -42, -14, 84, 18, 8); ctx.stroke(); ctx.fill();
+    both(ctx, function (c) { stGiftLoopPath(c); c.stroke(); c.fill(); });
+    ctx.beginPath(); ctx.arc(0, -15, 6.5, 0, Math.PI * 2); ctx.lineWidth = 12; ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 리본 꼬리
+    both(ctx, function (c) {
+      const tg = c.createLinearGradient(0, -12, -14, 2);
+      tg.addColorStop(0, '#FFD95E'); tg.addColorStop(1, '#E89A12');
+      stGiftTailPath(c); c.fillStyle = tg; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#A76C0E'; c.stroke();
+    });
+    // 3) 상자
+    const bg = ctx.createLinearGradient(0, 4, 0, 44);
+    bg.addColorStop(0, '#FF7C8E'); bg.addColorStop(0.5, '#F23653'); bg.addColorStop(1, '#C4142F');
+    rr(ctx, -36, 4, 72, 40, 9); ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#9E1230'; ctx.stroke();
+    // 4) 뚜껑
+    const lg = ctx.createLinearGradient(0, -14, 0, 4);
+    lg.addColorStop(0, '#FF97A3'); lg.addColorStop(0.55, '#F5465F'); lg.addColorStop(1, '#D22040');
+    rr(ctx, -42, -14, 84, 18, 8); ctx.fillStyle = lg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#9E1230'; ctx.stroke();
+    // 5) 금색 세로 리본
+    const rg = ctx.createLinearGradient(0, -14, 0, 44);
+    rg.addColorStop(0, '#FFF3AE'); rg.addColorStop(0.5, '#FFD24D'); rg.addColorStop(1, '#E99E14');
+    rr(ctx, -8, 4, 16, 40, 3); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#A76C0E'; ctx.stroke();
+    rr(ctx, -8, -14, 16, 18, 3); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#A76C0E'; ctx.stroke();
+    // 6) 리본 고리 + 매듭
+    both(ctx, function (c) {
+      const g2 = c.createLinearGradient(-34, -34, -4, -12);
+      g2.addColorStop(0, '#FFEA8A'); g2.addColorStop(0.5, '#FFC93C'); g2.addColorStop(1, '#E99E14');
+      stGiftLoopPath(c); c.fillStyle = g2; c.fill(); c.lineWidth = 2.4; c.strokeStyle = '#A76C0E'; c.stroke();
+      c.save(); c.strokeStyle = 'rgba(170,104,13,0.55)'; c.lineWidth = 1.7; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-8, -16); c.quadraticCurveTo(-20, -20, -30, -21); c.stroke();
+      c.restore();
+      c.beginPath(); c.ellipse(-24, -30, 6.5, 2.6, -0.5, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.62)'; c.fill();
+    });
+    ctx.beginPath(); ctx.arc(0, -15, 6.5, 0, Math.PI * 2);
+    const kg = ctx.createRadialGradient(-2, -18, 1, 0, -15, 8);
+    kg.addColorStop(0, '#FFE98C'); kg.addColorStop(1, '#E99E14');
+    ctx.fillStyle = kg; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#A76C0E'; ctx.stroke();
+    // 7) 광택 + 반짝
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-30, 12); ctx.lineTo(-30, 30); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(30, -9); ctx.quadraticCurveTo(35, -8, 36, -3); ctx.stroke(); ctx.restore();
+    stSparkle4(ctx, 31, 24, 5.4, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,230,240,0.9)');
+    stSparkle4(ctx, -33, -30, 4.4, -0.2, 'rgba(255,255,255,0.92)', null);
+  }
+
+  // ---- 13) 💰 돈주머니 — 금화 넘치는 황금 복주머니 (100×100 단위 상자)
+  function stMoneyBagPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-14, -20);
+    ctx.bezierCurveTo(-30, -8, -40, 8, -38, 20);
+    ctx.bezierCurveTo(-36, 35, -18, 43, 0, 43);
+    ctx.bezierCurveTo(18, 43, 36, 35, 38, 20);
+    ctx.bezierCurveTo(40, 8, 30, -8, 14, -20);
+    ctx.closePath();
+  }
+  function stMoneyRufflePath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-15, -19);
+    ctx.bezierCurveTo(-20, -29, -12, -36, -5, -29);
+    ctx.bezierCurveTo(-2, -39, 8, -39, 8, -29);
+    ctx.bezierCurveTo(15, -36, 20, -29, 15, -19);
+    ctx.closePath();
+  }
+  function stMoneyCoin(ctx, cx, cy, r) {
+    const g = ctx.createLinearGradient(cx, cy - r, cx - r * 0.4, cy + r);
+    g.addColorStop(0, '#FFF7BE'); g.addColorStop(0.4, '#FFD84F'); g.addColorStop(0.8, '#F2A81E'); g.addColorStop(1, '#D88A0E');
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#A9680D'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2);
+    ctx.lineWidth = 1.8; ctx.strokeStyle = 'rgba(170,104,13,0.72)'; ctx.stroke();
+    stSparkle4(ctx, cx, cy, r * 0.46, 0, 'rgba(255,252,220,0.95)', null);
+    ctx.beginPath(); ctx.ellipse(cx - r * 0.36, cy - r * 0.42, r * 0.3, r * 0.16, -0.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.72)'; ctx.fill();
+  }
+  function stMoney(ctx, tick) {
+    const coins = [[26, -30, 12], [-27, -30, 10.5], [2, -35, 8.5]];
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 13;
+    stMoneyBagPath(ctx); ctx.stroke(); ctx.fill();
+    ctx.lineWidth = 12;
+    stMoneyRufflePath(ctx); ctx.stroke(); ctx.fill();
+    rr(ctx, -16, -23, 32, 9, 4.5); ctx.lineWidth = 11; ctx.stroke(); ctx.fill();
+    for (let i = 0; i < coins.length; i++) {
+      ctx.beginPath(); ctx.arc(coins[i][0], coins[i][1], coins[i][2] + 5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    // 2) 주머니 몸통
+    const bg = ctx.createRadialGradient(-14, 6, 4, 0, 12, 52);
+    bg.addColorStop(0, '#FFF5B8'); bg.addColorStop(0.45, '#FFD24D'); bg.addColorStop(0.85, '#EFA11A'); bg.addColorStop(1, '#D88A0E');
+    stMoneyBagPath(ctx); ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A9680D'; ctx.stroke();
+    // 3) 목 주름 (주름진 윗부분)
+    const rg2 = ctx.createLinearGradient(0, -39, 0, -18);
+    rg2.addColorStop(0, '#FFF6BE'); rg2.addColorStop(1, '#F6B52A');
+    stMoneyRufflePath(ctx); ctx.fillStyle = rg2; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#A9680D'; ctx.stroke();
+    // 4) 빨간 끈 + 매듭
+    const tg = ctx.createLinearGradient(0, -23, 0, -14);
+    tg.addColorStop(0, '#FF8699'); tg.addColorStop(1, '#E32647');
+    rr(ctx, -16, -23, 32, 9, 4.5); ctx.fillStyle = tg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#A31633'; ctx.stroke();
+    [-1, 1].forEach(function (s) {
+      ctx.save(); ctx.scale(s, 1); ctx.translate(-1, -18.5);
+      ctx.beginPath(); ctx.moveTo(-2, -2); ctx.bezierCurveTo(-9, -10, -17, -8, -16, -1); ctx.bezierCurveTo(-15, 4, -7, 3, -2, 1); ctx.closePath();
+      ctx.fillStyle = tg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#A31633'; ctx.stroke();
+      ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(0, -18.5, 4.6, 0, Math.PI * 2); ctx.fillStyle = '#FF5B74'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#A31633'; ctx.stroke();
+    // 5) 금화 3닢
+    for (let i = 0; i < coins.length; i++) stMoneyCoin(ctx, coins[i][0], coins[i][1], coins[i][2]);
+    // 6) 젤리 광택
+    ctx.save(); ctx.beginPath(); ctx.ellipse(-19, 16, 7, 14, 0.28, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.arc(-24, 1, 2.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+    stSparkle4(ctx, -33, 26, 4.4, 0.2, 'rgba(255,255,255,0.92)', null);
+    stSparkle4(ctx, 32, 20, 3.6, -0.2, 'rgba(255,246,190,0.95)', null);
+  }
+
+  // ---- 14) 🔥 불꽃 — 대박 기운 활활 귀여운 불꽃 (100×100 단위 상자)
+  function stFireOuterPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(2, -44);
+    ctx.bezierCurveTo(10, -33, 14, -27, 22, -18);
+    ctx.bezierCurveTo(31, -7, 34, 6, 29, 19);
+    ctx.bezierCurveTo(23, 33, 12, 42, 0, 42);
+    ctx.bezierCurveTo(-12, 42, -24, 33, -29, 19);
+    ctx.bezierCurveTo(-34, 6, -30, -8, -22, -18);
+    ctx.bezierCurveTo(-17, -24, -14, -32, -19, -39);
+    ctx.bezierCurveTo(-10, -37, -4, -41, 2, -44);
+    ctx.closePath();
+  }
+  function stFireInnerPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(0, -16);
+    ctx.bezierCurveTo(6, -7, 16, 1, 16, 14);
+    ctx.bezierCurveTo(16, 27, 8, 35, 0, 35);
+    ctx.bezierCurveTo(-8, 35, -16, 27, -16, 14);
+    ctx.bezierCurveTo(-16, 2, -8, -7, 0, -16);
+    ctx.closePath();
+  }
+  function stFire(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    stFireOuterPath(ctx); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 겉불꽃
+    const og = ctx.createLinearGradient(0, -44, 0, 42);
+    og.addColorStop(0, '#FFE15A'); og.addColorStop(0.35, '#FFA524'); og.addColorStop(0.75, '#FF6B1E'); og.addColorStop(1, '#E8401A');
+    stFireOuterPath(ctx); ctx.fillStyle = og; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#B8370E'; ctx.stroke();
+    // 3) 속불꽃 (귀여운 얼굴)
+    const ig = ctx.createRadialGradient(0, 20, 2, 0, 16, 30);
+    ig.addColorStop(0, '#FFFDE0'); ig.addColorStop(0.5, '#FFE95E'); ig.addColorStop(1, '#FFB61F');
+    stFireInnerPath(ctx); ctx.fillStyle = ig; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#E58A12'; ctx.stroke();
+    // 얼굴 — 눈 2개(초롱초롱) · 볼 · 미소
+    [-6.5, 6.5].forEach(function (ex) {
+      ctx.beginPath(); ctx.ellipse(ex, 12.5, 2.7, 3.5, 0, 0, Math.PI * 2); ctx.fillStyle = '#5B2408'; ctx.fill();
+      ctx.beginPath(); ctx.arc(ex - 0.9, 11.3, 1, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    });
+    ctx.beginPath(); ctx.arc(-12, 18.5, 3.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,110,110,0.5)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(12, 18.5, 3.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,110,110,0.5)'; ctx.fill();
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#5B2408'; ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.arc(0, 16.5, 4.2, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); ctx.restore();
+    // 4) 겉불꽃 광택 + 반짝
+    ctx.save(); ctx.beginPath(); ctx.ellipse(-15, 0, 4, 9, 0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill(); ctx.restore();
+    stSparkle4(ctx, -32, -26, 6.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, 33, -20, 4.4, -0.2, 'rgba(255,255,255,0.92)', null);
+    stSparkle4(ctx, 30, 30, 3.2, 0.3, 'rgba(255,246,190,0.95)', null);
+  }
+
+  // ---- 15) 👍 엄지척 — 최고예요! 젤리빛 황금 엄지척 (100×100 단위 상자)
+  function stThumb(ctx, tick) {
+    // 1) 흰 다이컷 + 그림자 (소매·주먹·엄지 — 소매는 주먹 뒤에서 살짝 겹쳐 이어지게)
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    rr(ctx, -43, 5, 21, 33, 5); ctx.stroke(); ctx.fill();
+    rr(ctx, -26, 4, 66, 36, 13); ctx.stroke(); ctx.fill();
+    ctx.save(); ctx.translate(3, 8); ctx.rotate(-0.14); rr(ctx, -11, -47, 24, 58, 12); ctx.stroke(); ctx.fill(); ctx.restore();
+    ctx.restore();
+    // 2) 파란 소매 (주먹 뒤)
+    const sg = ctx.createLinearGradient(0, 5, 0, 38);
+    sg.addColorStop(0, '#A9DBFF'); sg.addColorStop(1, '#5BA8E6');
+    rr(ctx, -43, 5, 21, 33, 5); ctx.fillStyle = sg; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#3A7CB5'; ctx.stroke();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-38, 11); ctx.lineTo(-38, 32); ctx.stroke(); ctx.restore();
+    // 3) 주먹
+    const fg = ctx.createLinearGradient(0, 4, 0, 40);
+    fg.addColorStop(0, '#FFF3A8'); fg.addColorStop(0.45, '#FFD24A'); fg.addColorStop(1, '#EA9A12');
+    rr(ctx, -26, 4, 66, 36, 13); ctx.fillStyle = fg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    // 손가락 홈 3개
+    ctx.save(); ctx.lineCap = 'round';
+    [-4, 12, 28].forEach(function (x) {
+      ctx.strokeStyle = '#C07E12'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(x, 13); ctx.lineTo(x, 33); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x - 2.4, 14); ctx.lineTo(x - 2.4, 31); ctx.stroke();
+    });
+    ctx.restore();
+    // 4) 엄지
+    ctx.save(); ctx.translate(3, 8); ctx.rotate(-0.14);
+    const tg = ctx.createLinearGradient(0, -47, 0, 8);
+    tg.addColorStop(0, '#FFF8C4'); tg.addColorStop(0.45, '#FFD858'); tg.addColorStop(1, '#F0A518');
+    rr(ctx, -11, -47, 24, 58, 12); ctx.fillStyle = tg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-4, -28, 3.6, 9.5, 0.08, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.fill();
+    ctx.restore();
+    // 주먹 광택
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(22, 9.5); ctx.quadraticCurveTo(34, 9.5, 38, 15); ctx.stroke(); ctx.restore();
+    // 5) 반짝
+    stSparkle4(ctx, 36, -22, 6.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, -30, -14, 4.4, -0.2, 'rgba(255,255,255,0.9)', null);
+    stSparkle4(ctx, 14, -38, 3.6, 0.3, 'rgba(255,246,190,0.95)', null);
+  }
+
+  // ---- 16) 💋 뽀뽀 — 가족·연인 사랑 핑크 입술 마크 (100×76 단위 상자)
+  function stKissUpperPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-42, 0);
+    ctx.bezierCurveTo(-34, -13, -21, -20, -10, -15);
+    ctx.quadraticCurveTo(-4, -12, 0, -7);
+    ctx.quadraticCurveTo(4, -12, 10, -15);
+    ctx.bezierCurveTo(21, -20, 34, -13, 42, 0);
+    ctx.bezierCurveTo(29, 4, 17, 4, 8, 1);
+    ctx.quadraticCurveTo(2, -1, 0, 3);
+    ctx.quadraticCurveTo(-2, -1, -8, 1);
+    ctx.bezierCurveTo(-17, 4, -29, 4, -42, 0);
+    ctx.closePath();
+  }
+  function stKissLowerPath(ctx) {
+    ctx.beginPath();
+    ctx.moveTo(-40, 2);
+    ctx.bezierCurveTo(-28, 7, -15, 5, -6, 2);
+    ctx.quadraticCurveTo(0, 0.5, 6, 2);
+    ctx.bezierCurveTo(15, 5, 28, 7, 40, 2);
+    ctx.bezierCurveTo(32, 18, 17, 29, 0, 29);
+    ctx.bezierCurveTo(-17, 29, -32, 18, -40, 2);
+    ctx.closePath();
+  }
+  function stKiss(ctx, tick) {
+    ctx.save(); ctx.translate(0, -3);
+    // 1) 흰 다이컷 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.fillStyle = '#FFFFFF'; ctx.lineWidth = 13;
+    stKissUpperPath(ctx); ctx.stroke(); ctx.fill();
+    stKissLowerPath(ctx); ctx.stroke(); ctx.fill();
+    ctx.restore();
+    // 2) 윗입술
+    const ug = ctx.createLinearGradient(0, -20, 0, 4);
+    ug.addColorStop(0, '#FF86A8'); ug.addColorStop(0.5, '#F2416E'); ug.addColorStop(1, '#D31C4A');
+    stKissUpperPath(ctx); ctx.fillStyle = ug; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#A51038'; ctx.stroke();
+    // 3) 아랫입술
+    const lg = ctx.createLinearGradient(0, 0, 0, 29);
+    lg.addColorStop(0, '#F54574'); lg.addColorStop(0.45, '#FF6E96'); lg.addColorStop(1, '#CE1946');
+    stKissLowerPath(ctx); ctx.fillStyle = lg; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#A51038'; ctx.stroke();
+    // 4) 젤리 광택
+    ctx.beginPath(); ctx.ellipse(-13, 14, 10.5, 4.4, -0.12, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(16, 13, 4.2, 1.9, 0.15, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.38)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-21, -9, 6.5, 2.4, -0.35, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
+    ctx.restore();
+    // 5) 반짝
+    stSparkle4(ctx, 34, -25, 7, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,220,235,0.9)');
+    stSparkle4(ctx, -35, 20, 4.2, -0.2, 'rgba(255,255,255,0.9)', null);
+  }
+
+  const STICKER_ART = { crown: stCrown, shades: stShades, heart: stHeart, star: stStar, bok: stBok, flower: stFlower, bow: stBow, sparkle: stSparkleArt,
+    party: stParty, clover: stClover, cake: stCake, gift: stGift, money: stMoney, fire: stFire, thumb: stThumb, kiss: stKiss };
 
   // 스티커 1개를 지금 좌표에 그린다 — drawSticker(ctx, st, tick, 선택 테두리 여부)
   function drawSticker(ctx, st, tick, sel) {
     const d = STICKER_DEFS[st.kind];
     if (!d) return null;
-    const pulse = st.kind === 'sparkle' ? (1 + 0.05 * Math.sin(tick * 0.45)) : 1;   // 반짝이만 살랑살랑 (tick 결정적 → 미리보기·영상 동일)
+    const pulse = st.kind === 'sparkle' ? (1 + 0.05 * Math.sin(tick * 0.45)) : (st.kind === 'fire' ? (1 + 0.035 * Math.sin(tick * 0.5)) : 1);   // 반짝이·불꽃만 살랑살랑 (tick 결정적 → 미리보기·영상 동일)
     const size = st.size * pulse;
     const h = size * (d.h / d.w);
     ctx.save();
@@ -4137,6 +4728,7 @@
       else setPhotoZoom(state.photoTr.zoom * z);
     }, { passive: false });
     c.addEventListener('dblclick', function (e) {
+      e.preventDefault();
       if (inline) return;
       const dp = stagePoint(e);
       if (stickerHitAt(dp)) return;
@@ -4841,6 +5433,10 @@
       drawer: document.getElementById('sticker-drawer'),
       toggle: document.getElementById('sticker-toggle'),
       chips: document.getElementById('sticker-chips'),
+      pages: document.getElementById('sticker-pages'),
+      prev: document.getElementById('sticker-prev'),
+      next: document.getElementById('sticker-next'),
+      dots: Array.from(document.querySelectorAll('.sticker-dot')),
       count: document.getElementById('sticker-count'),
       hint: document.getElementById('sticker-hint'),
       ctrls: document.getElementById('sticker-ctrls'),
@@ -4888,8 +5484,9 @@
     const n = state.stickers.length;
     const full = n >= STICKER_MAX;
     if (els.count) els.count.textContent = n + ' / ' + STICKER_MAX;
-    if (els.chips) {
-      els.chips.querySelectorAll('.sticker-chip').forEach(function (b) {
+    if (els.drawer) {
+      // 2페이지 모두(16종) 한 번에 비활성/활성 — 어느 페이지의 칩이든 최대 8개면 꺼진다
+      els.drawer.querySelectorAll('.sticker-chip').forEach(function (b) {
         b.disabled = full;
         b.setAttribute('aria-disabled', full ? 'true' : 'false');
       });
@@ -4900,6 +5497,28 @@
     [els.minus, els.plus, els.rotL, els.rotR, els.del].forEach(function (b) { if (b) b.disabled = !cur; });
     if (els.toggle) els.toggle.setAttribute('aria-pressed', stickersOpen ? 'true' : 'false');
     if (els.drawer) els.drawer.classList.toggle('has-sel', !!cur);
+    syncStickerPageUI();
+  }
+  // ✨ 2페이지 전환 — ‹ › 버튼·도트·좌우 스와이프 모두 여기로 모인다 (가로 스크롤 컨테이너 scroll-snap)
+  function syncStickerPageUI() {
+    const els = stickerEls();
+    els.dots.forEach(function (d, i) {
+      const on = i === stickerPage;
+      d.classList.toggle('is-on', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    if (els.prev) els.prev.disabled = stickerPage <= 0;
+    if (els.next) els.next.disabled = stickerPage >= STICKER_PAGES - 1;
+  }
+  function setStickerPage(idx, smooth) {
+    idx = clamp(idx | 0, 0, STICKER_PAGES - 1);
+    stickerPage = idx;
+    const pg = document.getElementById('sticker-pages');
+    if (pg) {
+      const left = idx * pg.clientWidth;
+      try { pg.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'instant' }); } catch (e) { pg.scrollLeft = left; }
+    }
+    syncStickerPageUI();
   }
   // 서랍은 .panel 자리를 정확히 덮는다 (position:fixed · 뷰포트 좌표 — 캡컷식 편집 패널과 같은 방식)
   function positionStickerDrawer() {
@@ -4921,6 +5540,9 @@
     d.style.top = top + 'px';
     d.style.width = Math.max(120, w) + 'px';
     d.style.height = Math.max(120, h) + 'px';
+    // 폭이 바뀌면 현재 페이지 위치를 다시 맞춘다 (회전·리사이즈에도 페이지 안 밀림)
+    const pg = document.getElementById('sticker-pages');
+    if (pg && pg.clientWidth) pg.scrollLeft = stickerPage * pg.clientWidth;
   }
   function openStickerDrawer() {
     if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
@@ -4931,6 +5553,7 @@
     if (els.drawer) els.drawer.hidden = false;
     if (document.body) document.body.classList.add('sticker-drawer-open');
     positionStickerDrawer();
+    setStickerPage(stickerPage, false);
     syncStickerUI();
     dirty = true;
   }
@@ -5018,7 +5641,8 @@
     if (els.toggle) els.toggle.addEventListener('click', function () {
       if (stickersOpen) closeStickerDrawer(); else openStickerDrawer();
     });
-    if (els.chips) els.chips.addEventListener('click', function (e) {
+    // 2페이지 모두의 칩을 받도록 서랍 전체에 위임 (페이지별 컨테이너가 아니라 drawer 에 건다)
+    if (els.drawer) els.drawer.addEventListener('click', function (e) {
       const b = e.target && e.target.closest ? e.target.closest('.sticker-chip') : null;
       if (!b || b.disabled) return;
       addSticker(b.getAttribute('data-sticker'));
@@ -5030,6 +5654,25 @@
     if (els.rotL) els.rotL.addEventListener('click', function () { stepStickerRot(-1); });
     if (els.rotR) els.rotR.addEventListener('click', function () { stepStickerRot(1); });
     if (els.del) els.del.addEventListener('click', function () { deleteSelectedSticker(); });
+    if (els.prev) els.prev.addEventListener('click', function () { setStickerPage(stickerPage - 1, true); });
+    if (els.next) els.next.addEventListener('click', function () { setStickerPage(stickerPage + 1, true); });
+    els.dots.forEach(function (dot) {
+      dot.addEventListener('click', function () { setStickerPage(parseInt(dot.getAttribute('data-sticker-page'), 10) || 0, true); });
+    });
+    if (els.pages) {
+      // 좌우 스와이프·트랙패드 가로 굴림 → scroll-snap 이 페이지를 맞추면 도트·‹ › 상태도 따라온다
+      let pageRaf = 0;
+      els.pages.addEventListener('scroll', function () {
+        if (pageRaf) return;
+        pageRaf = requestAnimationFrame(function () {
+          pageRaf = 0;
+          const w = els.pages.clientWidth;
+          if (!w) return;
+          const idx = clamp(Math.round(els.pages.scrollLeft / w), 0, STICKER_PAGES - 1);
+          if (idx !== stickerPage) { stickerPage = idx; syncStickerPageUI(); }
+        });
+      }, { passive: true });
+    }
     if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     // 서랍 바깥 탭(캔버스 제외) → 닫힘 · Escape → 닫힘
     document.addEventListener('pointerdown', function (e) {
@@ -7421,6 +8064,7 @@
     stage.ctx = stage.canvas.getContext('2d');
     bindUI();
     bindStage();
+    bindZoomGuards();
     bindInline();
     bindFrameBar();
     bindStickerDrawer();
@@ -7480,6 +8124,19 @@
         positionInline();
       });
     }
+  }
+
+  // 📌 전체 페이지 확대 방지 (2026-12-29) — 빠른 탭·두 손가락으로 웹페이지가 확 커지는 현상 차단
+  //   · viewport maximum-scale=1·user-scalable=no + CSS touch-action:manipulation + 여기 dblclick/gesture 기본 동작 차단
+  //   · #stage 캔버스 안의 두 손가락 핀치(사진 확대·스티커 크기)·두 번 탭 리셋은 그대로 동작 (여기서 block 안 함)
+  function bindZoomGuards() {
+    document.addEventListener('dblclick', function (e) {
+      if (e.target && e.target.id === 'stage') return;   // 캔버스 두 번 탭 = 사진/캐릭터 리셋 (bindStage 가 처리)
+      e.preventDefault();
+    }, { passive: false });
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+    });
   }
 
   // 테스트·검증용 읽기 전용 훅 (상태·캔버스 해시만 노출)
@@ -7597,6 +8254,7 @@
       const tg = toggle ? toggle.getBoundingClientRect() : null;
       return {
         open: stickersOpen, selected: selectedStickerId, max: STICKER_MAX,
+        page: stickerPage, pages: STICKER_PAGES, kinds: STICKER_IDS.slice(),
         list: state.stickers.map(function (s) {
           const d = STICKER_DEFS[s.kind] || { w: 100, h: 100 };
           return { id: s.id, kind: s.kind, x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: Math.round(s.size * 10) / 10, rot: Math.round((s.rot || 0) * 1000) / 1000, w: Math.round(s.size), h: Math.round(s.size * (d.h / d.w)) };

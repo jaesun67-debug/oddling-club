@@ -40,7 +40,9 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{height:100%;-webkit-text-size-adjust:100%}
+/* 📌 전체 확대(더블탭·핀치) 방지 — 버튼류는 touch-action:manipulation, 캔버스 #stage 만 touch-action:none (카드 내부 핀치 조절은 그대로) */
+button,a,input,textarea,select,label,[role="button"]{touch-action:manipulation}
+html{height:100%;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{
   margin:0;
   height:100%;
@@ -54,6 +56,7 @@ body{
   line-height:1.4;
   word-break:keep-all;
   overflow-x:hidden;
+  touch-action:manipulation;
 }
 
 /* ---------- top bar ---------- */
@@ -494,11 +497,23 @@ body.sticker-drawer-open{overflow:hidden}
 body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
 .sticker-title{font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap}
-.sticker-count{margin-left:auto;font-size:10.5px;font-weight:800;color:#8D3850;background:var(--pink-soft);border:1.5px solid #F3BECA;border-radius:999px;padding:1px 7px;line-height:1.25;white-space:nowrap}
+/* ✨ 2페이지 전환 — 머리 줄 안에 ‹ ● ○ › (0px 세로 증가 · 4×2 한 화면 유지) */
+.sticker-pager{margin-left:auto;display:inline-flex;align-items:center;gap:2px;flex:none}
+.sticker-page-btn{width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#6B4A3A;font:inherit;font-size:14px;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
+.sticker-page-btn:disabled{opacity:.3;cursor:default;box-shadow:none}
+.sticker-page-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .sticker-page-btn:not(:disabled):hover{background:#FFF1D6} }
+.sticker-dots{display:inline-flex;align-items:center;gap:4px;padding:0 2px}
+.sticker-dot{width:8px;height:8px;padding:0;border-radius:50%;border:1.5px solid #D9A7B4;background:#FFFCF6;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:width .15s ease, background-color .15s ease, border-color .15s ease}
+.sticker-dot.is-on{width:17px;border-radius:999px;background:#E9809A;border-color:#D45E7E}
+.sticker-count{margin-left:0;font-size:10.5px;font-weight:800;color:#8D3850;background:var(--pink-soft);border:1.5px solid #F3BECA;border-radius:999px;padding:1px 7px;line-height:1.25;white-space:nowrap}
 .sticker-close{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #E5D6BF;background:#FFFCF6;color:#5B4636;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(174,145,107,.22);-webkit-tap-highlight-color:transparent}
 .sticker-close:active{transform:translateY(1px);box-shadow:none}
 @media (hover:hover){ .sticker-close:hover{background:#FFF1D6} }
-.sticker-chips{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0}
+/* 좌우 스와이프 2페이지 — 스크롤 컨테이너 높이 = 칩 2줄 그대로 (0px 증가) · 페이지당 4×2 8종 */
+.sticker-pages{flex:none;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.sticker-pages::-webkit-scrollbar{display:none}
+.sticker-chips{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:0;scroll-snap-align:start;scroll-snap-stop:always}
 .sticker-chip{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-width:0;height:54px;padding:2px 2px 3px;border-radius:13px;
@@ -856,6 +871,9 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .sticker-title{font-size:17px}
   .sticker-count{font-size:11.5px;padding:2px 9px}
   .sticker-close{width:30px;height:30px;font-size:14px}
+  .sticker-page-btn{width:25px;height:25px;font-size:16px}
+  .sticker-dot{width:9px;height:9px}
+  .sticker-dot.is-on{width:19px}
   .sticker-chips{gap:6px}
   .sticker-chip{height:68px;font-size:12.5px;border-radius:15px;gap:2px}
   .sticker-prev{width:42px;height:42px}
