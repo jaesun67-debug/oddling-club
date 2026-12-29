@@ -785,7 +785,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229ad';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ae';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -1025,6 +1025,10 @@
   // 캔버스 기본 배치 (960×720 논리 좌표)
   const FRAME_GEO = { cx: 356, cy: 396, size: 400, rot: -0.058, seed: 77 };
   const MASCOT_GEO = { mx: 716, groundY: 628, draw: 392 };
+  // 2026-12-29 첫 진입 기본 배치 — 리본이 하단 여백(투명 흰 글씨, 글자 y596~648)으로 내려오면서
+  //   사진 틀·캐릭터(이름표 포함)를 LAYOUT_LIFT 만큼 위로 올려 겹침 0 — 이름표 하단 583, 리본 글자 상단 596
+  //   · 새 방문자·↺ 초기화에만 적용 · 예전 임시저장본(legacyLayout)은 저장된 위치 그대로 보존
+  const LAYOUT_LIFT = 74;
   // 회전 스텝 (±10° · 정수 걸음으로 세어 한도에서 돌아와도 정확히 0 으로 복귀) · 한도
   const FRAME_ROT_STEP = Math.PI / 18;
   const FRAME_ROT_STEPS_MAX = 18; // ±180°
@@ -1125,11 +1129,13 @@
     photoName: '',
     isSample: false,
     photoTr: { zoom: 1, tx: 0, ty: 0 },      // 사진 액자 안 이동·확대
-    char: { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°)
+    char: { scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 }, // 캐릭터 크기·뒤집기·위치·회전(라디안 = rotSteps × ±10°) — 2026-12-29 기본 높이 = LAYOUT_LIFT 위로
     ribbonScale: 1.0,        // 리본 글씨 크기 배율 (인라인 편집 중 －/＋)
     ribbonFont: '',          // 리본 글씨체 — '' = 기본(Do Hyeon) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
-    ribbonShape: 'paper',    // 리본 모양 6종: paper(기본 크림 종이띠) | pill | gold | cloud | festive | none
-    ribbonColor: '#4a2c1c',  // 리본 글씨 색 5종 (인라인 색 스와치): #4a2c1c #1a1a1a #c93838 #ffffff #d49a1a
+    ribbonShape: 'none',     // 리본 모양 6종: none(기본 = 없음/투명) | paper | pill | gold | cloud | festive — 2026-12-29 첫 진입 기본
+    ribbonColor: '#ffffff',  // 리본 글씨 색 5종 (인라인 색 스와치): #ffffff(기본 = 흰색) #4a2c1c #1a1a1a #c93838 #d49a1a
+    ribbonDock: 'bottom',    // 리본 첫 자리 — 'bottom' = 기본 하단 여백(꼬리표 위) · 'top' = 예전 윗자리(예전 임시저장본 복원용 그대로 보존)
+    legacyLayout: false,     // true = 예전 임시저장본 복원(리본 윗자리·사진 틀/캐릭터 예전 높이 그대로 보존 · 새 기본 배치 적용 안 함)
     ribbonOx: 0,             // 리본 이동 (960×720 좌표 · 리본을 끌면 옮겨짐 · 기본 자리 기준 상대)
     ribbonOy: 0,
     frameScale: 1.0,         // 사진 틀(액자) 크기 배율 (사진 틀 톡 → 플로팅 바 －/＋, 0.70~1.30)
@@ -1137,7 +1143,7 @@
     frameRotSteps: 0,
     frameShape: 'torn',      // 사진 틀 모양 5종: torn | circle | heart | star | polaroid
     frameOx: 0,              // 사진 틀(액자) 전체 이동 — 사진 틀 바가 열린 상태에서 프레임을 끌면 테이프·액자·이름표·사진 통째로 이동 (960×720 좌표)
-    frameOy: 0,
+    frameOy: -LAYOUT_LIFT,   // 2026-12-29 기본 높이 = LAYOUT_LIFT 위로 (리본 하단 자리 확보)
     nameScale: 1.0,          // 사진 이름표 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleScale: 1.0,        // 말풍선 글씨 크기 배율 (인라인 편집 중 －/＋)
     bubbleFont: '',          // 말풍선 글씨체 — '' = 기본(Noto Sans KR) · jua | gaegu | dongle | gamja (인라인 글씨체 칩)
@@ -2695,15 +2701,19 @@
   }
 
   let lastRibbon = null; // 인라인 편집·드래그 터치 영역 (스테이지 좌표 · 줌/팬 전)
-  // 리본 기본 중심 y — 한 줄일 때 윗변이 76 기준 자리에 머물도록 두 줄이 되어도 윗변을 고정
-  function ribbonBaseY(fs, h) {
-    return 76 - (Math.round(fs * 1.9) + 8) / 2 + h / 2;
+  // 리본 기본 중심 y (제자리)
+  //   · 기본 'bottom' (2026-12-29): 카드 하단 여백 — 아래 변을 꼬리표(oddlingclub.com/card, y680~710) 위 RIBBON_BOTTOM_PAD 에 두고 줄 수와 상관없이 아래 변 고정
+  //   · 'top' (예전 임시저장본 전용): 한 줄일 때 윗변이 76 기준 자리에 머물도록 두 줄이 되어도 윗변을 고정 · 3줄은 위 8
+  const RIBBON_TOP_Y = 76, RIBBON_BOTTOM_PAD = 42;
+  function ribbonBaseY(fs, h, nLines) {
+    if (state.ribbonDock !== 'top') return (STAGE_H - RIBBON_BOTTOM_PAD) - h / 2;
+    return ((nLines >= 3) ? 8 : RIBBON_TOP_Y - (Math.round(fs * 1.9) + 8) / 2) + h / 2;
   }
   // 리본 이동(ribbonOx/ribbonOy)을 캔버스 안으로 clamp — 드래그·렌더 공용
   function clampRibbon() {
     const r = lastRibbon;
     const w = r ? r.w : 400, h = r ? r.h : 100, fs = r ? r.fs : 52;
-    const baseY = (r && r.homeY != null) ? r.homeY : ribbonBaseY(fs, h);
+    const baseY = (r && r.homeY != null) ? r.homeY : ribbonBaseY(fs, h, r ? r.lines : 1);
     const cx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
     const cy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
     state.ribbonOx = cx - STAGE_W / 2;
@@ -2721,8 +2731,8 @@
   }
   // ============================================================
   // 4-0. 리본 모양 6종 · 글씨 색깔 5종 (2026-12-29)
-  //   · paper(기본 크림 종이띠) · pill(둥근 알약) · gold(금박·반짝이 띠) · cloud(몽글 구름 띠) · festive(별·하트 축제 띠) · none(테두리 없이 글씨만)
-  //   · 글씨 색 5종: #4a2c1c(기본) · #1a1a1a · #c93838 · #ffffff(어두운 외곽선 자동) · #d49a1a — 리본·말풍선 공통
+  //   · none(기본 = 테두리 없이 글씨만) · paper(크림 종이띠) · pill(둥근 알약) · gold(금박·반짝이 띠) · cloud(몽글 구름 띠) · festive(별·하트 축제 띠)
+  //   · 글씨 색 5종: #ffffff(기본 = 흰색 · 어두운 외곽선 자동) · #4a2c1c · #1a1a1a · #c93838 · #d49a1a — 리본·말풍선 공통
   // ============================================================
   const RIBBON_SHAPES = ['paper', 'pill', 'gold', 'cloud', 'festive', 'none'];
   const TEXT_COLORS = ['#4a2c1c', '#1a1a1a', '#c93838', '#ffffff', '#d49a1a'];
@@ -2752,6 +2762,18 @@
     } else if (bg === 'none') {
       strokeCol = hexLum(c) > 0.75 ? 'rgba(42,26,16,0.62)' : 'rgba(255,252,244,0.68)';
       lw = Math.max(2, fs * 0.10);
+    }
+    if (bg === 'none' && c === '#ffffff') {
+      // 2026-12-29: 투명(없음) 리본 + 흰 글씨 — 어두운 밤하늘은 물론 밝은 사진·눈밭·벚꽃 위에서도 또렷하게
+      //   또렷한 어두운 외곽선 + 은은한 검은 그림자(rgba(0,0,0,0.5))를 함께 그린다
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = Math.max(6, fs * 0.24);
+      ctx.shadowOffsetY = Math.max(2, fs * 0.07);
+      if (lw > 0) { ctx.lineWidth = lw; ctx.strokeStyle = strokeCol; ctx.strokeText(line, x, y); }
+      ctx.fillStyle = color; ctx.fillText(line, x, y);
+      ctx.restore();
+      return;
     }
     if (lw > 0) { ctx.lineWidth = lw; ctx.strokeStyle = strokeCol; ctx.strokeText(line, x, y); }
     ctx.fillStyle = color; ctx.fillText(line, x, y);
@@ -2786,8 +2808,8 @@
     let lines = text.replace(/\r/g, '').split('\n').slice(0, 3);
     while (lines.length > 1 && !lines[lines.length - 1].trim()) lines.pop();
     if (!lines.length) lines = [text];
-    const shape = RIBBON_SHAPES.indexOf(state.ribbonShape) >= 0 ? state.ribbonShape : 'paper';
-    const ink = TEXT_COLORS.indexOf(state.ribbonColor) >= 0 ? state.ribbonColor : TEXT_COLORS[0];
+    const shape = RIBBON_SHAPES.indexOf(state.ribbonShape) >= 0 ? state.ribbonShape : 'none';
+    const ink = TEXT_COLORS.indexOf(state.ribbonColor) >= 0 ? state.ribbonColor : '#ffffff';
     ctx.save();
     let fs = 52 * (state.ribbonScale || 1);
     const nLines = lines.length;
@@ -2808,8 +2830,8 @@
     const w = Math.round(Math.min(920, tw + (shape === 'none' ? 36 : 128)));
     const h = Math.round(fs * (nLines >= 3 ? 1.68 : 1.9) + (nLines - 1) * lineH) + 8;
     const poly = getTornPoly(w, h, 501, 6.5, 22);
-    // 리본 기본 중심 y — 1~2줄은 예전처럼 윗변 고정(76 기준), 3줄은 윗변을 더 위(8)에 붙여 키 큰 리본이 말풍선·액자를 덮지 않게
-    const baseY = (nLines >= 3 ? 8 : 76 - (Math.round(fs * 1.9) + 8) / 2) + h / 2;
+    // 리본 기본 중심 y — 기본은 하단 여백(아래 변 고정), 예전 저장본('top')은 1~2줄 윗변 고정(76 기준)·3줄 윗변 8
+    const baseY = ribbonBaseY(fs, h, nLines);
     // 리본 드래그 이동(ribbonOx/ribbonOy) + 캔버스 밖으로 나가지 않게 clamp
     const ccx = clamp(STAGE_W / 2 + (state.ribbonOx || 0), w / 2 + 6, STAGE_W - w / 2 - 6);
     const ccy = clamp(baseY + (state.ribbonOy || 0), h / 2 + 6, STAGE_H - h / 2 - 6);
@@ -3089,7 +3111,7 @@
     let bx = cTop.bx, by = cTop.by, tailC = -25, side = 'center';
     // 리본 '제자리' 영역 (드래그 위치 무관) — 머리 위 자리가 리본에 닿는지 먼저 확인 (3줄처럼 리본이 두꺼울 때)
     const rbNow = lastRibbon;
-    const rbHomeY0 = rbNow ? (rbNow.homeY != null ? rbNow.homeY : ribbonBaseY(rbNow.fs, rbNow.h)) : 0;
+    const rbHomeY0 = rbNow ? (rbNow.homeY != null ? rbNow.homeY : ribbonBaseY(rbNow.fs, rbNow.h, rbNow.lines)) : 0;
     const rbHome0 = rbNow ? { x0: STAGE_W / 2 - rbNow.w / 2, x1: STAGE_W / 2 + rbNow.w / 2, y0: rbHomeY0 - rbNow.h / 2, y1: rbHomeY0 + rbNow.h / 2 } : null;
     const bHalf0 = (h / 2) * Math.abs(Math.cos(BUBBLE_ROT)) + (w / 2) * Math.abs(Math.sin(BUBBLE_ROT));
     const aboveMinY = bHalf0 + 10;   // 머리 위 자리: 말풍선 윗변이 캔버스 안(위 여백 10px)에 들어오면 그 자리를 우선한다 (캐릭터가 커져도 말풍선이 바닥으로 떨어지지 않게)
@@ -3117,7 +3139,7 @@
       const clampBy = function (y) { return clamp(y, loBy, hiBy); };
       // 리본 '제자리' 영역 (드래그 위치 무관) — 기본 자리에서 리본이 차지하는 y 구간만 피한다
       const rb = lastRibbon;
-      const ribHomeY = rb ? (rb.homeY != null ? rb.homeY : ribbonBaseY(rb.fs, rb.h)) : 0;
+      const ribHomeY = rb ? (rb.homeY != null ? rb.homeY : ribbonBaseY(rb.fs, rb.h, rb.lines)) : 0;
       const ribHomeRect = rb ? { x0: STAGE_W / 2 - rb.w / 2, x1: STAGE_W / 2 + rb.w / 2, y0: ribHomeY - rb.h / 2, y1: ribHomeY + rb.h / 2 } : null;
       const yAfterRib = clampBy((ribHomeRect ? ribHomeRect.y1 + 8 : EDGE_PAD) + halfBH);
       // 캐릭터 머리 높이 옆 — 말풍선 윗변을 머리 꼭대기 근처에 맞춘다
@@ -4264,52 +4286,70 @@
     stSparkle4(ctx, 30, 30, 3.2, 0.3, 'rgba(255,246,190,0.95)', null);
   }
 
-  // ---- 15) 👍 엄지척 — 최고예요! 젤리빛 황금 엄지척 (100×100 단위 상자)
+  // ---- 15) 👍 엄지척 — 최고예요! 통통 둥근 손가락 마디 + 볼록 엄지 + 깔끔한 파란 소매 커프스 (100×100 단위 상자)
   function stThumb(ctx, tick) {
-    // 1) 흰 다이컷 + 그림자 (소매·주먹·엄지 — 소매는 주먹 뒤에서 살짝 겹쳐 이어지게)
+    const THROT = -0.12, THX = -2, THY = 4;   // 볼록 엄지 기울기·기준점
+    // 1) 흰 다이컷 + 그림자 (소매 커프스·통통 둥근 주먹·볼록 엄지)
     ctx.save();
     ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 4.5;
     ctx.lineJoin = 'round'; ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 13;
-    rr(ctx, -43, 5, 21, 33, 5); ctx.stroke(); ctx.fill();
-    rr(ctx, -26, 4, 66, 36, 13); ctx.stroke(); ctx.fill();
-    ctx.save(); ctx.translate(3, 8); ctx.rotate(-0.14); rr(ctx, -11, -47, 24, 58, 12); ctx.stroke(); ctx.fill(); ctx.restore();
+    rr(ctx, -46, 6, 24, 34, 12); ctx.stroke(); ctx.fill();
+    rr(ctx, -28, 2, 70, 42, 21); ctx.stroke(); ctx.fill();
+    ctx.save(); ctx.translate(THX, THY); ctx.rotate(THROT); rr(ctx, -15, -44, 30, 52, 15); ctx.stroke(); ctx.fill(); ctx.restore();
     ctx.restore();
-    // 2) 파란 소매 (주먹 뒤)
-    const sg = ctx.createLinearGradient(0, 5, 0, 38);
-    sg.addColorStop(0, '#A9DBFF'); sg.addColorStop(1, '#5BA8E6');
-    rr(ctx, -43, 5, 21, 33, 5); ctx.fillStyle = sg; ctx.fill();
-    ctx.lineWidth = 2.4; ctx.strokeStyle = '#3A7CB5'; ctx.stroke();
-    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-38, 11); ctx.lineTo(-38, 32); ctx.stroke(); ctx.restore();
-    // 3) 주먹
-    const fg = ctx.createLinearGradient(0, 4, 0, 40);
-    fg.addColorStop(0, '#FFF3A8'); fg.addColorStop(0.45, '#FFD24A'); fg.addColorStop(1, '#EA9A12');
-    rr(ctx, -26, 4, 66, 36, 13); ctx.fillStyle = fg; ctx.fill();
-    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
-    // 손가락 홈 3개
+    // 2) 파란 소매 커프스 (주먹 뒤) — 둥글한 원통 + 옅은 주름 2줄
+    const sg = ctx.createLinearGradient(0, 6, 0, 40);
+    sg.addColorStop(0, '#C6E9FF'); sg.addColorStop(0.5, '#7EBFF2'); sg.addColorStop(1, '#4C97DB');
+    rr(ctx, -46, 6, 24, 34, 12); ctx.fillStyle = sg; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#2F6FA8'; ctx.stroke();
     ctx.save(); ctx.lineCap = 'round';
-    [-4, 12, 28].forEach(function (x) {
-      ctx.strokeStyle = '#C07E12'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(x, 13); ctx.lineTo(x, 33); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(x - 2.4, 14); ctx.lineTo(x - 2.4, 31); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.62)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-36.5, 14); ctx.quadraticCurveTo(-32.5, 23, -36.5, 32); ctx.stroke();
+    ctx.strokeStyle = 'rgba(47,111,168,0.32)'; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(-27.5, 11); ctx.lineTo(-27.5, 35); ctx.stroke();
+    ctx.restore();
+    // 3) 주먹 — 통통 둥글한 황금빛 젤리
+    const fg = ctx.createLinearGradient(0, 2, 0, 44);
+    fg.addColorStop(0, '#FFF5B0'); fg.addColorStop(0.42, '#FFD857'); fg.addColorStop(1, '#EDA215');
+    rr(ctx, -28, 2, 70, 42, 21); ctx.fillStyle = fg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    // 통통한 손가락 마디 4개 — 둥글게 휘는 홈 3줄 + 마디 윗면 하이라이트
+    ctx.save(); ctx.lineCap = 'round';
+    [4, 20, 36].forEach(function (x) {
+      ctx.strokeStyle = '#C07E12'; ctx.lineWidth = 2.3;
+      ctx.beginPath(); ctx.moveTo(x, 12); ctx.quadraticCurveTo(x + 3.4, 24, x, 36); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(x - 3.4, 15); ctx.quadraticCurveTo(x - 0.9, 24, x - 3.4, 33); ctx.stroke();
     });
     ctx.restore();
-    // 4) 엄지
-    ctx.save(); ctx.translate(3, 8); ctx.rotate(-0.14);
-    const tg = ctx.createLinearGradient(0, -47, 0, 8);
-    tg.addColorStop(0, '#FFF8C4'); tg.addColorStop(0.45, '#FFD858'); tg.addColorStop(1, '#F0A518');
-    rr(ctx, -11, -47, 24, 58, 12); ctx.fillStyle = tg; ctx.fill();
-    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(-4, -28, 3.6, 9.5, 0.08, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.fill();
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    [[12, 10.5, 5.2, 2.3], [28, 10.5, 5.2, 2.3]].forEach(function (hl) {
+      ctx.beginPath(); ctx.ellipse(hl[0], hl[1], hl[2], hl[3], -0.12, 0, Math.PI * 2); ctx.fill();
+    });
     ctx.restore();
-    // 주먹 광택
-    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(22, 9.5); ctx.quadraticCurveTo(34, 9.5, 38, 15); ctx.stroke(); ctx.restore();
+    // 4) 볼록 엄지 — 위는 동그랗게 솟고 아래는 주먹에 자연스럽게 이어지는 통통 캡슐
+    ctx.save(); ctx.translate(THX, THY); ctx.rotate(THROT);
+    const tg = ctx.createLinearGradient(0, -44, 0, 8);
+    tg.addColorStop(0, '#FFFACB'); tg.addColorStop(0.42, '#FFDC5C'); tg.addColorStop(1, '#F0A518');
+    rr(ctx, -15, -44, 30, 52, 15); ctx.fillStyle = tg; ctx.fill();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#A6690E'; ctx.stroke();
+    // 엄지 밑동 그늘 (주먹과 만나는 자리) + 젤리 광택 + 손톱 하이라이트
+    ctx.save(); rr(ctx, -15, -44, 30, 52, 15); ctx.clip();
+    const sh = ctx.createLinearGradient(0, -8, 0, 8);
+    sh.addColorStop(0, 'rgba(190,112,8,0)'); sh.addColorStop(1, 'rgba(190,112,8,0.30)');
+    ctx.fillStyle = sh; ctx.fillRect(-16, -8, 32, 16);
+    ctx.restore();
+    ctx.beginPath(); ctx.ellipse(-5, -24, 4.2, 11, 0.1, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.66)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(5, -32, 3.6, 5.6, -0.15, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.42)'; ctx.fill();
+    ctx.restore();
+    // 주먹 윗 광택
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(20, 7); ctx.quadraticCurveTo(33, 6.5, 38, 12); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.arc(-19, 22, 3, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
     // 5) 반짝
-    stSparkle4(ctx, 36, -22, 6.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
-    stSparkle4(ctx, -30, -14, 4.4, -0.2, 'rgba(255,255,255,0.9)', null);
-    stSparkle4(ctx, 14, -38, 3.6, 0.3, 'rgba(255,246,190,0.95)', null);
+    stSparkle4(ctx, 37, -24, 6.5, 0.2, 'rgba(255,255,255,0.95)', 'rgba(255,240,170,0.9)');
+    stSparkle4(ctx, -33, -18, 4.4, -0.2, 'rgba(255,255,255,0.9)', null);
+    stSparkle4(ctx, 16, -40, 3.6, 0.3, 'rgba(255,246,190,0.95)', null);
   }
 
   // ---- 16) 💋 뽀뽀 — 가족·연인 사랑 핑크 입술 마크 (100×76 단위 상자)
@@ -4734,7 +4774,7 @@
       if (stickerHitAt(dp)) return;
       const t = hitTarget(dp);
       if (t === 'photo') { state.photoTr = { zoom: 1, tx: 0, ty: 0 }; dirty = true; }
-      else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = 0; state.char.rot = 0; state.char.rotSteps = 0; clampChar(); dirty = true; }
+      else if (t === 'mascot') { state.char.scale = 1; state.char.ox = 0; state.char.oy = state.legacyLayout ? 0 : -LAYOUT_LIFT; state.char.rot = 0; state.char.rotSteps = 0; clampChar(); dirty = true; }
     });
   }
 
@@ -7755,6 +7795,8 @@
       photoTr: { zoom: draftRound(s.photoTr.zoom, 10000), tx: draftRound(s.photoTr.tx, 10000), ty: draftRound(s.photoTr.ty, 10000) },
       char: { scale: draftRound(s.char.scale, 1000), flip: s.char.flip === -1 ? -1 : 1, ox: draftRound(s.char.ox, 100), oy: draftRound(s.char.oy, 100), rotSteps: s.char.rotSteps | 0 },
       ribbonScale: draftRound(s.ribbonScale, 100), ribbonFont: s.ribbonFont, ribbonShape: s.ribbonShape, ribbonColor: s.ribbonColor,
+      ribbonDock: s.ribbonDock === 'top' ? 'top' : 'bottom',
+      legacyLayout: !!s.legacyLayout,
       ribbonOx: draftRound(s.ribbonOx, 100), ribbonOy: draftRound(s.ribbonOy, 100),
       frameScale: draftRound(s.frameScale, 100), frameRotSteps: s.frameRotSteps | 0, frameShape: s.frameShape,
       frameOx: draftRound(s.frameOx, 100), frameOy: draftRound(s.frameOy, 100),
@@ -7895,6 +7937,10 @@
     state.ribbonFont = CUTE_FONTS[s.ribbonFont] ? s.ribbonFont : '';
     state.ribbonShape = RIBBON_SHAPES.indexOf(s.ribbonShape) >= 0 ? s.ribbonShape : 'paper';
     state.ribbonColor = TEXT_COLORS.indexOf(String(s.ribbonColor || '').toLowerCase()) >= 0 ? String(s.ribbonColor).toLowerCase() : TEXT_COLORS[0];
+    // 2026-12-29: 리본 기본 자리 — 새 기본은 하단('bottom')이지만, 예전 임시저장본(ribbonDock 필드 없음)은 하던 자리('top'·윗자리 + 저장된 ribbonOx/Oy) 그대로 보존
+    //   · 예전 저장본은 사진 틀·캐릭터 높이도 저장된 값(char.oy·frameOy) 그대로 — legacyLayout = 예전 것 표시
+    state.ribbonDock = s.ribbonDock === 'bottom' ? 'bottom' : 'top';
+    state.legacyLayout = s.legacyLayout === true || !(s.ribbonDock === 'bottom' || s.ribbonDock === 'top');
     state.ribbonOx = draftNum(s.ribbonOx, 0); state.ribbonOy = draftNum(s.ribbonOy, 0);
     state.frameScale = Math.round(clamp(draftNum(s.frameScale, 1), FRAME_LIMITS.min, FRAME_LIMITS.max) * 100) / 100;
     const fSteps = clamp(Math.round(draftNum(s.frameRotSteps, 0)), -FRAME_ROT_STEPS_MAX, FRAME_ROT_STEPS_MAX);
@@ -8029,9 +8075,10 @@
     state.customBubble = '';
     state.photo = null; state.photoName = ''; state.isSample = false;
     state.photoTr = { zoom: 1, tx: 0, ty: 0 };
-    state.char = { scale: 1, flip: 1, ox: 0, oy: 0, rot: 0, rotSteps: 0 };
-    state.ribbonScale = 1.0; state.ribbonFont = ''; state.ribbonShape = 'paper'; state.ribbonColor = '#4a2c1c'; state.ribbonOx = 0; state.ribbonOy = 0;
-    state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = 0;
+    state.char = { scale: 1, flip: 1, ox: 0, oy: -LAYOUT_LIFT, rot: 0, rotSteps: 0 };
+    state.legacyLayout = false;
+    state.ribbonScale = 1.0; state.ribbonFont = ''; state.ribbonShape = 'none'; state.ribbonColor = '#ffffff'; state.ribbonDock = 'bottom'; state.ribbonOx = 0; state.ribbonOy = 0;
+    state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = -LAYOUT_LIFT;
     state.nameScale = 1.0;
     state.bubbleScale = 1.0; state.bubbleFont = ''; state.bubbleColor = '#4a2c1c'; state.bubbleOx = 0; state.bubbleOy = 0;
     state.stickers = []; selectedStickerId = null;   // ✨ 미니 스티커도 깨끗이 비운다
@@ -8246,6 +8293,7 @@
     get cutouts() { return { keys: Object.keys(CUTOUTS), loaded: Object.assign({}, cutLoaded), bbox: { kinto: POSES.kinto[0].bbox, tori: POSES.tori[0].bbox, tiko: POSES.tiko[0].bbox, maltese: POSES.maltese[0].bbox, panda: POSES.panda[0].bbox, tiger: POSES.tiger[0].bbox, penguin: POSES.penguin[0].bbox } }; },
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get ribbon() { return lastRibbon ? Object.assign({}, lastRibbon) : null; },
+    get nameTag() { return lastMascot ? nameTagLayout(lastMascot) : null; },
     get photoTag() { return lastPhotoTag ? Object.assign({}, lastPhotoTag) : null; },
     get stickers() {
       const drawer = document.getElementById('sticker-drawer');
