@@ -655,7 +655,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229p';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229q';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 6마리(기존) + 🦕 아기 공룡 5종(4포즈 · 스프라이트는 assets/worlds/dino/ · 칩 클릭/?char= 딥링크 때만 lazy load) + 🐾 킨토·토리·티코(1포즈 누끼 · assets/worlds/oddling/ · CUTOUTS)
@@ -2897,7 +2897,8 @@
   //     (좌하단에는 사진 액자 아래 여백이 있어 겹칠 일이 없다)
   // ============================================================
   const STAMP_TEXT = '🐾 oddlingclub.com/card';
-  const STAMP_FS = 11.5, STAMP_H = 24, STAMP_PADX = 10, STAMP_MARGIN = 8;
+  // 2026-12-29: 카톡 썸네일에서 글씨가 작아 보여 꼬리표 전체를 기존(11.5px·24h·pad10·margin8) 대비 1.25배로 확대
+  const STAMP_FS = 14.4, STAMP_H = 30, STAMP_PADX = 12.5, STAMP_MARGIN = 10;
   let lastStamp = null, stampW = 0;
   function stampLayout(m, sr) {
     if (!stampW) {
@@ -2925,17 +2926,17 @@
     lastStamp = { x: r.x, y: r.y, w: r.w, h: r.h, side: r.side,
       canvasW: canvas ? canvas.width : 0, canvasH: canvas ? canvas.height : 0 };
     ctx.save();
-    ctx.shadowColor = 'rgba(70,40,20,0.16)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+    ctx.shadowColor = 'rgba(70,40,20,0.16)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2.5;
     rr(ctx, r.x, r.y, r.w, r.h, r.h / 2);
     ctx.fillStyle = 'rgba(255,250,240,0.84)'; ctx.fill();
     ctx.restore();
     rr(ctx, r.x, r.y, r.w, r.h, r.h / 2);
-    ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(160,125,85,0.26)'; ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(160,125,85,0.26)'; ctx.stroke();
     ctx.save();
     ctx.font = '800 ' + STAMP_FS + 'px ' + FONT_TEXT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = 'rgba(112,86,66,0.86)';
-    ctx.fillText(STAMP_TEXT, r.x + r.w / 2, r.y + r.h / 2 + 0.5);
+    ctx.fillText(STAMP_TEXT, r.x + r.w / 2, r.y + r.h / 2 + 0.6);
     ctx.restore();
   }
 
