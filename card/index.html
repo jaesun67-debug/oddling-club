@@ -220,7 +220,7 @@
     <!-- ⑤ 출력 버튼 딱 2개 -->
     <div class="row outputs">
       <button id="btn-png" class="export png" type="button" data-i18n="pngBtn">📷 사진 출력</button>
-      <button id="btn-video" class="export video" type="button" data-i18n="vidBtn">🎬 영상 출력</button>
+      <button id="btn-video" class="export video" type="button" data-i18n="vidBtn">🎬 영상 저장</button>
     </div>
 
     <!-- 영상 녹화 진행률 -->
@@ -229,11 +229,9 @@
       <span id="progress-text" class="progress-text"></span>
     </div>
 
-    <!-- 상태 줄 + 저장 직후 나타나는 공유 pill — 노란 카톡 GIF 버튼이 언제나 분홍 공유보다 위(1순위) -->
+    <!-- 상태 줄 + 저장 직후 나타나는 공유 pill (영상은 저장 전용 — 공유 버튼·카톡 버튼 없음) -->
     <div class="status-row">
       <p id="export-status" class="export-status" aria-live="polite"></p>
-      <!-- 💬 움직이는 카드 GIF → 카톡 1탭 — 영상 출력 직후에만 표시 (480×360 · 2.5초 루프 · <4MB · Kakao.Share.uploadImage → sendDefault) -->
-      <button id="btn-gif-kakao" class="share-btn gif-kakao-btn" type="button" hidden data-i18n="gifKakaoBtn">💬 움직이는 카드로 카톡 보내기</button>
       <button id="btn-share" class="share-btn" type="button" hidden aria-label="방금 만든 카드 공유하기">
         <span id="share-btn-label">📤 공유하기</span>
       </button>
@@ -265,7 +263,6 @@
 
 <script src="vendor/mp4-muxer.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" async onload="window.__oddlingKakaoLoad&&window.__oddlingKakaoLoad()"></script>
-<script src="vendor/gifenc.js?v=20261229w"></script>
 <script src="app.js?v=20261229w"></script>
 </body>
 </html>

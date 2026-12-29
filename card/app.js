@@ -104,7 +104,7 @@
       themeMsgBare_cheer: '힘내! 내가 응원할게!',
       themeMsgBare_birthday: '생일 축하해!',
       themeMsgBare_praise: '정말 잘했어!',
-      pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 출력',
+      pngBtn: '📷 사진 출력', vidBtn: '🎬 영상 저장',
       worldTabsAria: '세계 고르기', world_oddling: '친구들', world_bbik: '삑삑이', world_saengjon: '생존', world_fairy: '동화',
       worldMore: '더 보기 ▾', worldLess: '접기 ▴', privacyPolicy: '개인정보처리방침', termsOfUse: '이용약관',
       bgCustom: '내 배경',
@@ -115,7 +115,7 @@
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
       name_dokkaebi: '꼬마 도깨비', name_jara: '별주부 자라', name_daltokki: '달토끼', name_littleprince: '어린 왕자', name_mermaid: '인어공주', name_kinto: '킨토', name_tori: '토리', name_tiko: '티코',
       ps_bbik: '삑! 어서 오세요!',
-      ps_jinsang: '너 2027년 술 마시지 마!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
+      ps_jinsang: '올해는 술 말고 돈으로 대박 나라!', ps_cheolkeok: '올해 운세 풀업! 대박 나세요!', ps_saengjon: '같이 살아남자!', ps_fairy: '같이 사진 찍자!',
       ps_kinto: '톡! 금이 가도 더 반짝!', ps_tori: '쿨쿨… 등불 켜 뒀어!', ps_tiko: '앗, 모래시계 또 거꾸로?!',
       ps_dokkaebi: '콩콩! 신나는 장난!', ps_jara: '토끼야, 같이 가자!', ps_daltokki: '쿵덕쿵덕! 달방아 찧자!', ps_littleprince: '내 별에 놀러 올래?', ps_mermaid: '파도 소리 들리니?',
       phTitle: '여기를 눌러', phSub: '내 사진을 넣어 주세요!',
@@ -138,6 +138,7 @@
       errVid: '영상을 만들지 못했어요. 다시 한 번 눌러 주세요.',
       vidSavedProgress: '✅ 저장 완료 · {file} ({mb} MB)',
       vidDone: '✅ 영상 저장 완료 — {file} ({dur}초 · 12fps · {ext})',
+      vidSavedOnly: '✅ 저장 완료 · 갤러리에서 직접 보내세요!',
       vidUnsupported: '이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.',
       vidWebmWarn: '⚠️ 이 기기는 MP4 미지원이라 WebM으로 저장됐어요 — 카카오톡에는 MP4가 필요해요.',
       errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
@@ -160,7 +161,7 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
-      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '새해 복 많이 받으세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
+      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '복 듬뿍! 대박 나세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
     },
     en: {
       docTitle: 'Take a Photo with a Character — Oddlings in Wonderland',
@@ -203,7 +204,7 @@
       themeMsgBare_cheer: 'Cheer up! I believe in you!',
       themeMsgBare_birthday: 'Happy birthday!',
       themeMsgBare_praise: 'Great job!',
-      pngBtn: '📷 Save Photo', vidBtn: '🎬 Save Video',
+      pngBtn: '📷 Save Photo', vidBtn: '🎬 Video',
       worldTabsAria: 'Choose a world', world_oddling: 'Friends', world_bbik: 'BBik-bbik-i', world_saengjon: 'Survival', world_fairy: 'Fairy Tales',
       worldMore: 'More ▾', worldLess: 'Less ▴', privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use',
       bgCustom: 'My BG',
@@ -214,7 +215,7 @@
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
       name_dokkaebi: 'LITTLE DOKKAEBI', name_jara: 'JARA', name_daltokki: 'DALTOKKI', name_littleprince: 'LITTLE PRINCE', name_mermaid: 'MERMAID', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
       ps_bbik: 'Beep! Welcome!',
-      ps_jinsang: 'No drinking in 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
+      ps_jinsang: 'Skip drinks, get rich in 2027!', ps_cheolkeok: 'Luck upgraded! Big 2027!', ps_saengjon: 'Let’s survive together!', ps_fairy: 'Let’s take a photo!',
       ps_kinto: 'Tap! Even gold cracks shine brighter!', ps_tori: 'Zzz… The lantern is on!', ps_tiko: 'Oops, the hourglass flipped again?!',
       ps_dokkaebi: 'Hop hop! Let’s play!', ps_jara: 'Come along, little rabbit!', ps_daltokki: 'Pound, pound! Moon rice cakes!', ps_littleprince: 'Will you visit my little star?', ps_mermaid: 'Can you hear the waves?',
       phTitle: 'Tap here to add', phSub: 'your photo!',
@@ -237,6 +238,7 @@
       errVid: 'Couldn\'t make the video. Please try again.',
       vidSavedProgress: '✅ Saved · {file} ({mb} MB)',
       vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
+      vidSavedOnly: '✅ Saved! Open it in your gallery to send it yourself.',
       vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
       vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — KakaoTalk needs MP4.',
       errRecStart: 'Couldn\'t start recording: {e}',
@@ -259,7 +261,7 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
-      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Happy New Year!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
+      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Tons of luck! Big 2027!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
     },
     es: {
       docTitle: 'Foto con un personaje — Amigos del País de las Maravillas',
@@ -302,7 +304,7 @@
       themeMsgBare_cheer: '¡Ánimo! ¡Creo en ti!',
       themeMsgBare_birthday: '¡Feliz cumpleaños!',
       themeMsgBare_praise: '¡Lo hiciste genial!',
-      pngBtn: '📷 Guardar foto', vidBtn: '🎬 Guardar video',
+      pngBtn: '📷 Guardar foto', vidBtn: '🎬 Video',
       worldTabsAria: 'Elige un mundo', world_oddling: 'Amigos', world_bbik: 'BBik-bbik-i', world_saengjon: 'Supervivencia', world_fairy: 'Cuentos',
       worldMore: 'Más ▾', worldLess: 'Menos ▴', privacyPolicy: 'Privacidad', termsOfUse: 'Términos de uso',
       bgCustom: 'Mi fondo',
@@ -313,7 +315,7 @@
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
       name_dokkaebi: 'PEQUEÑO DOKKAEBI', name_jara: 'JARA', name_daltokki: 'CONEJO DE LA LUNA', name_littleprince: 'PRINCIPITO', name_mermaid: 'SIRENITA', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
       ps_bbik: '¡Bip! ¡Bienvenido!',
-      ps_jinsang: '¡Sin alcohol en 2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
+      ps_jinsang: '¡Menos copas, más éxito!', ps_cheolkeok: '¡Suerte al máximo! ¡2027!', ps_saengjon: '¡Sobrevivamos juntos!', ps_fairy: '¡Vamos a sacar una foto!',
       ps_kinto: '¡Tic! ¡Aunque se agriete, brilla más!', ps_tori: 'Zzz… ¡Dejé la luz encendida!', ps_tiko: '¡Ay, el reloj de arena otra vez al revés!',
       ps_dokkaebi: '¡Boing-boing! ¡A jugar!', ps_jara: '¡Ven, conejito!', ps_daltokki: '¡Pum, pum! ¡Pastelitos de luna!', ps_littleprince: '¿Vienes a mi pequeña estrella?', ps_mermaid: '¿Oyes las olas del mar?',
       phTitle: '¡Toca aquí para poner', phSub: 'tu foto!',
@@ -336,6 +338,7 @@
       errVid: 'No se pudo crear el video. Inténtalo de nuevo.',
       vidSavedProgress: '✅ Guardado · {file} ({mb} MB)',
       vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
+      vidSavedOnly: '✅ ¡Guardado! Ábrelo en tu galería para enviarlo tú mismo.',
       vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
       vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — KakaoTalk necesita MP4.',
       errRecStart: 'No se pudo empezar a grabar: {e}',
@@ -358,7 +361,7 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
-      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Feliz Año Nuevo!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
+      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Mucha suerte! ¡Gran 2027!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
     },
     ja: {
       docTitle: 'キャラクターと写真を撮ろう — ふしぎな国の友だち',
@@ -401,7 +404,7 @@
       themeMsgBare_cheer: 'がんばって！応援してるよ！',
       themeMsgBare_birthday: 'お誕生日おめでとう！',
       themeMsgBare_praise: 'すごいね！',
-      pngBtn: '📷 写真を保存', vidBtn: '🎬 動画を保存',
+      pngBtn: '📷 写真を保存', vidBtn: '🎬 動画保存',
       worldTabsAria: '世界を選ぶ', world_oddling: '友だち', world_bbik: 'BBik-bbik-i', world_saengjon: 'サバイバル', world_fairy: '童話',
       worldMore: 'もっと ▾', worldLess: '閉じる ▴', privacyPolicy: 'プライバシーポリシー', termsOfUse: '利用規約',
       bgCustom: '背景写真',
@@ -412,7 +415,7 @@
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
       name_dokkaebi: 'ちびドッケビ', name_jara: '別注部のスッポン', name_daltokki: '月うさぎ', name_littleprince: '小さな王子さま', name_mermaid: '人魚姫', name_kinto: 'キント', name_tori: 'トリ', name_tiko: 'ティコ',
       ps_bbik: 'ピッ！いらっしゃいませ！',
-      ps_jinsang: '2027年はお酒禁止！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
+      ps_jinsang: '酒より金で大当たりしろ！', ps_cheolkeok: '今年の運気フルアップ！', ps_saengjon: '一緒に生き延びよう！', ps_fairy: '一緒に写真を撮ろう！',
       ps_kinto: 'トン！ひび割れても、もっとキラキラ！', ps_tori: 'すやすや… ランタンつけておいたよ！', ps_tiko: 'あっ、砂時計また逆さま？！',
       ps_dokkaebi: 'ぴょんぴょん！いたずらしよ！', ps_jara: 'うさぎさん、一緒に行こう！', ps_daltokki: 'トントン！お月見団子をつこう！', ps_littleprince: 'ぼくの星に遊びにおいでよ！', ps_mermaid: '波の音が聞こえる？',
       phTitle: 'ここをタップして', phSub: '写真を入れてね！',
@@ -435,6 +438,7 @@
       errVid: '動画を作れませんでした。もう一度お試しください。',
       vidSavedProgress: '✅ 保存完了 · {file} ({mb} MB)',
       vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
+      vidSavedOnly: '✅ 保存完了 · ギャラリーから直接送ってください！',
       vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
       vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — KakaoTalkにはMP4が必要です。',
       errRecStart: '録画を開始できませんでした: {e}',
@@ -457,7 +461,7 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
-      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: 'あけましておめでとうございます！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
+      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: '福たっぷり！大当たり！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
     },
     zh: {
       docTitle: '和角色合影 — 奇幻王国的小伙伴',
@@ -511,7 +515,7 @@
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
       name_dokkaebi: '小妖怪', name_jara: '鳖丞相', name_daltokki: '月兔', name_littleprince: '小王子', name_mermaid: '人鱼公主', name_kinto: '金托', name_tori: '托里', name_tiko: '蒂科',
       ps_bbik: '哔！欢迎光临！',
-      ps_jinsang: '2027年不许喝酒！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
+      ps_jinsang: '今年少喝酒，发大财！', ps_cheolkeok: '今年运势满级！大发！', ps_saengjon: '一起活下去吧！', ps_fairy: '一起拍张照吧！',
       ps_kinto: '嗒！就算裂了也更闪亮！', ps_tori: '呼噜…灯笼我点好啦！', ps_tiko: '啊，沙漏又翻倒啦？！',
       ps_dokkaebi: '蹦蹦！来玩耍吧！', ps_jara: '兔子呀，一起走吧！', ps_daltokki: '咚咚！一起捣月糕吧！', ps_littleprince: '要来我的小星球玩吗？', ps_mermaid: '听见海浪的声音了吗？',
       phTitle: '点击这里', phSub: '添加你的照片！',
@@ -534,6 +538,7 @@
       errVid: '视频生成失败，请再试一次。',
       vidSavedProgress: '✅ 已保存 · {file} ({mb} MB)',
       vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
+      vidSavedOnly: '✅ 已保存 · 请在相册中直接发送！',
       vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
       vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — KakaoTalk需要MP4。',
       errRecStart: '无法开始录制：{e}',
@@ -556,7 +561,7 @@
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
       topShareText: '用孩子的照片和2027年的红羊红美，做一张新年祝福卡吧！🐑✨',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
-      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '新年快乐！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
+      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '福气满满！2027大发！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
     },
   };
 
@@ -696,7 +701,7 @@
       poses: {
         bbik:       { bbox: [134, 20, 305, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
-        cheolkeok:  { bbox: [144, 20, 296, 432] },
+        cheolkeok:  { bbox: [144, 20, 296, 432], say: 'cheolkeok' },
         boya:       { bbox: [100, 20, 340, 432] },   // 2026-12-29 전신 교체(머리→양발 부츠) — 240×412
         parksajang: { bbox: [143, 20, 297, 432] },
         jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
@@ -2870,11 +2875,12 @@
     const rbHomeY0 = rbNow ? (rbNow.homeY != null ? rbNow.homeY : ribbonBaseY(rbNow.fs, rbNow.h)) : 0;
     const rbHome0 = rbNow ? { x0: STAGE_W / 2 - rbNow.w / 2, x1: STAGE_W / 2 + rbNow.w / 2, y0: rbHomeY0 - rbNow.h / 2, y1: rbHomeY0 + rbNow.h / 2 } : null;
     const bHalf0 = (h / 2) * Math.abs(Math.cos(BUBBLE_ROT)) + (w / 2) * Math.abs(Math.sin(BUBBLE_ROT));
+    const aboveMinY = bHalf0 + 10;   // 머리 위 자리: 말풍선 윗변이 캔버스 안(위 여백 10px)에 들어오면 그 자리를 우선한다 (캐릭터가 커져도 말풍선이 바닥으로 떨어지지 않게)
     const aboveHitsRib = !!(rbHome0 && cTop.bx + w / 2 > rbHome0.x0 && cTop.bx - w / 2 < rbHome0.x1 && (above + bHalf0) > rbHome0.y0 && (above - bHalf0) < rbHome0.y1);
-    if (above >= cTop.by && !aboveHitsRib) {
+    if (above >= aboveMinY && !aboveHitsRib) {
       by = above; // 기본: 캐릭터 머리 바로 위 — 꼬리 끝이 머리를 살짝 가리킨다
-    } else if (above >= cTop.by && aboveHitsRib && (rbHome0.y1 + bHalf0 + 4) <= (m.topY + 12 - bHalf0)) {
-      // 리본(3줄 등)이 두꺼워 머리 위 자리에 닿으면 → 리본 바로 아래·머리 위에 딱 맞춰 앉힌다 (리본·얼굴 둘 다 안 가림)
+    } else if (above >= aboveMinY && aboveHitsRib && (rbHome0.y1 + bHalf0 + 4) <= (m.topY + 80)) {
+      // 리본(3줄 등)이 두꺼워 머리 위 자리에 닿으면 → 리본 바로 아래·머리 위에 딱 맞춰 앉힌다 (리본을 가리지 않고, 캐릭터 얼굴·손도 안 가림)
       by = rbHome0.y1 + bHalf0 + 4;
     } else {
       // v2026-12-29: 캐릭터가 커서(＋·핀치) 머리 위 여백이 사라지면 예전엔 y=150 으로 내려붙어 얼굴·턱·손을 덮었다
@@ -4450,18 +4456,6 @@
     const btn = document.getElementById('btn-gif-kakao');
     if (btn) btn.hidden = true;
   }
-  // 영상 출력 직후(모바일·인앱) — 노란 카톡 GIF 버튼이 화면 밖으로 밀리지 않게 필요한 만큼만 스크롤해 노출
-  function revealGifKakaoButton() {
-    if (!isMobileDevice() && !isInAppBrowser()) return;
-    const run = function () {
-      const btn = document.getElementById('btn-gif-kakao');
-      if (!btn || btn.hidden) return;
-      try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-      catch (e) { try { btn.scrollIntoView(false); } catch (e2) { /* noop */ } }
-    };
-    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(run); });
-    else setTimeout(run, 40);
-  }
   function toKakaoFileList(file) {
     try {
       const dt = new DataTransfer();
@@ -5081,7 +5075,8 @@
       fmt(t('vidProgress'), { t: (videoInfo.elapsed / 1000).toFixed(1), dur: (VIDEO_MS / 1000).toFixed(1), p: Math.round(p * 100) });
   }
 
-  // 완성된 영상 Blob 을 저장(다운로드)하고 공유 버튼에 연결한다 — MP4·WebM 공용
+  // 완성된 영상 Blob 을 저장(다운로드)한다 — MP4·WebM 공용
+  //   · 🎬 영상 출력 = 갤러리/PC 저장 전용 (카톡 공유 버튼·노란 GIF 버튼·빨간 경고 없음 — 사진 카톡은 모달의 노란 [💬 이 카드를 카톡으로 보내기]로)
   function deliverVideoBlob(blob, ext, mime, engine) {
     if (!blob || !blob.size) {
       document.getElementById('progress').hidden = true;
@@ -5104,23 +5099,10 @@
     document.getElementById('progress-fill').style.width = '100%';
     document.getElementById('progress-text').textContent =
       fmt(t('vidSavedProgress'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) });
-    const inApp = isInAppBrowser();
-    if (inApp) {
-      // 📱 카톡 등 인앱 브라우저: 분홍 파일 공유 버튼은 막혀 있고 빨간 긴 경고는 세로만 차지한다
-      //   → 분홍 공유 버튼·빨간 경고·진행률 줄을 접어, 실제로 동작하는 노란 [💬 움직이는 카드로 카톡 보내기]만 1순위로 바로 노출
-      clearShare();
-      setStatus('');
-      const pr = document.getElementById('progress');
-      if (pr) pr.hidden = true;
-    } else if (ext === 'mp4') {
-      setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'MP4' }));
-    } else {
-      // 3순위 폴백 — MP4 가 안 되는 기기였다는 사실을 솔직히 알린다
-      setStatus(fmt(t('vidDone'), { file: fileName, dur: (VIDEO_MS / 1000), ext: 'WEBM' }) + ' ' + t('vidWebmWarn'), true);
-    }
-    if (!inApp) setShareReady(blob, fileName, ext === 'mp4' ? 'video/mp4' : 'video/webm');
-    showGifKakaoButton();   // 영상 출력 직후 노란 [💬 움직이는 카드로 카톡 보내기] 노출
-    revealGifKakaoButton(); // 모바일·인앱: 노란 버튼이 스크롤 없이 화면 안에 바로 보이게
+    // 🎬 영상은 갤러리/PC 저장 전용 — 분홍 공유 버튼도 노란 GIF 버튼도 빨간 긴 경고도 없이 한 줄로 깔끔하게
+    clearShare();
+    hideGifKakaoButton();
+    setStatus(t('vidSavedOnly'));
     dirty = true;
   }
 

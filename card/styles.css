@@ -642,8 +642,8 @@ textarea.txt.two-lines{padding-top:3px}
   box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #7FB3E0;
 }
 
-/* ⑤ 출력 버튼 딱 2개 — 말랑한 엠보싱 스티커 */
-.outputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1px}
+/* ⑤ 출력 버튼 딱 2개 — 말랑한 엠보싱 스티커 (📸 사진 출력 2 : 🎬 영상 저장 1 — 영상은 갤러리 저장 전용) */
+.outputs{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:1px}
 .export{
   height:62px;border-radius:var(--radius-action);border:1px solid;
   font:inherit;font-weight:800;font-size:17.5px;letter-spacing:-.45px;line-height:1.2;
@@ -659,6 +659,7 @@ textarea.txt.two-lines{padding-top:3px}
 .export.video{
   background:linear-gradient(180deg,#A9D4F4,#88BCE7);
   border-color:#80B1DB;color:#234B69;
+  font-size:15.5px;letter-spacing:-.5px;padding:0 4px;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.38), 0 3px 0 #6B9BC5, 0 5px 10px rgba(76,133,183,.13);
 }
 .export:active{
@@ -774,11 +775,11 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   overflow:hidden;
   -webkit-tap-highlight-color:transparent;
 }
+/* 👇 꾹~ 눌러 저장 안내 — 작고 은은한 회색 글씨 (노란 카톡 버튼이 주인공이 되도록 낮춤) */
 .photo-modal-guide{
   flex:none;margin:0;max-width:100%;text-align:center;
-  font-size:clamp(13px,3.8vw,16px);font-weight:800;color:#5B4636;letter-spacing:-.3px;line-height:1.3;word-break:keep-all;
-  background:#FFF4D9;border:1.5px solid #EBD39B;border-radius:999px;padding:6px 14px;
-  box-shadow:0 2px 0 rgba(174,145,107,.20);
+  font-size:12px;font-weight:600;color:#7C7568;letter-spacing:-.1px;line-height:1.35;word-break:keep-all;
+  opacity:.72;
 }
 .photo-modal-imgwrap{
   flex:1 1 auto;min-height:0;width:100%;max-width:560px;
@@ -816,15 +817,18 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 }
 .photo-modal-share:active{transform:translateY(2px);box-shadow:0 1px 0 #D5758B}
 @media (hover:hover){ .photo-modal-share:hover{filter:brightness(1.03)} }
-/* 💬 모달 하단 이 카드를 카톡으로 보내기 — 노란 카카오(#FEE500) 버튼 (사진 모달 안 · 항상 표시) */
+/* 💬 모달 하단 이 카드를 카톡으로 보내기 — 노란 카카오(#FEE500) 주인공 버튼 (사진 모달 안 · 항상 표시 · 크고 두툼하게) */
 .photo-modal-kakao{
-  border:1px solid #E0C000;
-  background:linear-gradient(180deg,#FFEE6B,#FEE500);color:#3C1E1E;
+  min-height:54px;height:56px;border-radius:16px;border:2px solid #E0C000;
+  font-size:16px;font-weight:800;letter-spacing:-.2px;
+  background:linear-gradient(180deg,#FFF06B 0%,#FEE500 58%,#F5D900 100%);color:#3C1E1E;
   text-shadow:none;
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), 0 3px 0 #D6BE00, 0 6px 14px rgba(180,155,0,.18);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65), 0 5px 0 #D6BE00, 0 10px 20px rgba(190,165,0,.32);
+  animation:sharePop .22s ease both;
 }
-.photo-modal-kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #D6BE00}
+.photo-modal-kakao:active{transform:translateY(3px);box-shadow:inset 0 1.5px 2px rgba(140,120,0,.18), 0 2px 0 #D6BE00}
 @media (hover:hover){ .photo-modal-kakao:hover{filter:brightness(1.02)} }
+@media (prefers-reduced-motion:reduce){ .photo-modal-kakao{animation:none} }
 .photo-modal-close:active{transform:translateY(1px);box-shadow:none}
 .photo-modal-x{
   position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:2;
