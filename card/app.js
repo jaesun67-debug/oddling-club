@@ -1405,7 +1405,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261229aj';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261229ak';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -2038,6 +2038,8 @@
     bubbleRotSteps: 0,       // 말풍선 회전 (정수 걸음 × ±10° · 기본 BUBBLE_ROT 위에 더해짐)
     photoTagShape: 'round',  // 📷 사진(주인공) 만화 말풍선 모양 3종 — round | cloud | shout
     photoTagRotSteps: 0,     // 사진 만화 말풍선 회전 (정수 걸음 × ±10°)
+    photoTagFont: '',        // 📷 2026-12-29 ak: 사진 이름표(photoTag)·왼쪽 친구 말풍선 글씨체 — '' = 기본(FONT_TEXT) · jua | gaegu | dongle | gamja | songmyung | yeonsung | blackhansans (오른쪽 말풍선과 동일 8종)
+    photoTagColor: '#4a2c1c', // 📷 2026-12-29 ak: 사진 이름표(photoTag)·왼쪽 친구 말풍선 글씨 색 5종 (오른쪽 말풍선과 동일)
     customBubble: '',        // 말풍선에 직접 쓴 대사 — 비우면 포즈별 기본 대사로 자동 복귀
     auto: true,              // true = 포즈 자동 순환, false = 고른 포즈에 고정
     poseIdx: 0,
@@ -2794,16 +2796,21 @@
     if (nmRaw) {
       const nmLines = nmRaw.split('\n').slice(0, 4);
       const nsc = state.nameScale || 1;
+      // 📷 2026-12-29 ak: 사진 이름표(photoTag)·왼쪽 친구 말풍선도 오른쪽 말풍선과 100% 같은 글씨체 8종 · 글씨 색 5종
+      const ptFam = cuteFontCss(state.photoTagFont, FONT_TEXT);
+      const ptFont = function (s) { return '800 ' + s + 'px ' + ptFam; };
+      const ptInk = TEXT_COLORS.indexOf(state.photoTagColor) >= 0 ? state.photoTagColor : TEXT_COLORS[0];
+      const ptBold = !!(CUTE_FONTS[state.photoTagFont] && CUTE_FONTS[state.photoTagFont].weight >= 600);   // 송명(700) 미세 같은색 stroke (오른쪽 말풍선과 동일)
       let tagFs = Math.round(size * 0.085 * nsc);
       ctx.save();
       ctx.translate(tgx, tgy); ctx.rotate(tgrot);
-      ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
+      ctx.font = ptFont(tagFs);
       let tw = 0;
       for (let i = 0; i < nmLines.length; i++) tw = Math.max(tw, ctx.measureText(nmLines[i]).width);
       const maxTw = size * 0.86;   // 한 줄이 액자 밖으로 너무 커지지 않게 — 길면 글씨만 살짝 줄인다 (짧은 말풍선은 그대로)
       if (tw > maxTw && tw > 0) {
         tagFs = Math.max(8, Math.floor(tagFs * maxTw / tw));
-        ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
+        ctx.font = ptFont(tagFs);
         tw = 0;
         for (let i = 0; i < nmLines.length; i++) tw = Math.max(tw, ctx.measureText(nmLines[i]).width);
       }
@@ -2824,12 +2831,13 @@
       if (tail.dots) tail.dots.forEach(function (d) { ctx.beginPath(); ctx.moveTo(d.x + d.r, d.y); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.lineWidth = tgLW * 2; ctx.strokeStyle = '#4A2C1C'; ctx.stroke(); });
       comicBubblePath(ctx, w, h, rad, tail, tick, 613, tgShape); ctx.fillStyle = '#FFFCF5'; ctx.fill();
       if (tail.dots) tail.dots.forEach(function (d) { ctx.beginPath(); ctx.moveTo(d.x + d.r, d.y); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fillStyle = '#FFFCF5'; ctx.fill(); });
-      // 글씨 — 진한 브라운 (캐릭터 말풍선과 같은 또렷한 800 굵기)
-      ctx.fillStyle = '#4A2C1C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + tagFs + 'px ' + FONT_TEXT;
+      // 글씨 — 고른 글씨 색(기본 진한 브라운) · 고른 글씨체 8종 (캐릭터 말풍선과 같은 또렷한 800 굵기)
+      ctx.fillStyle = ptInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = ptFont(tagFs);
       for (let i = 0; i < nmLines.length; i++) {
         const ly = 1 + (i - (nmLines.length - 1) / 2) * lineH;   // 1줄이면 가운데
         ctx.fillText(nmLines[i], 0, ly);
+        if (ptBold) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(0.8, tagFs * 0.022); ctx.strokeStyle = ptInk; ctx.strokeText(nmLines[i], 0, ly); ctx.restore(); }
       }
       ctx.restore();
       const bb = photoTagBBox(tgx, tgy, tgrot, o, w, h, tail);
@@ -2841,15 +2849,16 @@
       //   · 톡! 누르면 그 자리에서 인라인 편집(최대 4줄·60자)으로 사용자가 직접 이름표를 쓸 수 있다.
       const nsc = state.nameScale || 1;
       let hfs = Math.round(size * 0.085 * nsc);
+      const hintFam = cuteFontCss(state.photoTagFont, FONT_TEXT);   // 📷 2026-12-29 ak: 빈 이름표 힌트도 고른 글씨체로 미리 보기
       ctx.save();
       ctx.translate(tgx, tgy); ctx.rotate(tgrot);
-      ctx.font = '800 ' + hfs + 'px ' + FONT_TEXT;
+      ctx.font = '800 ' + hfs + 'px ' + hintFam;
       const hintTxt = t('nameHintPreview');
       let htw = ctx.measureText(hintTxt).width;
       const hMax = size * 0.64;
       if (htw > hMax && htw > 0) {
         hfs = Math.max(8, Math.floor(hfs * hMax / htw));
-        ctx.font = '800 ' + hfs + 'px ' + FONT_TEXT;
+        ctx.font = '800 ' + hfs + 'px ' + hintFam;
         htw = ctx.measureText(hintTxt).width;
       }
       const w = Math.round(htw + size * 0.13 * nsc), h = Math.round(size * 0.14 * nsc);
@@ -6469,24 +6478,29 @@
     };
     opened.caretTimers = [setTimeout(caretGuard, 80), setTimeout(caretGuard, 350)];
   }
-  // ✨ 리본 프리셋 칩 — 탭하면 그 문구를 리본 입력칸에 넣고 커서를 끝으로 옮겨 바로 이어서 수정하게
-  function applyRibbonPreset(text) {
-    if (!inline || inline.kind !== 'ribbon') return;
+  // ✨ 리본 프리셋 칩 — 탭하면 그 문구를 입력칸에 넣고 커서를 끝으로 옮겨 바로 이어서 수정하게
+  //   · 2026-12-29 ak: 리본(for-ribbon)은 물론 말풍선(for-bubble)·사진 이름표/왼쪽 친구 말풍선(for-name)에서도 공통 동작
+  function applyInlinePreset(text) {
+    if (!inline) return;
+    const kind = inline.kind;
+    if (kind !== 'ribbon' && kind !== 'bubble' && kind !== 'name') return;
     if (isOpeningTapGuard()) return;   // 편집을 열은 그 탭의 합성 click 이 칩에 떨어지는 것을 무시
     const els = inlineEls();
     if (!els.input) return;
-    const val = normalizeRibbon(text);
+    const val = kind === 'ribbon' ? normalizeRibbon(text)
+      : kind === 'name' ? normalizeName(text)
+      : String(text == null ? '' : text).replace(/[\r\n]+/g, ' ').slice(0, INLINE_LIMITS.bubble.maxlen);
     els.input.value = val;
-    setInlineValue('ribbon', val);
+    setInlineValue(kind, val);
     sizeInlineInput();
     positionInline();
     try { els.input.focus({ preventScroll: true }); } catch (e) { els.input.focus(); }
     const pos = val.length;
     try { els.input.setSelectionRange(pos, pos); } catch (e2) { /* noop */ }
   }
-  // 🎨 글씨체 칩(기본 · 주아 · 개구 · 동글 · 감자꽃) — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보인다
-  //   · 누르면 그 폰트 1파일만 FontFace.load() 로 불러 등록(OD Jua/OD Gaegu/OD Dongle/OD Gamja) → 캔버스 미리보기·사진·영상 출력에 모두 적용
-  function fontFieldOf(kind) { return kind === 'bubble' ? state.bubbleFont : (kind === 'ribbon' ? state.ribbonFont : ''); }
+  // 🎨 글씨체 칩(기본 · 주아 · 개구 · 동글 · 감자꽃 · 송명 · 연성 · 블랙한산스) — 리본(for-ribbon)·말풍선(for-bubble)·사진 이름표/왼쪽 친구 말풍선(for-name) 인라인 편집이 열렸을 때만 보인다
+  //   · 누르면 그 폰트 1파일만 FontFace.load() 로 불러 등록(OD Jua/OD Gaegu/OD Dongle/OD Gamja …) → 캔버스 미리보기·사진·영상 출력에 모두 적용
+  function fontFieldOf(kind) { return kind === 'bubble' ? state.bubbleFont : (kind === 'name' ? state.photoTagFont : (kind === 'ribbon' ? state.ribbonFont : '')); }
   // 편집 바가 막 열렸을 때(500ms) 그 탭의 합성 click 이 바로 그 자리에 뜨는 칩(프리셋·글씨체)을 잘못 놀러는 것을 막는다
   function isOpeningTapGuard() {
     if (!inline || !inline.openedAt) return false;
@@ -6505,19 +6519,20 @@
     if (!els.input || !inline) return;
     if (inline.kind === 'ribbon') els.input.style.fontFamily = state.ribbonFont ? cuteFontCss(state.ribbonFont, FONT_DISPLAY) : '';
     else if (inline.kind === 'bubble') els.input.style.fontFamily = state.bubbleFont ? cuteFontCss(state.bubbleFont, FONT_TEXT) : '';
+    else if (inline.kind === 'name') els.input.style.fontFamily = state.photoTagFont ? cuteFontCss(state.photoTagFont, FONT_TEXT) : '';
     else els.input.style.fontFamily = '';
   }
   function setFontField(kind, id) {
-    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    if (kind !== 'ribbon' && kind !== 'bubble' && kind !== 'name') return;
     if (id && !CUTE_FONTS[id]) id = '';
-    if (kind === 'ribbon') state.ribbonFont = id; else state.bubbleFont = id;
+    if (kind === 'ribbon') state.ribbonFont = id; else if (kind === 'name') state.photoTagFont = id; else state.bubbleFont = id;
     syncInlineFontUI();
     applyInlineInputFont();
     dirty = true;
     if (inline && inline.kind === kind) positionInline();
   }
-  // ==== 🎀 리본 모양 6종 · 🎨 글씨 색깔 5종 (2026-12-29) — 인라인 편집 바 안의 칩·스와치 ====
-  function colorFieldOf(kind) { return kind === 'bubble' ? state.bubbleColor : (kind === 'ribbon' ? state.ribbonColor : ''); }
+  // ==== 🎀 리본 모양 6종 · 🎨 글씨 색깔 5종 (2026-12-29) — 인라인 편집 바 안의 칩·스와치 · 2026-12-29 ak: 사진 이름표/왼쪽 친구 말풍선(name)도 동일 ====
+  function colorFieldOf(kind) { return kind === 'bubble' ? state.bubbleColor : (kind === 'name' ? state.photoTagColor : (kind === 'ribbon' ? state.ribbonColor : '')); }
   function syncInlineStyleUI() {
     const shapesBox = document.getElementById('inline-shapes');
     if (shapesBox) shapesBox.querySelectorAll('.inline-shape').forEach(function (b) {
@@ -6539,10 +6554,10 @@
     if (inline && inline.kind === 'ribbon') positionInline();
   }
   function setTextColor(kind, color) {
-    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    if (kind !== 'ribbon' && kind !== 'bubble' && kind !== 'name') return;
     color = String(color || '').toLowerCase();
     if (TEXT_COLORS.indexOf(color) < 0) color = TEXT_COLORS[0];
-    if (kind === 'ribbon') state.ribbonColor = color; else state.bubbleColor = color;
+    if (kind === 'ribbon') state.ribbonColor = color; else if (kind === 'name') state.photoTagColor = color; else state.bubbleColor = color;
     syncInlineStyleUI();
     dirty = true;
     if (inline && inline.kind === kind) positionInline();
@@ -6582,7 +6597,7 @@
   function applyFontChoice(id) {
     if (!inline) return;
     const kind = inline.kind;
-    if (kind !== 'ribbon' && kind !== 'bubble') return;
+    if (kind !== 'ribbon' && kind !== 'bubble' && kind !== 'name') return;
     if (isOpeningTapGuard()) return;   // 편집을 열은 그 탭의 합성 click 이 글씨체 칩에 떨어지는 것을 무시
     if (!id) { setFontField(kind, ''); return; }
     loadCuteFont(id).then(function (ok) { if (ok) setFontField(kind, id); });
@@ -6716,7 +6731,7 @@
       const b = e.target && e.target.closest ? e.target.closest('.inline-preset') : null;
       if (!b) return;
       e.preventDefault(); e.stopPropagation();
-      applyRibbonPreset(b.textContent || '');
+      applyInlinePreset(b.textContent || '');
     });
     // 🎨 글씨체 칩(리본·말풍선 편집 중에만 보임) — 누르면 그 폰트 1파일만 FontFace.load() 로 불러 적용 (기본 = 기존 글씨체)
     const fontBox = document.getElementById('inline-fonts');
@@ -7212,7 +7227,7 @@
   // ---- 🐾 왼쪽 친구 고르기 서랍 — 7탭 · 모든 캐릭터(60마리 + 포즈팩)를 얼굴 칩으로 (열 때 JS 가 그림 → 첫 로딩 0KB) ----
   let leftPickerOpen = false, leftPickerTab = 'popular';
   function leftPickerEls() {
-    return { drawer: document.getElementById('left-picker'), tabs: document.getElementById('left-picker-tabs'), grid: document.getElementById('left-picker-grid'), close: document.getElementById('left-picker-close') };
+    return { drawer: document.getElementById('left-picker'), tabs: document.getElementById('left-picker-tabs'), grid: document.getElementById('left-picker-grid'), close: document.getElementById('left-picker-close'), done: document.getElementById('left-picker-done') };
   }
   function positionLeftPicker() {
     const els = leftPickerEls();
@@ -7273,9 +7288,13 @@
         const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = t('name_' + key);
         b.appendChild(face); b.appendChild(nm);
         b.addEventListener('click', function () {
+          // 🐾 2026-12-29 ak (사장님 UX 제보): 캐릭터 칩을 눌러도 서랍을 닫지 않는다 — 위 스테이지의 왼쪽 친구만 실시간 교체, 서랍은 열어 둔 채로 여러 마리를 연속 비교
+          //   · 서랍이 닫힐 때: ✓ 완료 · ✕ 닫기 · 바깥 탭 · Escape → 그때 왼쪽 친구 편집 바로 돌아간다
+          //   · 현재 선택된 칩에 강조 테두리(aria-checked) — 다시 그리지 않고 그 자리에서 표시만 옮긴다(스크롤 위치·눌린 자리 유지)
           setLeftCharKey(key);
-          closeLeftPicker();
-          if (!leftBarOpen()) openLeftBar();
+          Array.prototype.forEach.call(els.grid.querySelectorAll('.lp-chip'), function (c) {
+            c.setAttribute('aria-checked', c.getAttribute('data-mascot') === key ? 'true' : 'false');
+          });
         });
         els.grid.appendChild(b);
       });
@@ -7306,15 +7325,25 @@
   }
   function bindLeftPicker() {
     const els = leftPickerEls();
-    if (els.close) els.close.addEventListener('click', function () { closeLeftPicker(); });
+    // 🐾 2026-12-29 ak: 서랍을 닫을 때는 왼쪽 친구 편집 바로 돌아간다 (✓ 완료 · ✕ · 바깥 탭 · Escape 모두)
+    const closeAndReturn = function () {
+      closeLeftPicker();
+      if (state.leftMode === 'char' && !leftBarOpen()) openLeftBar();
+    };
+    if (els.close) els.close.addEventListener('click', function () { closeAndReturn(); });
+    if (els.done) {
+      els.done.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); closeAndReturn(); });
+      els.done.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (e.detail === 0) closeAndReturn(); });
+      els.done.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    }
     if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     document.addEventListener('pointerdown', function (e) {
       if (!leftPickerOpen) return;
       if (els.drawer && els.drawer.contains(e.target)) return;
       if (stage.canvas && e.target === stage.canvas) return;
-      closeLeftPicker();
+      closeAndReturn();
     }, true);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leftPickerOpen) closeLeftPicker(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leftPickerOpen) closeAndReturn(); });
   }
 
   // ============================================================
@@ -9690,6 +9719,7 @@
       frameOx: draftRound(s.frameOx, 100), frameOy: draftRound(s.frameOy, 100),
       nameScale: draftRound(s.nameScale, 100),
       photoTagOx: draftRound(s.photoTagOx, 100), photoTagOy: draftRound(s.photoTagOy, 100),
+      photoTagFont: s.photoTagFont, photoTagColor: s.photoTagColor,   // 📷 2026-12-29 ak: 사진 이름표·왼쪽 친구 말풍선 글씨체·글씨 색
       bubbleScale: draftRound(s.bubbleScale, 100), bubbleFont: s.bubbleFont, bubbleColor: s.bubbleColor,
       bubbleOx: draftRound(s.bubbleOx, 100), bubbleOy: draftRound(s.bubbleOy, 100),
       bubbleShape: s.bubbleShape, bubbleRotSteps: s.bubbleRotSteps | 0,
@@ -9863,6 +9893,8 @@
     clampFramePos();
     state.nameScale = clamp(draftNum(s.nameScale, 1), INLINE_LIMITS.name.min, INLINE_LIMITS.name.max);
     state.photoTagOx = draftNum(s.photoTagOx, 0); state.photoTagOy = draftNum(s.photoTagOy, 0);
+    state.photoTagFont = CUTE_FONTS[s.photoTagFont] ? s.photoTagFont : '';   // 📷 2026-12-29 ak: 사진 이름표·왼쪽 친구 말풍선 글씨체·글씨 색 복원
+    state.photoTagColor = TEXT_COLORS.indexOf(String(s.photoTagColor || '').toLowerCase()) >= 0 ? String(s.photoTagColor).toLowerCase() : TEXT_COLORS[0];
     clampPhotoTag();
     state.bubbleScale = clamp(draftNum(s.bubbleScale, 1), INLINE_LIMITS.bubble.min, INLINE_LIMITS.bubble.max);
     state.bubbleFont = CUTE_FONTS[s.bubbleFont] ? s.bubbleFont : '';
@@ -9904,6 +9936,7 @@
     if (flipBtn) flipBtn.setAttribute('aria-pressed', state.char.flip === -1 ? 'true' : 'false');
     if (state.ribbonFont && CUTE_FONTS[state.ribbonFont]) loadCuteFont(state.ribbonFont);
     if (state.bubbleFont && CUTE_FONTS[state.bubbleFont]) loadCuteFont(state.bubbleFont);
+    if (state.photoTagFont && CUTE_FONTS[state.photoTagFont]) loadCuteFont(state.photoTagFont);
     syncBgDotUI();
     syncStickerUI();
     syncLeftModeUI();
@@ -10006,6 +10039,7 @@
     state.frameScale = 1.0; state.frameRot = 0; state.frameRotSteps = 0; state.frameShape = 'torn'; state.frameOx = 0; state.frameOy = -LAYOUT_LIFT;
     state.nameScale = 1.0;
     state.photoTagOx = 0; state.photoTagOy = 0;
+    state.photoTagFont = ''; state.photoTagColor = '#4a2c1c';   // 📷 2026-12-29 ak: 사진 이름표·왼쪽 친구 말풍선 글씨체·글씨 색 초기화
     autoLiftFrame = 0; autoLiftChar = 0; autoTagNudge = 0;   // 2026-12-29: 다줄 리본 자동 lift 초기화 (다음 프레임에 새 상태로 다시 계산)
     state.bubbleScale = 1.0; state.bubbleFont = ''; state.bubbleColor = '#4a2c1c'; state.bubbleOx = 0; state.bubbleOy = 0;
     state.bubbleShape = 'round'; state.bubbleRotSteps = 0; state.photoTagShape = 'round'; state.photoTagRotSteps = 0;   // 🗨️ 말풍선 모양·회전 기본값
@@ -10164,6 +10198,7 @@
         bubbleOx: state.bubbleOx, bubbleOy: state.bubbleOy,
         bubbleShape: state.bubbleShape, bubbleRotSteps: state.bubbleRotSteps || 0,
         photoTagShape: state.photoTagShape, photoTagRotSteps: state.photoTagRotSteps || 0,
+        photoTagFont: state.photoTagFont, photoTagColor: state.photoTagColor,
         hasPhoto: !!state.photo, isSample: state.isSample, photoName: state.photoName,
         photoW: state.photo ? (state.photo.naturalWidth || state.photo.width || 0) : 0, photoH: state.photo ? (state.photo.naturalHeight || state.photo.height || 0) : 0,
         auto: state.auto, poseIdx: state.poseIdx,
@@ -10227,7 +10262,7 @@
         kind: shareState.kind, visible: !!(b && !b.hidden), label: b ? b.textContent.trim() : '', url: SHARE_URL };
     },
     get stamp() { return lastStamp ? Object.assign({}, lastStamp) : null; },
-    get fonts() { return { list: Object.keys(CUTE_FONTS), loaded: Object.assign({}, fontFacesLoaded), ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont }; },
+    get fonts() { return { list: Object.keys(CUTE_FONTS), loaded: Object.assign({}, fontFacesLoaded), ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont, photoTagFont: state.photoTagFont }; },
     get cutouts() { return { keys: Object.keys(CUTOUTS), loaded: Object.assign({}, cutLoaded), bbox: { kinto: POSES.kinto[0].bbox, tori: POSES.tori[0].bbox, tiko: POSES.tiko[0].bbox, maltese: POSES.maltese[0].bbox, panda: POSES.panda[0].bbox, tiger: POSES.tiger[0].bbox, penguin: POSES.penguin[0].bbox, otter: POSES.otter[0].bbox, capybara: POSES.capybara[0].bbox, quokka: POSES.quokka[0].bbox, fennec: POSES.fennec[0].bbox } }; },
     get bubble() { return lastBubble ? Object.assign({}, lastBubble) : null; },
     get bubbleCands() { return lastBubbleCands; },
@@ -10328,6 +10363,8 @@
       const els = leftPickerEls();
       const open = leftPickerOpen;
       const base = { open: open, tab: leftPickerTab,
+        done: !!(els.done && els.done.getClientRects().length > 0), doneText: els.done ? els.done.textContent : '',
+        close: !!(els.close && els.close.getClientRects().length > 0),
         tabs: els.tabs ? Array.from(els.tabs.querySelectorAll('.lp-tab')).map(function (b) { return { k: b.getAttribute('data-world'), label: b.textContent, on: b.getAttribute('aria-selected') }; }) : [],
         chips: els.grid ? Array.from(els.grid.querySelectorAll('.lp-chip')).map(function (b) { return { k: b.getAttribute('data-mascot'), label: b.querySelector('.nm').textContent, on: b.getAttribute('aria-checked') }; }) : [] };
       if (!open || !els.drawer) return base;
@@ -10347,10 +10384,16 @@
     get inlineEdit() {
       const els = inlineEls();
       const base = { open: !!inline, kind: inline ? inline.kind : null, ribbonScale: state.ribbonScale, nameScale: state.nameScale, bubbleScale: state.bubbleScale,
-        ribbonShape: state.ribbonShape, ribbonColor: state.ribbonColor, bubbleColor: state.bubbleColor,
+        ribbonShape: state.ribbonShape, ribbonColor: state.ribbonColor, bubbleColor: state.bubbleColor, photoTagColor: state.photoTagColor,
         bubbleShape: state.bubbleShape, bubbleRotSteps: state.bubbleRotSteps || 0, photoTagShape: state.photoTagShape, photoTagRotSteps: state.photoTagRotSteps || 0,
+        ribbonFont: state.ribbonFont, bubbleFont: state.bubbleFont, photoTagFont: state.photoTagFont,
         shapesVisible: (function () { const s = document.getElementById('inline-stylebar'); return !!(s && s.getClientRects().length > 0); })(),
         shapeChips: document.querySelectorAll('#inline-shapes .inline-shape').length, colorSwatches: document.querySelectorAll('#inline-colors .inline-color').length,
+        colorsVisible: (function () { const s = document.getElementById('inline-colors'); return !!(s && s.getClientRects().length > 0); })(),
+        fontsVisible: (function () { const s = document.getElementById('inline-fonts'); return !!(s && s.getClientRects().length > 0); })(),
+        fontChips: document.querySelectorAll('#inline-fonts .inline-font').length,
+        presetsVisible: (function () { const s = document.getElementById('inline-presets'); return !!(s && s.getClientRects().length > 0); })(),
+        presetChips: document.querySelectorAll('#inline-presets .inline-preset').length,
         bubbleShapeChips: document.querySelectorAll('#bubble-shapes .inline-bshape').length,
         bubbleShapesVisible: (function () { const s = document.getElementById('bubble-shapes'); return !!(s && s.getClientRects().length > 0); })(),
         bubbleRotVisible: (function () { const s = document.querySelector('.bubble-rot'); return !!(s && s.getClientRects().length > 0); })() };
