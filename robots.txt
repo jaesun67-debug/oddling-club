@@ -1,0 +1,6 @@
+# 오드링클럽 (Oddling Club) — https://oddlingclub.com/
+# 모든 검색 로봇(네이버 Yeti 포함)에 전체 페이지 수집을 허용합니다.
+User-agent: *
+Allow: /
+
+Sitemap: https://oddlingclub.com/sitemap.xml
