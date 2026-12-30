@@ -2017,7 +2017,8 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261231bh';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bh: Qwen 3.5 구출 9장 — 루모 l1~l4 · 씰로 s3 · 마슈 p1~p2 · 레티 p1~p2 교체)
+  const CARD_VER = '20261231bi';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bi: 루모 l1·l3 매끈한 금빛 링 교정본으로 교체)
+  // 20261231bi (2026-12-31): 루모 l1·l3 매끈한 금빛 링 교정본(2장) 교체 — 나머지 7장은 20261231bh 그대로 · 같은 파일명 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bh (2026-12-31): Qwen 3.5 구출 9장(루모 l1~l4 · 씰로 s3 · 마슈 p1~p2 · 레티 p1~p2) 교체 — 같은 파일명 그대로 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bg (2026-12-31): Qwen Image 3.5 양모펠트 투명 스티커 10종(떡국·복주머니·붕어빵·꿀호떡·호롱불·첫 해·꽃다발·케이크·아기 까치·귤 바구니)을 겨울·새해 탭 맨 앞에 추가 — assets/stickers/winter/q01~q10_*.webp 신규 파일
   // 20261231bf (2026-12-31): worlds/oddling 73장 + poses 54장(심함+약간 127장 중 sealo_s3 1장 원본 복원 = 126장 교체) 흰/크림 종이 테두리 제거 — 같은 파일명 교체라 CARD_VER 를 올려 캐시 무효화
