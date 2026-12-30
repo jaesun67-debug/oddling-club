@@ -224,9 +224,9 @@
       topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
       resetTitle: '처음으로', resetAria: '처음으로 — 저장본을 지우고 새 카드로 시작하기',
       resetConfirm: '지금까지 만든 카드를 지우고 처음부터 새로 만들까요?', resetDone: '↺ 처음 화면으로 돌아왔어요.',
-      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
+      pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_dance_turn: '댄스 턴', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
       pl_bok_pouch: '복주머니', pl_bok_coins: '금화 만세', pl_geum_wave: '대박 초대', pl_geum_bow: '꾸벅 인사',
-      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '복 듬뿍! 대박 나세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
+      ps_flower: '꽃받침~', ps_v: '브이!', ps_cheek: '볼콕!', ps_clap: '짝짝짝!', ps_hooray: '만세!', ps_jump: '점프!', ps_dance: '신난다~', ps_dance_turn: '같이 춰요!', ps_giggle: 'ㅋㅋㅋ', ps_smile: '최고야!', ps_hi: '안녕!', ps_cloud_follow: '구름 따라~', ps_cloud_piece: '구름 한 조각~', ps_chubby: '토실토실', ps_slow: '느릿느릿~', ps_hello: '반가워!', ps_twirl: '빙글빙글', ps_thump: '두근두근', ps_sparkle: '반짝반짝', ps_hop: '폴짝!', ps_sebae: '새해 복~', ps_greet: '안녕하세요!', ps_sebae_full: '복 듬뿍! 대박 나세요!', ps_heart: '사랑해!', ps_pouch: '복 받으세요!', ps_kiss: '쪽~', ps_belly: '하하하!', ps_cuby: '삐빅! 배달 왔어요!', ps_aura: '주문하신 커피입니다.', ps_bumper: '저… 지키러 왔어요!', ps_dino_hi: '크앙! 반가워!', ps_dino_yay: '크앙! 만세!', ps_dino_jump: '폴짝! 크앙!', ps_dino_nap: '쿨쿨… 낮잠!', ps_dino_soar: '하늘로 쓩~', ps_dino_flip: '빙글빙글~!', ps_dino_cloudnap: '구름 위 낮잠~',
       ps_bokdwaji: '올해 부자 되세요! 대박!', ps_geumbok: '복 다 끌어와요! 대박!',
       ps_maltese: '올해도 행복만 가득!', ps_panda: '복주머니 받아 가세요!', ps_tiger: '어흥! 2027 대박 나세요!', ps_penguin: '아장아장 좋은 일만!',
       ps_otter: '복 조개 받아 가세요!', ps_capybara: '올해도 맘 편히 힐링!', ps_quokka: '행복만 가득하세요!', ps_fennec: '반짝반짝 빛나는 한 해!',
@@ -567,9 +567,9 @@
       topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
       resetTitle: 'Reset', resetAria: 'Reset — clear the saved draft and start a new card',
       resetConfirm: 'Clear everything you\'ve made and start a new card?', resetDone: '↺ Back to the start.',
-      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
+      pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_dance_turn: 'Dance spin', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
       pl_bok_pouch: 'Lucky pouch', pl_bok_coins: 'Coin hooray', pl_geum_wave: 'Lucky wave', pl_geum_bow: 'Polite bow',
-      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Tons of luck! Big 2027!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
+      ps_flower: 'Flower~', ps_v: 'Peace!', ps_cheek: 'Boop!', ps_clap: 'Clap clap!', ps_hooray: 'Hooray!', ps_jump: 'Jump!', ps_dance: 'So fun~', ps_dance_turn: 'Let’s dance!', ps_giggle: 'Hee hee!', ps_smile: 'Awesome!', ps_hi: 'Hi!', ps_cloud_follow: 'Chase the cloud~', ps_cloud_piece: 'A cloud puff~', ps_chubby: 'Chubby chubby', ps_slow: 'Slow and steady~', ps_hello: 'Hi there!', ps_twirl: 'Twirl twirl', ps_thump: 'Pitter-patter', ps_sparkle: 'Sparkle sparkle', ps_hop: 'Hop!', ps_sebae: 'Happy New Year~', ps_greet: 'Hello there!', ps_sebae_full: 'Tons of luck! Big 2027!', ps_heart: 'Love you!', ps_pouch: 'Good luck!', ps_kiss: 'Mwah~', ps_belly: 'Ha ha ha!', ps_cuby: 'Beep! Your delivery is here!', ps_aura: 'Here is the coffee you ordered.', ps_bumper: 'Um… I’m here to guard you!', ps_dino_hi: 'Rawr! Nice to meet you!', ps_dino_yay: 'Rawr! Hooray!', ps_dino_jump: 'Hop! Rawr!', ps_dino_nap: 'Zzz… naptime!', ps_dino_soar: 'Up to the sky~', ps_dino_flip: 'Flip, flip~!', ps_dino_cloudnap: 'Cloud nap~',
       ps_bokdwaji: 'Get rich & lucky in 2027!', ps_geumbok: 'Calling all luck to you!',
       ps_maltese: 'All smiles & joy in 2027!', ps_panda: 'Here\'s a lucky pouch!', ps_tiger: 'Roar! Crush it in 2027!', ps_penguin: 'Waddling into good luck!',
       ps_otter: 'Catch a lucky shell!', ps_capybara: 'Stay chill in 2027!', ps_quokka: 'Nothing but big smiles!', ps_fennec: 'Sparkle bright in 2027!',
@@ -909,9 +909,9 @@
       topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
       resetTitle: 'Reiniciar', resetAria: 'Reiniciar — borrar el borrador guardado y empezar una tarjeta nueva',
       resetConfirm: '¿Borrar todo lo que has hecho y empezar una tarjeta nueva?', resetDone: '↺ De vuelta al inicio.',
-      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
+      pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_dance_turn: 'Giro', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
       pl_bok_pouch: 'Bolsa de suerte', pl_bok_coins: '¡Viva con monedas!', pl_geum_wave: 'Saludo de la suerte', pl_geum_bow: 'Reverencia',
-      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Mucha suerte! ¡Gran 2027!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
+      ps_flower: '¡Flor~', ps_v: '¡V!', ps_cheek: '¡Toc!', ps_clap: '¡Plas plas!', ps_hooray: '¡Viva!', ps_jump: '¡Salto!', ps_dance: '¡A bailar!', ps_dance_turn: '¡Bailemos!', ps_giggle: '¡Jaja!', ps_smile: '¡Genial!', ps_hi: '¡Hola!', ps_cloud_follow: '¡Sigue la nube!', ps_cloud_piece: '¡Nubecita!', ps_chubby: 'Gordito', ps_slow: 'Despacito~', ps_hello: '¡Mucho gusto!', ps_twirl: '¡Vueltas!', ps_thump: '¡Pum pum!', ps_sparkle: '¡Brillo, brillo!', ps_hop: '¡Brinco!', ps_sebae: '¡Feliz Año Nuevo~', ps_greet: '¡Hola!', ps_sebae_full: '¡Mucha suerte! ¡Gran 2027!', ps_heart: '¡Te quiero!', ps_pouch: '¡Buena suerte!', ps_kiss: '¡Muac~', ps_belly: '¡Jajaja!', ps_cuby: '¡Bip! ¡Llegó su pedido!', ps_aura: 'Aquí tiene el café que pidió.', ps_bumper: 'Eh… ¡vine a protegerlos!', ps_dino_hi: '¡Grrr! ¡Encantado!', ps_dino_yay: '¡Grrr! ¡Hurra!', ps_dino_jump: '¡Salto! ¡Grrr!', ps_dino_nap: 'Zzz… ¡siesta!', ps_dino_soar: '¡Hacia el cielo~!', ps_dino_flip: '¡Voltereta y voltereta~!', ps_dino_cloudnap: 'Siesta en la nube~',
       ps_bokdwaji: '¡Éxito y fortuna en 2027!', ps_geumbok: '¡Trayendo toda la suerte!',
       ps_maltese: '¡Alegría y sonrisas en 2027!', ps_panda: '¡Te regalo mucha suerte!', ps_tiger: '¡Grr! ¡Gran éxito en 2027!', ps_penguin: '¡Pasito a pasito con suerte!',
       ps_otter: '¡Una concha de la suerte!', ps_capybara: '¡Pura calma en 2027!', ps_quokka: '¡Solo sonrisas en 2027!', ps_fennec: '¡Brilla mucho en 2027!',
@@ -1251,9 +1251,9 @@
       topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
       resetTitle: '最初から', resetAria: '最初から — 保存した下書きを消して新しいカードを作る',
       resetConfirm: 'これまでに作ったカードを消して、最初から作り直しますか？', resetDone: '↺ 最初の画面に戻りました。',
-      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
+      pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_dance_turn: 'ターン', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
       pl_bok_pouch: '福袋', pl_bok_coins: '金貨バンザイ', pl_geum_wave: '大当たり招き', pl_geum_bow: 'お辞儀',
-      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: '福たっぷり！大当たり！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
+      ps_flower: 'お花〜', ps_v: 'ピース！', ps_cheek: 'ぷにっ！', ps_clap: 'パチパチ！', ps_hooray: 'バンザイ！', ps_jump: 'ジャンプ！', ps_dance: 'たのしい〜', ps_dance_turn: 'いっしょに踊ろう！', ps_giggle: 'ふふふ', ps_smile: '最高！', ps_hi: 'やっほー！', ps_cloud_follow: '雲についておいで〜', ps_cloud_piece: '雲のかけら〜', ps_chubby: 'ぽてぽて', ps_slow: 'のんびり〜', ps_hello: 'はじめまして！', ps_twirl: 'くるくる', ps_thump: 'ドキドキ', ps_sparkle: 'キラキラ', ps_hop: 'ぴょん！', ps_sebae: 'あけましておめでとう〜', ps_greet: 'こんにちは！', ps_sebae_full: '福たっぷり！大当たり！', ps_heart: 'だいすき！', ps_pouch: '福をどうぞ！', ps_kiss: 'ちゅっ〜', ps_belly: 'あはは！', ps_cuby: 'ピピッ！お届けに来ました！', ps_aura: 'ご注文のコーヒーです。', ps_bumper: 'あの…守りに来ました！', ps_dino_hi: 'ガオー！はじめまして！', ps_dino_yay: 'ガオー！バンザイ！', ps_dino_jump: 'ぴょん！ガオー！', ps_dino_nap: 'すやすや…お昼寝！', ps_dino_soar: '空へシューッ！', ps_dino_flip: 'くるりん～！', ps_dino_cloudnap: '雲の上でお昼寝～',
       ps_bokdwaji: '今年はお金持ち！大当たり！', ps_geumbok: '福ぜんぶ呼び込みます！',
       ps_maltese: '今年も幸せいっぱい！', ps_panda: '福ぶくろをどうぞ！', ps_tiger: 'ガオー！2027大当たり！', ps_penguin: 'よちよち良いことばかり！',
       ps_otter: '福の貝をどうぞ！', ps_capybara: '今年もゆるっと癒やし！', ps_quokka: '笑顔あふれる一年に！', ps_fennec: 'キラキラ輝く一年に！',
@@ -1593,9 +1593,9 @@
       topShareText: '用孩子的照片和 2027 年的幸运小羊红米，做一张新年祝福卡吧！🐑✨',
       resetTitle: '重置', resetAria: '重置 — 清除已保存的草稿，重新做一张卡片',
       resetConfirm: '要清除目前做好的卡片，重新开始吗？', resetDone: '↺ 已回到初始画面。',
-      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
+      pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_dance_turn: '转圈', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
       pl_bok_pouch: '福袋', pl_bok_coins: '金币万岁', pl_geum_wave: '招财招手', pl_geum_bow: '鞠躬行礼',
-      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '福气满满！2027大发！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
+      ps_flower: '小花~', ps_v: '耶！', ps_cheek: '戳戳！', ps_clap: '啪啪啪！', ps_hooray: '万岁！', ps_jump: '跳！', ps_dance: '好开心~', ps_dance_turn: '一起跳舞吧！', ps_giggle: '哈哈！', ps_smile: '太棒了！', ps_hi: '嗨！', ps_cloud_follow: '跟着云朵~', ps_cloud_piece: '一朵小云~', ps_chubby: '圆滚滚', ps_slow: '慢悠悠~', ps_hello: '你好呀！', ps_twirl: '转呀转', ps_thump: '扑通扑通', ps_sparkle: '闪闪发光', ps_hop: '蹦！', ps_sebae: '拜年啦~', ps_greet: '你好！', ps_sebae_full: '福气满满！2027大发！', ps_heart: '爱你哟！', ps_pouch: '福气满满！', ps_kiss: '么么~', ps_belly: '哈哈哈！', ps_cuby: '哔哔！快递送到啦！', ps_aura: '这是您点的咖啡。', ps_bumper: '那个…我来守护大家！', ps_dino_hi: '嗷呜！你好呀！', ps_dino_yay: '嗷呜！万岁！', ps_dino_jump: '蹦！嗷呜！', ps_dino_nap: '呼呼…午睡！', ps_dino_soar: '冲向天空～', ps_dino_flip: '转呀转～！', ps_dino_cloudnap: '云上打个盹～',
       ps_bokdwaji: '2027发大财！大发！', ps_geumbok: '把好运全都招来！',
       ps_maltese: '2027幸福满满！', ps_panda: '送你一个好运福袋！', ps_tiger: '嗷呜！2027发大财！', ps_penguin: '摇摇摆摆好运来！',
       ps_otter: '接住好运小贝壳！', ps_capybara: '2027悠闲治愈每一天！', ps_quokka: '天天开心笑哈哈！', ps_fennec: '2027闪闪发光！',
@@ -1817,7 +1817,7 @@
 
   // 포즈 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
   //   · 목표 2027 새해: 모든 캐릭터의 맨 앞 두 칸 = 한복 '세배'(SEBAE) · '인사'(POLITE)
-  //   · 홍미(2027 정미년 붉은 아기 양 · #1 기본 주인공): 12포즈 — 첫 칸이 02_SEBAE(큰절 세배, 기본 첫 포즈)
+  //   · 홍미(2027 정미년 붉은 아기 양 · #1 기본 주인공): 12포즈 + 20261230at 댄스 2동작(스텝·턴) — 첫 칸이 02_SEBAE(큰절 세배, 기본 첫 포즈)
   // labelKey / sayKey → I18N[lang]['pl_'+labelKey] · I18N[lang]['ps_'+sayKey] (5개 국어)
   const POSES = {
     hongmi: [
@@ -1833,6 +1833,11 @@
       { code: 'H10', labelKey: 'cheek', sayKey: 'cheek', hold: 6, hop: 6, sway: 2.0, bbox: [53, 27, 386, 418] },
       { code: 'H11', labelKey: 'kiss', sayKey: 'kiss', hold: 7, hop: 8, sway: 2.2, bbox: [57, 21, 389, 413] },
       { code: 'H12', labelKey: 'belly', sayKey: 'belly', hold: 7, hop: 12, sway: 2.4, bbox: [68, 25, 374, 413] },
+      // 💃 2026-12-30 at: 댄스 2동작 — 댄스복 차림(빨강·골드 프릴 라틴 드레스 · 0원 images --edit · 440×440 RGBA WebP 34.0KB·31.9KB · card/assets/poses/hongmi_dance_1.webp · hongmi_dance_2.webp)
+      //   · dance_1 = 한 발 톡 스텝 / dance_2 = 한 팔 위로 빙글 턴 · 정본 12포즈는 그대로 두고 뒤에 2칸만 붙였다 (기존 인덱스 0~11 무변경)
+      //   · lazy: true — 첫 화면 preload 에서 빠진다 (첫 화면 0KB · 요청 0건) · 댄스 칩 선택·자동 순환 첫 바퀴 뒤·사진/영상 출력 전에 그때 받는다
+      { code: 'dance_1', labelKey: 'dance', sayKey: 'dance', hold: 6, hop: 15, sway: 5.5, bbox: [88, 31, 352, 409], lazy: true },
+      { code: 'dance_2', labelKey: 'dance_turn', sayKey: 'dance_turn', hold: 6, hop: 18, sway: 6.5, bbox: [86, 31, 354, 409], lazy: true },
     ],
     pino: [
       { code: 'SEBAE', labelKey: 'sebae', sayKey: 'sebae', hold: 7, hop: 5, sway: 1.4, bbox: [34, 23, 404, 413] },
@@ -1889,11 +1894,11 @@
     ],
   };
 
-  // ✨ 자동 모드 포즈 순서 — 4시점 캐릭터(님보·씰로·루모)와 홍미(12포즈)는 전체 포즈를 목록 순서대로
-  //   (맨 앞 = 새해 한복 세배·인사 → 홍미 첫 화면은 02_SEBAE 세배로 시작)
+  // ✨ 자동 모드 포즈 순서 — 4시점 캐릭터(님보·씰로·루모)와 홍미(12포즈 + 댄스 2동작)는 전체 포즈를 목록 순서대로
+  //   (맨 앞 = 새해 한복 세배·인사 → 홍미 첫 화면은 02_SEBAE 세배로 시작 · 끝에 댄스 스텝→댄스 턴으로 흥겹게 마무리)
   //   피노·뉴엠버는 테마별 poses 순서(THEMES[theme].poses)를 쓴다.
   const AUTO_SEQ = {
-    hongmi: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    hongmi: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],   // 12·13 = 댄스·댄스 턴 (아직 안 받은 lazy 포즈는 autoSeqOf 가 빼고 돈다 — 받아지면 다음 틱부터 합류)
     nimbo: [0, 1, 2, 3, 4, 5],
     sealo: [0, 1, 2, 3, 4, 5],
     lumo: [0, 1, 2, 3, 4, 5],
@@ -1905,7 +1910,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261230as';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261230at';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -2035,6 +2040,11 @@
       { code: 'P2', labelKey: 'hooray', sayKey: 'dino_yay', hold: 7, hop: 15, sway: 2.4, bbox: [69, 20, 370, 432] },
       { code: 'P3', labelKey: 'jump', sayKey: 'dino_jump', hold: 6, hop: 28, sway: 2.8, bbox: [54, 20, 385, 432] },
       { code: 'P4', labelKey: 'flower', sayKey: 'flower', hold: 7, hop: 8, sway: 2.0, bbox: [61, 20, 378, 432] },
+      // 💃 2026-12-30 at: 댄스 2동작 — 춤추는 렉스(흰 셔츠·빨간 나비넥타이·차콜 베스트 · 0원 images --edit · 440×440 RGBA WebP 31.9KB·33.1KB)
+      //   · DANCE_1 = 양팔 흔들며 한 발 톡 스텝 / DANCE_2 = 두 팔 번쩍 껑충 그루브 · 정본 4포즈(P1~P4)는 그대로 (기존 인덱스 0~3 무변경)
+      //   · 파일: assets/worlds/dino/rex_dance_1.webp · rex_dance_2.webp (code 소문자 = 파일명) — rex 칩·딥링크 때 ensureDinoLoaded 가 6포즈를 함께 lazy load
+      { code: 'DANCE_1', labelKey: 'dance', sayKey: 'dance', hold: 6, hop: 15, sway: 5.5, bbox: [67, 13, 373, 427] },
+      { code: 'DANCE_2', labelKey: 'dance_turn', sayKey: 'dance_turn', hold: 6, hop: 18, sway: 6.5, bbox: [68, 13, 372, 427] },
     ],
     tri: [
       { code: 'P1', labelKey: 'front', sayKey: 'dino_hi', hold: 7, hop: 5, sway: 1.4, bbox: [58, 20, 381, 432] },
@@ -2065,7 +2075,7 @@
     DINO[key].forEach(function (p) { p.src = 'assets/worlds/dino/' + key + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER; });
     OWNER_OF[key] = 'oddling';
     POSES[key] = DINO[key];
-    AUTO_SEQ[key] = [0, 1, 2, 3];   // 자동 모드: 4포즈 모두 순환 (테마별 poses 인덱스는 4개 미만이라 쓰지 않는다)
+    AUTO_SEQ[key] = DINO[key].map(function (_, i) { return i; });   // 자동 모드: 모든 포즈 순환 (렉스는 댄스 2동작까지 6포즈 · 나머지 공룡 4포즈 그대로)
   });
 
   // ============================================================
@@ -2875,12 +2885,47 @@
     return themeLoading[key];
   }
 
+  // 💃 2026-12-30 at: lazy 댄스 포즈 로더 — POSES[who] 안의 `lazy: true` 포즈(홍미 dance_1·dance_2)만 그때그때 받는다
+  //   · 첫 화면 preload 제외 · AUTO_SEQ 자동 순환에서는 아직 안 받은 lazy 포즈를 빼고 돌다가, 한 바퀴 다 돌면(autoSeqOf) 그때 받아 다음 바퀴부터 합류
+  //   · 댄스 동작 칩을 누를 때(selectPose) · 왼쪽 친구(투샷)로 고를 때(ensureLeftCharLoaded) · 복원된 선택이 댄스일 때 · 사진/영상/GIF 출력 전(exportPng · exportVideo · buildCardGif)에 받는다
+  const lazyPoseLoading = {};
+  function lazyPosesPending(who) {
+    return (POSES[who] || []).some(function (p) { return p.lazy && !images.poses[who + '_' + p.code] && !p.lazyFailed; });
+  }
+  function ensureLazyPosesLoaded(who) {
+    const list = (POSES[who] || []).filter(function (p) { return p.lazy && !images.poses[who + '_' + p.code] && !p.lazyFailed; });
+    if (!list.length) return Promise.resolve();
+    if (lazyPoseLoading[who]) return lazyPoseLoading[who];
+    lazyPoseLoading[who] = Promise.all(list.map(function (p) {
+      const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER;
+      return loadImage(src).then(function (im) {
+        if (im) { images.poses[who + '_' + p.code] = im; afterSpriteLoaded(); }
+        else { p.lazyFailed = true; console.warn('[card] 댄스 스프라이트 로드 실패:', src); }
+      });
+    })).then(function () { delete lazyPoseLoading[who]; afterSpriteLoaded(); });
+    return lazyPoseLoading[who];
+  }
+  function poseReady(who, p) { return !p.lazy || !!images.poses[who + '_' + p.code]; }
+  // 자동 순환 시퀀스 — AUTO_SEQ[who] 중 아직 안 받은 lazy 포즈는 빼고, 받은 포즈들만으로 한 바퀴(tick ≥ 합)를 다 돌면 그때 lazy 댄스 포즈를 받아 둔다
+  function autoSeqOf(who, list, tick) {
+    const full = AUTO_SEQ[who].filter(function (i) { return i < list.length; });
+    const avail = full.filter(function (i) { return poseReady(who, list[i]); });
+    if (avail.length && avail.length < full.length) {
+      let cyc = 0;
+      for (let i = 0; i < avail.length; i++) cyc += holdFrames(list[avail[i]]);
+      if (tick >= cyc) ensureLazyPosesLoaded(who);
+      return avail;
+    }
+    return avail.length ? avail : full;
+  }
+
   function preload() {
     const jobs = [];
     // 2026-12-29 ag: 배경 이미지는 preload 하지 않는다 (lazy) — 기본 테마 newyear 는 프로시저럴 0KB
     WORLDS.oddling.chars.forEach(function (who) {
       if (DINO[who] || CUTOUTS[who] || LUCKY[who] || PACKS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이 · 🐶 뽀야7·🐈‍⬛ 아기엠버 는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 lazy load
       POSES[who].forEach(function (p) {
+        if (p.lazy) return;   // 💃 2026-12-30 at: 홍미 댄스 2동작은 첫 화면에서 안 받는다 — 칩 선택·자동 첫 바퀴 뒤·출력 전 그때 lazy load (첫 화면 0KB · 요청 0건)
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER;
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
       });
@@ -4745,8 +4790,8 @@
       seq = state.rec.seq; tt = Math.max(0, tick - state.rec.startTick);
     } else if (state.auto) {
       if (AUTO_SEQ[state.mascot]) {
-        // 홍미(12포즈 · 첫 칸 02_SEBAE 세배) 와 4시점 캐릭터(님보·쉴로·루모 + 세배·인사)는 목록 순서대로
-        seq = AUTO_SEQ[state.mascot].filter(function (i) { return i < list.length; });
+        // 홍미(12포즈 + 댄스 2동작 · 첫 칸 02_SEBAE 세배) 와 4시점 캐릭터(님보·쉴로·루모 + 세배·인사) · 공룡(렉스는 댄스까지 6포즈)은 목록 순서대로
+        seq = autoSeqOf(state.mascot, list, tick);   // 💃 아직 안 받은 lazy 댄스 포즈는 빼고 돈다 — 받으면 다음 틱부터 합류 (빈 캐릭터 프레임 0)
       } else {
         seq = THEMES[state.theme].poses.filter(function (i) { return i < list.length; });
       }
@@ -4825,8 +4870,8 @@
     const key = state.leftChar.key;
     const list = POSES[key] || POSES.hongmi;
     let seq = AUTO_SEQ[key];
-    if (!seq || !seq.length) seq = (THEMES[state.theme] && THEMES[state.theme].poses) || [];
-    seq = seq.filter(function (i) { return i < list.length; });
+    if (seq && seq.length) seq = autoSeqOf(key, list, tick);   // 💃 왼쪽 친구도 아직 안 받은 lazy 댄스 포즈는 빼고 돈다
+    else seq = (((THEMES[state.theme] && THEMES[state.theme].poses) || []).filter(function (i) { return i < list.length; }));
     if (!seq.length) seq = list.map(function (_, i) { return i; });
     let cycle = 0;
     for (let i = 0; i < seq.length; i++) cycle += holdFrames(list[seq[i]]);
@@ -7031,6 +7076,7 @@
     if (W && W.order && !images.poses[key + '_CUT']) {
       return loadImage(W.poses[key].src).then(function (im) { if (im) { images.poses[key + '_CUT'] = im; afterSpriteLoaded(); } });
     }
+    if (lazyPosesPending(key)) return ensureLazyPosesLoaded(key);   // 💃 2026-12-30 at: 홍미를 왼쪽 친구(투샷)로 고르면 댄스 2동작도 그때 받는다
     return Promise.resolve();
   }
   function setLeftCharKey(key) {
@@ -9260,6 +9306,8 @@
   }
   // 현재 카드 그대로 480×360 · 25프레임(2.5초 · 10fps) 애니메이션 GIF Blob 을 만든다 (무음 · 서버 전송 0)
   function buildCardGif() {
+    // 💃 2026-12-30 at: lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 GIF 생성 (빈 캐릭터 프레임 방지)
+    if (lazyPosesPending(state.mascot)) return ensureLazyPosesLoaded(state.mascot).then(buildCardGif);
     return new Promise(function (resolve, reject) {
       const G = window.GifEnc;
       if (!G || typeof G.GIFEncoder !== 'function' || typeof G.quantize !== 'function' || typeof G.applyPalette !== 'function') {
@@ -9655,6 +9703,8 @@
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportPng(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지(겨울·스포츠·MBTI)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 스티커로 찍히지 않게)
     if (stickersPending()) { stickersLoadAll().then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
+    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 캐릭터로 찍히지 않게)
+    if (lazyPosesPending(state.mascot)) { ensureLazyPosesLoaded(state.mascot).then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
     pngBusy = true;
     clearShare();   // 사진 출력은 공유 버튼(#btn-share)을 쓰지 않는다 — 이전 파일의 공유 버튼도 내린다
     const fileName = 'oddling_card_' + state.mascot + '.jpg';
@@ -10230,6 +10280,8 @@
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportVideo(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지가 아직 안 왔으면 먼저 받은 뒤 녹화 시작
     if (stickersPending()) { stickersLoadAll().then(function () { if (!videoInfo.active) exportVideo(); }); return; }
+    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 녹화 시작 (빈 캐릭터 프레임 방지)
+    if (lazyPosesPending(state.mascot)) { ensureLazyPosesLoaded(state.mascot).then(function () { if (!videoInfo.active) exportVideo(); }); return; }
     clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
     hideGifKakaoButton();   // 새 영상이 끝나면 다시 노출
     const force = videoForceMode();
@@ -10440,6 +10492,8 @@
   function selectPose(i) {
     state.auto = false;
     state.poseIdx = i;
+    const p = POSES[state.mascot] && POSES[state.mascot][i];
+    if (p && p.lazy) ensureLazyPosesLoaded(state.mascot);   // 💃 댄스 동작 칩을 누르면 그때 그 스프라이트를 lazy load
     syncPoseChips();
     dirty = true;
   }
@@ -10709,7 +10763,10 @@
     const mascotStrip = document.getElementById('mascot-strip');
     if (mascotStrip) mascotStrip.addEventListener('click', function (e) {
       const chip = e.target && e.target.closest ? e.target.closest('.mascot-chip') : null;
-      if (chip) setMascot(chip.getAttribute('data-mascot'));
+      if (chip) {
+        setMascot(chip.getAttribute('data-mascot'));
+        ensureLazyPosesLoaded(state.mascot);   // 💃 홍미 칩을 다시 누를 때도 댄스 2동작을 미리 받아 둔다 (첫 화면은 그대로 0건)
+      }
     });
     // 캐릭터 탭 (복·인기 · 코믹 · 힐링 동물 · 오드링 · 공룡 · 동화 · 삑삑이 — 풀폭 1줄 가로 스크롤)
     document.querySelectorAll('.world-tab').forEach(function (el) {
@@ -11236,6 +11293,8 @@
     setWorld(world, mascot);
     state.poseIdx = clamp(wantPose, 0, Math.max(0, (POSES[state.mascot] || [1]).length - 1));
     state.auto = auto;
+    // 💃 2026-12-30 at: 저장본이 댄스 동작(홍미 dance_1·dance_2)에 고정돼 있으면 그 스프라이트만 복원 때 받는다 (기본 화면은 0건 그대로)
+    if (!state.auto && POSES[state.mascot] && POSES[state.mascot][state.poseIdx] && POSES[state.mascot][state.poseIdx].lazy) ensureLazyPosesLoaded(state.mascot);
     syncPoseChips();
     setTheme(state.theme);
     document.querySelectorAll('.shape-btn').forEach(function (el) {
