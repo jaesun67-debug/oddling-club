@@ -531,7 +531,7 @@
   nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); } });
 
   // ============================================================
-  // 5-B. ✏️ 꾸미기 → /card/ 전체 편집기 (20261230ay · 0원)
+  // 5-B. ✏️ 꾸미기 → /card/ 전체 편집기 (20261230ay · 이름칸 위 버튼 20261230az · 0원)
   //   고른 카드(캐릭터·배경·받는 사람 이름·문구)를 그대로 들고
   //   ../?from=easy&char=…&bg=…&to=…&msg=…&tpl=… 로 이동한다 (card/app.js applyEasyQuery 가 복원)
   // ============================================================
@@ -555,10 +555,11 @@
     q.push('tpl=' + encodeURIComponent(tpl.id));
     return '../?' + q.join('&');
   }
-  var decoBtn = $('deco-btn'), moreLink = document.querySelector('.foot .more');
+  var decoBtn = $('deco-btn'), decoBtnName = $('deco-btn-name'), moreLink = document.querySelector('.foot .more');
   function syncDecoLink() {
     var url = decoHref();
     if (decoBtn) decoBtn.setAttribute('href', url);
+    if (decoBtnName) decoBtnName.setAttribute('href', url);
     if (moreLink) moreLink.setAttribute('href', url);
   }
 

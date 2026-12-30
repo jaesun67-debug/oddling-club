@@ -139,7 +139,35 @@ body{
 
 /* ---------- 이름 1칸 ---------- */
 .namebox{margin-top:10px}
-.name-label{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:900;color:#5C4A3E;padding:0 4px 6px}
+/* ✏️ 20261230az: 받는 사람 이름 줄 — 왼쪽 라벨 · 오른쪽 끝 [✏️ 꾸미기] 미니 알약 (이름 입력칸 오른쪽 모서리 바로 위) */
+.name-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 6px 4px}
+.name-label{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:15px;font-weight:900;color:#5C4A3E;padding:0}
+/* 버터골드 알약 — 상단 #deco-btn 과 같은 결, 이름 줄에 맞게 한 사이즈 작게 */
+.deco-btn.name-row-btn{
+  flex:none;height:30px;padding:0 11px;gap:3px;border-radius:999px;
+  border:2px solid #D9A02A;background:linear-gradient(180deg,#FFEFB6,#FFD35E);
+  color:#4E3000;font-size:12.5px;font-weight:900;letter-spacing:-.2px;
+  box-shadow:0 2px 0 rgba(169,121,25,.5);
+}
+.deco-btn.name-row-btn .deco-ico{font-size:12.5px}
+.deco-btn.name-row-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(169,121,25,.5)}
+/* 다크 모드(폰 다크 설정 · Android 자동 다크 포함) — 꾸미기 알약 둘 다 어두운 배경 위에서도 또렷한 딥버터골드+크림 글씨 (대비 7:1+) */
+@media (prefers-color-scheme: dark){
+  .deco-btn,
+  .deco-btn.name-row-btn{
+    border-color:#EDBC50;background:linear-gradient(180deg,#6E5000,#523C00);color:#FFE9A8;
+    box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,233,168,.22);
+  }
+  .deco-btn:active,
+  .deco-btn.name-row-btn:active{box-shadow:0 1px 0 rgba(0,0,0,.5)}
+}
+@media (max-width:339px){
+  /* 좁은 폰(320·갤럭시 폴드 등) — 이름 줄에서 라벨과 [✏️ 꾸미기] 가 한 줄에 나란히 들어가게 살짝 조임 */
+  .deco-btn.name-row-btn{height:28px;padding:0 8px;font-size:11.5px;gap:2px}
+  .deco-btn.name-row-btn .deco-ico{font-size:11.5px}
+  .name-label{font-size:14px;gap:4px}
+  .name-top .name-opt{font-size:11px}
+}
 .name-opt{font-size:12px;font-weight:700;color:#9A8878}
 .name-input{
   width:100%;height:58px;padding:0 18px;border-radius:17px;

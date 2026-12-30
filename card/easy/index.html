@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png?v=20261230ax">
 <link rel="manifest" href="manifest.json?v=20261230ax">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Jua-Regular.subset.woff2" crossorigin>
-<link rel="stylesheet" href="easy.css?v=20261230ay">
+<link rel="stylesheet" href="easy.css?v=20261230az">
 </head>
 <body>
 
@@ -77,7 +77,11 @@
     </section>
 
     <section class="namebox">
-      <label for="name-input" class="name-label">받는 사람 이름 <span class="name-opt">(안 써도 돼요)</span></label>
+      <div class="name-top">
+        <label for="name-input" class="name-label">받는 사람 이름 <span class="name-opt">(안 써도 돼요)</span></label>
+        <!-- ✏️ 20261230az: 이름칸 바로 위 오른쪽 — 지금 고른 카드(캐릭터·배경·이름·문구)를 그대로 들고 전체 기능 카드(/card/)로 (easy.js syncDecoLink 가 href 갱신) -->
+        <a id="deco-btn-name" class="deco-btn name-row-btn" href="../" aria-label="꾸미기 — 지금 고른 카드로 전체 기능 카드 만들기"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
+      </div>
       <input id="name-input" class="name-input" type="text" maxlength="16" placeholder="예: 사랑이, 엄마, 민수" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
     </section>
 
@@ -125,6 +129,6 @@
 </div>
 
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="easy.js?v=20261230ay"></script>
+<script src="easy.js?v=20261230az"></script>
 </body>
 </html>
