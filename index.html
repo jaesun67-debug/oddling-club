@@ -118,7 +118,7 @@
        2026-12-29 사장님 실폰 피드백: "맨 위 사진 찍기가 눈에 전혀 안 띄어" → 스크롤 없이 0.5초 만에 보이는 큰 핑크→코랄→골드 그라데이션 알약(높이 60px+) */
     .hero-cta-wrap{
       max-width:var(--maxw); margin:12px auto 0; padding:0 var(--pad);
-      display:flex; justify-content:center;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
     }
     .hero-cta{
       display:flex; align-items:center; justify-content:center; gap:9px;
@@ -139,6 +139,25 @@
     .hero-cta-tx strong{ font-size:clamp(17px, 4.6vw, 21px); font-weight:900; letter-spacing:-.02em; }
     .hero-cta-tx small{ font-size:clamp(10.5px, 2.9vw, 12.5px); font-weight:700; color:#7a2f14; letter-spacing:-.01em; opacity:.92; }
     .hero-cta-arrow{ flex:none; font-size:clamp(18px, 5vw, 22px); font-weight:900; line-height:1; margin-left:1px; }
+
+    /* ---------------- ⚡ 1초 간편 카드 (hero CTA 바로 아래 · ./card/easy/ · 5개 국어 · 20261230ay) ----------------
+       고르고 이름만 쓰면 끝 — 큰 사진 찍기 CTA 보조 버튼 · 버터골드 알약 */
+    .hero-easy{
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      min-height:44px; padding:7px 18px 7px 14px; border-radius:999px;
+      background:linear-gradient(180deg, #fbe6bd, #f3cd8b);
+      color:#3a2208; text-decoration:none;
+      border:2px solid rgba(255,255,255,.42);
+      font-size:clamp(14px, 3.9vw, 16.5px); font-weight:900; letter-spacing:-.02em; line-height:1.15;
+      box-shadow:0 10px 24px -12px rgba(240,178,90,.6), 0 3px 0 rgba(160,105,40,.28), inset 0 1px 0 rgba(255,255,255,.6);
+      transition:transform .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .hero-easy:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -12px rgba(240,178,90,.7), 0 3px 0 rgba(160,105,40,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+    .hero-easy:active{ transform:scale(.985); }
+    .hero-easy:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+    .hero-easy-emo{ flex:none; font-size:1.15em; line-height:1; filter:drop-shadow(0 1px 1px rgba(120,60,10,.3)); }
+    .hero-easy-arrow{ flex:none; font-size:1.05em; font-weight:900; line-height:1; }
 
     /* ---------------- Language pill (🌐 KO ▾) ---------------- */
     .top-right{ display:flex; align-items:center; gap:6px; flex:none; min-width:0; }
@@ -856,6 +875,12 @@
           <small data-i18n="ctaSub">무료 · 내 사진 한 장이면 30초 완성!</small>
         </span>
         <span class="hero-cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <!-- ⚡ 1초 간편 카드 — 고르고 이름만 쓰면 끝 (./card/easy/ · 5개 국어 · 20261230ay) -->
+      <a class="hero-easy" id="hero-easy" href="./card/easy/" data-i18n-aria="easyAria">
+        <span class="hero-easy-emo" aria-hidden="true">⚡</span>
+        <span data-i18n="easyCta">1초 간편 카드</span>
+        <span class="hero-easy-arrow" aria-hidden="true">→</span>
       </a>
     </div>
 
@@ -1920,6 +1945,7 @@
         metaDesc: '오드링클럽(오들링클럽, Oddling Club)은 이상한 나라의 친구들 — 뽀야와 귀여운 캐릭터들의 영상·도감, 양모펠트 미니어처 세계를 소개합니다. 내 사진 한 장으로 캐릭터로 인사하기 무료 새해카드도 30초 만에 만들어 보세요.',
         brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
         cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동', ctaSub: '무료 · 내 사진 한 장이면 30초 완성!',
+        easyCta: '1초 간편 카드', easyAria: '1초 간편 카드 — 고르고 이름만 쓰면 끝',
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
@@ -1949,6 +1975,7 @@
         metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 18 friends, and make free photos and cards with a character using your own photo.',
         brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
         cta: 'Take a Photo', ctaAria: 'Take a photo with a character', ctaSub: 'Free · your photo, ready in 30 seconds!',
+        easyCta: '1-Tap Easy Card', easyAria: '1-tap easy card — pick a card, type a name, done',
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
@@ -1978,6 +2005,7 @@
         metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 18 amigos y fotos y tarjetas gratis con tu personaje.',
         brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
         cta: 'Foto con personaje', ctaAria: 'Foto con personaje', ctaSub: 'Gratis · ¡tu foto lista en 30 segundos!',
+        easyCta: 'Tarjeta fácil en 1 toque', easyAria: 'Tarjeta fácil en 1 toque — elige una tarjeta y escribe un nombre',
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
@@ -2007,6 +2035,7 @@
         metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と18人の友だち、写真1枚でキャラクターと一緒の写真・カードを無料で作れます。',
         brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
         cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る', ctaSub: '無料・写真1枚で30秒かんせい！',
+        easyCta: '1タップかんたんカード', easyAria: '1タップかんたんカード — 選んで名前を書くだけ',
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
@@ -2036,6 +2065,7 @@
         metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、18位朋友，用你的照片和角色一起免费制作照片和卡片。',
         brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
         cta: '和角色合影', ctaAria: '和角色合影', ctaSub: '免费 · 一张照片30秒搞定！',
+        easyCta: '1秒简易卡片', easyAria: '1秒简易卡片 — 选一张卡，写上名字就完成',
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',

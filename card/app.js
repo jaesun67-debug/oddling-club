@@ -77,6 +77,7 @@
       metaDesc: '오드링클럽(오들링클럽, Oddling Club)의 뽀야·홍미와 내 사진 한 장을 넣어 캐릭터로 인사하기 — 무료 새해카드를 30초 만에 만들어요. 양모펠트 배경도 고를 수 있고, 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택', langNameKo: '한국어',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
+      easyBtn: '초간단', easyAria: '초간단 카드 — 고르고 이름만 쓰면 3초 완성',
       photoBtn: '📷 내 사진', bgPhotoBtn: '🖼️ 배경 사진', bgPhotoAria: '배경 사진 고르기',
       kakaoPhotoTip: '💡 갤러리 사진은 바로 돼요! 직접 촬영은 ⋮ → 다른 브라우저로 열기',
       kakaosaveTitle: '🎬 카톡 안에선 동영상 저장이 막혀 있어요',
@@ -426,6 +427,7 @@
       metaDesc: 'Drop a photo and an Oddling friend into one card, pick a pose, and save it as a photo (JPEG) or a short video (12fps). Your photo stays on this device.',
       langAria: 'Language', langNameKo: 'Korean',
       homeLink: 'Home', homeAria: 'Home — back to main page',
+      easyBtn: 'Simple', easyAria: 'Simple card — pick a card, type a name, done',
       photoBtn: '📷 My Photo', bgPhotoBtn: '🖼️ BG Photo', bgPhotoAria: 'Choose a background photo',
       kakaoPhotoTip: '💡 Gallery photos work right away! To take a new photo: ⋮ → Open in browser',
       kakaosaveTitle: '🎬 Video saving is blocked inside KakaoTalk',
@@ -774,6 +776,7 @@
       metaDesc: 'Pon una foto y un amigo Oddling en una tarjeta, elige una pose y guárdala como foto (JPEG) o video (12fps). Tu foto se queda en este dispositivo.',
       langAria: 'Idioma', langNameKo: 'Coreano',
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
+      easyBtn: 'Fácil', easyAria: 'Tarjeta fácil — elige una tarjeta y escribe un nombre',
       photoBtn: '📷 Mi foto', bgPhotoBtn: '🖼️ Fondo', bgPhotoAria: 'Elegir foto de fondo',
       kakaoPhotoTip: '💡 ¡Las fotos de la galería funcionan al instante! Para hacer una foto: ⋮ → Abrir en el navegador',
       kakaosaveTitle: '🎬 Dentro de KakaoTalk no se puede guardar el video',
@@ -1122,6 +1125,7 @@
       metaDesc: '写真とオッドリングの友だちを1枚のカードに配置して、ポーズを選んで写真（JPEG）や動画（12fps）で保存できるお祝いカード。写真は端末の中だけで処理されます。',
       langAria: '言語', langNameKo: '韓国語',
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
+      easyBtn: 'かんたん', easyAria: 'かんたんカード — 選んで名前を書くだけで3秒完成',
       photoBtn: '📷 自分の写真', bgPhotoBtn: '🖼️ 背景写真', bgPhotoAria: '背景写真を選ぶ',
       kakaoPhotoTip: '💡 ギャラリーの写真はすぐ使えます！撮影は ⋮ → ブラウザで開く',
       kakaosaveTitle: '🎬 カカオトーク内では動画を保存できません',
@@ -1470,6 +1474,7 @@
       metaDesc: '把一张照片和奥德林朋友放进同一张卡片，选好姿势，直接保存为照片（JPEG）或视频（12fps）。照片只在你的设备上处理。',
       langAria: '语言', langNameKo: '韩语',
       homeLink: '首页', homeAria: '首页 — 返回主页',
+      easyBtn: '简易', easyAria: '简易卡片 — 选一张卡，写上名字就完成',
       photoBtn: '📷 我的照片', bgPhotoBtn: '🖼️ 背景照片', bgPhotoAria: '选择背景照片',
       kakaoPhotoTip: '💡 相册照片可直接使用！要现拍请点 ⋮ → 在浏览器中打开',
       kakaosaveTitle: '🎬 在 KakaoTalk 内无法保存视频',
@@ -10521,6 +10526,43 @@
     return setWorld(sel.world || DEFAULT_TAB, sel.char || undefined).then(function () { return true; });
   }
 
+  // ⚡ 20261230ay: /card/easy/ [✏️ 꾸미기] → 고른 카드 그대로 전체 편집기 열기
+  //   · ?from=easy&char=hongmi&bg=party&to=사랑이&msg=신나는 새해!&left=rex&tpl=ny3
+  //   · easy 의 배경 키(bg_felt_hanok·bg_party…) → /card/ 테마 키(felthanok·party…) 매핑
+  //   · 저장본보다 URL 이 우선 · 모르는 값은 조용히 무시(기존 화면 그대로)
+  function easyThemeKey(bg) {
+    const raw = String(bg || '').replace(/^bg_/, '');
+    const alias = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe' };
+    const key = alias[raw] || raw;
+    return THEMES[key] ? key : null;
+  }
+  function parseEasyQuery() {
+    let q;
+    try { q = new URLSearchParams(window.location.search || ''); } catch (e) { return null; }
+    if ((q.get('from') || '').toLowerCase() !== 'easy') return null;
+    const char = canonChar(q.get('char') || '');
+    const left = canonChar(q.get('left') || '');
+    return {
+      char: (char && WORLD_OF[char]) ? char : null,
+      left: (left && WORLD_OF[left] && left !== char) ? left : null,
+      bg: easyThemeKey(q.get('bg')),
+      to: normalizeName(q.get('to') || ''),
+      msg: normalizeRibbon(q.get('msg') || '')
+    };
+  }
+  function applyEasyQuery() {
+    const ez = parseEasyQuery();
+    if (!ez) return Promise.resolve(false);
+    if (ez.bg) setTheme(ez.bg);
+    if (ez.left) { setLeftCharKey(ez.left); setLeftMode('char'); }
+    if (ez.to) state.name = ez.to;
+    if (ez.msg) state.message = ez.msg;
+    dirty = true;
+    if (ez.char) return setWorld(WORLD_OF[ez.char], ez.char).then(function () { renderNow(); return true; });
+    renderNow();
+    return Promise.resolve(true);
+  }
+
   // 고른 칩이 가로 스트립 밖에 있으면(딥링크·세계 전환) 가운데로 보이게 스크롤 — 세로 스크롤은 건드리지 않는다
   function centerChipIntoView(who) {
     const strip = document.getElementById('mascot-strip');
@@ -11592,7 +11634,8 @@
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
       requestAnimationFrame(loop);
       // ?world=bbik&char=jinsang 딥링크 — 그 세계 스프라이트를 불러온 뒤 첫 프레임을 확정한다 (딥링크의 세계·캐릭터가 저장본보다 우선)
-      applyUrlSelection().then(function () {
+      // ⚡ 20261230ay: ?from=easy&char=…&bg=…&to=…&msg=… — /card/easy/ [✏️ 꾸미기] 가 넘긴 카드(캐릭터·배경·이름표·리본 문구)를 그대로 복원
+      applyUrlSelection().then(function () { return applyEasyQuery(); }).then(function () {
         resizeStage();
         syncStripHint();
         requestAnimationFrame(function () {

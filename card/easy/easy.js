@@ -480,6 +480,7 @@
     var tpl = byId(id);
     if (!tpl) return;
     state.tplId = id;
+    syncDecoLink();
     syncGridSelected();
     var token = ++selToken;
     var loaded = tplSrcs(tpl).every(function (s) { return !!readyImg(s); });
@@ -522,11 +523,44 @@
   var nameRaf = 0;
   nameInput.addEventListener('input', function () {
     state.name = nameInput.value;
+    syncDecoLink();
     if (nameRaf) return;
     nameRaf = requestAnimationFrame(function () { nameRaf = 0; renderStage(); });
   });
   nameInput.addEventListener('focus', warmKakao);
   nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); } });
+
+  // ============================================================
+  // 5-B. ✏️ 꾸미기 → /card/ 전체 편집기 (20261230ay · 0원)
+  //   고른 카드(캐릭터·배경·받는 사람 이름·문구)를 그대로 들고
+  //   ../?from=easy&char=…&bg=…&to=…&msg=…&tpl=… 로 이동한다 (card/app.js applyEasyQuery 가 복원)
+  // ============================================================
+  var CARD_CHAR = { hongmi: 'hongmi', rex: 'rex', boya: 'boya7', geumbok: 'geumbok', bokdwaji: 'bokdwaji',
+    chonky: 'chonky', naeiljjin: 'naeiljjin', pista: 'pista', mashu: 'mashu', tiger: 'tiger', panda: 'panda', babyember: 'babyember' };
+  var CARD_BG = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe' };
+  function cardCharOf(k) { return CARD_CHAR[String(k || '').split('_')[0]] || ''; }
+  function cardBgOf(bg) { var raw = String(bg || '').replace(/^bg_/, ''); return CARD_BG[raw] || raw; }
+  function decoHref() {
+    var tpl = byId(state.tplId);
+    if (!tpl) return '../';
+    var q = ['from=easy'];
+    var keys = tpl.chars.map(function (c) { return cardCharOf(c.k); }).filter(function (k) { return !!k; });
+    if (keys[0]) q.push('char=' + encodeURIComponent(keys[0]));
+    if (keys[1] && keys[1] !== keys[0]) q.push('left=' + encodeURIComponent(keys[1]));
+    q.push('bg=' + encodeURIComponent(cardBgOf(tpl.bg)));
+    var nm = String(state.name || '').trim();
+    if (nm) q.push('to=' + encodeURIComponent(nm));
+    var msg = String(tpl.msg || '').trim();
+    if (msg) q.push('msg=' + encodeURIComponent(msg));
+    q.push('tpl=' + encodeURIComponent(tpl.id));
+    return '../?' + q.join('&');
+  }
+  var decoBtn = $('deco-btn'), moreLink = document.querySelector('.foot .more');
+  function syncDecoLink() {
+    var url = decoHref();
+    if (decoBtn) decoBtn.setAttribute('href', url);
+    if (moreLink) moreLink.setAttribute('href', url);
+  }
 
   // ============================================================
   // 6. 내보내기 (1280×960 JPEG)
@@ -917,6 +951,7 @@
     state.cat = first.cat;
     state.tplId = first.id;
     renderGrid();
+    syncDecoLink();
     syncA2hs();
     fontP = loadFont();
     stageCard.classList.add('is-loading');
@@ -930,6 +965,8 @@
   // 검증·썸네일 빌드용 읽기 전용 훅
   window.__easy = {
     get state() { return { cat: state.cat, tplId: state.tplId, name: state.name }; },
+    decoHref: decoHref,
+    syncDecoLink: syncDecoLink,
     templates: TEMPLATES,
     cats: CATS,
     ready: function () { return Promise.all([fontP, loadTpl(byId(state.tplId) || TEMPLATES[0])]).then(function () { renderStage(); }); },

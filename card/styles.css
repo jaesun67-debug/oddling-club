@@ -106,6 +106,19 @@ body{
 }
 .top-reset-btn:active{transform:translateY(1px);box-shadow:none;background:#FFF1D6}
 @media (hover:hover){ .top-reset-btn:hover{background:#FFF1D6} }
+/* ---------- ⚡ 20261230ay: 초간단 카드(/card/easy/) — [📲 홈 추가] 와 [↺ 리셋] 사이 상단 알약 (버터골드 강조 · 5개 국어) ---------- */
+.top-easy-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  height:25px;padding:0 9px;border-radius:999px;
+  border:1.5px solid #E3AE43;background:linear-gradient(180deg,#FFF0BF,#FFD978);
+  color:#5A3A06;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.2px;line-height:1;white-space:nowrap;
+  text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 0 rgba(190,140,40,.45);
+  transition:transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+.top-easy-btn:active{transform:translateY(1px);box-shadow:none}
+@media (hover:hover){ .top-easy-btn:hover{filter:brightness(.98)} }
+.top-easy-ico{font-size:11px;line-height:1}
 /* ---------- 언어 전환 pill (🌐 KO ▾) — 상단 우측 ---------- */
 .top-right{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
 .lang-pick{position:relative;flex:none}
@@ -1183,6 +1196,8 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .lang-btn{height:28px;font-size:12px;padding:0 10px}
   .top-share-btn{height:28px;font-size:12px;padding:0 12px}
   .top-reset-btn{width:28px;height:28px;font-size:15px}
+  .top-easy-btn{height:28px;padding:0 12px;font-size:12.5px}
+  .top-easy-ico{font-size:12px}
   .lang-menu{min-width:120px}
   .lang-opt{font-size:13px;padding:7px 10px}
   .brand-mark{width:32px;height:32px}
@@ -1356,7 +1371,9 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .top-share-btn{height:22px;padding:0 6px;font-size:10px}
   .lang-btn{height:22px;padding:0 5px;font-size:10px}
   .top-reset-btn{width:22px;height:22px;font-size:12px}
-  .top-right{gap:3px}
+  .top-easy-btn{height:22px;padding:0 5px;font-size:11px;letter-spacing:-.3px}
+  .top-easy-ico{display:none}
+  .top-right{gap:2px}
   /* 📲 홈 화면에 추가 알약 — Oddling Club 바로 옆 · 로고·↺·공유·언어와 한 줄 (겹침·줄바꿈 0) */
   .a2hs-btn{margin-right:auto;height:22px;padding:0 7px 0 5px;gap:2px;font-size:10px}
   .a2hs-ico{font-size:10.5px}
@@ -1407,7 +1424,7 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
 
 /* ---------- 📲 20261230ar: 아주 좁은 폰 — 헤더 알약이 로고·우측 버튼과 겹치지 않게 단계적으로 조임 ---------- */
 @media (max-width:374px){ .a2hs-btn{padding:0 6px} .a2hs-lbl{display:none} }
-@media (max-width:339px){ .brand-mark{display:none} }
+@media (max-width:339px){ .brand-mark{display:none} .top-easy-btn{padding:0 4px;font-size:10px} }
 
 /* ---------- 아주 좁은 폰(≤359px, 320px 등) — 조정 줄: 배경 점 6개가 패널 밖으로 안 나가게 살짝 조임 ---------- */
 @media (max-width:359px){
