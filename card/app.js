@@ -9152,7 +9152,8 @@
     imageUrl: 'https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg',
     imageWidth: 854, imageHeight: 480,   // 홍미 새해 표지 원본 16:9 — 카톡이 1:1로 자르지 않게 비율 명시
     button: '나도 만들기 →',
-    url: 'https://oddlingclub.com/card/'
+    // 20261231ba: 카톡 카드·[나도 만들기 →] 버튼을 누르면 초간단 모드(/card/easy/)로 바로 도착
+    url: 'https://oddlingclub.com/card/easy/'
   };
   // 내 카드(1280×960 JPEG · 4:3) — 사진 모달의 카톡 버튼이 올리는 진짜 카드 크기
   const KAKAO_CARD_W = EXPORT_W, KAKAO_CARD_H = EXPORT_H;
