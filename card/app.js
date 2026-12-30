@@ -79,6 +79,12 @@
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       photoBtn: '📷 내 사진', bgPhotoBtn: '🖼️ 배경 사진', bgPhotoAria: '배경 사진 고르기',
       kakaoPhotoTip: '💡 갤러리 사진은 바로 돼요! 직접 촬영은 ⋮ → 다른 브라우저로 열기',
+      kakaosaveTitle: '🎬 카톡 안에선 동영상 저장이 막혀 있어요',
+      kakaosaveSub: '크롬으로 열면 영상이 바로 저장돼요!',
+      kakaosaveNote: '※ 크롬에서 사진을 한 번 더 올려 주세요',
+      kakaosaveGo: '🌐 크롬으로 열어 저장',
+      kakaosaveClose: '닫기', kakaosaveCloseAria: '안내 닫기',
+      kakaosaveManual: '안 열리면 오른쪽 ⋮ → 다른 브라우저로 열기',
       gifKakaoBtn: '💬 움직이는 카드로 카톡 보내기', gifBuilding: '🎞️ 움직이는 카드 만드는 중…', gifBuildFail: '움직이는 카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.', gifUploadFail: '카드를 카톡에 올리지 못했어요. 잠시 후 다시 눌러 주세요.',
       namePh: '이름', nameAria: '이름 (선택)', nameHintPreview: '💬 이름·대사',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
@@ -422,6 +428,12 @@
       homeLink: 'Home', homeAria: 'Home — back to main page',
       photoBtn: '📷 My Photo', bgPhotoBtn: '🖼️ BG Photo', bgPhotoAria: 'Choose a background photo',
       kakaoPhotoTip: '💡 Gallery photos work right away! To take a new photo: ⋮ → Open in browser',
+      kakaosaveTitle: '🎬 Video saving is blocked inside KakaoTalk',
+      kakaosaveSub: 'Open in Chrome and the video saves right away!',
+      kakaosaveNote: '※ Please add your photo once more in Chrome',
+      kakaosaveGo: '🌐 Open in Chrome to save',
+      kakaosaveClose: 'Close', kakaosaveCloseAria: 'Close the guide',
+      kakaosaveManual: "If it doesn't open: ⋮ → Open in another browser",
       gifKakaoBtn: '💬 Share a moving card', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t share the card. Please try again in a moment.',
       namePh: 'Name', nameAria: 'Name (optional)', nameHintPreview: '💬 Add text',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
@@ -764,6 +776,12 @@
       homeLink: 'Inicio', homeAria: 'Inicio — volver a la página principal',
       photoBtn: '📷 Mi foto', bgPhotoBtn: '🖼️ Fondo', bgPhotoAria: 'Elegir foto de fondo',
       kakaoPhotoTip: '💡 ¡Las fotos de la galería funcionan al instante! Para hacer una foto: ⋮ → Abrir en el navegador',
+      kakaosaveTitle: '🎬 Dentro de KakaoTalk no se puede guardar el video',
+      kakaosaveSub: '¡Ábrela en Chrome y el video se guarda al instante!',
+      kakaosaveNote: '※ En Chrome, vuelve a añadir tu foto una vez',
+      kakaosaveGo: '🌐 Abrir en Chrome y guardar',
+      kakaosaveClose: 'Cerrar', kakaosaveCloseAria: 'Cerrar la guía',
+      kakaosaveManual: 'Si no se abre: ⋮ → Abrir en otro navegador',
       gifKakaoBtn: '💬 Compartir una tarjeta animada', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo compartir la tarjeta. Inténtalo de nuevo en un momento.',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)', nameHintPreview: '💬 Texto',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
@@ -1106,6 +1124,12 @@
       homeLink: 'ホーム', homeAria: 'ホーム — メインページに戻る',
       photoBtn: '📷 自分の写真', bgPhotoBtn: '🖼️ 背景写真', bgPhotoAria: '背景写真を選ぶ',
       kakaoPhotoTip: '💡 ギャラリーの写真はすぐ使えます！撮影は ⋮ → ブラウザで開く',
+      kakaosaveTitle: '🎬 カカオトーク内では動画を保存できません',
+      kakaosaveSub: 'Chromeで開けば、すぐに動画を保存できます！',
+      kakaosaveNote: '※ Chromeでもう一度写真を追加してください',
+      kakaosaveGo: '🌐 Chromeで開いて保存',
+      kakaosaveClose: '閉じる', kakaosaveCloseAria: '案内を閉じる',
+      kakaosaveManual: '開かないとき：⋮ → 別のブラウザで開く',
       gifKakaoBtn: '💬 動くカードをシェア', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをシェアできませんでした。少ししてからもう一度タップしてください。',
       namePh: '名前', nameAria: '名前（任意）', nameHintPreview: '💬 文字',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
@@ -1448,6 +1472,12 @@
       homeLink: '首页', homeAria: '首页 — 返回主页',
       photoBtn: '📷 我的照片', bgPhotoBtn: '🖼️ 背景照片', bgPhotoAria: '选择背景照片',
       kakaoPhotoTip: '💡 相册照片可直接使用！要现拍请点 ⋮ → 在浏览器中打开',
+      kakaosaveTitle: '🎬 在 KakaoTalk 内无法保存视频',
+      kakaosaveSub: '用 Chrome 打开，马上就能保存视频！',
+      kakaosaveNote: '※ 请在 Chrome 中再添加一次照片',
+      kakaosaveGo: '🌐 用 Chrome 打开并保存',
+      kakaosaveClose: '关闭', kakaosaveCloseAria: '关闭指引',
+      kakaosaveManual: '打不开时：⋮ → 在其他浏览器中打开',
       gifKakaoBtn: '💬 分享动态卡片', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片分享失败。请稍后再点一次。',
       namePh: '名字', nameAria: '名字（选填）', nameHintPreview: '💬 文字',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
@@ -1910,7 +1940,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261230at';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
+  const CARD_VER = '20261230au';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신
   const WORLDS = {
     oddling: {
       // 2026-12-29 ah: 첫 화면 preload 대상 = assets/poses/ 에 스프라이트가 있는 오드링 6마리만
@@ -9574,6 +9604,88 @@
       return false;
     } catch (e) { return false; }
   }
+  // ============================================================
+  // 20261230au: Android 카톡 인앱 — [🎬 영상 저장] 원탭 [🌐 크롬으로 열어 저장] 안내
+  //   · 카톡 인앱 웹뷰는 blob: <a download> 가 막혀(지원하지 않는 형식) 영상이 저장되지 않는다
+  //   · 그래서 이 환경에서 [🎬 영상 저장] 을 누르면 녹화를 시작하지 않고, 짧은 안내 + 크롬 직행 버튼 시트를 띄운다
+  //   · 일반 Chrome · 삼성 인터넷 · iOS Safari · 홈 화면 앱(standalone) 에서는 절대 안 뜬다 (0px 변화 · 기존 동작 그대로)
+  // ============================================================
+  let ksSheetOpen = false;
+  let ksFallbackTimer = 0;
+  let ksLastNav = '';
+  function isAndroidKakaoInApp() {
+    if (!isKakaoInApp()) return false;
+    try { if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '')) return false; } catch (e) { /* 무시 */ }
+    try { if (a2hsIsStandalone()) return false; } catch (e) { /* 무시 */ }
+    return true;
+  }
+  // 지금 화면 주소(https://oddlingclub.com/card/?... — 언어·버전 쿼리 유지) → 크롬 직행 intent(우선) · 카톡 외부 브라우저 열기(폴백)
+  function kakaosaveUrls() {
+    let target = '';
+    try { target = location.origin + location.pathname + location.search; } catch (e) { target = ''; }
+    if (!/^https?:\/\//i.test(target)) target = 'https://oddlingclub.com/card/';
+    let intent = '', fallback = '';
+    try {
+      const scheme = target.indexOf('https:') === 0 ? 'https' : 'http';
+      intent = 'intent://' + target.replace(/^https?:\/\//i, '') + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+      fallback = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target);
+    } catch (e) { /* 무시 */ }
+    return { target: target, intent: intent, fallback: fallback };
+  }
+  function openKakaoSaveSheet() {
+    const sheet = document.getElementById('kakaosave-sheet');
+    if (!sheet) return;
+    const st = document.getElementById('kakaosave-status');
+    if (st) { st.hidden = true; st.textContent = ''; }
+    ksSheetOpen = true;
+    sheet.hidden = false;
+    const go = document.getElementById('kakaosave-go');
+    if (go) { try { go.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function closeKakaoSaveSheet() {
+    const sheet = document.getElementById('kakaosave-sheet');
+    if (!sheet || !ksSheetOpen) return;
+    ksSheetOpen = false;
+    clearTimeout(ksFallbackTimer); ksFallbackTimer = 0;
+    sheet.hidden = true;
+  }
+  function ksTapLink(url) {
+    try {
+      const a = document.createElement('a');
+      a.href = url; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      return true;
+    } catch (e) { return false; }
+  }
+  // 원탭 → 크롬 intent 우선 → 1.2초 뒤에도 이 화면에 그대로면 카톡 공식 외부 브라우저 열기로 폴백
+  function onKakaoSaveGo() {
+    const u = kakaosaveUrls();
+    if (!u.intent) return;
+    ksLastNav = 'intent';
+    ksTapLink(u.intent);
+    clearTimeout(ksFallbackTimer);
+    ksFallbackTimer = setTimeout(function () {
+      ksFallbackTimer = 0;
+      if (!ksSheetOpen) return;
+      if (document.hidden) return;   // Chrome 이 이미 열림
+      ksLastNav = 'fallback';
+      const st = document.getElementById('kakaosave-status');
+      if (st) { st.textContent = t('kakaosaveManual'); st.hidden = false; }
+      ksTapLink(u.fallback);
+    }, 1200);
+  }
+  function bindKakaoSave() {
+    const sheet = document.getElementById('kakaosave-sheet');
+    if (!sheet) return;
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeKakaoSaveSheet(); });
+    const x = document.getElementById('kakaosave-x');
+    if (x) x.addEventListener('click', closeKakaoSaveSheet);
+    const close = document.getElementById('kakaosave-close');
+    if (close) close.addEventListener('click', closeKakaoSaveSheet);
+    const go = document.getElementById('kakaosave-go');
+    if (go) go.addEventListener('click', onKakaoSaveGo);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ksSheetOpen) closeKakaoSaveSheet(); });
+  }
   // 스마트폰(안드로이드·아이폰·인앱 포함) 판별 — 모바일은 꾹 눌러 갤러리 저장 모달, PC는 자동 다운로드
   function isMobileDevice() {
     try {
@@ -10276,6 +10388,8 @@
 
   function exportVideo() {
     if (videoInfo.active) return;
+    // 20261230au: Android 카톡 인앱 — blob 저장이 막혀 있다 → 녹화 대신 [🌐 크롬으로 열어 저장] 안내 시트 (다른 브라우저·iOS·홈 화면 앱은 그대로 통과)
+    if (isAndroidKakaoInApp()) { openKakaoSaveSheet(); return; }
     // 🖼️ lazy 배경 — 먼저 불러온 뒤 녹화 시작
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportVideo(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지가 아직 안 왔으면 먼저 받은 뒤 녹화 시작
@@ -11453,6 +11567,7 @@
     bindPhotoModal();
     bindLangUI();
     bindA2hs();
+    bindKakaoSave();
     kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
     renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
     // 🌍 ?lang=ko|en|es|ja|zh URL 파라미터가 localStorage 보다 최우선 — 공유 링크로 받은 사람도 같은 언어로 첫 화면
@@ -11651,6 +11766,16 @@
     get a2hs() {
       const bar = document.getElementById('a2hs-btn');
       return { barShown: !!(bar && !bar.hidden), sheetOpen: a2hsSheetOpen, platform: a2hsPlatform(), deferred: !!a2hsDeferred, installed: a2hsInstalled, standalone: a2hsIsStandalone() };
+    },
+    get kakaosave() {
+      const sheet = document.getElementById('kakaosave-sheet');
+      const st = document.getElementById('kakaosave-status');
+      const go = document.getElementById('kakaosave-go');
+      const u = kakaosaveUrls();
+      return { androidKakao: isAndroidKakaoInApp(), sheetOpen: ksSheetOpen, sheetVisible: !!(sheet && !sheet.hidden),
+        title: t('kakaosaveTitle'), sub: t('kakaosaveSub'), note: t('kakaosaveNote'),
+        goLabel: go ? go.textContent : '', intent: u.intent, fallback: u.fallback, target: u.target,
+        lastNav: ksLastNav, statusVisible: !!(st && !st.hidden), status: st ? st.textContent : '' };
     },
     get world() { return state.world; },
     get worlds() {

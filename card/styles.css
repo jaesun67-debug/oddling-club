@@ -832,6 +832,20 @@ body.left-picker-open .panel{visibility:hidden}
 }
 .a2hs-ok:active{transform:translateY(1px);box-shadow:none}
 
+/* ---------- 🌐 20261230au: Android 카톡 인앱 — [🎬 영상 저장] 대신 크롬으로 열어 저장 원탭 안내 시트 ---------- */
+.kakaosave-sheet{z-index:212}
+.kakaosave-card{gap:9px;text-align:center;padding:20px 16px 14px}
+.kakaosave-title{margin:0;padding:0 20px;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:-.3px;line-height:1.35;word-break:keep-all}
+.kakaosave-sub{margin:0;font-size:13px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.kakaosave-go{
+  height:50px;margin-top:2px;border-radius:15px;border:2px solid #1A73E8;background:#1A73E8;color:#FFFFFF;
+  font:inherit;font-weight:900;font-size:15.5px;letter-spacing:-.2px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #0E56B8;
+}
+.kakaosave-go:active{transform:translateY(1px);box-shadow:none}
+.kakaosave-note{margin:0;font-size:11px;font-weight:700;color:#8A6A44;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.kakaosave-status{margin:0;font-size:11px;font-weight:800;color:#B4475C;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+
 /* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
 .card-foot{
   flex:none;display:flex;justify-content:center;align-items:center;gap:5px;
