@@ -941,6 +941,8 @@ body.left-picker-open .panel{visibility:hidden}
 .face-fennec{background:radial-gradient(circle at 50% 42%,#FFF6FB,#F1E0F8 72%,#D9C2EE)}
 .face-boya7{background:radial-gradient(circle at 50% 42%,#FFF7EC,#FFE6C8 72%,#F2C98E)}
 .face-babyember{background:radial-gradient(circle at 50% 42%,#EEF2F8,#CFD6E4 72%,#AAB6CC)}
+/* 20261231bb: 양모 아기 티라노 렉스(feltrex) — 세이지 올리브 양모 + 머스터드 목도리 */
+.face-feltrex{background:radial-gradient(circle at 50% 42%,#F6F7EA,#E1E7C6 72%,#C5CFA0)}
 /* 새 세계(삑삑이 · 생존 · 동화) 캐릭터 칩 얼굴 바탕 */
 .face-w-bbik{background:radial-gradient(circle at 50% 42%,#F1FBF8,#D4F0E8 72%,#B9E2D6)}
 .face-w-saengjon{background:radial-gradient(circle at 50% 42%,#E9F4FF,#C9DDF5 72%,#A9C4E6)}

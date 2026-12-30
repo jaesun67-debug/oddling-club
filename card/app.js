@@ -335,6 +335,18 @@
       themeMsgBare_library: '마법 도서관에서 책을 펼쳐요!',
       themeMsgBare_catcafe: '포근한 고양이 카페에서 쉬어 가요!',
       themeMsgBare_strawberry: '달콤한 딸기 농장에 놀러 왔어요!',
+      // ===== 20261231bb: 《보슬이와 친구들》 EP.03 새 양모 배경 2종 — 아궁이 부엌 · 별밤 아랫목 (1280×960 WebP · lazy load) + 양모 아기 티라노 '렉스'(feltrex) 3포즈 =====
+      bgFelthearthAria: '배경: 아궁이 부엌',
+      bgFeltmoonbedAria: '배경: 별밤 아랫목',
+      theme_felthearth: '아궁이 부엌',
+      theme_feltmoonbed: '별밤 아랫목',
+      themeMsg_felthearth: '{name}, 아궁이 부엌에서 따뜻하게 지내요!',
+      themeMsg_feltmoonbed: '{name}, 별밤 아랫목에서 포근한 꿈 꾸세요!',
+      themeMsgBare_felthearth: '아궁이 부엌에서 따뜻하게 지내요!',
+      themeMsgBare_feltmoonbed: '별밤 아랫목에서 포근한 꿈 꾸세요!',
+      name_feltrex: '렉스', tag_feltrex: '렉스',
+      pl_rx_hi: '안녕', pl_rx_smile: '활짝 웃음', pl_rx_freeze: '얼음!',
+      ps_rx_hi: '안녕! 만나서 반가워!', ps_rx_smile: '히히! 같이 놀자!', ps_rx_freeze: '얼음! 깜짝이야!',
       name_boya7: '뽀야',
       name_babyember: '아기 엠버',
       tag_boya7: '뽀야',
@@ -684,6 +696,17 @@
       themeMsgBare_library: 'Let\'s open a book in the magic library!',
       themeMsgBare_catcafe: 'Relax at the cozy cat cafe!',
       themeMsgBare_strawberry: 'Come visit the sweet strawberry farm!',
+      bgFelthearthAria: 'Background: Hearth Kitchen',
+      bgFeltmoonbedAria: 'Background: Starry Night Quilt',
+      theme_felthearth: 'Hearth Kitchen',
+      theme_feltmoonbed: 'Starry Night Quilt',
+      themeMsg_felthearth: '{name}, the hearth crackles warm in the kitchen!',
+      themeMsg_feltmoonbed: '{name}, sweet dreams on the starry-night quilt!',
+      themeMsgBare_felthearth: 'The hearth crackles warm in the kitchen!',
+      themeMsgBare_feltmoonbed: 'Sweet dreams on the starry-night quilt!',
+      name_feltrex: 'Rex', tag_feltrex: 'Rex',
+      pl_rx_hi: 'Hello', pl_rx_smile: 'Big smile', pl_rx_freeze: 'Freeze!',
+      ps_rx_hi: 'Hi! Nice to meet you!', ps_rx_smile: 'Hee hee! Let\'s play!', ps_rx_freeze: 'F-freeze! You startled me!',
       name_boya7: 'BOYA',
       name_babyember: 'Baby Ember',
       tag_boya7: 'BOYA',
@@ -1033,6 +1056,17 @@
       themeMsgBare_library: '¡Abramos un libro en la biblioteca mágica!',
       themeMsgBare_catcafe: '¡A descansar en el acogedor café de gatos!',
       themeMsgBare_strawberry: '¡Ven a la dulce granja de fresas!',
+      bgFelthearthAria: 'Fondo: Cocina de Fogón',
+      bgFeltmoonbedAria: 'Fondo: Colcha de Noche Estrellada',
+      theme_felthearth: 'Cocina de Fogón',
+      theme_feltmoonbed: 'Colcha de Noche Estrellada',
+      themeMsg_felthearth: '{name}, ¡el fogón crepita calentito en la cocina!',
+      themeMsg_feltmoonbed: '{name}, ¡dulces sueños en la colcha de noche estrellada!',
+      themeMsgBare_felthearth: '¡El fogón crepita calentito en la cocina!',
+      themeMsgBare_feltmoonbed: '¡Dulces sueños en la colcha de noche estrellada!',
+      name_feltrex: 'Rex', tag_feltrex: 'Rex',
+      pl_rx_hi: 'Hola', pl_rx_smile: 'Sonrisa enorme', pl_rx_freeze: '¡Congelado!',
+      ps_rx_hi: '¡Hola! ¡Encantado de conocerte!', ps_rx_smile: '¡Ji, ji! ¡Vamos a jugar!', ps_rx_freeze: '¡Q-quieto! ¡Qué susto!',
       name_boya7: 'BOYA',
       name_babyember: 'Bebé Ember',
       tag_boya7: 'BOYA',
@@ -1382,6 +1416,17 @@
       themeMsgBare_library: '魔法の図書館で本をひらこう！',
       themeMsgBare_catcafe: 'ぽかぽかの猫カフェでひと休み！',
       themeMsgBare_strawberry: '甘いいちご農園に遊びに来たよ！',
+      bgFelthearthAria: '背景：かまど台所',
+      bgFeltmoonbedAria: '背景：星夜のお布団',
+      theme_felthearth: 'かまど台所',
+      theme_feltmoonbed: '星夜のお布団',
+      themeMsg_felthearth: '{name}、かまどの火がぽかぽかだよ！',
+      themeMsg_feltmoonbed: '{name}、星夜のお布団でぬくぬくおやすみ！',
+      themeMsgBare_felthearth: 'かまどの火がぽかぽかだよ！',
+      themeMsgBare_feltmoonbed: '星夜のお布団でぬくぬくおやすみ！',
+      name_feltrex: 'レックス', tag_feltrex: 'レックス',
+      pl_rx_hi: 'こんにちは', pl_rx_smile: 'にっこり', pl_rx_freeze: 'こおり！',
+      ps_rx_hi: 'こんにちは！あえてうれしい！', ps_rx_smile: 'えへへ！いっしょにあそぼ！', ps_rx_freeze: 'こ、こおり！びっくりした！',
       name_boya7: 'ボヤ',
       name_babyember: 'ベビーエンバー',
       tag_boya7: 'BOYA',
@@ -1731,6 +1776,17 @@
       themeMsgBare_library: '去魔法图书馆翻开书本吧！',
       themeMsgBare_catcafe: '在暖融融的猫咪咖啡馆休息一下吧！',
       themeMsgBare_strawberry: '来甜甜的草莓农场玩啦！',
+      bgFelthearthAria: '背景：灶台厨房',
+      bgFeltmoonbedAria: '背景：星夜被窝',
+      theme_felthearth: '灶台厨房',
+      theme_feltmoonbed: '星夜被窝',
+      themeMsg_felthearth: '{name}，灶台里的火苗暖烘烘的！',
+      themeMsg_feltmoonbed: '{name}，在星夜被窝里做个暖暖的好梦吧！',
+      themeMsgBare_felthearth: '灶台里的火苗暖烘烘的！',
+      themeMsgBare_feltmoonbed: '在星夜被窝里做个暖暖的好梦吧！',
+      name_feltrex: '雷克斯', tag_feltrex: '雷克斯',
+      pl_rx_hi: '你好', pl_rx_smile: '笑开花', pl_rx_freeze: '冰冻！',
+      ps_rx_hi: '你好！很高兴见到你！', ps_rx_smile: '嘿嘿！一起玩吧！', ps_rx_freeze: '冰、冰冻！吓我一跳！',
       name_boya7: '波雅',
       name_babyember: '艾伯宝宝',
       tag_boya7: 'BOYA',
@@ -1962,6 +2018,8 @@
         quokka: 'assets/worlds/oddling/quokka_face.webp?v=' + CARD_VER, fennec: 'assets/worlds/oddling/fennec_face.webp?v=' + CARD_VER,
         // 2026-12-29 ag: 뽀야 7포즈(#029) · 아기 엠버 6포즈(v1.0) — 친구들 탭 승격 (lazy · PACKS)
         boya7: 'assets/worlds/oddling/boya7_face.webp?v=' + CARD_VER, babyember: 'assets/worlds/oddling/babyember_face.webp?v=' + CARD_VER,
+        // 🦖 20261231bb: 양모 아기 티라노 렉스 (feltrex) — 《보슬이와 친구들》 EP.03 새 친구 · 공룡 탭 'rex' 와 다른 새 키
+        feltrex: 'assets/worlds/oddling/feltrex_face.webp?v=' + CARD_VER,
         // 2026-12-29 ah: 😂 코믹 4총사 — 뚱냥이 · 울보 병아리 · 선글라스 시바 · 근육 햄스터 (CUTOUTS)
         chonky: 'assets/worlds/oddling/chonky_face.webp?v=' + CARD_VER, chick: 'assets/worlds/oddling/chick_face.webp?v=' + CARD_VER,
         shiba: 'assets/worlds/oddling/shiba_face.webp?v=' + CARD_VER, hamster: 'assets/worlds/oddling/hamster_face.webp?v=' + CARD_VER,
@@ -2185,6 +2243,22 @@
       ],
     },
     // ============================================================
+    // 🦖 20261231bb: 양모 아기 티라노 '렉스' (feltrex) — 《보슬이와 친구들》 EP.03 새 친구 · 3포즈 (친구들 탭 · PACKS · lazy 0KB 첫 화면)
+    //   · HI 안녕/기본 = downloads/bosul_ep03_rex_sheet_1231/REX_FELT_SOLO_ANCHOR.png (정면 단독 앵커 컷)
+    //   · SMILE 활짝 웃음 = raw/REX_EXPR_SMILE_raw_v1.png (분홍 혀·두 팔 번쩍) · FREEZE 얼음! = raw/REX_EXPR_FREEZE_raw_v1.png (동그란 눈·작은 O 입·두 팔 뻣뻣)
+    //   · 0원 누끼: rembg isnet-general-use + 크림 배(가슴) 알파 반투명 보정(work/card_ep03_felt_20261231/clean_rex_cut.py · build_rex_sprites.py)
+    //     → 440×440 RGBA WebP (bottom 432 · bbox = 실측값) + 얼굴 96×96
+    //   · 공룡 탭의 기존 'rex'(4+2포즈)는 그대로 — 이 친구는 복·인기 탭 전용 키 'feltrex' (기존 키·딥링크 0변경)
+    // ============================================================
+    feltrex: {
+      v: CARD_VER, dir: 'assets/worlds/oddling/', prefix: 'feltrex_',
+      poses: [
+        { code: 'HI', labelKey: 'rx_hi', sayKey: 'rx_hi', hold: 7, hop: 5, sway: 1.6, bbox: [92, 20, 348, 432] },
+        { code: 'SMILE', labelKey: 'rx_smile', sayKey: 'rx_smile', hold: 6, hop: 10, sway: 2.2, bbox: [58, 20, 381, 432] },
+        { code: 'FREEZE', labelKey: 'rx_freeze', sayKey: 'rx_freeze', hold: 7, hop: 12, sway: 2.0, bbox: [56, 20, 383, 432] },
+      ],
+    },
+    // ============================================================
     // 🏆 2026-12-29 aj: 60배틀 S급 12마리 × 2포즈 = 24컷 (친구들 탭 · PACKS · lazy 0KB 첫 화면)
     //   · 신년 가족 4(복·인기): 옹글복 · 감뽀실 · 보듬콩 · 꾸벅쇠 / 코믹 4: 참복만 · 펄럭씨 · 파토게 · 스침치 / 힐링 동물 4: 파루 · 로피 · 울리 · 레티
     //   · 440×440 손찢음 RGBA WebP ≤40KB · 얼굴 96×96 · bbox = 440px 스프라이트 알파 실측값
@@ -2339,7 +2413,7 @@
   //   · 모든 기존 캐릭터 키 보존 — ?char=... 딥링크는 그 캐릭터가 속한 새 탭으로 자동 활성화
   // ============================================================
   const TABS = [
-    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'babyember', 'ongeulbok', 'gampposil', 'bodeumkong', 'kkubeoksoe', 'maedeupdam', 'kkosundeok'] },
+    { key: 'popular', chars: ['hongmi', 'geumbok', 'bokdwaji', 'tiger', 'panda', 'boya7', 'feltrex', 'babyember', 'ongeulbok', 'gampposil', 'bodeumkong', 'kkubeoksoe', 'maedeupdam', 'kkosundeok'] },
     { key: 'comic', chars: ['chonky', 'chick', 'shiba', 'hamster', 'chambokman', 'peolleokssi', 'patoge', 'seuchimchi', 'neppaka', 'naeiljjin'] },
     { key: 'healing', chars: ['maltese', 'penguin', 'otter', 'capybara', 'quokka', 'fennec', 'paru', 'ropi', 'ulli', 'leti', 'mashu', 'pista'] },
     { key: 'oddling', chars: ['pino', 'ember', 'nimbo', 'sealo', 'lumo', 'kinto', 'tori', 'tiko'] },
@@ -2402,6 +2476,31 @@
       poses: [2, 3, 5, 6, 4, 7, 8, 9],
       melody: 'praise',
       vignette: 'rgba(30,16,8,0.18)',
+    },
+    // ===== 20261231bb: 《보슬이와 친구들》 EP.03 새 양모 배경 2종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
+    //   · felthearth 아궁이 부엌 = BG_EP03_01_KITCHEN_HEARTH_v2_CLAYFLOOR_16x9.png (흙바닥·납작돌 v2 · 16:9 → 4:3 크롭 x0=110 → 1280×960)
+    //   · feltmoonbed 별밤 아랫목 = BG_EP03_03_MOONLIGHT_WINDOW_BED_16x9.png (초승달 창가·호롱불·누비 이불 · 4:3 중앙 크롭 → 1280×960)
+    felthearth: {
+      nameKey: 'felthearth', bg: 'assets/bg/bg_felt_hearth.webp', baseFill: '#3A2114',
+      ribbon: '#FFE2B0', ribbonEdge: '#D9934A', ribbonStar: '#FFF4D8', ink: '#4A2C18',
+      tag: '#FFD9A8', tagInk: '#5A3315',
+      tapes: ['#E8B266', '#8A6A48'],
+      confetti: ['#FFD166', '#FFE9A8', '#FFF2CC', '#FFB347', '#F7A54A', '#FFFFFF'],
+      shapes: ['star', 'circle', 'star', 'circle'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(28,14,6,0.22)',
+    },
+    feltmoonbed: {
+      nameKey: 'feltmoonbed', bg: 'assets/bg/bg_felt_moonbed.webp', baseFill: '#1A1E45',
+      ribbon: '#E7EEFF', ribbonEdge: '#8AA0DC', ribbonStar: '#FFFFFF', ink: '#2A3560',
+      tag: '#DCE4FF', tagInk: '#2A3560',
+      tapes: ['#C9D6FF', '#F2C27E'],
+      confetti: ['#FFFFFF', '#FFE9A8', '#C9D6FF', '#FFF3D0', '#FFD166', '#BFD0FF'],
+      shapes: ['star', 'flake', 'circle', 'star'],
+      poses: [2, 5, 6, 3, 7, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(6,10,40,0.30)',
     },
     // ===== 2026-12-29 ag: 고퀄 일러스트 배경 5종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
     hanok: {
