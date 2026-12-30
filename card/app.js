@@ -2036,10 +2036,11 @@
         pista: 'assets/worlds/oddling/pista_face.webp?v=' + CARD_VER, kkosundeok: 'assets/worlds/oddling/kkosundeok_face.webp?v=' + CARD_VER },
     },
     bbik: {
-      say: 'bbik', dir: 'assets/worlds/bbik/', v: CARD_VER,
+      say: 'bbik', dir: 'assets/worlds/bbik/', v: '20261231be',
       order: ['bbik', 'obok', 'cheolkeok', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'],
       poses: {
-        bbik:       { bbox: [134, 20, 305, 432] },
+        // 20261231be (사장님 지시 2026-12-31): 삑삑이를 귀여운 양모펠트 버전으로 교체 — 같은 파일명 bbik.webp·bbik_face.webp 교체라 v 를 20261231be 로 올려 캐시 무효화 (다른 세계는 CARD_VER 그대로)
+        bbik:       { bbox: [106, 20, 333, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
         cheolkeok:  { bbox: [144, 20, 296, 432], say: 'cheolkeok' },
         // 2026-12-29 ai (사장님 #155417): 삑삑이 탭의 중복 1포즈 'boya'(뽀야)는 뺐다 — ?char=boya · 옛 임시저장 · 홈 카드 링크는 전부 복·인기 탭 boya7(7포즈)로 자동 연결 (CHAR_ALIAS)
