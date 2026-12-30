@@ -1,0 +1,969 @@
+/* 《Visit Your Story》 초간단 카드 — /card/easy/easy.js
+ * "선택하고 이름만 딱 치면 끝."
+ *   ① 상황 칩(새해·생일·축하·안부·응원) → ② 카드 터치 → ③ 받는 사람 이름 → ④ 카톡으로 바로 보내기 / 사진 저장
+ * · 기존 /card/ (index.html · app.js · styles.css) 는 0% 손대지 않는다 — 이 파일은 독립 실행
+ * · 이미지·폰트는 전부 ../assets/ 의 이미 배포된 로컬 자산 재사용 (0원 · 새 생성 0)
+ * · 카카오 JS SDK 는 첫 사용자 터치 뒤에만 불러온다 (첫 로딩 외부 요청은 GoatCounter 1줄뿐)
+ */
+(function () {
+  'use strict';
+
+  var V = '20261230ax';
+  var ASSET = '../assets/';
+  var STAGE_W = 960, STAGE_H = 720;
+  var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var FONT_TEXT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var SHARE_URL = 'https://oddlingclub.com/card/easy/';
+  var KAKAO_JS_KEY = 'b16fc742999221899199e9d06a06b15d';   // 공개 JavaScript 키 (/card/app.js 와 동일 · 프론트 공개 값)
+  var KAKAO_SDK = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+  var DEFAULT_POSTER = { url: 'https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg', w: 854, h: 480 };
+  var RIBBON_BOTTOM = 676;   // 리본 아래변 — 맨 아래 꼬리표(682~710)와 겹치지 않는다
+  var STAMP_TEXT = '🐾 oddlingclub.com/card/easy';
+
+  // ============================================================
+  // 1. 스프라이트 (../assets/ 실재 파일 · bbox = 440px 스프라이트 알파 실측값 · /card/app.js 와 동일 수치)
+  // ============================================================
+  var SPR = {
+    // 홍미 (poses/)
+    hongmi_sebae:  ['poses/hongmi_h02.webp', [26, 33, 409, 411]],
+    hongmi_greet:  ['poses/hongmi_h03.webp', [62, 23, 381, 416]],
+    hongmi_heart:  ['poses/hongmi_h06.webp', [50, 25, 385, 414]],
+    hongmi_hooray: ['poses/hongmi_h08.webp', [76, 27, 359, 412]],
+    hongmi_clap:   ['poses/hongmi_h09.webp', [52, 25, 388, 412]],
+    hongmi_dance1: ['poses/hongmi_dance_1.webp', [88, 31, 352, 409]],
+    hongmi_dance2: ['poses/hongmi_dance_2.webp', [86, 31, 354, 409]],
+    // 렉스 (worlds/dino/)
+    rex_dance1: ['worlds/dino/rex_dance_1.webp', [67, 13, 373, 427]],
+    rex_dance2: ['worlds/dino/rex_dance_2.webp', [68, 13, 372, 427]],
+    // 뽀야 (worlds/oddling/boya7_*)
+    boya_hi:     ['worlds/oddling/boya7_hi.webp', [55, 8, 384, 432]],
+    boya_happy:  ['worlds/oddling/boya7_happy.webp', [55, 8, 384, 432]],
+    boya_thanks: ['worlds/oddling/boya7_thanks.webp', [55, 8, 384, 432]],
+    boya_candy:  ['worlds/oddling/boya7_candy.webp', [130, 23, 309, 431]],
+    // 금복이 · 복돼지
+    geumbok_sebae: ['worlds/oddling/geumbok_sebae.webp', [27, 37, 412, 407]],
+    geumbok_cheer: ['worlds/oddling/geumbok_cheer.webp', [60, 27, 384, 413]],
+    geumbok_wave:  ['worlds/oddling/geumbok_wave.webp', [82, 24, 360, 415]],
+    bokdwaji_sebae: ['worlds/oddling/bokdwaji_sebae.webp', [27, 29, 413, 412]],
+    bokdwaji_coins: ['worlds/oddling/bokdwaji_coins.webp', [43, 23, 397, 414]],
+    // 친구들
+    chonky:        ['worlds/oddling/chonky.webp', [89, 26, 348, 410]],
+    naeiljjin_p2:  ['worlds/oddling/naeiljjin_p2.webp', [56, 30, 390, 411]],
+    pista_p2:      ['worlds/oddling/pista_p2.webp', [41, 25, 393, 411]],
+    mashu_p1:      ['worlds/oddling/mashu_p1.webp', [85, 26, 358, 413]],
+    tiger_cheer:   ['worlds/oddling/tiger_cheer.webp', [71, 31, 373, 414]],
+    panda_cheer:   ['worlds/oddling/panda_cheer.webp', [46, 30, 395, 414]],
+    babyember_cheer: ['worlds/oddling/babyember_cheer.webp', [31, 33, 409, 407]]
+  };
+  Object.keys(SPR).forEach(function (k) {
+    SPR[k] = { src: ASSET + SPR[k][0] + '?v=' + V, bbox: SPR[k][1] };
+  });
+  function bgSrc(file) { return ASSET + 'bg/' + file + '.webp?v=' + V; }
+
+  // ============================================================
+  // 2. 상황 5종 × 카드 4장 = 20장 (전부 ../assets/ 의 기존 배경·스프라이트 재사용 · 0원)
+  //    cx = 캐릭터 bbox 가로 중심, size = 440 기준 그리기 크기 (기본 400)
+  // ============================================================
+  var CATS = [
+    { id: 'newyear',  label: '새해' },
+    { id: 'birthday', label: '생일' },
+    { id: 'cheer',    label: '축하' },
+    { id: 'hello',    label: '안부' },
+    { id: 'hwaiting', label: '응원' }
+  ];
+
+  var TEMPLATES = [
+    // 🌅 새해
+    { id: 'ny1', cat: 'newyear', name: '뽀야 눈사람', bg: 'bg_felt_snowvillage',
+      chars: [{ k: 'boya_hi', cx: 700, size: 400 }],
+      msg: '새해 복 많이 받으세요!' },
+    { id: 'ny2', cat: 'newyear', name: '금복이 대박', bg: 'bg_golden',
+      chars: [{ k: 'geumbok_cheer', cx: 700, size: 400 }],
+      msg: '올해 대박 나세요!' },
+    { id: 'ny3', cat: 'newyear', name: '홍미×렉스 댄스', bg: 'bg_party',
+      chars: [{ k: 'hongmi_dance2', cx: 270, size: 392 }, { k: 'rex_dance1', cx: 672, size: 392 }],
+      msg: '신나는 새해!' },
+    { id: 'ny4', cat: 'newyear', name: '복돼지 세배', bg: 'bg_felt_hanok',
+      chars: [{ k: 'bokdwaji_sebae', cx: 700, size: 400 }],
+      msg: '복 많이 받으세요!' },
+
+    // 🎂 생일
+    { id: 'bd1', cat: 'birthday', name: '홍미 생일', bg: 'bg_birthday',
+      chars: [{ k: 'hongmi_hooray', cx: 700, size: 400 }],
+      msg: '생일 축하해요!\n행복한 하루 되세요!' },
+    { id: 'bd2', cat: 'birthday', name: '컵케이크 생일', bg: 'bg_cake',
+      chars: [{ k: 'pista_p2', cx: 700, size: 400 }],
+      msg: '생일 축하해요!\n항상 사랑해요!' },
+    { id: 'bd3', cat: 'birthday', name: '뽀야 생일', bg: 'bg_cheer',
+      chars: [{ k: 'boya_candy', cx: 700, size: 420 }],
+      msg: '생일 축하해요!\n오늘 주인공!' },
+    { id: 'bd4', cat: 'birthday', name: '금복이 생일', bg: 'bg_themepark',
+      chars: [{ k: 'geumbok_wave', cx: 700, size: 400 }],
+      msg: '생일 축하해요!\n대박 나세요!' },
+
+    // 🎉 축하
+    { id: 'ch1', cat: 'cheer', name: '홍미×렉스 축하', bg: 'bg_party',
+      chars: [{ k: 'hongmi_dance1', cx: 270, size: 392 }, { k: 'rex_dance2', cx: 672, size: 392 }],
+      msg: '진심으로 축하해요!\n최고예요!' },
+    { id: 'ch2', cat: 'cheer', name: '금복이 합격', bg: 'bg_spacestation',
+      chars: [{ k: 'geumbok_sebae', cx: 700, size: 400 }],
+      msg: '축하드려요!\n정말 최고예요!' },
+    { id: 'ch3', cat: 'cheer', name: '판다 축하', bg: 'bg_hanok',
+      chars: [{ k: 'panda_cheer', cx: 700, size: 400 }],
+      msg: '축하해요!\n정말 잘했어요!' },
+    { id: 'ch4', cat: 'cheer', name: '홍미 박수', bg: 'bg_cloudtrain',
+      chars: [{ k: 'hongmi_clap', cx: 700, size: 400 }],
+      msg: '짝짝짝! 축하해요!' },
+
+    // 💛 안부
+    { id: 'hl1', cat: 'hello', name: '뽀야×뚱냥이 사랑', bg: 'bg_moon',
+      chars: [{ k: 'boya_thanks', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
+      msg: '오늘도 사랑해요!' },
+    { id: 'hl2', cat: 'hello', name: '홍미 카페', bg: 'bg_cafe',
+      chars: [{ k: 'hongmi_heart', cx: 700, size: 400 }],
+      msg: '잘 지내죠?\n보고 싶어요!' },
+    { id: 'hl3', cat: 'hello', name: '마슈 하트', bg: 'bg_felt_cafe',
+      chars: [{ k: 'mashu_p1', cx: 700, size: 400 }],
+      msg: '잘 지내죠?\n늘 건강하세요!' },
+    { id: 'hl4', cat: 'hello', name: '고양이 카페 안부', bg: 'bg_catcafe',
+      chars: [{ k: 'boya_hi', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
+      msg: '잘 지내죠?\n오늘도 좋은 하루!' },
+
+    // 💪 응원
+    { id: 'hw1', cat: 'hwaiting', name: '내일찐 화이팅', bg: 'bg_praise',
+      chars: [{ k: 'naeiljjin_p2', cx: 700, size: 400 }],
+      msg: '오늘도 화이팅!' },
+    { id: 'hw2', cat: 'hwaiting', name: '홍미 딸기 응원', bg: 'bg_strawberry',
+      chars: [{ k: 'hongmi_greet', cx: 700, size: 400 }],
+      msg: '힘내세요!\n잘 될 거예요!' },
+    { id: 'hw3', cat: 'hwaiting', name: '복호랑이 응원', bg: 'bg_ocean',
+      chars: [{ k: 'tiger_cheer', cx: 700, size: 400 }],
+      msg: '힘차게!\n응원해요!' },
+    { id: 'hw4', cat: 'hwaiting', name: '아기 엠버 응원', bg: 'bg_onsen',
+      chars: [{ k: 'babyember_cheer', cx: 700, size: 400 }],
+      msg: '오늘도 수고했어요!\n힘내요!' }
+  ];
+
+  function byId(id) { for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i]; return null; }
+
+  // ============================================================
+  // 3. 상태 · 이미지 캐시
+  // ============================================================
+  var state = { cat: 'newyear', tplId: 'ny1', name: '' };
+  var imgCache = {};
+  function getImg(src) {
+    var e = imgCache[src];
+    if (e) return e;
+    var img = new Image();
+    img.decoding = 'async';
+    e = { img: img, ok: false, failed: false };
+    e.p = new Promise(function (res) {
+      img.onload = function () { e.ok = true; res(img); };
+      img.onerror = function () { e.failed = true; res(null); };
+      img.src = src;
+    });
+    imgCache[src] = e;
+    return e;
+  }
+  function readyImg(src) {
+    var e = imgCache[src];
+    return (e && e.ok && e.img.complete && e.img.naturalWidth) ? e.img : null;
+  }
+  function tplSrcs(tpl) {
+    var a = [bgSrc(tpl.bg)];
+    tpl.chars.forEach(function (c) { a.push(SPR[c.k].src); });
+    return a;
+  }
+  function loadTpl(tpl) {
+    return Promise.all(tplSrcs(tpl).map(function (s) { return getImg(s).p; }));
+  }
+
+  // ============================================================
+  // 4. 그리기 (960×720 논리 좌표 → 1280×960 캔버스 · 회전 0° 수평 · 정적)
+  // ============================================================
+  function fontStr(fs) { return fs + 'px ' + FONT; }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function cover(ctx, img, dx, dy, dw, dh) {
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw || !ih) return false;
+    var s = Math.max(dw / iw, dh / ih);
+    var sw = dw / s, sh = dh / s;
+    ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, dx, dy, dw, dh);
+    return true;
+  }
+
+  // 리본 레이아웃 — 글씨가 길면 글씨를 줄이고, 그래도 넘치면 칩 밖으로 안 나가게 맞춘다
+  function layoutRibbon(ctx, msg) {
+    var lines = String(msg || '').replace(/\r/g, '').split('\n').filter(function (s) { return s.trim() !== ''; });
+    if (!lines.length) return null;
+    if (lines.length > 2) lines = lines.slice(0, 2);
+    var fs = lines.length === 1 ? 58 : 50;
+    var MAXW = 780;
+    ctx.save();
+    ctx.font = fontStr(fs);
+    var tw = 0, i;
+    for (i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
+    if (tw > MAXW) {
+      fs = Math.max(26, Math.floor(fs * MAXW / tw));
+      ctx.font = fontStr(fs);
+      tw = 0;
+      for (i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
+    }
+    ctx.restore();
+    var n = lines.length;
+    var lineH = n === 1 ? 0 : Math.round(fs * 1.18);
+    var h = n === 1 ? Math.round(fs * 1.2 + 30) : Math.round(lineH + fs * 0.92 + 30);
+    var w = Math.min(900, Math.round(tw + 92));
+    var top = RIBBON_BOTTOM - h;
+    return { lines: lines, n: n, fs: fs, tw: tw, lineH: lineH, w: w, h: h, top: top, cy: top + h / 2, cx: STAGE_W / 2 };
+  }
+
+  function drawRibbon(ctx, L) {
+    var x = L.cx, cy = L.cy, w = L.w, h = L.h;
+    var r = L.n === 1 ? h / 2 : Math.min(34, h * 0.28);
+    // 그림자 + 크림 알약
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,35,15,0.28)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 7;
+    rr(ctx, x - w / 2, cy - h / 2, w, h, r);
+    ctx.fillStyle = 'rgba(255,251,243,0.95)';
+    ctx.fill();
+    ctx.restore();
+    // 얇은 테두리
+    rr(ctx, x - w / 2 + 1.5, cy - h / 2 + 1.5, w - 3, h - 3, Math.max(2, r - 1.5));
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(190,150,105,0.45)';
+    ctx.stroke();
+    // 글씨 (짙은 갈색 · 0° 수평)
+    ctx.save();
+    ctx.fillStyle = '#4a2c1c';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontStr(L.fs);
+    for (var i = 0; i < L.n; i++) {
+      var yy = L.n === 1 ? cy + L.fs * 0.03 : cy + (i - (L.n - 1) / 2) * L.lineH + L.fs * 0.03;
+      ctx.fillText(L.lines[i], x, yy);
+    }
+    ctx.restore();
+  }
+
+  function drawChar(ctx, c, gy) {
+    var sp = SPR[c.k];
+    if (!sp) return;
+    var img = readyImg(sp.src);
+    if (!img) return;
+    var b = sp.bbox;
+    var D = c.size || 400, K = D / 440;
+    var cx = c.cx, y = gy;
+    var bw = (b[2] - b[0]) * K;
+    // 부드러운 바닥 그림자
+    var sr = Math.max(70, bw * 0.46);
+    ctx.save();
+    ctx.translate(cx + 6, y + 4);
+    ctx.scale(1, 0.24);
+    var g = ctx.createRadialGradient(0, 0, sr * 0.12, 0, 0, sr);
+    g.addColorStop(0, 'rgba(30,18,8,0.34)');
+    g.addColorStop(0.55, 'rgba(30,18,8,0.16)');
+    g.addColorStop(1, 'rgba(30,18,8,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, sr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // 스프라이트 (bbox 아래변 = 발끝을 gy 에 · bbox 가로 중심을 cx 에)
+    ctx.save();
+    ctx.translate(cx, y);
+    if (c.flip) ctx.scale(-1, 1);
+    try { ctx.imageSmoothingQuality = 'high'; } catch (e) { /* noop */ }
+    ctx.drawImage(img, -((b[0] + b[2]) / 2) * K, -b[3] * K, D, D);
+    ctx.restore();
+  }
+
+  // 받는 사람 이름표 — 왼쪽 위 크림 알약 "To. 사랑이" (0° 수평 · 길면 글씨가 줄어들고, 그래도 길면 …)
+  function layoutName(ctx, name) {
+    var nm = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!nm) return null;
+    var PADX = 24, MAXW = 600, text = 'To. ' + nm, fs = 40, tw = 0;
+    ctx.save();
+    while (fs > 22) {
+      ctx.font = fontStr(fs);
+      tw = ctx.measureText(text).width;
+      if (tw + PADX * 2 <= MAXW) break;
+      fs -= 2;
+    }
+    ctx.font = fontStr(fs);
+    tw = ctx.measureText(text).width;
+    if (tw + PADX * 2 > MAXW) {
+      var t = nm;
+      while (t.length > 1 && ctx.measureText('To. ' + t + '…').width + PADX * 2 > MAXW) t = t.slice(0, -1);
+      text = 'To. ' + t + '…';
+      tw = ctx.measureText(text).width;
+    }
+    ctx.restore();
+    var h = Math.round(fs * 1.52);
+    var x = 26, y = 24, w = Math.round(tw + PADX * 2);
+    return { text: text, fs: fs, x: x, y: y, w: w, h: h, padx: PADX, tw: tw, cy: y + h / 2 };
+  }
+
+  function drawNamePlate(ctx, NL) {
+    if (!NL) return;
+    var x = NL.x, y = NL.y, w = NL.w, h = NL.h, r = h / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(70,40,20,0.24)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 5;
+    rr(ctx, x, y, w, h, r);
+    ctx.fillStyle = 'rgba(255,251,243,0.95)';
+    ctx.fill();
+    ctx.restore();
+    rr(ctx, x + 1.5, y + 1.5, w - 3, h - 3, Math.max(2, r - 1.5));
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(190,150,105,0.45)';
+    ctx.stroke();
+    ctx.save();
+    ctx.fillStyle = '#4a2c1c';
+    ctx.font = fontStr(NL.fs);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(NL.text, x + NL.padx, NL.cy + NL.fs * 0.04);
+    ctx.restore();
+  }
+
+  // 내보내기 전용 꼬리표 (미리보기엔 안 보임) — /card/ 와 같은 은근한 크림 알약
+  function drawStamp(ctx) {
+    var fs = 14.4;
+    ctx.save();
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    var tw = ctx.measureText(STAMP_TEXT).width;
+    var w = Math.ceil(tw + 25), h = 28, x = STAGE_W - 10 - w, y = STAGE_H - 10 - h;
+    ctx.shadowColor = 'rgba(70,40,20,0.16)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 2.5;
+    rr(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = 'rgba(250,244,234,0.86)';
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    rr(ctx, x, y, w, h, h / 2);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(160,125,85,0.26)';
+    ctx.stroke();
+    ctx.font = '800 ' + fs + 'px ' + FONT_TEXT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(112,86,66,0.86)';
+    ctx.fillText(STAMP_TEXT, x + w / 2, y + h / 2 + 0.6);
+    ctx.restore();
+  }
+
+  var lastDraw = null;   // 검증용 — 마지막으로 그린 리본·이름표·캐릭터 좌표 (읽기 전용)
+
+  function drawScene(ctx, W, H, tpl, name, stamp) {
+    var k = W / STAGE_W;
+    ctx.save();
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+
+    // 1) 배경 (4:3 · 살짝 여유 있게 꽉 채움)
+    var bg = readyImg(bgSrc(tpl.bg));
+    if (!bg || !cover(ctx, bg, -16, -12, STAGE_W + 32, STAGE_H + 24)) {
+      ctx.fillStyle = '#EADFCB';
+      ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+    }
+
+    // 2) 은은한 비네트 — 가장자리만 살짝 가라앉혀 가운데가 빛나게
+    var vg = ctx.createRadialGradient(480, 320, 250, 480, 360, 640);
+    vg.addColorStop(0, 'rgba(30,18,8,0)');
+    vg.addColorStop(0.72, 'rgba(30,18,8,0)');
+    vg.addColorStop(1, 'rgba(30,18,8,0.16)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+
+    // 3) 리본 레이아웃 먼저 → 캐릭터 발끝은 리본 위에 서게
+    var RL = layoutRibbon(ctx, tpl.msg);
+    var gy = RL ? Math.min(560, RL.top - 12) : 560;
+
+    // 4) 캐릭터
+    for (var i = 0; i < tpl.chars.length; i++) drawChar(ctx, tpl.chars[i], gy);
+
+    // 5) 리본 → 이름표 → (내보내기만) 꼬리표
+    if (RL) drawRibbon(ctx, RL);
+    var NL = layoutName(ctx, name);
+    drawNamePlate(ctx, NL);
+    if (stamp) drawStamp(ctx);
+
+    ctx.restore();
+
+    lastDraw = { tpl: tpl.id, ribbon: RL, name: NL, gy: gy, w: W, h: H };
+  }
+
+  // ============================================================
+  // 5. 화면 요소 · 상태 표시
+  // ============================================================
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), sctx = stage.getContext('2d'), stageCard = stage.parentNode;
+  var gridEl = $('grid'), catsEl = $('cats'), nameInput = $('name-input');
+  var statusEl = $('status');
+
+  var statusTimer = 0;
+  function setStatus(text, warn) {
+    if (!statusEl) return;
+    statusEl.textContent = text || '';
+    statusEl.hidden = !text;
+    statusEl.className = 'status' + (warn ? ' warn' : '');
+    if (statusTimer) { clearTimeout(statusTimer); statusTimer = 0; }
+    if (text && !warn) statusTimer = setTimeout(function () { statusEl.hidden = true; statusEl.textContent = ''; }, 7000);
+  }
+
+  function renderStage() {
+    var tpl = byId(state.tplId);
+    if (!tpl) return;
+    drawScene(sctx, stage.width, stage.height, tpl, state.name, false);
+    var nm = state.name.trim();
+    stage.setAttribute('aria-label', (nm ? nm + '에게 보내는 ' : '') + tpl.name + ' 카드 미리보기 — ' + tpl.msg.replace(/\n/g, ' '));
+  }
+
+  function renderGrid() {
+    var list = TEMPLATES.filter(function (t) { return t.cat === state.cat; });
+    gridEl.innerHTML = '';
+    list.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tpl' + (t.id === state.tplId ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', t.id === state.tplId ? 'true' : 'false');
+      b.setAttribute('aria-label', t.name + ' — ' + t.msg.replace(/\n/g, ' '));
+      b.dataset.id = t.id;
+      var wrap = document.createElement('span');
+      wrap.className = 'tpl-thumbwrap';
+      var img = document.createElement('img');
+      img.className = 'tpl-thumb';
+      img.width = 480; img.height = 360;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = '';
+      img.src = 'thumbs/' + t.id + '.webp?v=' + V;
+      var ck = document.createElement('span');
+      ck.className = 'tpl-check';
+      ck.setAttribute('aria-hidden', 'true');
+      ck.textContent = '✓';
+      wrap.appendChild(img);
+      wrap.appendChild(ck);
+      var nm = document.createElement('span');
+      nm.className = 'tpl-name';
+      nm.textContent = t.name;
+      b.appendChild(wrap);
+      b.appendChild(nm);
+      gridEl.appendChild(b);
+    });
+  }
+
+  function syncGridSelected() {
+    var kids = gridEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var on = kids[i].dataset.id === state.tplId;
+      kids[i].classList.toggle('is-on', on);
+      kids[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+
+  var selToken = 0;
+  function selectTemplate(id) {
+    var tpl = byId(id);
+    if (!tpl) return;
+    state.tplId = id;
+    syncGridSelected();
+    var token = ++selToken;
+    var loaded = tplSrcs(tpl).every(function (s) { return !!readyImg(s); });
+    if (loaded) {
+      stageCard.classList.remove('is-loading');
+      renderStage();
+      return;
+    }
+    stageCard.classList.add('is-loading');
+    loadTpl(tpl).then(function () {
+      if (token !== selToken) return;
+      stageCard.classList.remove('is-loading');
+      renderStage();
+    });
+  }
+
+  function setCat(cat) {
+    if (!cat || cat === state.cat) return;
+    state.cat = cat;
+    for (var i = 0; i < catsEl.children.length; i++) {
+      var b = catsEl.children[i], on = b.dataset.cat === cat;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var first = TEMPLATES.filter(function (t) { return t.cat === cat; })[0];
+    if (first) state.tplId = first.id;
+    renderGrid();
+    if (first) selectTemplate(first.id);
+  }
+
+  catsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.cat') : null;
+    if (b && b.dataset.cat) { warmKakao(); setCat(b.dataset.cat); }
+  });
+  gridEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.tpl') : null;
+    if (b && b.dataset.id) { warmKakao(); selectTemplate(b.dataset.id); }
+  });
+
+  var nameRaf = 0;
+  nameInput.addEventListener('input', function () {
+    state.name = nameInput.value;
+    if (nameRaf) return;
+    nameRaf = requestAnimationFrame(function () { nameRaf = 0; renderStage(); });
+  });
+  nameInput.addEventListener('focus', warmKakao);
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); } });
+
+  // ============================================================
+  // 6. 내보내기 (1280×960 JPEG)
+  // ============================================================
+  function exportCanvas() {
+    var c = document.createElement('canvas');
+    c.width = 1280; c.height = 960;
+    drawScene(c.getContext('2d'), 1280, 960, byId(state.tplId) || TEMPLATES[0], state.name, true);
+    return c;
+  }
+  function exportBlob() {
+    return new Promise(function (res) {
+      var c = exportCanvas();
+      if (c.toBlob) c.toBlob(function (b) { res(b); }, 'image/jpeg', 0.92);
+      else { var d = c.toDataURL('image/jpeg', 0.92); res(d ? dataUrlToBlob(d) : null); }
+    });
+  }
+  function dataUrlToBlob(d) {
+    try {
+      var p = d.split(','), bin = atob(p[1]), n = bin.length, u = new Uint8Array(n);
+      for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+      return new Blob([u], { type: 'image/jpeg' });
+    } catch (e) { return null; }
+  }
+  function exportFileName() {
+    var t = byId(state.tplId) || TEMPLATES[0];
+    var n = state.name.trim().replace(/[\\/:*?"<>|]/g, '').slice(0, 16);
+    return 'oddling_' + (n ? n + '_' : '') + t.id + '.jpg';
+  }
+  function triggerDownload(blob, name) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } }, 4000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- 기기 판별 ----------
+  function uaStr() { return navigator.userAgent || ''; }
+  function isKakaoInApp() { return /KAKAOTALK/i.test(uaStr()); }
+  function isInAppBrowser() {
+    return /KAKAOTALK|KAKAOSTORY|NAVER|Instagram|FBAN|FBAV|FB_IAB|FB4A|Line\/|TikTok|BytedanceWebview|DaumApps|Threads/i.test(uaStr()) || /;\s*wv\)/i.test(uaStr());
+  }
+  function isIOS() { return /iPhone|iPad|iPod/i.test(uaStr()) || (/Macintosh/i.test(uaStr()) && navigator.maxTouchPoints > 1); }
+  function isMobile() {
+    if (/Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini|IEMobile/i.test(uaStr())) return true;
+    if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
+    return isIOS();
+  }
+  function isStandalone() {
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) { /* noop */ }
+    return navigator.standalone === true;
+  }
+
+  // ---------- 사진 저장 ----------
+  var pmEl = $('photo-modal'), pmImg = $('pm-img'), pmGuide = $('pm-guide'), pmChrome = $('pm-chrome'), pmClose = $('pm-close');
+  function openPhotoModal(src, inApp, downloaded) {
+    if (!src) return;
+    pmImg.src = src;
+    pmGuide.textContent = inApp ? '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!' : (downloaded ? '저장했어요! 🎉 사진을 꾹 눌러 갤러리에 저장할 수도 있어요.' : '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!');
+    pmChrome.hidden = !inApp;
+    pmEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closePhotoModal() {
+    pmEl.hidden = true;
+    pmImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  pmClose.addEventListener('click', closePhotoModal);
+  $('pm-x').addEventListener('click', closePhotoModal);
+  pmChrome.addEventListener('click', function (e) { e.preventDefault(); openInChrome(); });
+
+  var saveBusy = false;
+  function onSaveClick() {
+    if (saveBusy) return;
+    saveBusy = true;
+    var btn = $('btn-save');
+    btn.disabled = true;
+    setStatus('');
+    var c = exportCanvas();
+    var dataUrl = '';
+    try { dataUrl = c.toDataURL('image/jpeg', 0.92); } catch (e) { dataUrl = ''; }
+    c.toBlob(function (blob) {
+      saveBusy = false;
+      btn.disabled = false;
+      if (!blob) { setStatus('사진을 만들지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+      if (isInAppBrowser()) { openPhotoModal(dataUrl, true, false); return; }
+      if (isMobile()) {
+        var ok = false;
+        if (!isIOS()) ok = triggerDownload(blob, exportFileName());
+        openPhotoModal(dataUrl, false, ok);
+        return;
+      }
+      if (triggerDownload(blob, exportFileName())) setStatus('📸 사진을 저장했어요! (다운로드 폴더)');
+      else setStatus('사진을 저장하지 못했어요. 다시 한 번 눌러 주세요.', true);
+    }, 'image/jpeg', 0.92);
+  }
+  $('btn-save').addEventListener('click', onSaveClick);
+
+  // ---------- 링크 복사(폴백) ----------
+  function legacyCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); });
+    }
+    return Promise.resolve(legacyCopy(t));
+  }
+  function copyLinkFallback(msg) {
+    return copyText(SHARE_URL).then(function () {
+      setStatus(msg || '링크를 복사했어요! 카톡 대화방에 붙여 넣어 보내세요.');
+    });
+  }
+
+  // ============================================================
+  // 7. 카톡으로 바로 보내기 (Kakao.Share.uploadImage → sendDefault · /card/app.js 와 동일한 검증된 흐름)
+  // ============================================================
+  var kakaoSdkPromise = null, kakaoWanted = false, kakaoBusy = false;
+  function kakaoInit() {
+    try {
+      if (!window.Kakao || typeof window.Kakao.init !== 'function') return false;
+      if (typeof window.Kakao.isInitialized === 'function' && !window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return !!(typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized());
+    } catch (e) { return false; }
+  }
+  function loadKakaoSdk() {
+    if (window.Kakao) return Promise.resolve(kakaoInit());
+    if (kakaoSdkPromise) return kakaoSdkPromise;
+    kakaoSdkPromise = new Promise(function (resolve) {
+      try {
+        var s = document.createElement('script');
+        s.src = KAKAO_SDK;
+        s.async = true;
+        s.onload = function () { resolve(kakaoInit() || !!window.Kakao); };
+        s.onerror = function () { resolve(false); };
+        document.head.appendChild(s);
+      } catch (e) { resolve(false); }
+    });
+    return kakaoSdkPromise;
+  }
+  // 첫 사용자 터치 뒤에만 SDK 를 미리 받아 둔다 (첫 로딩 요청 0 유지 · 버튼 누를 땐 이미 준비)
+  function warmKakao() {
+    if (kakaoWanted) return;
+    kakaoWanted = true;
+    setTimeout(function () { loadKakaoSdk(); }, 60);
+  }
+
+  function shareTemplate(imageUrl, w, h) {
+    var tpl = byId(state.tplId) || TEMPLATES[0];
+    var nm = state.name.trim();
+    var title = nm ? (nm + '에게 보내는 마음 카드 💌') : '초간단 마음 카드 💌';
+    var desc = tpl.msg.replace(/\n/g, ' ');
+    var link = { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL };
+    return {
+      objectType: 'feed',
+      content: { title: title, description: desc, imageUrl: imageUrl, imageWidth: w, imageHeight: h, link: link },
+      buttons: [{ title: '나도 보내기 →', link: link }]
+    };
+  }
+  function closePreWin(w) { try { if (w && !w.closed) w.close(); } catch (e) { /* noop */ } }
+
+  function onKakaoClick() {
+    if (kakaoBusy) return;
+    var btn = $('btn-kakao');
+    var desktopPopup = !isMobile() && !isInAppBrowser();
+    var preWin = null;
+    if (desktopPopup) {
+      try { preWin = window.open('', 'sharer', 'width=480,height=700,scrollbars=yes,resizable=1'); } catch (e) { preWin = null; }
+      if (!preWin) {
+        setStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+        copyLinkFallback('링크를 복사했어요! 팝업 차단을 풀고 다시 눌러 주세요.');
+        return;
+      }
+    }
+    kakaoBusy = true;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    setStatus('💬 카톡으로 보내는 중…');
+
+    function done() {
+      kakaoBusy = false;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+    }
+    function fallbackDefault(why) {
+      try {
+        var ret = window.Kakao.Share.sendDefault(shareTemplate(DEFAULT_POSTER.url, DEFAULT_POSTER.w, DEFAULT_POSTER.h));
+        if (desktopPopup && !ret) {
+          closePreWin(preWin);
+          setStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+          copyLinkFallback('링크를 복사했어요!');
+          return;
+        }
+        setStatus('카드를 카톡에 올리지 못해 기본 카드로 보내요.');
+      } catch (e2) {
+        closePreWin(preWin);
+        copyLinkFallback('카톡을 열지 못했어요. 링크를 복사했으니 붙여 넣어 보내 주세요.');
+      }
+      void why;
+    }
+
+    loadKakaoSdk().then(function (ok) {
+      if (!ok || !window.Kakao || !window.Kakao.Share) {
+        closePreWin(preWin);
+        done();
+        copyLinkFallback('카톡을 열지 못했어요. 링크를 복사했으니 대화방에 붙여 넣어 보내 주세요.');
+        return null;
+      }
+      if (typeof window.Kakao.Share.uploadImage !== 'function') {
+        fallbackDefault('no uploadImage');
+        done();
+        return null;
+      }
+      return exportBlob().then(function (blob) {
+        if (!blob) { closePreWin(preWin); done(); copyLinkFallback(); return; }
+        var file;
+        try { file = new File([blob], exportFileName(), { type: 'image/jpeg' }); }
+        catch (e) { file = null; }
+        if (!file) { closePreWin(preWin); done(); copyLinkFallback(); return; }
+        var fileList = null;
+        try { var dt = new DataTransfer(); dt.items.add(file); fileList = dt.files; } catch (e) { fileList = null; }
+        var payload = (fileList && fileList.length) ? fileList : [file];
+        return window.Kakao.Share.uploadImage({ file: payload }).then(function (res) {
+          var info = res && res.infos && res.infos.original ? res.infos.original : null;
+          var url = info && typeof info.url === 'string' ? info.url : '';
+          if (!url) throw new Error('uploadImage: no original.url');
+          var w = Number(info.width) || 1280, h = Number(info.height) || 960;
+          var ret = window.Kakao.Share.sendDefault(shareTemplate(url, w, h));
+          done();
+          if (desktopPopup && !ret) {
+            closePreWin(preWin);
+            setStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+            copyLinkFallback('링크를 복사했어요!');
+            return;
+          }
+          setStatus('💌 카톡이 열렸어요! 친구를 골라 보내세요.');
+        }, function (err) {
+          fallbackDefault(err && (err.code || err.message));
+          done();
+        });
+      });
+    }).catch(function (err) {
+      closePreWin(preWin);
+      done();
+      copyLinkFallback('카톡을 열지 못했어요. 링크를 복사했어요.');
+      void err;
+    });
+  }
+  $('btn-kakao').addEventListener('click', onKakaoClick);
+
+  // ============================================================
+  // 8. 📲 홈 추가 (헤더 알약) + 카톡 인앱 [🌐 크롬으로 열기] intent 폴백
+  // ============================================================
+  var addBtn = $('a2hs-btn'), addSheet = $('add-sheet');
+  var addSheetOpen = false, addDeferred = null, addInstalled = false, addFallbackTimer = 0;
+
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); addDeferred = e; });
+  window.addEventListener('appinstalled', function () { addInstalled = true; addDeferred = null; closeAddSheet(); syncA2hs(); });
+  function syncA2hs() { if (addBtn) addBtn.hidden = addInstalled || isStandalone(); }
+  function addPlatform() { if (isKakaoInApp()) return 'kakao'; if (isIOS()) return 'ios'; return 'other'; }
+  function refreshAddSheet() {
+    var p = addPlatform();
+    var chromeBtn = $('add-chrome'), manual = $('add-manual'), safe = $('add-safe'), sub = $('add-sub');
+    var steps;
+    if (p === 'kakao') {
+      sub.textContent = '카톡 안에선 바로 안 돼요. 크롬으로 열면 3초면 끝나요!';
+      chromeBtn.hidden = false; manual.hidden = true;
+      steps = ['오른쪽 아래 ⋮ 를 누르기', "'다른 브라우저로 열기'를 고르기", "열린 브라우저에서 '홈 화면에 추가'를 누르기"];
+    } else if (p === 'ios') {
+      sub.textContent = '3단계면 끝나요!';
+      chromeBtn.hidden = true; manual.hidden = true;
+      steps = ['공유 버튼(□↑)을 누르기', "'홈 화면에 추가'를 고르기", "오른쪽 위 '추가'를 누르기"];
+    } else {
+      sub.textContent = '3단계면 끝나요!';
+      chromeBtn.hidden = true; manual.hidden = true;
+      steps = ['오른쪽 위 ⋮ 를 누르기', "'홈 화면에 추가' (앱 설치)를 고르기", "'추가'를 누르기"];
+    }
+    for (var i = 0; i < 3; i++) $('add-s' + (i + 1)).textContent = steps[i];
+    safe.hidden = !/Android/i.test(uaStr());
+  }
+  function openAddSheet() {
+    addSheetOpen = true;
+    refreshAddSheet();
+    addSheet.hidden = false;
+    var ok = $('add-ok');
+    if (ok) { try { ok.focus(); } catch (e) { /* noop */ } }
+  }
+  function closeAddSheet() {
+    if (!addSheetOpen) return;
+    addSheetOpen = false;
+    addSheet.hidden = true;
+    clearTimeout(addFallbackTimer); addFallbackTimer = 0;
+  }
+  function onAddClick() {
+    if (addDeferred) {
+      var ev = addDeferred;
+      addDeferred = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+          ev.userChoice.then(function (ch) {
+            if (ch && ch.outcome === 'accepted') { addInstalled = true; syncA2hs(); }
+          }, function () { /* noop */ });
+        }
+        return;
+      } catch (e) { /* 안내 시트로 폴백 */ }
+    }
+    openAddSheet();
+  }
+  if (addBtn) addBtn.addEventListener('click', onAddClick);
+  $('add-x').addEventListener('click', closeAddSheet);
+  $('add-ok').addEventListener('click', closeAddSheet);
+  addSheet.addEventListener('click', function (e) { if (e.target === addSheet) closeAddSheet(); });
+
+  // 카톡 인앱 → 크롬 직행 intent (우선) → 1.2초 뒤에도 이 화면이면 카톡 공식 외부 브라우저 열기로 폴백
+  function chromeUrls() {
+    var target = '';
+    try { target = location.origin + location.pathname + location.search; } catch (e) { target = ''; }
+    if (!/^https?:\/\//i.test(target)) target = SHARE_URL;
+    var scheme = target.indexOf('https:') === 0 ? 'https' : 'http';
+    return {
+      target: target,
+      intent: 'intent://' + target.replace(/^https?:\/\//i, '') + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end',
+      fallback: 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target)
+    };
+  }
+  var lastNav = '';
+  function tapLink(url) {
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      return true;
+    } catch (e) { return false; }
+  }
+  function openInChrome() {
+    var u = chromeUrls();
+    lastNav = 'intent';
+    tapLink(u.intent);
+    clearTimeout(addFallbackTimer);
+    addFallbackTimer = setTimeout(function () {
+      addFallbackTimer = 0;
+      if (document.hidden) return;   // 크롬이 이미 열림
+      lastNav = 'fallback';
+      var m = $('add-manual');
+      if (m) m.hidden = false;
+      tapLink(u.fallback);
+    }, 1200);
+  }
+  $('add-chrome').addEventListener('click', openInChrome);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (addSheetOpen) closeAddSheet();
+    else if (!pmEl.hidden) closePhotoModal();
+  });
+
+  // ============================================================
+  // 9. 시작
+  // ============================================================
+  var fontP = Promise.resolve();
+  function loadFont() {
+    if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+    return document.fonts.load('40px "OD Jua"', '새해 복 많이 받으세요 사랑이').then(function () { renderStage(); }, function () { /* noop */ });
+  }
+
+  function init() {
+    var first = TEMPLATES[0];
+    state.cat = first.cat;
+    state.tplId = first.id;
+    renderGrid();
+    syncA2hs();
+    fontP = loadFont();
+    stageCard.classList.add('is-loading');
+    loadTpl(first).then(function () {
+      stageCard.classList.remove('is-loading');
+      renderStage();
+      window.__easyReady = true;
+    });
+  }
+
+  // 검증·썸네일 빌드용 읽기 전용 훅
+  window.__easy = {
+    get state() { return { cat: state.cat, tplId: state.tplId, name: state.name }; },
+    templates: TEMPLATES,
+    cats: CATS,
+    ready: function () { return Promise.all([fontP, loadTpl(byId(state.tplId) || TEMPLATES[0])]).then(function () { renderStage(); }); },
+    selectTemplate: selectTemplate,
+    setCat: setCat,
+    setCatQuiet: function (c) { state.cat = c; },
+    get lastDraw() { return lastDraw; },
+    bgSrc: bgSrc,
+    sprites: SPR,
+    renderThumbDataUrl: function (id, w, h) {
+      var tpl = byId(id);
+      if (!tpl) return Promise.resolve('');
+      return loadTpl(tpl).then(function () {
+        var c = document.createElement('canvas');
+        c.width = w || 480; c.height = h || 360;
+        drawScene(c.getContext('2d'), c.width, c.height, tpl, '', false);
+        return c.toDataURL('image/png');
+      });
+    },
+    exportDataUrl: function (w, h) {
+      var tpl = byId(state.tplId) || TEMPLATES[0];
+      return loadTpl(tpl).then(function () {
+        var c = document.createElement('canvas');
+        c.width = w || 1280; c.height = h || 960;
+        drawScene(c.getContext('2d'), c.width, c.height, tpl, state.name, true);
+        return c.toDataURL('image/jpeg', 0.92);
+      });
+    },
+    get infra() {
+      return { inApp: isInAppBrowser(), kakao: isKakaoInApp(), mobile: isMobile(), ios: isIOS(), standalone: isStandalone(),
+        addBtnShown: !!(addBtn && !addBtn.hidden), addSheetOpen: addSheetOpen, lastNav: lastNav, chrome: chromeUrls() };
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
