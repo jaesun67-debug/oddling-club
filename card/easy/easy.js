@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261230ax';
+  var V = '20261231bf';   // 2026-12-31: 카드 캐릭터 흰 테두리 제거 스프라이트 교체 캐시 무효화
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
