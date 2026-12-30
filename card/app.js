@@ -9203,7 +9203,8 @@
   }
 
   // 저장 직후 공유하기 — 방금 만든 파일(blob)을 잡아 두었다가 OS 공유 시트 / 링크 복사로 보낸다
-  const SHARE_URL = 'https://oddlingclub.com/card/';
+  // 20261231bc: 공유·초대 링크는 모두 초간단 모드(/card/easy/)로 (카톡 카드 KAKAO_SHARE.url 과 같은 도착지)
+  const SHARE_URL = 'https://oddlingclub.com/card/easy/';
   // 🌍 20261229aq: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
   function inviteUrl() {
     if (lang && lang !== 'ko') return SHARE_URL + '?lang=' + encodeURIComponent(lang);

@@ -114,7 +114,7 @@
     .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
     .top-cta:active{ transform:scale(.97); }
 
-    /* ---------------- 📸 첫 화면 큰 사진 찍기 CTA (헤더 바로 아래 · ./card/ · 5개 국어) ----------------
+    /* ---------------- 📸 첫 화면 큰 사진 찍기 CTA (헤더 바로 아래 · ./card/easy/ · 5개 국어 · 20261231bc) ----------------
        2026-12-29 사장님 실폰 피드백: "맨 위 사진 찍기가 눈에 전혀 안 띄어" → 스크롤 없이 0.5초 만에 보이는 큰 핑크→코랄→골드 그라데이션 알약(높이 60px+) */
     .hero-cta-wrap{
       max-width:var(--maxw); margin:12px auto 0; padding:0 var(--pad);
@@ -866,9 +866,9 @@
     <h1 class="sr-only" data-i18n="h1">이상한 나라의 친구들 — Oddling Club</h1>
     <p class="intro-line" data-i18n="introLine">귀여운 친구들과 무료로 사진·카드를 만들어 보세요!</p>
 
-    <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/) ============ -->
+    <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/easy/ · 20261231bc 초간단 모드 통일) ============ -->
     <div class="hero-cta-wrap">
-      <a class="hero-cta" id="hero-cta" href="./card/?v=20261230av" data-i18n-aria="ctaAria">
+      <a class="hero-cta" id="hero-cta" href="./card/easy/" data-i18n-aria="ctaAria">
         <span class="hero-cta-emo" aria-hidden="true">📸</span>
         <span class="hero-cta-tx">
           <strong data-i18n="cta">캐릭터와 사진 찍기</strong>
@@ -1302,7 +1302,7 @@
     <!-- ============ 3. Big CTA — one button + share pill ============ -->
     <section class="cta-sec" aria-label="캐릭터와 사진 찍기" data-i18n-aria="ctaAria">
       <div class="cta-row">
-        <a class="cta-big" href="./card/?v=20261230av"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
+        <a class="cta-big" href="./card/easy/"><span class="emo" aria-hidden="true">📸</span> <span data-i18n="cta">캐릭터와 사진 찍기</span></a>
         <button class="cta-share" id="btn-share-friends" type="button" aria-label="친구에게 보내기" data-i18n-aria="shareAria">
           <span aria-hidden="true">🔗</span> <span data-i18n="shareBtn">친구에게 보내기</span>
         </button>
@@ -1350,7 +1350,7 @@
         <hr class="m-rule">
         <p class="m-tag-kr" id="m-tag-kr"></p>
         <p class="m-tag-en" id="m-tag-en"></p>
-        <a class="m-cta" id="m-cta" href="./card/?v=20261230av"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
+        <a class="m-cta" id="m-cta" href="./card/easy/"><span class="emo" aria-hidden="true">📸</span> <span id="m-cta-txt">이 친구와 사진 찍기</span></a>
         <a class="m-cta" id="m-yt" href="https://www.youtube.com/@RIOStudioKR" target="_blank" rel="noopener noreferrer" hidden><span class="emo" aria-hidden="true">▶</span> <span id="m-yt-txt"></span></a>
         <div class="m-dots" id="m-dots" aria-hidden="true"></div>
       </div>
@@ -2247,13 +2247,14 @@
       panel.style.setProperty('--acc', o.accent);
       $$('.m-dot', mDots).forEach((d, k) => d.classList.toggle('on', k === cur));
       // 📸 이 친구와 사진 찍기 — 친구들(Oddling)은 지원 6명만 ./card/?world=oddling&char=... 딥링크, 미지원 7명은 문구를 "다른 친구와 카드 만들기"로 구분 / 삑삑이·생존·동화는 지원 캐릭터만 그 세계 딥링크, 나머지는 숨김(YouTube 버튼만)
+      //   · 20261231bc: 캐릭터 지정 딥링크(초간단 모드가 char 미지원 → 풀모드 유지) 외에 캐릭터 없는 일반 링크는 초간단 모드(./card/easy/)로
       if (mCta) {
         let ctaLabel = t('mCta');
         if (!isCast) {
           const ch = ODDLING_CARD_CHAR[o.id];
           mCta.hidden = false;
           if (ch) { mCta.href = './card/?world=oddling&char=' + encodeURIComponent(ch) + '&v=20261230av'; mCta.setAttribute('data-char', ch); }
-          else { mCta.href = './card/?v=20261230av'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
+          else { mCta.href = './card/easy/'; mCta.removeAttribute('data-char'); ctaLabel = t('mCtaOther'); }
         }
         else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261230av'; mCta.setAttribute('data-char', o.cardChar); }
         else { mCta.hidden = true; mCta.removeAttribute('data-char'); }
