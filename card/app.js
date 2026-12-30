@@ -192,6 +192,10 @@
       st_w_bungeoppang: '붕어빵', st_w_hoppang: '호빵', st_w_gungoguma: '군고구마', st_w_eomuk: '어묵꼬치',
       st_w_snowglobe: '스노우볼', st_w_snowman: '눈사람', st_w_bokjumeoni: '복주머니', st_w_tteokguk: '떡국',
       st_w_cheers: '건배', st_w_santahat: '산타모자', st_w_tree: '트리', st_w_tangerine: '귤',
+      // 20261231bg: Qwen 3.5 양모펠트 스티커 10종 (겨울·새해 탭 맨 앞)
+      st_wq_tteokguk: '떡국', st_wq_bokjumeoni: '복주머니', st_wq_bungeoppang: '붕어빵', st_wq_hotteok: '꿀호떡',
+      st_wq_lantern: '호롱불', st_wq_sunrise: '첫 해', st_wq_bouquet: '꽃다발', st_wq_cake: '케이크',
+      st_wq_magpie: '아기 까치', st_wq_tangerine: '귤 바구니',
       st_s_soccer_ball: '축구공', st_s_baseball: '야구공', st_s_basketball: '농구공', st_s_megaphone: '응원 메가폰',
       st_s_gold_medal: '금메달', st_s_shuttlecock: '셔틀콕', st_s_tennis_ball: '테니스공', st_s_cheer_flag: '응원 깃발',
       st_mbti_kw_intj: '쿨', st_mbti_kw_intp: '몽글', st_mbti_kw_entj: '리더', st_mbti_kw_entp: '장난',
@@ -554,6 +558,9 @@
       st_w_bungeoppang: 'Fish Bread', st_w_hoppang: 'Hot Bun', st_w_gungoguma: 'Sweet Potato', st_w_eomuk: 'Fish Cake',
       st_w_snowglobe: 'Snow Globe', st_w_snowman: 'Snowman', st_w_bokjumeoni: 'Lucky Pouch', st_w_tteokguk: 'Rice Cake Soup',
       st_w_cheers: 'Cheers', st_w_santahat: 'Santa Hat', st_w_tree: 'Xmas Tree', st_w_tangerine: 'Tangerine',
+      st_wq_tteokguk: 'Rice Cake Soup', st_wq_bokjumeoni: 'Lucky Pouch', st_wq_bungeoppang: 'Fish Bread', st_wq_hotteok: 'Honey Hotteok',
+      st_wq_lantern: 'Oil Lamp', st_wq_sunrise: 'First Sun', st_wq_bouquet: 'Bouquet', st_wq_cake: 'Birthday Cake',
+      st_wq_magpie: 'Baby Magpie', st_wq_tangerine: 'Tangerine Basket',
       st_s_soccer_ball: 'Soccer Ball', st_s_baseball: 'Baseball', st_s_basketball: 'Basketball', st_s_megaphone: 'Megaphone',
       st_s_gold_medal: 'Gold Medal', st_s_shuttlecock: 'Shuttlecock', st_s_tennis_ball: 'Tennis Ball', st_s_cheer_flag: 'Cheer Flag',
       st_mbti_kw_intj: 'Cool', st_mbti_kw_intp: 'Pensive', st_mbti_kw_entj: 'Leader', st_mbti_kw_entp: 'Mischief',
@@ -914,6 +921,9 @@
       st_w_bungeoppang: 'Bungeoppang', st_w_hoppang: 'Pan caliente', st_w_gungoguma: 'Batata asada', st_w_eomuk: 'Pastel pescado',
       st_w_snowglobe: 'Bola de nieve', st_w_snowman: 'Muñeco', st_w_bokjumeoni: 'Bolsa fortuna', st_w_tteokguk: 'Sopa de arroz',
       st_w_cheers: '¡Salud!', st_w_santahat: 'Gorro Santa', st_w_tree: 'Árbol', st_w_tangerine: 'Mandarina',
+      st_wq_tteokguk: 'Sopa de arroz', st_wq_bokjumeoni: 'Bolsa fortuna', st_wq_bungeoppang: 'Bungeoppang', st_wq_hotteok: 'Hotteok miel',
+      st_wq_lantern: 'Farolillo', st_wq_sunrise: 'Primer sol', st_wq_bouquet: 'Ramo de flores', st_wq_cake: 'Pastel cumple',
+      st_wq_magpie: 'Urraca bebé', st_wq_tangerine: 'Cesta mandarinas',
       st_s_soccer_ball: 'Balón fútbol', st_s_baseball: 'Béisbol', st_s_basketball: 'Baloncesto', st_s_megaphone: 'Megáfono',
       st_s_gold_medal: 'Medalla oro', st_s_shuttlecock: 'Volante', st_s_tennis_ball: 'Pelota tenis', st_s_cheer_flag: 'Bandera',
       st_mbti_kw_intj: 'Cool', st_mbti_kw_intp: 'Pensativo', st_mbti_kw_entj: 'Líder', st_mbti_kw_entp: 'Travieso',
@@ -1274,6 +1284,9 @@
       st_w_bungeoppang: 'たい焼き', st_w_hoppang: 'ホッパン', st_w_gungoguma: '焼きいも', st_w_eomuk: 'かまぼこ串',
       st_w_snowglobe: 'スノーグローブ', st_w_snowman: '雪だるま', st_w_bokjumeoni: '福袋', st_w_tteokguk: 'トック',
       st_w_cheers: '乾杯', st_w_santahat: 'サンタ帽', st_w_tree: 'ツリー', st_w_tangerine: 'みかん',
+      st_wq_tteokguk: 'トック', st_wq_bokjumeoni: '福袋', st_wq_bungeoppang: 'たい焼き', st_wq_hotteok: 'はちみつホットク',
+      st_wq_lantern: '灯籠', st_wq_sunrise: '初日の出', st_wq_bouquet: '花束', st_wq_cake: 'バースデーケーキ',
+      st_wq_magpie: '子カササギ', st_wq_tangerine: 'みかん籠',
       st_s_soccer_ball: 'サッカーボール', st_s_baseball: '野球ボール', st_s_basketball: 'バスケボール', st_s_megaphone: 'メガホン',
       st_s_gold_medal: '金メダル', st_s_shuttlecock: 'シャトル', st_s_tennis_ball: 'テニスボール', st_s_cheer_flag: '応援旗',
       st_mbti_kw_intj: 'クール', st_mbti_kw_intp: 'ぼんやり', st_mbti_kw_entj: 'リーダー', st_mbti_kw_entp: 'いたずら',
@@ -1634,6 +1647,9 @@
       st_w_bungeoppang: '鲷鱼烧', st_w_hoppang: '热包子', st_w_gungoguma: '烤红薯', st_w_eomuk: '鱼糕串',
       st_w_snowglobe: '水晶球', st_w_snowman: '雪人', st_w_bokjumeoni: '福袋', st_w_tteokguk: '年糕汤',
       st_w_cheers: '干杯', st_w_santahat: '圣诞帽', st_w_tree: '圣诞树', st_w_tangerine: '橘子',
+      st_wq_tteokguk: '年糕汤', st_wq_bokjumeoni: '福袋', st_wq_bungeoppang: '鲷鱼烧', st_wq_hotteok: '蜂蜜糖饼',
+      st_wq_lantern: '油灯', st_wq_sunrise: '初日', st_wq_bouquet: '花束', st_wq_cake: '生日蛋糕',
+      st_wq_magpie: '小喜鹊', st_wq_tangerine: '橘子篮',
       st_s_soccer_ball: '足球', st_s_baseball: '棒球', st_s_basketball: '篮球', st_s_megaphone: '应援喇叭',
       st_s_gold_medal: '金牌', st_s_shuttlecock: '羽毛球', st_s_tennis_ball: '网球', st_s_cheer_flag: '应援旗',
       st_mbti_kw_intj: '高冷', st_mbti_kw_intp: '发呆', st_mbti_kw_entj: '领导', st_mbti_kw_entp: '捣蛋',
@@ -2001,7 +2017,8 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261231bf';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신 (20261231bf: 카드 캐릭터 127장 흰 테두리 제거 스프라이트 교체)
+  const CARD_VER = '20261231bg';   // 캐시 버스터 — card/index.html 의 styles.css?v= · app.js?v= 와 함께 갱신 (20261231bg: 겨울·새해 탭에 Qwen 3.5 양모펠트 스티커 10종 추가)
+  // 20261231bg (2026-12-31): Qwen Image 3.5 양모펠트 투명 스티커 10종(떡국·복주머니·붕어빵·꿀호떡·호롱불·첫 해·꽃다발·케이크·아기 까치·귤 바구니)을 겨울·새해 탭 맨 앞에 추가 — assets/stickers/winter/q01~q10_*.webp 신규 파일
   // 20261231bf (2026-12-31): worlds/oddling 73장 + poses 54장(심함+약간 127장 중 sealo_s3 1장 원본 복원 = 126장 교체) 흰/크림 종이 테두리 제거 — 같은 파일명 교체라 CARD_VER 를 올려 캐시 무효화
   const WORLDS = {
     oddling: {
@@ -5617,12 +5634,17 @@
   // 4-C-2. 20261230as: ✨ 스티커 분류 4탭 — 기본(벡터 20) · 겨울·새해(양모 12) · 스포츠·응원(양모 8) · MBTI(기존 캐릭터 2동작 16)
   //   · 겨울·스포츠 WebP(card/assets/stickers/) 는 탭을 처음 누를 때만 DOM 에 들어간다 → 첫 화면 요청 0건 · 0KB (lazy load)
   //   · MBTI 는 새 이미지 0KB — 이미 card/assets 에 있는 스프라이트 2포즈를 12fps 까딱까닥 + 0.83초(10프레임)마다 번갈아 토글
-  //   · kind 접두사 w_ / s_ / mbti_ — state.stickers[] · 임시저장 · 사진(JPEG) · 영상(MP4/WebM) 모두 기존 경로 그대로
+  //   · kind 접두사 w_ / wq_(20261231bg 양모 10종) / s_ / mbti_ — state.stickers[] · 임시저장 · 사진(JPEG) · 영상(MP4/WebM) 모두 기존 경로 그대로
   //   · MBTI 16종은 전부 '실제 2포즈 파일이 있는 캐릭터'만 실측 매칭 (1포즈 캐릭터 제외) · 줄 순서 = NT · NF · SJ · SP 4색 4줄
   // ============================================================
   const STICKER_TABS = ['basic', 'winter', 'sports', 'mbti'];
   const STICKER_IMG_BASE = 'assets/stickers/';
   const STICKER_WINTER = [
+    // 20261231bg: Qwen Image 3.5 양모펠트 투명 스티커 10종 (0원) — 겨울·새해 탭 맨 앞 · kind 접두사 wq_
+    ['wq_tteokguk', 'q01_tteokguk.webp'], ['wq_bokjumeoni', 'q02_bokjumeoni.webp'], ['wq_bungeoppang', 'q03_bungeoppang.webp'], ['wq_hotteok', 'q04_hotteok.webp'],
+    ['wq_lantern', 'q05_lantern.webp'], ['wq_sunrise', 'q06_sunrise.webp'], ['wq_bouquet', 'q07_bouquet.webp'], ['wq_cake', 'q08_cake.webp'],
+    ['wq_magpie', 'q09_magpie.webp'], ['wq_tangerine', 'q10_tangerine.webp'],
+    // 기존 겨울·새해 12종
     ['w_bungeoppang', '01_bungeoppang.webp'], ['w_hoppang', '02_hoppang.webp'], ['w_gungoguma', '03_gungoguma.webp'], ['w_eomuk', '04_eomuk.webp'],
     ['w_snowglobe', '05_snowglobe.webp'], ['w_snowman', '06_snowman.webp'], ['w_bokjumeoni', '07_bokjumeoni.webp'], ['w_tteokguk', '08_tteokguk.webp'],
     ['w_cheers', '09_cheers.webp'], ['w_santahat', '10_santahat.webp'], ['w_tree', '11_tree.webp'], ['w_tangerine', '12_tangerine.webp'],
