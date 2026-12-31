@@ -256,7 +256,7 @@ body{
     grid-template-areas:"nyhero nyhero" "hero hero" "make pick" "foot foot";
     column-gap:26px;row-gap:12px;align-items:start;
   }
-  /* 💰 20261231bn: 데스크톱 hero 는 900px 까지 (아래 미디어쿼리에서 5편 한 줄) */
+  /* 💰 20261231bo: 데스크톱 hero 는 900px 까지 (아래 미디어쿼리에서 6편 한 줄) */
   .ny-hero{grid-area:nyhero;max-width:900px;width:100%;justify-self:center;margin:0}
   .hero{grid-area:hero;margin:0 0 2px}
   .hero-title{font-size:22px}
@@ -272,7 +272,7 @@ body{
 }
 
 /* =========================================================
-   🎬 2027 새해 인사 영상 5편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 통실이 돈벼락) — 맨 위 hero (20261231bn · 3+2 · [한글 | EN] 토글 · 0원)
+   🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 맨 위 hero (20261231bo · 3×2 대칭 · [한글 | EN] 토글 · 0원)
    ========================================================= */
 .ny-hero{
   margin:2px 0 10px;padding:9px 8px 8px;border-radius:24px;
@@ -289,7 +289,7 @@ body{
   white-space:nowrap;box-shadow:0 2px 0 rgba(178,80,36,.5), 0 4px 12px rgba(255,120,70,.3);
   text-shadow:0 1px 1px rgba(140,55,15,.35);
 }
-/* 💰 20261231bn: 5편 = 3 + 2 — 6칸 그리드(위 3장은 2칸씩, 아래 돈벼락 2장은 3칸씩 = 1.5배 크게) */
+/* 💰 20261231bo: 6편 = 3 × 2 완벽 대칭 — 6칸 그리드(한 줄 3장 · 카드마다 2칸씩) / 윗줄 보슬이·로지·통실이 · 아랫줄 돈벼락 3총사(금복이·로지·통실이) */
 .ny-trio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 /* 🌍 20261231bl: 초깔끔 [한글 | EN] 토글 1개 (알약 2칸 · 배지 오른쪽/좁으면 바로 아래) */
 .ny-lang{flex:none;display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#FFFBF3;border:1.5px solid #F3C68C;box-shadow:0 1px 0 rgba(206,140,86,.25)}
@@ -303,6 +303,8 @@ body{
 .ny-lang-btn:focus-visible{outline:2px solid #FF7A59;outline-offset:1px}
 .ny-hero.is-en .ny-badge{padding:6px 12px;letter-spacing:-.35px}
 .ny-hero.is-en .ny-sub{letter-spacing:-.2px}
+/* 🌍 20261231bo: EN 이름(Geumbok Gold 등)이 3×2 좁은 카드(110px)에 꽉 차게 들어가도록 영문 이름만 살짝 줄임 */
+.ny-hero.is-en .ny-name{font-size:14.5px;letter-spacing:-.45px}
 .ny-card{
   grid-column:span 2;
   position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;
@@ -311,10 +313,11 @@ body{
   transition:transform .1s ease, box-shadow .12s ease;
 }
 .ny-card:active{transform:scale(.955)}
-/* 💰 20261231bn: 돈벼락 2편(금복이 · 통실이) — 둘째 줄 2장 나란히 */
-.ny-card--gold{grid-column:span 3}
+/* 💰 20261231bo: 돈벼락 3총사(금복이 · 로지 · 통실이) — 윗줄과 같은 2칸씩 = 3 × 2 대칭 */
 /* 통실이 돈벼락은 얼굴(눈·코·입 30~47%)이 위쪽에 꽉 차 있어 ▶를 얼굴 아래 조끼 위로 내린다 (20261231bn) */
 .ny-card[data-v="tongsil_gold"] .ny-play{top:55%}
+/* 로지 돈벼락은 타이틀(~22%)과 양머리(~39%) 사이 하늘 여백에 ▶ — 얼굴(45~58%) 안 가림 (20261231bo) */
+.ny-card[data-v="rozy_gold"] .ny-play{top:33%}
 .ny-card.is-on{box-shadow:0 0 0 3px #FF7A59, 0 4px 0 rgba(196,132,80,.35), 0 10px 20px rgba(238,120,80,.28)}
 .ny-card:focus-visible{outline:3px solid #FF7A59;outline-offset:2px}
 .ny-thumb{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#1B2748}
@@ -345,24 +348,17 @@ body{
 @media (max-width:374px){
   .ny-trio{gap:5px}
   .ny-hero{padding:8px 6px 7px}
-  .ny-name{font-size:16px}
+  .ny-name{font-size:14.5px;letter-spacing:-.55px}
   .ny-sub{font-size:9.5px;letter-spacing:-.45px}
   .ny-play{width:34px;height:34px}
   .ny-lang-btn{height:21px;padding:0 7px;font-size:11px}
   .ny-hero.is-en .ny-badge{padding:6px 10px}
+  .ny-hero.is-en .ny-name{font-size:11.5px;letter-spacing:-.45px}
 }
-/* 💰 20261231bn: 넓은 화면(≥940 데스크톱 · 600~939 태블릿)에서는 5편을 한 줄로 — 한 화면에 다 보이게 */
+/* 💰 20261231bo: 넓은 화면(≥940 데스크톱)에서는 6편을 한 줄로 — 한 화면에 다 보이게 */
 @media (min-width: 940px){
-  .ny-trio{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-  .ny-card,.ny-card--gold{grid-column:auto}
-}
-@media (min-width: 600px) and (max-width: 939px){
-  .ny-trio{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  .ny-card,.ny-card--gold{grid-column:auto}
-  .ny-hero .ny-name{font-size:12.5px;letter-spacing:-.6px}
-  .ny-hero .ny-sub{font-size:8.5px;letter-spacing:-.5px;min-height:24px}
-  .ny-hero .ny-play{width:28px;height:28px}
-  .ny-hero .ny-card[data-v="tongsil_gold"] .ny-play{top:52%}
+  .ny-trio{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .ny-card{grid-column:auto}
 }
 
 /* ---------- 🎬 영상 플레이어 오버레이 ---------- */
