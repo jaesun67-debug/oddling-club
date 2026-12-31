@@ -355,6 +355,17 @@
       themeMsg_feltmoonbed: '{name}, 별밤 아랫목에서 포근한 꿈 꾸세요!',
       themeMsgBare_felthearth: '아궁이 부엌에서 따뜻하게 지내요!',
       themeMsgBare_feltmoonbed: '별밤 아랫목에서 포근한 꿈 꾸세요!',
+      // ===== 20261231bw: 글로벌 양모 무대 6종 (1280×720 WebP <150KB · lazy load · cover-fit) =====
+      bgWoolmeadowAria: '배경: 꽃밭 나무다리', bgWoolpineAria: '배경: 소나무 숲길', bgWooltrainAria: '배경: 별밤 털실 기차',
+      bgWoolcloudAria: '배경: 무지개 구름 마을', bgWoolbeachAria: '배경: 노을 양모 해변', bgWoolbakeryAria: '배경: 동화 빵집',
+      theme_woolmeadow: '꽃밭 나무다리', theme_woolpine: '소나무 숲길', theme_wooltrain: '별밤 털실 기차',
+      theme_woolcloud: '무지개 구름 마을', theme_woolbeach: '노을 양모 해변', theme_woolbakery: '동화 빵집',
+      themeMsg_woolmeadow: '{name}, 양모 꽃밭 나무다리를 건너요!', themeMsg_woolpine: '{name}, 소나무 숲길을 산책해요!',
+      themeMsg_wooltrain: '{name}, 별밤 털실 기차를 타고 떠나요!', themeMsg_woolcloud: '{name}, 무지개 구름 마을에 놀러 왔어요!',
+      themeMsg_woolbeach: '{name}, 노을 양모 해변에서 함께해요!', themeMsg_woolbakery: '{name}, 동화 빵집에서 갓 구운 빵 냄새가 솔솔!',
+      themeMsgBare_woolmeadow: '양모 꽃밭 나무다리를 건너요!', themeMsgBare_woolpine: '소나무 숲길을 산책해요!',
+      themeMsgBare_wooltrain: '별밤 털실 기차를 타고 떠나요!', themeMsgBare_woolcloud: '무지개 구름 마을에 놀러 왔어요!',
+      themeMsgBare_woolbeach: '노을 양모 해변에서 함께해요!', themeMsgBare_woolbakery: '동화 빵집에서 갓 구운 빵 냄새가 솔솔!',
       name_feltrex: '렉스', tag_feltrex: '렉스',
       pl_rx_hi: '안녕', pl_rx_smile: '활짝 웃음', pl_rx_freeze: '얼음!',
       ps_rx_hi: '안녕! 만나서 반가워!', ps_rx_smile: '히히! 같이 놀자!', ps_rx_freeze: '얼음! 깜짝이야!',
@@ -725,6 +736,16 @@
       themeMsg_feltmoonbed: '{name}, sweet dreams on the starry-night quilt!',
       themeMsgBare_felthearth: 'The hearth crackles warm in the kitchen!',
       themeMsgBare_feltmoonbed: 'Sweet dreams on the starry-night quilt!',
+      bgWoolmeadowAria: 'Background: Flower Meadow Bridge', bgWoolpineAria: 'Background: Pine Forest Path', bgWooltrainAria: 'Background: Starry Yarn Train',
+      bgWoolcloudAria: 'Background: Rainbow Cloud Village', bgWoolbeachAria: 'Background: Sunset Wool Beach', bgWoolbakeryAria: 'Background: Storybook Bakery',
+      theme_woolmeadow: 'Flower Meadow Bridge', theme_woolpine: 'Pine Forest Path', theme_wooltrain: 'Starry Yarn Train',
+      theme_woolcloud: 'Rainbow Cloud Village', theme_woolbeach: 'Sunset Wool Beach', theme_woolbakery: 'Storybook Bakery',
+      themeMsg_woolmeadow: '{name}, let\'s cross the wool flower meadow bridge!', themeMsg_woolpine: '{name}, let\'s take a walk along the pine forest path!',
+      themeMsg_wooltrain: '{name}, all aboard the starry yarn train!', themeMsg_woolcloud: '{name}, come play in the rainbow cloud village!',
+      themeMsg_woolbeach: '{name}, let\'s meet on the sunset wool beach!', themeMsg_woolbakery: '{name}, fresh warm bread smells fill the storybook bakery!',
+      themeMsgBare_woolmeadow: 'Let\'s cross the wool flower meadow bridge!', themeMsgBare_woolpine: 'Let\'s take a walk along the pine forest path!',
+      themeMsgBare_wooltrain: 'All aboard the starry yarn train!', themeMsgBare_woolcloud: 'Come play in the rainbow cloud village!',
+      themeMsgBare_woolbeach: 'Let\'s meet on the sunset wool beach!', themeMsgBare_woolbakery: 'Fresh warm bread smells fill the storybook bakery!',
       name_feltrex: 'Rex', tag_feltrex: 'Rex',
       pl_rx_hi: 'Hello', pl_rx_smile: 'Big smile', pl_rx_freeze: 'Freeze!',
       ps_rx_hi: 'Hi! Nice to meet you!', ps_rx_smile: 'Hee hee! Let\'s play!', ps_rx_freeze: 'F-freeze! You startled me!',
@@ -1095,6 +1116,16 @@
       themeMsg_feltmoonbed: '{name}, ¡dulces sueños en la colcha de noche estrellada!',
       themeMsgBare_felthearth: '¡El fogón crepita calentito en la cocina!',
       themeMsgBare_feltmoonbed: '¡Dulces sueños en la colcha de noche estrellada!',
+      bgWoolmeadowAria: 'Fondo: Puente del Prado de Flores', bgWoolpineAria: 'Fondo: Sendero del Pinar', bgWooltrainAria: 'Fondo: Tren de Lana Estrellado',
+      bgWoolcloudAria: 'Fondo: Aldea Nube Arcoíris', bgWoolbeachAria: 'Fondo: Playa de Lana al Atardecer', bgWoolbakeryAria: 'Fondo: Panadería de Cuento',
+      theme_woolmeadow: 'Puente del Prado de Flores', theme_woolpine: 'Sendero del Pinar', theme_wooltrain: 'Tren de Lana Estrellado',
+      theme_woolcloud: 'Aldea Nube Arcoíris', theme_woolbeach: 'Playa de Lana al Atardecer', theme_woolbakery: 'Panadería de Cuento',
+      themeMsg_woolmeadow: '{name}, ¡crucemos el puente del prado de flores de lana!', themeMsg_woolpine: '{name}, ¡vamos a pasear por el sendero del pinar!',
+      themeMsg_wooltrain: '{name}, ¡subamos al tren de lana estrellado!', themeMsg_woolcloud: '{name}, ¡ven a la aldea nube arcoíris!',
+      themeMsg_woolbeach: '{name}, ¡encontrémonos en la playa de lana al atardecer!', themeMsg_woolbakery: '{name}, ¡qué rico huele el pan en la panadería de cuento!',
+      themeMsgBare_woolmeadow: '¡Crucemos el puente del prado de flores de lana!', themeMsgBare_woolpine: '¡Vamos a pasear por el sendero del pinar!',
+      themeMsgBare_wooltrain: '¡Subamos al tren de lana estrellado!', themeMsgBare_woolcloud: '¡Ven a la aldea nube arcoíris!',
+      themeMsgBare_woolbeach: '¡Encontrémonos en la playa de lana al atardecer!', themeMsgBare_woolbakery: '¡Qué rico huele el pan en la panadería de cuento!',
       name_feltrex: 'Rex', tag_feltrex: 'Rex',
       pl_rx_hi: 'Hola', pl_rx_smile: 'Sonrisa enorme', pl_rx_freeze: '¡Congelado!',
       ps_rx_hi: '¡Hola! ¡Encantado de conocerte!', ps_rx_smile: '¡Ji, ji! ¡Vamos a jugar!', ps_rx_freeze: '¡Q-quieto! ¡Qué susto!',
@@ -1465,6 +1496,16 @@
       themeMsg_feltmoonbed: '{name}、星夜のお布団でぬくぬくおやすみ！',
       themeMsgBare_felthearth: 'かまどの火がぽかぽかだよ！',
       themeMsgBare_feltmoonbed: '星夜のお布団でぬくぬくおやすみ！',
+      bgWoolmeadowAria: '背景：花畑の木の橋', bgWoolpineAria: '背景：松林の小道', bgWooltrainAria: '背景：星夜の毛糸列車',
+      bgWoolcloudAria: '背景：虹の雲の村', bgWoolbeachAria: '背景：夕焼けの羊毛ビーチ', bgWoolbakeryAria: '背景：おとぎのパン屋さん',
+      theme_woolmeadow: '花畑の木の橋', theme_woolpine: '松林の小道', theme_wooltrain: '星夜の毛糸列車',
+      theme_woolcloud: '虹の雲の村', theme_woolbeach: '夕焼けの羊毛ビーチ', theme_woolbakery: 'おとぎのパン屋さん',
+      themeMsg_woolmeadow: '{name}、毛糸の花畑の木の橋をわたろう！', themeMsg_woolpine: '{name}、松林の小道をさんぽしよう！',
+      themeMsg_wooltrain: '{name}、星夜の毛糸列車にのって出発！', themeMsg_woolcloud: '{name}、虹の雲の村に遊びに来たよ！',
+      themeMsg_woolbeach: '{name}、夕焼けの羊毛ビーチで会おうね！', themeMsg_woolbakery: '{name}、おとぎのパン屋さんは焼きたてのいいにおい！',
+      themeMsgBare_woolmeadow: '毛糸の花畑の木の橋をわたろう！', themeMsgBare_woolpine: '松林の小道をさんぽしよう！',
+      themeMsgBare_wooltrain: '星夜の毛糸列車にのって出発！', themeMsgBare_woolcloud: '虹の雲の村に遊びに来たよ！',
+      themeMsgBare_woolbeach: '夕焼けの羊毛ビーチで会おうね！', themeMsgBare_woolbakery: 'おとぎのパン屋さんは焼きたてのいいにおい！',
       name_feltrex: 'レックス', tag_feltrex: 'レックス',
       pl_rx_hi: 'こんにちは', pl_rx_smile: 'にっこり', pl_rx_freeze: 'こおり！',
       ps_rx_hi: 'こんにちは！あえてうれしい！', ps_rx_smile: 'えへへ！いっしょにあそぼ！', ps_rx_freeze: 'こ、こおり！びっくりした！',
@@ -1835,6 +1876,16 @@
       themeMsg_feltmoonbed: '{name}，在星夜被窝里做个暖暖的好梦吧！',
       themeMsgBare_felthearth: '灶台里的火苗暖烘烘的！',
       themeMsgBare_feltmoonbed: '在星夜被窝里做个暖暖的好梦吧！',
+      bgWoolmeadowAria: '背景：花田木桥', bgWoolpineAria: '背景：松林小路', bgWooltrainAria: '背景：星夜毛线火车',
+      bgWoolcloudAria: '背景：彩虹云朵村', bgWoolbeachAria: '背景：晚霞羊毛海滩', bgWoolbakeryAria: '背景：童话面包房',
+      theme_woolmeadow: '花田木桥', theme_woolpine: '松林小路', theme_wooltrain: '星夜毛线火车',
+      theme_woolcloud: '彩虹云朵村', theme_woolbeach: '晚霞羊毛海滩', theme_woolbakery: '童话面包房',
+      themeMsg_woolmeadow: '{name}，走过毛线花田的木桥吧！', themeMsg_woolpine: '{name}，在松林小路上散散步吧！',
+      themeMsg_wooltrain: '{name}，坐上星夜毛线火车出发啦！', themeMsg_woolcloud: '{name}，来彩虹云朵村玩吧！',
+      themeMsg_woolbeach: '{name}，在晚霞羊毛海滩见面吧！', themeMsg_woolbakery: '{name}，童话面包房飘着刚出炉的香味！',
+      themeMsgBare_woolmeadow: '走过毛线花田的木桥吧！', themeMsgBare_woolpine: '在松林小路上散散步吧！',
+      themeMsgBare_wooltrain: '坐上星夜毛线火车出发啦！', themeMsgBare_woolcloud: '来彩虹云朵村玩吧！',
+      themeMsgBare_woolbeach: '在晚霞羊毛海滩见面吧！', themeMsgBare_woolbakery: '童话面包房飘着刚出炉的香味！',
       name_feltrex: '雷克斯', tag_feltrex: '雷克斯',
       pl_rx_hi: '你好', pl_rx_smile: '笑开花', pl_rx_freeze: '冰冻！',
       ps_rx_hi: '你好！很高兴见到你！', ps_rx_smile: '嘿嘿！一起玩吧！', ps_rx_freeze: '冰、冰冻！吓我一跳！',
@@ -2052,7 +2103,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261231bk';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bk: /card/ Firefox 초깔끔 안내 시트 + WebM 1줄 경고)
+  const CARD_VER = '20261231bw';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bw: 글로벌 양모 무대 6종 배경 + 배경 썸네일 타일 그리드 + 편집 중 캐릭터 정지·톡/드래그 끝 까딱·영상 저장 중에만 연속)
   // 20261231bi (2026-12-31): 루모 l1·l3 매끈한 금빛 링 교정본(2장) 교체 — 나머지 7장은 20261231bh 그대로 · 같은 파일명 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bh (2026-12-31): Qwen 3.5 구출 9장(루모 l1~l4 · 씰로 s3 · 마슈 p1~p2 · 레티 p1~p2) 교체 — 같은 파일명 그대로 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bg (2026-12-31): Qwen Image 3.5 양모펠트 투명 스티커 10종(떡국·복주머니·붕어빵·꿀호떡·호롱불·첫 해·꽃다발·케이크·아기 까치·귤 바구니)을 겨울·새해 탭 맨 앞에 추가 — assets/stickers/winter/q01~q10_*.webp 신규 파일
@@ -2499,6 +2550,74 @@
   // name / msg 는 언어별 키 (nameKey → I18N['theme_'+key], msg → I18N[lang].themeMsg_<key>)
   // newyear·spring·winter: 외부 이미지 없이 캔버스 프로시저럴 배경(procedural) — alwaysGreet: 이름이 비어도 기본 인사 리본 표시
   const THEMES = {
+    // ===== 20261231bw: 글로벌 양모 무대 6종 (downloads/bosul_global_stages_1231 — 1280×720 WebP <150KB · lazy load · cover-fit 렌더) =====
+    //   · 맨 앞 순위 · 꽃밭 나무다리 · 소나무 숲길 · 별밤 털실 기차 · 무지개 구름 마을 · 노을 양모 해변 · 동화 빵집
+    woolmeadow: {
+      nameKey: 'woolmeadow', bg: 'assets/bg/bg_wool_meadow.webp', baseFill: '#BFE3F5',
+      ribbon: '#FFF0C8', ribbonEdge: '#E3B36A', ribbonStar: '#FFF9E0', ink: '#4A3418',
+      tag: '#FFE2A8', tagInk: '#5B3A16',
+      tapes: ['#9ED4F0', '#F7C7D3'],
+      confetti: ['#FFD166', '#FFB7C5', '#FFFFFF', '#9ED08A', '#BFE3F0', '#F7E08B'],
+      shapes: ['petal', 'star', 'circle', 'circle'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'spring',
+      vignette: 'rgba(40,70,20,0.14)',
+    },
+    woolpine: {
+      nameKey: 'woolpine', bg: 'assets/bg/bg_wool_pine.webp', baseFill: '#6E9A5A',
+      ribbon: '#FFF1D0', ribbonEdge: '#D9A867', ribbonStar: '#FFF8E0', ink: '#3F2E18',
+      tag: '#FFE4B5', tagInk: '#523516',
+      tapes: ['#E8B266', '#7FA65A'],
+      confetti: ['#FFE9A8', '#FFF2CC', '#FFFFFF', '#A8D08A', '#F7C88B', '#FFD166'],
+      shapes: ['petal', 'circle', 'star', 'circle'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(20,40,10,0.16)',
+    },
+    wooltrain: {
+      nameKey: 'wooltrain', bg: 'assets/bg/bg_wool_train.webp', baseFill: '#141C3A',
+      ribbon: '#FFE3A8', ribbonEdge: '#C88A3E', ribbonStar: '#FFF3D0', ink: '#3A2A18',
+      tag: '#FFD9A0', tagInk: '#5A3315',
+      tapes: ['#F2B569', '#5B6AA8'],
+      confetti: ['#FFE9A8', '#FFFFFF', '#FFD166', '#8A9AE0', '#F7B267', '#C9D6FF'],
+      shapes: ['star', 'circle', 'star', 'circle'],
+      poses: [0, 1, 6, 7, 2, 5, 3, 8, 4, 9],
+      melody: 'winter',
+      vignette: 'rgba(4,8,30,0.30)',
+    },
+    woolcloud: {
+      nameKey: 'woolcloud', bg: 'assets/bg/bg_wool_cloud.webp', baseFill: '#F3E6F2',
+      ribbon: '#FFE6EC', ribbonGrad: ['#FFF3F5', '#FFD3DF'], ribbonEdge: '#EFA0B8', ribbonStar: '#FFF8E2', ink: '#6B3A4A',
+      tag: '#FFE1CE', tagInk: '#7C4034',
+      tapes: ['#F7B7C8', '#BFE3B0'],
+      confetti: ['#FFD3DF', '#FFE08A', '#BFE3F0', '#C6A8EB', '#FFFFFF', '#FFC2D4'],
+      shapes: ['circle', 'star', 'petal', 'circle'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'cheer',
+      vignette: 'rgba(120,90,140,0.12)',
+    },
+    woolbeach: {
+      nameKey: 'woolbeach', bg: 'assets/bg/bg_wool_beach.webp', baseFill: '#F7B98A',
+      ribbon: '#FFEBD0', ribbonEdge: '#E0A36A', ribbonStar: '#FFF6E0', ink: '#5A3320',
+      tag: '#FFDCC0', tagInk: '#5E3418',
+      tapes: ['#F6B56C', '#7FD4CC'],
+      confetti: ['#FFD166', '#FFE9A8', '#FFFFFF', '#8FE3DA', '#F7B267', '#FFC2D4'],
+      shapes: ['circle', 'star', 'rect', 'circle'],
+      poses: [2, 3, 5, 8, 6, 7, 4, 9],
+      melody: 'spring',
+      vignette: 'rgba(90,40,20,0.14)',
+    },
+    woolbakery: {
+      nameKey: 'woolbakery', bg: 'assets/bg/bg_wool_bakery.webp', baseFill: '#6B6BA8',
+      ribbon: '#FFF0D0', ribbonEdge: '#D9934A', ribbonStar: '#FFF6DC', ink: '#4A2C18',
+      tag: '#FFDCAE', tagInk: '#5B3716',
+      tapes: ['#F2B569', '#C97A5A'],
+      confetti: ['#FFD166', '#FFE9A8', '#FFF2DD', '#F7B267', '#E7C08C', '#FFFFFF'],
+      shapes: ['circle', 'star', 'rect', 'circle'],
+      poses: [2, 3, 5, 6, 4, 7, 8, 9],
+      melody: 'praise',
+      vignette: 'rgba(40,24,60,0.18)',
+    },
     // ===== 20261229ao: 맨 앞 순위 — 양모펠트·털실 미니어처 배경 3종 (1280×960 WebP <150KB · lazy load — preload 안 함, 고를 때만 로드) =====
     felthanok: {
       nameKey: 'felthanok', bg: 'assets/bg/bg_felt_hanok.webp', baseFill: '#1A2142',
@@ -5003,7 +5122,7 @@
     return { idx: seq[0], pose: list[seq[0]], off: 0, frozen: false };
   }
 
-  function drawMascot(ctx, tick) {
+  function drawMascot(ctx, tick, wig) {
     const sel = poseForTick(tick);
     const pose = sel.pose;
     const img = poseImg(state.mascot, pose.code);
@@ -5011,8 +5130,14 @@
     const ch = state.char, sc = ch.scale, flip = ch.flip, crot = ch.rot || 0;
     const mx = MASCOT_GEO.mx + ch.ox, groundY = MASCOT_GEO.groundY + ch.oy - autoLiftCharNow();
     const bob = Math.sin(tick * 0.46 + 0.4);
-    const hop = -(0.35 + Math.abs(bob)) * pose.hop * (sel.frozen ? 0.5 : 1);
-    const sway = bob * pose.sway * (Math.PI / 180);
+    let hop = -(0.35 + Math.abs(bob)) * pose.hop * (sel.frozen ? 0.5 : 1);
+    let sway = bob * pose.sway * (Math.PI / 180);
+    if (wig && wig.kind === 'mascot') {
+      // 20261231bw: 선택·톡·드래그 끝에만 — 약 0.5초(6틱) 가볍게 한 번 올라갔다 내려오며 살짝 기울었다 돌아온다
+      const env = Math.sin(Math.PI * wig.u);
+      hop -= env * 16;
+      sway += Math.sin(Math.PI * 2 * wig.u) * 0.085;
+    }
     const bx = bnoise(tick, 31) * 1.1, by = bnoise(tick, 37) * 1.1, br = bnoise(tick, 41) * 0.005;
 
     groundShadow(ctx, mx + 6, groundY + 10, Math.max(40, 146 * sc - (-hop) * 0.85), Math.max(14, 26 * sc));
@@ -5074,7 +5199,7 @@
     }
     return { idx: seq[0], pose: list[seq[0]], off: 0, frozen: false };
   }
-  function drawLeftChar(ctx, tick) {
+  function drawLeftChar(ctx, tick, wig) {
     if (state.leftMode !== 'char') { lastLeft = null; return null; }
     const L = state.leftChar;
     const sel = poseForTickLeft(tick);
@@ -5084,8 +5209,13 @@
     const sc = L.scale, flip = L.flip, crot = L.rot || 0;
     const mx = LEFT_GEO.mx + L.ox, groundY = LEFT_GEO.groundY + L.oy - autoLiftFrameNow();
     const bob = Math.sin(tick * 0.44 + 1.9);      // 오른쪽 친구와 살짝 다른 박자
-    const hop = -(0.35 + Math.abs(bob)) * pose.hop * 0.5;
-    const sway = bob * pose.sway * (Math.PI / 180);
+    let hop = -(0.35 + Math.abs(bob)) * pose.hop * 0.5;
+    let sway = bob * pose.sway * (Math.PI / 180);
+    if (wig && wig.kind === 'left') {
+      const env = Math.sin(Math.PI * wig.u);
+      hop -= env * 14;
+      sway += Math.sin(Math.PI * 2 * wig.u) * 0.075;
+    }
     const bx = bnoise(tick, 151) * 1.1, by = bnoise(tick, 157) * 1.1, br = bnoise(tick, 163) * 0.005;
 
     groundShadow(ctx, mx + 6, groundY + 10, Math.max(40, 146 * sc), Math.max(14, 26 * sc));
@@ -5442,15 +5572,9 @@
   // 한 장면 전체를 그린다 (스테이지 · PNG 내보내기 · 해시 검증 공용)
   // opts.stamp === true 일 때만(출력 PNG · 녹화 영상) 우하단에 작은 Oddling Club 꼬리표를 찍는다.
   // 미리보기 화면은 opts 없이 그려서 항상 깨끗하다.
-  function renderScene(ctx, canvas, tick, opts) {
-    if (!ctx) return null;
-    ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
-    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
-
-    const theme = THEMES[state.theme];
-    const bg = images.bg[state.theme];
+  // 20261231bw: 배경 레이어만 그리는 공용 함수 (renderScene 본체 + 배경 썸네일 빌드용 디버그 훅)
+  function paintSceneBg(ctx, tick, theme, bg, cbg) {
     ctx.fillStyle = (theme && theme.baseFill) || '#EADFCB'; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
-
     const zoom = 1.035 + 0.016 * Math.sin(tick * 0.017);
     const panX = 9 * Math.sin(tick * 0.021 + 1.3);
     const panY = 5 * Math.cos(tick * 0.015);
@@ -5461,7 +5585,6 @@
     ctx.scale(zoom, zoom);
     ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
 
-    const cbg = (state.customBgOn && state.customBg) ? state.customBg : null;
     if (cbg && cbg.width && cbg.height) {
       // 🖼️ 내 배경 — cover 비율로 960×720 캔버스 가득 (줌·팬에도 빈 가장자리 없게 32×24 여유). 미리보기·PNG·영상 공통
       ctx.save();
@@ -5494,9 +5617,28 @@
       ctx.translate(STAGE_W / 2 + bnoise(tick, 11) * 1.0, STAGE_H / 2 + bnoise(tick, 13) * 1.0);
       ctx.rotate(bnoise(tick, 17) * 0.0018);
       ctx.translate(-STAGE_W / 2, -STAGE_H / 2);
-      ctx.drawImage(bg, -16, -12, STAGE_W + 32, STAGE_H + 24);
+      // 20261231bw: cover-fit 배경 — 4:3(1280×960) 기존 배경은 계산값 그대로(1280×960), 16:9(1280×720) 새 양모 무대는 좌우 크롭으로 비율 유지(늘리기 0)
+      const bdw = STAGE_W + 32, bdh = STAGE_H + 24;
+      const biw = bg.naturalWidth || bg.width || 1280, bih = bg.naturalHeight || bg.height || 960;
+      const bsc = Math.max(bdw / biw, bdh / bih);
+      const bsw = bdw / bsc, bsh = bdh / bsc;
+      ctx.drawImage(bg, (biw - bsw) / 2, (bih - bsh) / 2, bsw, bsh, -16, -12, bdw, bdh);
       ctx.restore();
     }
+    ctx.restore();
+  }
+
+  function renderScene(ctx, canvas, tick, opts) {
+    if (!ctx) return null;
+    ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    // 20261231bw: 미리보기(편집 캔버스)에서만 wiggle — 녹화·출력(opts.stamp/anim)은 wig 0 (영상은 지금처럼 신나게)
+    const wig = (!opts || (!opts.stamp && !opts.anim)) ? wiggleAt(tick) : null;
+
+    const theme = THEMES[state.theme];
+    const bg = images.bg[state.theme];
+    const cbg = (state.customBgOn && state.customBg) ? state.customBg : null;
+    paintSceneBg(ctx, tick, theme, bg, cbg);
 
     // v2 버그 수정: 콘페티는 모두 리본·사진 액자·캐릭터 뒤(배경 쪽)로 — 얼굴·사진을 가리지 않는다
     drawConfetti(ctx, tick, theme, false);
@@ -5509,7 +5651,7 @@
     let lc = null;
     if (state.leftMode === 'char') {
       // 🐾 2026-12-29 ai: 투샷 모드 — 왼쪽 액자(동그라미·네모 테두리) 0px · 왼쪽 친구를 투명 누끼로 세우고 그 친구의 말풍선(photoTag 엔진)을 그린다
-      lc = drawLeftChar(ctx, tick);
+      lc = drawLeftChar(ctx, tick, wig);
       drawLeftBubble(ctx, tick, lc, !!(opts && opts.stamp));
     } else {
       lastLeft = null;   // 🐾 사진 모드에는 왼쪽 친구 없음 (투샷에서 돌아오면 이전 박스 남지 않게)
@@ -5526,7 +5668,7 @@
       });
     }
 
-    const m = drawMascot(ctx, tick);
+    const m = drawMascot(ctx, tick, wig);
     // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 리본 순서로 그린다
     //   · 리본 문구가 캐릭터 머리·말풍선에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
     //   · 20261229ao: 오른쪽 캐릭터 발밑 자동 이름표(홍미·사막여우 등)는 그리지 않는다 — 하단 리본이 엽서처럼 깔끔
@@ -7123,6 +7265,39 @@
   let lastMascot = null;
   let t0 = performance.now(), tickBase = 0, lastTick = -1, dirty = true;
 
+  // ============================================================
+  // 5-0. 20261231bw: 편집 캔버스 정지 모드 — 만드는 동안 캐릭터 idle 정지!
+  //   · 기본: PREVIEW_REST_TICK 고정 tick → 포즈 전환·깡충·좌우 흔들림 0 (배경·콘페티·종이 보일링도 함께 멈춤)
+  //   · 캐릭터 선택·톡·드래그 끝: 약 0.5초(6틱) 한 번만 가볍게 까딱 (wiggleAt)
+  //   · [🎬 영상 저장] 인코딩·녹화 중: previewTick = curTick() → 지금처럼 연속 움직임 (저장 MP4·GIF·PNG 출력은 그대로 anim)
+  // ============================================================
+  const PREVIEW_REST_TICK = 0;
+  const WIGGLE_FRAMES = 6;                       // 6틱 × 83.3ms ≈ 0.5초
+  const wiggle = { active: false, kind: '', start: 0, frame: -1 };
+  function nudgeChar(kind) {
+    wiggle.active = true;
+    wiggle.kind = kind === 'left' ? 'left' : 'mascot';
+    wiggle.start = performance.now();
+    wiggle.frame = 0;
+    dirty = true;
+  }
+  function previewTick() {
+    if (videoInfo.active) return curTick();      // 영상 저장(녹화·WebCodecs 인코딩) 중에만 연속 움직임
+    if (wiggle.active) {
+      const f = Math.floor((performance.now() - wiggle.start) / FRAME_MS);
+      if (f >= WIGGLE_FRAMES) { wiggle.active = false; wiggle.frame = -1; return PREVIEW_REST_TICK; }
+      wiggle.frame = f;
+      return PREVIEW_REST_TICK + f;
+    }
+    return PREVIEW_REST_TICK;
+  }
+  function wiggleAt(tick) {
+    if (!wiggle.active) return null;
+    const f = tick - PREVIEW_REST_TICK;
+    if (f < 0 || f >= WIGGLE_FRAMES) return null;
+    return { kind: wiggle.kind, f: f, u: f / (WIGGLE_FRAMES - 1) };
+  }
+
   function curTick() { return tickBase + Math.floor((performance.now() - t0) / FRAME_MS); }
 
   function resizeStage() {
@@ -7144,7 +7319,7 @@
     try {
       if (!stage || !stage.ctx || !stage.canvas || !stage.canvas.width || !stage.canvas.height) return;
       if (typeof document !== 'undefined' && document.hidden) return;
-      const t = curTick();
+      const t = previewTick();
       lastTick = t; dirty = false;
       const m = renderScene(stage.ctx, stage.canvas, t);
       if (m) lastMascot = m;
@@ -7158,9 +7333,10 @@
 
   function loop() {
     const t = curTick();
-    if (t !== lastTick || dirty) {
-      lastTick = t; dirty = false;
-      const m = renderScene(stage.ctx, stage.canvas, t);
+    const pv = previewTick();      // 20261231bw: 편집 미리보기는 정지 tick — 영상 저장 중·까딱 순간에만 움직인다
+    if (pv !== lastTick || dirty) {
+      lastTick = pv; dirty = false;
+      const m = renderScene(stage.ctx, stage.canvas, pv);
       if (m) lastMascot = m;
       // 2026-12-29 ah: 플로팅 바(캐릭터 편집 바 · 사진 틀 바)가 열려 있으면 항상 그 대상 바로 아래에 따라온다
       if (charBarOpen()) positionCharBar();
@@ -7520,9 +7696,17 @@
     });
     function endPointer(e) {
       const isTap = !!(tap && tap.id === e.pointerId && !tap.moved && e.type === 'pointerup');
+      const wasDragTarget = drag ? drag.target : null;
       pointers.delete(e.pointerId);
       if (drag) drag.pinchStart = 0;
-      if (pointers.size === 0) { drag = null; c.classList.remove('grabbing'); }
+      if (pointers.size === 0) {
+        drag = null; c.classList.remove('grabbing');
+        // 20261231bw: 캐릭터(또는 왼쪽 친구)에서 손을 떼는 순간 — 톡·드래그 끝에 약 0.5초 가볍게 한 번 까딱
+        if (e.type === 'pointerup') {
+          if (wasDragTarget === 'mascot') nudgeChar('mascot');
+          else if (wasDragTarget === 'leftchar') nudgeChar('left');
+        }
+      }
       if (tap && tap.id === e.pointerId) {
         const cur = tap;
         tap = null;
@@ -8694,6 +8878,7 @@
           //   · 서랍이 닫힐 때: ✓ 완료 · ✕ 닫기 · 바깥 탭 · Escape → 그때 왼쪽 친구 편집 바로 돌아간다
           //   · 현재 선택된 칩에 강조 테두리(aria-checked) — 다시 그리지 않고 그 자리에서 표시만 옮긴다(스크롤 위치·눌린 자리 유지)
           setLeftCharKey(key);
+          nudgeChar('left');   // 20261231bw: 왼쪽 친구를 새로 고르면 가볍게 한 번 까딱
           Array.prototype.forEach.call(els.grid.querySelectorAll('.lp-chip'), function (c) {
             c.setAttribute('aria-checked', c.getAttribute('data-mascot') === key ? 'true' : 'false');
           });
@@ -10793,7 +10978,8 @@
   //   · 저장본보다 URL 이 우선 · 모르는 값은 조용히 무시(기존 화면 그대로)
   function easyThemeKey(bg) {
     const raw = String(bg || '').replace(/^bg_/, '');
-    const alias = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe' };
+    const alias = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe',
+      wool_meadow: 'woolmeadow', wool_pine: 'woolpine', wool_train: 'wooltrain', wool_cloud: 'woolcloud', wool_beach: 'woolbeach', wool_bakery: 'woolbakery' };
     const key = alias[raw] || raw;
     return THEMES[key] ? key : null;
   }
@@ -10858,17 +11044,16 @@
     if (PACKS[who]) ensurePackLoaded(who);   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 칩을 누르면 그때 포즈팩을 lazy load
     dirty = true;
   }
-  // 고른 배경 칩이 가로 스트립 안에 보이게 가운데로 (세로 스크롤 0)
+  // 고른 배경 타일이 세로 스크롤 그리드 안에 보이게 위아래로 (20261231bw: 가로 알약 → 라운드 썸네일 그리드)
   function centerBgChip(key) {
     const strip = document.getElementById('bg-strip');
     if (!strip) return;
     const chip = strip.querySelector('.bg-chip[data-theme="' + key + '"]');
     if (!chip) return;
     const sr = strip.getBoundingClientRect(), cr = chip.getBoundingClientRect();
-    if (!sr.width || (cr.left >= sr.left - 1 && cr.right <= sr.right + 1)) return;
-    const delta = (cr.left + cr.right) / 2 - (sr.left + sr.right) / 2;
-    strip.scrollLeft = clamp(strip.scrollLeft + delta, 0, Math.max(0, strip.scrollWidth - strip.clientWidth));
-    refreshStripScrolls();
+    if (!sr.height || (cr.top >= sr.top - 1 && cr.bottom <= sr.bottom + 1)) return;
+    const delta = (cr.top + cr.bottom) / 2 - (sr.top + sr.bottom) / 2;
+    strip.scrollTop = clamp(strip.scrollTop + delta, 0, Math.max(0, strip.scrollHeight - strip.clientHeight));
   }
   function setTheme(key) {
     if (!THEMES[key]) return;
@@ -10912,6 +11097,7 @@
     const p = POSES[state.mascot] && POSES[state.mascot][i];
     if (p && p.lazy) ensureLazyPosesLoaded(state.mascot);   // 💃 댄스 동작 칩을 누르면 그때 그 스프라이트를 lazy load
     syncPoseChips();
+    nudgeChar('mascot');   // 20261231bw: 포즈를 새로 고르면 가볍게 한 번 까딱
     dirty = true;
   }
   function syncPoseChips() {
@@ -11182,6 +11368,7 @@
       const chip = e.target && e.target.closest ? e.target.closest('.mascot-chip') : null;
       if (chip) {
         setMascot(chip.getAttribute('data-mascot'));
+        nudgeChar('mascot');   // 20261231bw: 캐릭터를 새로 고르면 가볍게 한 번 까딱
         ensureLazyPosesLoaded(state.mascot);   // 💃 홍미 칩을 다시 누를 때도 댄스 2동작을 미리 받아 둔다 (첫 화면은 그대로 0건)
       }
     });
@@ -11196,9 +11383,7 @@
       document.getElementById('mascot-prev'), document.getElementById('mascot-next'));
     bindStripScroll(document.getElementById('pose-wrap'), document.getElementById('pose-strip'),
       document.getElementById('pose-prev'), document.getElementById('pose-next'));
-    // 🖼️ 배경 칩 24종 (가로 스크롤 — 휠·‹/›·마우스 드래그) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
-    bindStripScroll(document.getElementById('bg-wrap'), document.getElementById('bg-strip'),
-      document.getElementById('bg-prev'), document.getElementById('bg-next'));
+    // 🖼️ 배경 썸네일 그리드 32종 (20261231bw: 세로 스크롤 그리드 — 스크롤 바인더 없음 · 타일 클릭 = 그 배경으로) · 내 배경을 쓰다 눌러도 원래 배경으로 복귀
     document.querySelectorAll('.bg-chip[data-theme]').forEach(function (el) {
       el.addEventListener('click', function () { setTheme(el.getAttribute('data-theme')); });
     });
@@ -11223,12 +11408,13 @@
       leftToggleBtn.addEventListener('pointerdown', function () { if (state.leftMode !== 'char') ensureLeftCharLoaded(state.leftChar.key); });
       leftToggleBtn.addEventListener('click', function () {
         setLeftMode(state.leftMode === 'char' ? 'photo' : 'char');
+        if (state.leftMode === 'char') nudgeChar('left');
       });
     }
     syncLeftModeUI();
     // 자동 포즈
     document.getElementById('pose-auto').addEventListener('click', function () {
-      state.auto = true; syncPoseChips(); dirty = true;
+      state.auto = true; syncPoseChips(); nudgeChar('mascot'); dirty = true;
     });
     // 하단 메시지 입력칸(#msg-input)은 삭제됨 — 리본은 카드 위 리본을 톡! → 키보드 위 편집 바(또는 데스크톱 인라인)에서만 편집한다
     // (이름표·말풍선도 카드 위에서 톡! 편집 · 하단 패널은 사진·세계·캐릭터·포즈·조정·출력만)
@@ -11896,7 +12082,7 @@
       // 첫 진입 기본값 = 빈 안내 액자(사진 없음) — 뽀야 샘플 사진은 넣지 않는다. 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다.
       resizeStage();
       syncStripHint();
-      t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;
+      t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;   // ↺ 초기화 — 다음 프레임은 정지 tick(0)으로 한 장 그린다
       requestAnimationFrame(loop);
       // ?world=bbik&char=jinsang 딥링크 — 그 세계 스프라이트를 불러온 뒤 첫 프레임을 확정한다 (딥링크의 세계·캐릭터가 저장본보다 우선)
       // ⚡ 20261230ay: ?from=easy&char=…&bg=…&to=…&msg=… — /card/easy/ [✏️ 꾸미기] 가 넘긴 카드(캐릭터·배경·이름표·리본 문구)를 그대로 복원
@@ -12070,6 +12256,12 @@
     get kakaoCard() { return Object.assign({}, kakaoCardInfo); },
     get fps() { return FPS; },
     get tick() { return curTick(); },
+    // 20261231bw: 편집 캔버스 정지/까딱/영상 저장 중 연속 움직임 검증용
+    get motion() {
+      const pt = previewTick();
+      return { previewTick: pt, restTick: PREVIEW_REST_TICK, wiggle: wiggle.active, wiggleKind: wiggle.kind, wiggleFrame: wiggle.frame,
+        wiggleFrames: WIGGLE_FRAMES, recording: !!videoInfo.active, animate: !!videoInfo.active || wiggle.active, realTick: curTick() };
+    },
     get lang() { return lang; },
     get a2hs() {
       const bar = document.getElementById('a2hs-btn');
@@ -12379,6 +12571,18 @@
       let h = 2166136261;
       for (let i = 0; i < d.length; i += 8) { h ^= d[i]; h = Math.imul(h, 16777619); }
       return (h >>> 0).toString(16);
+    },
+    // 20261231bw: 배경 단독 썸네일 (편집기 배경 타일 빌드용 · 화면 밖 캔버스 · 배경 이미지는 이미 받은 것만)
+    bgThumb: function (themeKey, w, h) {
+      const th = THEMES[themeKey];
+      if (!th) return null;
+      const im = images.bg[themeKey] || null;
+      if (th.bg && !im) return null;
+      const c = document.createElement('canvas'); c.width = w || 240; c.height = h || 180;
+      const x = c.getContext('2d');
+      x.setTransform(c.width / STAGE_W, 0, 0, c.height / STAGE_H, 0, 0);
+      paintSceneBg(x, 0, th, im, null);
+      return c.toDataURL('image/png');
     },
   };
 

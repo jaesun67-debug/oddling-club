@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bv';   // 2026-12-31: /card/easy/ 전체 5개국어(한글·EN·ES·日本語·中文) — 스페인어 추가 + 홈↔초간단↔꾸미기 es 양방향 연동 (0원)
+  var V = '20261231bw';   // 2026-12-31: 글로벌 양모 무대 6종 반영 — 새해·축하·안부·응원 11장 배경 교체 (생일 4장 그대로 · 5칩×4=20장 유지 · 5개국어)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -92,14 +92,14 @@
               jp: { name: 'ボスル 雪だるま', msg: 'あけましておめでとう！' },
               cn: { name: '波苏 雪人', msg: '新年快乐，万事如意！' },
               es: { name: 'Bosul muñeco de nieve', msg: '¡Feliz Año Nuevo!' } } },
-    { id: 'ny2', cat: 'newyear', name: '금복이 대박', bg: 'bg_golden',
+    { id: 'ny2', cat: 'newyear', name: '금복이 대박', bg: 'bg_wool_train',
       chars: [{ k: 'geumbok_cheer', cx: 700, size: 400 }],
       msg: '올해 대박 나세요!',
       i18n: { en: { name: 'Geumbok Jackpot', msg: 'Wishing you a big year!' },
               jp: { name: '招き猫 大吉', msg: '今年も大当たり！' },
               cn: { name: '招财猫 大吉', msg: '今年行大运！' },
               es: { name: 'Geumbok buena suerte', msg: '¡Que tengas un gran año!' } } },
-    { id: 'ny3', cat: 'newyear', name: '로지×렉스 댄스', bg: 'bg_party',
+    { id: 'ny3', cat: 'newyear', name: '로지×렉스 댄스', bg: 'bg_wool_cloud',
       chars: [{ k: 'hongmi_dance2', cx: 270, size: 392 }, { k: 'rex_dance1', cx: 672, size: 392 }],
       msg: '신나는 새해!',
       i18n: { en: { name: 'Rozy × Rex Dance', msg: 'Happy happy New Year!' },
@@ -145,28 +145,28 @@
               es: { name: 'Geumbok cumpleaños', msg: '¡Feliz cumpleaños!\n¡Mucha suerte para ti!' } } },
 
     // 🎉 축하
-    { id: 'ch1', cat: 'cheer', name: '로지×렉스 축하', bg: 'bg_party',
+    { id: 'ch1', cat: 'cheer', name: '로지×렉스 축하', bg: 'bg_wool_bakery',
       chars: [{ k: 'hongmi_dance1', cx: 270, size: 392 }, { k: 'rex_dance2', cx: 672, size: 392 }],
       msg: '진심으로 축하해요!\n최고예요!',
       i18n: { en: { name: 'Rozy × Rex Congrats', msg: "Congratulations!\nYou're the best!" },
               jp: { name: 'ロージー×レックス お祝い', msg: '心からおめでとう！\n最高だよ！' },
               cn: { name: '罗西×雷克斯 祝贺', msg: '衷心祝贺你！\n你真棒！' },
               es: { name: 'Rozy × Rex felicidades', msg: '¡Muchas felicidades!\n¡Eres el mejor!' } } },
-    { id: 'ch2', cat: 'cheer', name: '금복이 합격', bg: 'bg_spacestation',
+    { id: 'ch2', cat: 'cheer', name: '금복이 합격', bg: 'bg_wool_meadow',
       chars: [{ k: 'geumbok_sebae', cx: 700, size: 400 }],
       msg: '축하드려요!\n정말 최고예요!',
       i18n: { en: { name: 'Geumbok Passed', msg: 'Congratulations!\nYou did it!' },
               jp: { name: '招き猫 合格', msg: 'おめでとうございます！\n本当にすごい！' },
               cn: { name: '招财猫 考上了', msg: '恭喜恭喜！\n真是太棒了！' },
               es: { name: 'Geumbok aprobado', msg: '¡Felicidades!\n¡Lo lograste!' } } },
-    { id: 'ch3', cat: 'cheer', name: '판다 축하', bg: 'bg_hanok',
+    { id: 'ch3', cat: 'cheer', name: '판다 축하', bg: 'bg_wool_pine',
       chars: [{ k: 'panda_cheer', cx: 700, size: 400 }],
       msg: '축하해요!\n정말 잘했어요!',
       i18n: { en: { name: 'Panda Congrats', msg: 'Congrats!\nWell done!' },
               jp: { name: 'パンダ お祝い', msg: 'おめでとう！\nよくがんばったね！' },
               cn: { name: '熊猫 祝贺', msg: '恭喜！\n做得真棒！' },
               es: { name: 'Panda felicidades', msg: '¡Felicidades!\n¡Muy bien hecho!' } } },
-    { id: 'ch4', cat: 'cheer', name: '로지 박수', bg: 'bg_cloudtrain',
+    { id: 'ch4', cat: 'cheer', name: '로지 박수', bg: 'bg_wool_cloud',
       chars: [{ k: 'hongmi_clap', cx: 700, size: 400 }],
       msg: '짝짝짝! 축하해요!',
       i18n: { en: { name: 'Rozy Clap', msg: 'Clap clap! Congrats!' },
@@ -175,7 +175,7 @@
               es: { name: 'Rozy aplausos', msg: '¡Bravo, bravo!\n¡Felicidades!' } } },
 
     // 💛 안부
-    { id: 'hl1', cat: 'hello', name: '보슬이×뚱냥이 사랑', bg: 'bg_moon',
+    { id: 'hl1', cat: 'hello', name: '보슬이×뚱냥이 사랑', bg: 'bg_wool_beach',
       chars: [{ k: 'boya_thanks', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
       msg: '오늘도 사랑해요!',
       i18n: { en: { name: 'Bosul × Chonky Love', msg: 'Love you today, too!' },
@@ -189,7 +189,7 @@
               jp: { name: 'ロージー カフェ', msg: '元気にしてる？\n会いたいよ！' },
               cn: { name: '罗西 咖啡店', msg: '最近好吗？\n想你了！' },
               es: { name: 'Rozy café', msg: '¿Cómo estás?\n¡Te echo de menos!' } } },
-    { id: 'hl3', cat: 'hello', name: '마슈 하트', bg: 'bg_felt_cafe',
+    { id: 'hl3', cat: 'hello', name: '마슈 하트', bg: 'bg_wool_bakery',
       chars: [{ k: 'mashu_p1', cx: 700, size: 400 }],
       msg: '잘 지내죠?\n늘 건강하세요!',
       i18n: { en: { name: 'Mashu Heart', msg: 'How are you?\nStay healthy!' },
@@ -205,7 +205,7 @@
               es: { name: 'Café gatito saludo', msg: '¿Cómo estás?\n¡Que tengas un lindo día!' } } },
 
     // 💪 응원
-    { id: 'hw1', cat: 'hwaiting', name: '내일찐 화이팅', bg: 'bg_praise',
+    { id: 'hw1', cat: 'hwaiting', name: '내일찐 화이팅', bg: 'bg_wool_pine',
       chars: [{ k: 'naeiljjin_p2', cx: 700, size: 400 }],
       msg: '오늘도 화이팅!',
       i18n: { en: { name: 'Naeiljjin Fighting!', msg: 'You got this today!' },
@@ -219,14 +219,14 @@
               jp: { name: 'ロージー いちご応援', msg: 'がんばって！\nきっとうまくいくよ！' },
               cn: { name: '罗西 草莓 应援', msg: '加油！\n一定会顺利的！' },
               es: { name: 'Rozy fresa ánimo', msg: '¡Ánimo!\n¡Todo saldrá bien!' } } },
-    { id: 'hw3', cat: 'hwaiting', name: '복호랑이 응원', bg: 'bg_ocean',
+    { id: 'hw3', cat: 'hwaiting', name: '복호랑이 응원', bg: 'bg_wool_train',
       chars: [{ k: 'tiger_cheer', cx: 700, size: 400 }],
       msg: '힘차게!\n응원해요!',
       i18n: { en: { name: 'Lucky Tiger Cheer', msg: 'Go go!\nCheering for you!' },
               jp: { name: '福とら 応援', msg: '元気いっぱい！\n応援してるよ！' },
               cn: { name: '福虎 应援', msg: '振作起来！\n为你加油！' },
               es: { name: 'Tigre de la suerte ánimo', msg: '¡Con fuerza!\n¡Te mando ánimos!' } } },
-    { id: 'hw4', cat: 'hwaiting', name: '아기 엠버 응원', bg: 'bg_onsen',
+    { id: 'hw4', cat: 'hwaiting', name: '아기 엠버 응원', bg: 'bg_wool_meadow',
       chars: [{ k: 'babyember_cheer', cx: 700, size: 400 }],
       msg: '오늘도 수고했어요!\n힘내요!',
       i18n: { en: { name: 'Baby Ember Cheer', msg: 'Great job today!\nCheer up!' },
@@ -871,7 +871,8 @@
   // ============================================================
   var CARD_CHAR = { hongmi: 'hongmi', rex: 'rex', boya: 'boya7', geumbok: 'geumbok', bokdwaji: 'bokdwaji',
     chonky: 'chonky', naeiljjin: 'naeiljjin', pista: 'pista', mashu: 'mashu', tiger: 'tiger', panda: 'panda', babyember: 'babyember' };
-  var CARD_BG = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe' };
+  var CARD_BG = { felt_hanok: 'felthanok', felt_snowvillage: 'feltsnow', felt_cafe: 'feltcafe',
+    wool_meadow: 'woolmeadow', wool_pine: 'woolpine', wool_train: 'wooltrain', wool_cloud: 'woolcloud', wool_beach: 'woolbeach', wool_bakery: 'woolbakery' };
   function cardCharOf(k) { return CARD_CHAR[String(k || '').split('_')[0]] || ''; }
   function cardBgOf(bg) { var raw = String(bg || '').replace(/^bg_/, ''); return CARD_BG[raw] || raw; }
   function decoHref() {

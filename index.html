@@ -376,20 +376,7 @@
       color:#231607;
       box-shadow:0 8px 20px -10px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.45);
     }
-    /* 세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이는 [더 보기 ▾]로 스르르 펼침 */
-    .world-more{ display:inline-flex; align-items:center; gap:4px; }
-    .world-more[hidden]{ display:none; }
-    .world-more-btn{
-      flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-      min-height:34px; padding:0 11px; border-radius:999px;
-      border:1px dashed var(--line-2); background:transparent; color:var(--muted);
-      font:inherit; font-size:clamp(11.5px, 3vw, 13px); font-weight:800; letter-spacing:-.01em; line-height:1;
-      white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent;
-      transition:background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s ease;
-    }
-    .world-more-btn:hover{ color:var(--cream); background:rgba(245,238,223,.08); border-color:rgba(240,178,90,.55); }
-    .world-more-btn:active{ transform:scale(.96); }
-    .world-more-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    /* 세계 탭 — 20261231bw: 친구들 → 삑삑이 → 동화 (접기 없음 · 3탭 항상 펼침) */
 
     .grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
     .grid[hidden]{ display:none; }
@@ -849,11 +836,8 @@
         <div class="dex-title dex-title-tabs">
           <div class="world-tabs" role="tablist" aria-label="세계 고르기" data-i18n-aria="tabsAria">
             <button class="world-tab" type="button" role="tab" id="tab-oddling" data-world-tab="oddling" aria-selected="true" aria-controls="grid" data-i18n="tabOddling">친구들</button>
+            <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
             <button class="world-tab" type="button" role="tab" id="tab-fairy" data-world-tab="fairy" aria-selected="false" aria-controls="grid-fairy" tabindex="-1" data-i18n="tabFairy">동화</button>
-            <span class="world-more" id="world-more" role="presentation" hidden>
-              <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
-            </span>
-            <button class="world-more-btn" id="world-more-btn" type="button" aria-expanded="false" aria-controls="world-more" data-i18n="worldMore">더 보기 ▾</button>
           </div>
           <span class="dex-en" id="dex-en">ODDLING · 도감</span>
         </div>
@@ -2196,23 +2180,7 @@
     const DEX_EN_KEY = { oddling: 'dexEn', bbik: 'dexEnBbik', fairy: 'dexEnFairy' };
     let curWorld = 'oddling';
 
-    /* 세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이는 [더 보기 ▾]로 펼침 (?world=bbik 딥링크면 자동 펼침) */
-    const EXTRA_WORLDS = ['bbik'];
-    const worldMore = $('#world-more');
-    const worldMoreBtn = $('#world-more-btn');
-    let moreOpen = false;
-    function setMoreOpen(open) {
-      moreOpen = !!open;
-      if (worldMore) worldMore.hidden = !moreOpen;
-      if (worldMoreBtn) {
-        worldMoreBtn.setAttribute('aria-expanded', moreOpen ? 'true' : 'false');
-        worldMoreBtn.setAttribute('data-i18n', moreOpen ? 'worldLess' : 'worldMore');
-        worldMoreBtn.textContent = t(moreOpen ? 'worldLess' : 'worldMore');
-      }
-      if (!moreOpen && EXTRA_WORLDS.indexOf(curWorld) >= 0) setWorld('oddling');
-    }
-    if (worldMoreBtn) worldMoreBtn.addEventListener('click', () => setMoreOpen(!moreOpen));
-
+    /* 세계 탭 접기 — 20261231bw: 접기 버튼 제거 · 친구들 → 삑삑이 → 동화 3탭 항상 펼침 */
     function castGridOf(world) {
       if (world === 'bbik') return gridBbik;
       if (world === 'fairy') return gridFairy;
@@ -2308,7 +2276,6 @@
 
     function setWorld(w) {
       if (w !== 'oddling' && !CAST[w]) w = 'oddling';
-      if (EXTRA_WORLDS.indexOf(w) >= 0 && !moreOpen) setMoreOpen(true);
       curWorld = w;
       document.body.dataset.world = w;
       worldTabs.forEach((tb) => {
@@ -2847,7 +2814,6 @@
     bindLangUI();
     let deepWorld = '';
     try { deepWorld = (new URLSearchParams(location.search).get('world') || '').toLowerCase(); } catch (e) { deepWorld = ''; }
-    if (EXTRA_WORLDS.indexOf(deepWorld) >= 0) setMoreOpen(true);
     shuffleOddlingGrid();   /* 🎲 친구들 카드 순서를 접속할 때마다 랜덤 셔플 */
     setWorld(deepWorld || 'oddling');
     const qLang = langFromQuery();

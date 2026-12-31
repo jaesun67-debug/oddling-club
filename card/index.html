@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230av">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230av">
 <link rel="manifest" href="manifest.json?v=20261230av">
-<link rel="stylesheet" href="styles.css?v=20261231bk">
+<link rel="stylesheet" href="styles.css?v=20261231bw">
 </head>
 <body>
 
@@ -275,92 +275,107 @@
       <button id="sticker-toggle" class="sticker-toggle" type="button" aria-pressed="false" aria-controls="sticker-drawer" aria-label="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-aria="stickerToggleAria" title="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-title="stickerToggleAria"><span class="sticker-toggle-ico" aria-hidden="true">✨</span><span data-i18n="stickerToggle">스티커</span></button>
     </div>
 
-    <!-- ④ 🖼️ 배경 칩 줄 — 26종 텍스트 알약 가로 스크롤 (그림 0! · 20261229aq: 털실 한옥·니트 눈마을·펠트 카페 3 맨 앞 + 한옥~파티 5 + 구름 기차~오락실 5 + 놀이공원·우주정거장·마법 도서관·고양이 카페·딸기 농장 5 + 기존 6) -->
+    <!-- ④ 🖼️ 배경 썸네일 그리드 — 32종 (20261231bw: 글로벌 양모 무대 6종 맨 앞 · 라운드 사각형 사진 타일 6열 × 3줄 세로 스크롤 · 글씨 없는 타일 · title/aria-label 5개국어) -->
     <div class="row row-bgs">
       <div id="bg-wrap" class="bg-wrap">
         <div id="bg-strip" class="bg-strip" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolmeadow" title="꽃밭 나무다리" aria-label="배경: 꽃밭 나무다리" data-i18n-title="theme_woolmeadow" data-i18n-aria="bgWoolmeadowAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_meadow.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolpine" title="소나무 숲길" aria-label="배경: 소나무 숲길" data-i18n-title="theme_woolpine" data-i18n-aria="bgWoolpineAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_pine.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="wooltrain" title="별밤 털실 기차" aria-label="배경: 별밤 털실 기차" data-i18n-title="theme_wooltrain" data-i18n-aria="bgWooltrainAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_train.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolcloud" title="무지개 구름 마을" aria-label="배경: 무지개 구름 마을" data-i18n-title="theme_woolcloud" data-i18n-aria="bgWoolcloudAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_cloud.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolbeach" title="노을 양모 해변" aria-label="배경: 노을 양모 해변" data-i18n-title="theme_woolbeach" data-i18n-aria="bgWoolbeachAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_beach.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
+        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolbakery" title="동화 빵집" aria-label="배경: 동화 빵집" data-i18n-title="theme_woolbakery" data-i18n-aria="bgWoolbakeryAria">
+          <img class="bg-th" src="assets/bg/thumbs/bg_wool_bakery.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
+        </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="felthanok" title="털실 한옥" aria-label="배경: 털실 한옥" data-i18n-title="theme_felthanok" data-i18n-aria="bgFelthanokAria">
-          <span class="bg-nm" data-i18n="theme_felthanok">털실 한옥</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_felt_hanok.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltsnow" title="니트 눈마을" aria-label="배경: 니트 눈마을" data-i18n-title="theme_feltsnow" data-i18n-aria="bgFeltsnowAria">
-          <span class="bg-nm" data-i18n="theme_feltsnow">니트 눈마을</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_felt_snowvillage.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltcafe" title="펠트 카페" aria-label="배경: 펠트 카페" data-i18n-title="theme_feltcafe" data-i18n-aria="bgFeltcafeAria">
-          <span class="bg-nm" data-i18n="theme_feltcafe">펠트 카페</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_felt_cafe.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
-        <!-- 20261231bb: 《보슬이와 친구들》 EP.03 새 양모 배경 2종 추가 (아궁이 부엌 · 별밤 아랫목) -->
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="felthearth" title="아궁이 부엌" aria-label="배경: 아궁이 부엌" data-i18n-title="theme_felthearth" data-i18n-aria="bgFelthearthAria">
-          <span class="bg-nm" data-i18n="theme_felthearth">아궁이 부엌</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_felt_hearth.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltmoonbed" title="별밤 아랫목" aria-label="배경: 별밤 아랫목" data-i18n-title="theme_feltmoonbed" data-i18n-aria="bgFeltmoonbedAria">
-          <span class="bg-nm" data-i18n="theme_feltmoonbed">별밤 아랫목</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_felt_moonbed.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="hanok" title="신년 한옥" aria-label="배경: 신년 한옥" data-i18n-title="theme_hanok" data-i18n-aria="bgHanokAria">
-          <span class="bg-nm" data-i18n="theme_hanok">신년 한옥</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_hanok.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="ocean" title="해돋이" aria-label="배경: 해돋이" data-i18n-title="theme_ocean" data-i18n-aria="bgOceanAria">
-          <span class="bg-nm" data-i18n="theme_ocean">해돋이</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_ocean.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="golden" title="골든 야경" aria-label="배경: 골든 야경" data-i18n-title="theme_golden" data-i18n-aria="bgGoldenAria">
-          <span class="bg-nm" data-i18n="theme_golden">골든 야경</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_golden.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cafe" title="아늑한 카페" aria-label="배경: 아늑한 카페" data-i18n-title="theme_cafe" data-i18n-aria="bgCafeAria">
-          <span class="bg-nm" data-i18n="theme_cafe">아늑한 카페</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_cafe.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="party" title="불꽃 파티" aria-label="배경: 불꽃 파티" data-i18n-title="theme_party" data-i18n-aria="bgPartyAria">
-          <span class="bg-nm" data-i18n="theme_party">불꽃 파티</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_party.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cloudtrain" title="구름 기차" aria-label="배경: 구름 기차" data-i18n-title="theme_cloudtrain" data-i18n-aria="bgCloudtrainAria">
-          <span class="bg-nm" data-i18n="theme_cloudtrain">구름 기차</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_cloudtrain.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="moon" title="달나라" aria-label="배경: 달나라" data-i18n-title="theme_moon" data-i18n-aria="bgMoonAria">
-          <span class="bg-nm" data-i18n="theme_moon">달나라</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_moon.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cake" title="케이크성" aria-label="배경: 케이크성" data-i18n-title="theme_cake" data-i18n-aria="bgCakeAria">
-          <span class="bg-nm" data-i18n="theme_cake">케이크성</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_cake.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="onsen" title="눈밭 온천" aria-label="배경: 눈밭 온천" data-i18n-title="theme_onsen" data-i18n-aria="bgOnsenAria">
-          <span class="bg-nm" data-i18n="theme_onsen">눈밭 온천</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_onsen.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="arcade" title="오락실" aria-label="배경: 오락실" data-i18n-title="theme_arcade" data-i18n-aria="bgArcadeAria">
-          <span class="bg-nm" data-i18n="theme_arcade">오락실</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_arcade.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="themepark" title="놀이공원" aria-label="배경: 놀이공원" data-i18n-title="theme_themepark" data-i18n-aria="bgThemeparkAria">
-          <span class="bg-nm" data-i18n="theme_themepark">놀이공원</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_themepark.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="spacestation" title="우주정거장" aria-label="배경: 우주정거장" data-i18n-title="theme_spacestation" data-i18n-aria="bgSpacestationAria">
-          <span class="bg-nm" data-i18n="theme_spacestation">우주정거장</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_spacestation.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="library" title="마법 도서관" aria-label="배경: 마법 도서관" data-i18n-title="theme_library" data-i18n-aria="bgLibraryAria">
-          <span class="bg-nm" data-i18n="theme_library">마법 도서관</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_library.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="catcafe" title="고양이 카페" aria-label="배경: 고양이 카페" data-i18n-title="theme_catcafe" data-i18n-aria="bgCatcafeAria">
-          <span class="bg-nm" data-i18n="theme_catcafe">고양이 카페</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_catcafe.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="strawberry" title="딸기 농장" aria-label="배경: 딸기 농장" data-i18n-title="theme_strawberry" data-i18n-aria="bgStrawberryAria">
-          <span class="bg-nm" data-i18n="theme_strawberry">딸기 농장</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_strawberry.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="true" data-theme="newyear" title="새해" aria-label="배경: 새해" data-i18n-title="theme_newyear" data-i18n-aria="bgNewyearAria">
-          <span class="bg-nm" data-i18n="theme_newyear">새해</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_newyear.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="winter" title="눈꽃마을" aria-label="배경: 눈꽃마을" data-i18n-title="theme_winter" data-i18n-aria="bgWinterAria">
-          <span class="bg-nm" data-i18n="theme_winter">눈꽃마을</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_winter.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="spring" title="벚꽃" aria-label="배경: 벚꽃" data-i18n-title="theme_spring" data-i18n-aria="bgSpringAria">
-          <span class="bg-nm" data-i18n="theme_spring">벚꽃</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_spring.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을" data-i18n-title="theme_cheer" data-i18n-aria="bgCheerAria">
-          <span class="bg-nm" data-i18n="theme_cheer">무지개 마을</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_cheer.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria">
-          <span class="bg-nm" data-i18n="theme_birthday">버섯 궁전</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_birthday.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲" data-i18n-title="theme_praise" data-i18n-aria="bgPraiseAria">
-          <span class="bg-nm" data-i18n="theme_praise">마법의 숲</span>
+          <img class="bg-th" src="assets/bg/thumbs/bg_praise.webp?v=20261231bw" alt="" width="192" height="144" loading="lazy" decoding="async">
         </button>
         </div>
-        <button id="bg-prev" class="strip-nav prev" type="button" aria-label="이전 배경" data-i18n-aria="bgPrevAria" hidden>‹</button>
-        <button id="bg-next" class="strip-nav next" type="button" aria-label="다음 배경" data-i18n-aria="bgNextAria" hidden>›</button>
       </div>
     </div>
 
@@ -531,7 +546,7 @@
 </div>
 
 <script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261231bv"></script>
+<script src="app.js?v=20261231bw"></script>
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
