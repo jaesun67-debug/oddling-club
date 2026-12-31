@@ -1,4 +1,5 @@
 {
+  "version": "20261231bz",
   "type": "mp4",
   "src": "assets/featured_demo.mp4",
   "webm": "assets/featured_demo.webm",
@@ -13,7 +14,29 @@
 
   "videos": [
     {
-      "slot": 1,
+      "id": "bosul_ep01",
+      "status": "live",
+      "type": "youtube",
+      "series": "bosul",
+      "ep": 1,
+      "aspect": "16:9",
+      "youtube": "Upap9AcCNZo",
+      "poster": "assets/ep01_bosul_thumb.webp",
+      "thumb": "assets/ep01_bosul_chip.webp",
+      "link": "https://www.youtube.com/watch?v=Upap9AcCNZo",
+      "badge": "EP.01",
+      "title": "《보슬이와 친구들》 EP.01 — 술래잡기 까꿍!",
+      "subtitle": "양모펠트 한옥 스톱모션 · 69초",
+      "loc": {
+        "ko": { "badge": "EP.01", "title": "보슬이와 친구들 — 술래잡기 까꿍!", "subtitle": "양모펠트 한옥 스톱모션 · 69초", "linkLabel": "YouTube에서 보기" },
+        "en": { "badge": "EP.01", "title": "Bosul & Friends — Peekaboo! Hide & Seek", "subtitle": "Wool felt hanok stop-motion · 69s", "linkLabel": "Watch on YouTube" },
+        "es": { "badge": "EP.01", "title": "Bosul y sus amigos — ¡Cucú! Escondite", "subtitle": "Stop-motion de fieltro de lana · 69 s", "linkLabel": "Ver en YouTube" },
+        "ja": { "badge": "EP.01", "title": "ボスルとなかまたち — ばあ！かくれんぼ", "subtitle": "羊毛フェルトの韓屋ストップモーション・69秒", "linkLabel": "YouTubeで見る" },
+        "zh": { "badge": "EP.01", "title": "波苏和朋友们 — 躲猫猫 捉迷藏！", "subtitle": "羊毛毡韩屋定格动画 · 69 秒", "linkLabel": "在 YouTube 观看" }
+      }
+    },
+    {
+      "id": "ember_spark",
       "status": "live",
       "type": "mp4",
       "aspect": "16:9",
@@ -28,7 +51,7 @@
       "linkLabel": "More on @OddlingClub"
     },
     {
-      "slot": 2,
+      "id": "commute_snow",
       "status": "live",
       "type": "mp4",
       "aspect": "9:16",
@@ -43,7 +66,7 @@
       "linkLabel": "Watch on @OddlingClub"
     },
     {
-      "slot": 3,
+      "id": "duo_rain_ember",
       "status": "live",
       "type": "mp4",
       "aspect": "9:16",
@@ -58,22 +81,7 @@
       "linkLabel": "More on @OddlingClub"
     },
     {
-      "slot": 4,
-      "status": "live",
-      "type": "mp4",
-      "aspect": "9:16",
-      "src": "assets/videos/04_duo2_sticky_kiss.mp4",
-      "webm": "assets/videos/04_duo2_sticky_kiss.webm",
-      "poster": "assets/posters/04_duo2_sticky_kiss.jpg",
-      "thumb": "assets/posters/04_duo2_sticky_kiss.jpg",
-      "badge": "RELAY DUO 2",
-      "title": "딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)",
-      "subtitle": "Relay DUO · 9.6초 · 480p",
-      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
-      "linkLabel": "More on @OddlingClub"
-    },
-    {
-      "slot": 5,
+      "id": "pino_waltz",
       "status": "live",
       "type": "mp4",
       "aspect": "16:9",
@@ -88,7 +96,7 @@
       "linkLabel": "More on @OddlingClub"
     },
     {
-      "slot": 6,
+      "id": "hongmi_2027",
       "status": "live",
       "type": "mp4",
       "aspect": "16:9",
@@ -99,6 +107,22 @@
       "badge": "2027 NEW YEAR",
       "title": "홍미 2027 새해 인사",
       "subtitle": "2027 정미년 붉은 아기 양 · 한복 12포즈 · 20초 · 480p",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub"
+    },
+    {
+      "id": "sticky_kiss",
+      "status": "live",
+      "hidden": true,
+      "type": "mp4",
+      "aspect": "9:16",
+      "src": "assets/videos/04_duo2_sticky_kiss.mp4",
+      "webm": "assets/videos/04_duo2_sticky_kiss.webm",
+      "poster": "assets/posters/04_duo2_sticky_kiss.jpg",
+      "thumb": "assets/posters/04_duo2_sticky_kiss.jpg",
+      "badge": "RELAY DUO 2",
+      "title": "딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)",
+      "subtitle": "Relay DUO · 9.6초 · 480p",
       "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
       "linkLabel": "More on @OddlingClub"
     }

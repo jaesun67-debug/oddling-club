@@ -228,6 +228,18 @@
     /* vertical (9:16) shorts: the stage becomes a phone-shaped portrait player */
     .stage.is-vertical{ width:min(100%, clamp(220px, 62vw, 300px)); aspect-ratio:9 / 16; }
     .stage.is-vertical video{ object-fit:contain; }
+    /* 🐑 20261231bz: 《보슬이와 친구들》 EP.01 유튜브 16:9 — 부모님이 아이에게 틀어 주기 좋게 컨테이너 전폭으로 최대한 크게 */
+    .stage.is-wide{ width:100%; max-width:1000px; border-radius:20px; }
+    .stage .yt-poster{
+      position:absolute; inset:0; width:100%; height:100%; z-index:0;
+      object-fit:cover; display:block; pointer-events:none;
+    }
+    .stage iframe.yt-frame{ z-index:1; }
+    @media (max-width:600px){
+      /* 휴대폰: 좌우 여백 최소화 — 영상이 화면 폭을 거의 꽉 채운다 */
+      .hero{ padding-left:8px; padding-right:8px; }
+      .stage.is-wide{ border-radius:14px; }
+    }
     .v-bg{
       position:absolute; inset:-8%; width:116%; height:116%; z-index:0;
       object-fit:cover; filter:blur(26px) brightness(.4) saturate(1.1);
@@ -325,7 +337,17 @@
     }
 
     /* 영상 아래에는 유튜브 링크 1줄만 (라벨·제목·부제 제거) */
-    .feat-meta{ margin-top:14px; margin-bottom:2px; display:flex; flex-direction:column; align-items:center; max-width:620px; }
+    .feat-meta{ margin-top:14px; margin-bottom:2px; display:flex; flex-direction:column; align-items:center; max-width:min(100%, 760px); }
+    /* 🐑 EP.01 등 유튜브 에피소드: 작은 뱃지(EP.01) + 한 줄 타이틀 (5개국어) */
+    .feat-head{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .feat-head[hidden]{ display:none; }
+    .feat-badge{
+      display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px;
+      background:linear-gradient(180deg, var(--gold-b), var(--gold-d)); color:#231607;
+      font-size:11.5px; font-weight:900; letter-spacing:.02em; line-height:1; white-space:nowrap;
+      box-shadow:0 6px 14px -8px rgba(240,178,90,.8), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .feat-title{ font-size:clamp(12.5px, 3.4vw, 15px); font-weight:800; color:var(--cream); letter-spacing:-.01em; line-height:1.35; word-break:keep-all; }
     .feat-links{ margin-top:0; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap; white-space:nowrap; }
     .feat-links:empty{ display:none; }
     .feat-sep{ font-size:12px; color:var(--muted-2); line-height:1; }
@@ -825,6 +847,10 @@
       <div class="chips" id="chips" role="group" aria-label="캐릭터 동영상 고르기" data-i18n-aria="chipsAria"></div>
 
       <div class="feat-meta">
+        <div class="feat-head" id="feat-head" hidden>
+          <span class="feat-badge notranslate" id="feat-badge"></span>
+          <span class="feat-title" id="feat-title"></span>
+        </div>
         <div class="feat-links" id="feat-links"></div>
       </div>
     </section>
@@ -1924,43 +1950,44 @@
       }
     };
 
+    /* 20261231bz: 슬롯 번호가 아니라 고정 id(featured.json videos[].id)로 찾는다 — EP.02~10이 앞에 끼어도 5개국어 제목이 안 밀린다 */
     const VIDEO_I18N = {
-      1: {
+      ember_spark: {
         ko: { title: "Oddling Club — Ember's Spark-Spark Dance", subtitle: '오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개' },
         en: { title: "Oddling Club — Ember's Spark-Spark Dance", subtitle: 'Opening V3 + Paper-Cut Dance (23.6s) · New EMBER debut' },
         es: { title: 'Oddling Club — El baile chispeante de Ember', subtitle: 'Apertura V3 + baile de papel recortado (23.6s) · ¡Nuevo EMBER!' },
         ja: { title: 'Oddling Club — エンバーのキラキラダンス', subtitle: 'オープニング V3 + 紙切りダンス（23.6秒）・新 EMBER 初公開' },
         zh: { title: 'Oddling Club — 恩柏的闪闪舞', subtitle: '开场 V3 + 剪纸舞（23.6秒）· 新 EMBER 首次亮相' }
       },
-      2: {
+      commute_snow: {
         ko: { title: '출근길 눈싸움 — Oddlings Caught on My Snowy Morning Commute!', subtitle: '5컷 17초 · 480p' },
         en: { title: 'Snowball Fight on the Way to Work — Oddlings on My Snowy Commute!', subtitle: '5 cuts · 17s · 480p' },
         es: { title: '¡Guerra de bolas de nieve de camino al trabajo!', subtitle: '5 cortes · 17s · 480p' },
         ja: { title: '通勤路の雪合戦！', subtitle: '5カット・17秒・480p' },
         zh: { title: '上班路上的打雪仗！', subtitle: '5 镜 · 17秒 · 480p' }
       },
-      3: {
+      duo_rain_ember: {
         ko: { title: '비 맞은 숯불! — Rain on the Ember! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5초 · 480p' },
         en: { title: 'Rain on the Ember! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5s · 480p' },
         es: { title: '¡Lluvia sobre la brasa! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5s · 480p' },
         ja: { title: '雨にうたれた炭火！(EMBER × NIMBO)', subtitle: 'Relay DUO・11.5秒・480p' },
         zh: { title: '被雨淋湿的炭火！(EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5秒 · 480p' }
       },
-      4: {
+      sticky_kiss: {
         ko: { title: '딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6초 · 480p' },
         en: { title: 'Sticky Kiss! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6s · 480p' },
         es: { title: '¡Besito pegajoso! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6s · 480p' },
         ja: { title: 'くっつきキッス！(PINO × SEALO)', subtitle: 'Relay DUO・9.6秒・480p' },
         zh: { title: '粘在一起的亲亲！(PINO × SEALO)', subtitle: 'Relay DUO · 9.6秒 · 480p' }
       },
-      5: {
+      pino_waltz: {
         ko: { title: '피노의 태엽 왈츠 (V3 선명)', subtitle: '율동 8포즈 · 4개 세계 · 2.5D 종이 디오라마 (41초)' },
         en: { title: "Pino's Wind-Up Waltz", subtitle: '33 poses · 4 worlds · 2.5D paper diorama (41s)' },
         es: { title: 'El Vals de Pino', subtitle: '33 poses · 4 mundos · diorama de papel 2.5D (41s)' },
         ja: { title: 'ピノのぜんまいワルツ', subtitle: '33ポーズ・4つの世界・2.5D紙ジオラマ (41秒)' },
         zh: { title: '皮诺的发条华尔兹', subtitle: '33个动作 · 4个世界 · 2.5D纸雕剧场 (41秒)' }
       },
-      6: {
+      hongmi_2027: {
         ko: { title: '홍미 2027 새해 인사', subtitle: '2027 정미년 붉은 아기 양 · 한복 12포즈 · 20초 · 480p' },
         en: { title: "Hongmi's 2027 New Year", subtitle: '2027 Red Baby Sheep · 12 hanbok poses · 20s · 480p' },
         es: { title: 'Año Nuevo 2027 de Hongmi', subtitle: 'Ovejita Roja 2027 · 12 poses con hanbok · 20s · 480p' },
@@ -2017,11 +2044,15 @@
     }
     function locOf(o) { return o.loc[lang] || o.loc.ko; }
     function localizeSlot(v) {
-      const z = (v.loc && (v.loc[lang] || v.loc.ko)) || (VIDEO_I18N[v.slot] || {})[lang];
+      const vi = VIDEO_I18N[v.id] || {};
+      const z = (v.loc && (v.loc[lang] || v.loc.ko)) || vi[lang] || vi.ko || (VIDEO_I18N[v.slot] || {})[lang];
       const isWatch = /watch/i.test(v.linkLabel || '');
       const ll = t(isWatch ? 'linkWatch' : 'linkMore');
       if (!z) return Object.assign({}, v, { linkLabel: ll });
-      return Object.assign({}, v, { title: z.title || v.title, subtitle: z.subtitle || v.subtitle, linkLabel: ll });
+      return Object.assign({}, v, {
+        title: z.title || v.title, subtitle: z.subtitle || v.subtitle,
+        badge: z.badge || v.badge, linkLabel: z.linkLabel || ll
+      });
     }
     function localizeGrid() {
       $$('.card').forEach((card) => {
@@ -2346,19 +2377,159 @@
        - status:"soon" 슬롯: 깔끔한 "곧 공개" 캐릭터 예고 카드
        - 영상 교체는 featured.json 의 videos[] 항목만 바꾸면 됩니다.
        ===================================================================== */
+    /* featured.json 을 못 불러올 때(file:// · 오프라인) 쓰는 기본값 — featured.json 과 같은 구조(featured.json 과 함께 갱신) */
     const FEATURED_FALLBACK = {
-      type: 'mp4', src: 'assets/featured_demo.mp4', webm: 'assets/featured_demo.webm',
-      youtube: 'Jn2IU7pMn3U', poster: 'assets/featured_poster.jpg', aspect: 'auto',
-      badge: 'NEW · Watch & Dance!', title: "Oddling Club — Ember's Spark-Spark Dance",
-      subtitle: '오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개',
-      link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub',
-      videos: [
-        { slot: 1, status: 'live', type: 'mp4', aspect: '16:9', src: 'assets/featured_demo.mp4', webm: 'assets/featured_demo.webm', poster: 'assets/posters/01_ember_spark_spark.jpg', thumb: 'assets/posters/01_ember_spark_spark.jpg', badge: 'NEW · Watch & Dance!', title: "Oddling Club — Ember's Spark-Spark Dance", subtitle: '오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개', link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub' },
-        { slot: 2, status: 'live', type: 'mp4', aspect: '9:16', src: 'assets/videos/02_commute_snow.mp4', webm: 'assets/videos/02_commute_snow.webm', poster: 'assets/posters/02_commute_snow.jpg', thumb: 'assets/posters/02_commute_snow.jpg', badge: 'SHORTS · 17s', title: '출근길 눈싸움 — Oddlings Caught on My Snowy Morning Commute!', subtitle: '5컷 17초 · 480p', link: 'https://www.youtube.com/shorts/NFsM59konp4', linkLabel: 'Watch on @OddlingClub' },
-        { slot: 3, status: 'live', type: 'mp4', aspect: '9:16', src: 'assets/videos/03_duo_rain_ember.mp4', webm: 'assets/videos/03_duo_rain_ember.webm', poster: 'assets/posters/03_duo_rain_ember.jpg', thumb: 'assets/posters/03_duo_rain_ember.jpg', badge: 'RELAY DUO 1', title: '비 맞은 숯불! — Rain on the Ember! (EMBER × NIMBO)', subtitle: 'Relay DUO · 11.5초 · 480p', link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub' },
-        { slot: 4, status: 'live', type: 'mp4', aspect: '9:16', src: 'assets/videos/04_duo2_sticky_kiss.mp4', webm: 'assets/videos/04_duo2_sticky_kiss.webm', poster: 'assets/posters/04_duo2_sticky_kiss.jpg', thumb: 'assets/posters/04_duo2_sticky_kiss.jpg', badge: 'RELAY DUO 2', title: '딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)', subtitle: 'Relay DUO · 9.6초 · 480p', link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub' },
-        { slot: 5, status: 'live', type: 'mp4', aspect: '16:9', src: 'assets/videos/06_pinos_wind_up_waltz_v3_sharp.mp4', webm: 'assets/videos/06_pinos_wind_up_waltz_v3_sharp.webm', poster: 'assets/posters/06_pinos_wind_up_waltz_v3_sharp.jpg', thumb: 'assets/posters/06_pinos_wind_up_waltz_v3_sharp.jpg', badge: 'PINO · V3 SHARP', title: '피노의 태엽 왈츠 (V3 선명)', subtitle: '율동 8포즈 · 4개 세계 · 2.5D 종이 디오라마 (41초)', link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub' },
-        { slot: 6, status: 'live', type: 'mp4', aspect: '16:9', src: 'assets/videos/06_hongmi_2027_newyear.mp4', webm: 'assets/videos/06_hongmi_2027_newyear.webm', poster: 'assets/posters/06_hongmi_2027_newyear.jpg', thumb: 'assets/posters/06_hongmi_2027_newyear.jpg', badge: '2027 NEW YEAR', title: '홍미 2027 새해 인사', subtitle: '2027 정미년 붉은 아기 양 · 한복 12포즈 · 20초 · 480p', link: 'https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow', linkLabel: 'More on @OddlingClub' }
+      "version": "20261231bz",
+      "type": "mp4",
+      "src": "assets/featured_demo.mp4",
+      "webm": "assets/featured_demo.webm",
+      "youtube": "Jn2IU7pMn3U",
+      "poster": "assets/featured_poster.jpg",
+      "aspect": "auto",
+      "badge": "NEW · Watch & Dance!",
+      "title": "Oddling Club — Ember's Spark-Spark Dance",
+      "subtitle": "오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개",
+      "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+      "linkLabel": "More on @OddlingClub",
+      "videos": [
+        {
+          "id": "bosul_ep01",
+          "status": "live",
+          "type": "youtube",
+          "series": "bosul",
+          "ep": 1,
+          "aspect": "16:9",
+          "youtube": "Upap9AcCNZo",
+          "poster": "assets/ep01_bosul_thumb.webp",
+          "thumb": "assets/ep01_bosul_chip.webp",
+          "link": "https://www.youtube.com/watch?v=Upap9AcCNZo",
+          "badge": "EP.01",
+          "title": "《보슬이와 친구들》 EP.01 — 술래잡기 까꿍!",
+          "subtitle": "양모펠트 한옥 스톱모션 · 69초",
+          "loc": {
+            "ko": {
+              "badge": "EP.01",
+              "title": "보슬이와 친구들 — 술래잡기 까꿍!",
+              "subtitle": "양모펠트 한옥 스톱모션 · 69초",
+              "linkLabel": "YouTube에서 보기"
+            },
+            "en": {
+              "badge": "EP.01",
+              "title": "Bosul & Friends — Peekaboo! Hide & Seek",
+              "subtitle": "Wool felt hanok stop-motion · 69s",
+              "linkLabel": "Watch on YouTube"
+            },
+            "es": {
+              "badge": "EP.01",
+              "title": "Bosul y sus amigos — ¡Cucú! Escondite",
+              "subtitle": "Stop-motion de fieltro de lana · 69 s",
+              "linkLabel": "Ver en YouTube"
+            },
+            "ja": {
+              "badge": "EP.01",
+              "title": "ボスルとなかまたち — ばあ！かくれんぼ",
+              "subtitle": "羊毛フェルトの韓屋ストップモーション・69秒",
+              "linkLabel": "YouTubeで見る"
+            },
+            "zh": {
+              "badge": "EP.01",
+              "title": "波苏和朋友们 — 躲猫猫 捉迷藏！",
+              "subtitle": "羊毛毡韩屋定格动画 · 69 秒",
+              "linkLabel": "在 YouTube 观看"
+            }
+          }
+        },
+        {
+          "id": "ember_spark",
+          "status": "live",
+          "type": "mp4",
+          "aspect": "16:9",
+          "src": "assets/featured_demo.mp4",
+          "webm": "assets/featured_demo.webm",
+          "poster": "assets/posters/01_ember_spark_spark.jpg",
+          "thumb": "assets/posters/01_ember_spark_spark.jpg",
+          "badge": "NEW · Watch & Dance!",
+          "title": "Oddling Club — Ember's Spark-Spark Dance",
+          "subtitle": "오프닝 V3 + 종이오림 댄스 (23.6s) · 새 EMBER 첫 공개",
+          "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+          "linkLabel": "More on @OddlingClub"
+        },
+        {
+          "id": "commute_snow",
+          "status": "live",
+          "type": "mp4",
+          "aspect": "9:16",
+          "src": "assets/videos/02_commute_snow.mp4",
+          "webm": "assets/videos/02_commute_snow.webm",
+          "poster": "assets/posters/02_commute_snow.jpg",
+          "thumb": "assets/posters/02_commute_snow.jpg",
+          "badge": "SHORTS · 17s",
+          "title": "출근길 눈싸움 — Oddlings Caught on My Snowy Morning Commute!",
+          "subtitle": "5컷 17초 · 480p",
+          "link": "https://www.youtube.com/shorts/NFsM59konp4",
+          "linkLabel": "Watch on @OddlingClub"
+        },
+        {
+          "id": "duo_rain_ember",
+          "status": "live",
+          "type": "mp4",
+          "aspect": "9:16",
+          "src": "assets/videos/03_duo_rain_ember.mp4",
+          "webm": "assets/videos/03_duo_rain_ember.webm",
+          "poster": "assets/posters/03_duo_rain_ember.jpg",
+          "thumb": "assets/posters/03_duo_rain_ember.jpg",
+          "badge": "RELAY DUO 1",
+          "title": "비 맞은 숯불! — Rain on the Ember! (EMBER × NIMBO)",
+          "subtitle": "Relay DUO · 11.5초 · 480p",
+          "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+          "linkLabel": "More on @OddlingClub"
+        },
+        {
+          "id": "pino_waltz",
+          "status": "live",
+          "type": "mp4",
+          "aspect": "16:9",
+          "src": "assets/videos/06_pinos_wind_up_waltz_v3_sharp.mp4",
+          "webm": "assets/videos/06_pinos_wind_up_waltz_v3_sharp.webm",
+          "poster": "assets/posters/06_pinos_wind_up_waltz_v3_sharp.jpg",
+          "thumb": "assets/posters/06_pinos_wind_up_waltz_v3_sharp.jpg",
+          "badge": "PINO · V3 SHARP",
+          "title": "피노의 태엽 왈츠 (V3 선명)",
+          "subtitle": "율동 8포즈 · 4개 세계 · 2.5D 종이 디오라마 (41초)",
+          "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+          "linkLabel": "More on @OddlingClub"
+        },
+        {
+          "id": "hongmi_2027",
+          "status": "live",
+          "type": "mp4",
+          "aspect": "16:9",
+          "src": "assets/videos/06_hongmi_2027_newyear.mp4",
+          "webm": "assets/videos/06_hongmi_2027_newyear.webm",
+          "poster": "assets/posters/06_hongmi_2027_newyear.jpg",
+          "thumb": "assets/posters/06_hongmi_2027_newyear.jpg",
+          "badge": "2027 NEW YEAR",
+          "title": "홍미 2027 새해 인사",
+          "subtitle": "2027 정미년 붉은 아기 양 · 한복 12포즈 · 20초 · 480p",
+          "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+          "linkLabel": "More on @OddlingClub"
+        },
+        {
+          "id": "sticky_kiss",
+          "status": "live",
+          "hidden": true,
+          "type": "mp4",
+          "aspect": "9:16",
+          "src": "assets/videos/04_duo2_sticky_kiss.mp4",
+          "webm": "assets/videos/04_duo2_sticky_kiss.webm",
+          "poster": "assets/posters/04_duo2_sticky_kiss.jpg",
+          "thumb": "assets/posters/04_duo2_sticky_kiss.jpg",
+          "badge": "RELAY DUO 2",
+          "title": "딱 붙은 뽀뽀! — Sticky Kiss! (PINO × SEALO)",
+          "subtitle": "Relay DUO · 9.6초 · 480p",
+          "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
+          "linkLabel": "More on @OddlingClub"
+        }
       ]
     };
 
@@ -2391,19 +2562,24 @@
         ]
       },
     };
-    /* fairy 탭은 oddling 슬롯을 재사용: 1번(오프닝 V3+종이오림 댄스) · 5번(피노의 태엽 왈츠 2.5D 종이 디오라마) */
-    const FAIRY_FROM_ODDLING = [0, 4];
+    /* fairy 탭은 oddling 슬롯을 재사용: 오프닝 V3+종이오림 댄스 · 피노의 태엽 왈츠 2.5D 종이 디오라마
+       · 20261231bz: 슬롯 번호(0,4) 대신 고정 id로 찾는다 — EP.01이 맨 앞에 들어와도 동화 탭은 그대로 */
+    const FAIRY_FROM_ODDLING = ['ember_spark', 'pino_waltz'];
+    const FAIRY_FROM_ODDLING_LEGACY = [1, 4];   /* id가 없는 예전 featured.json용(예전 1번·5번 = 인덱스 0·4) */
 
     const stage    = $('#feat-stage');
     const chipsEl  = $('#chips');
     const linksEl  = $('#feat-links');
+    const headEl   = $('#feat-head');
+    const badgeEl  = $('#feat-badge');
+    const titleEl  = $('#feat-title');
     const soundBtn = $('#feat-sound');
     const soundTxt = $('#feat-sound-txt');
     const soundIco = $('#feat-sound-ico');
     const playBtn  = $('#feat-play');
 
     let slots = [];
-    let oddlingSlots = [];   /* featured.json 원본 6슬롯 (oddling 탭 전용 · 무변경) */
+    let oddlingSlots = [];   /* featured.json 원본 슬롯 (oddling 탭 전용) */
     let curSlot = -1;
     let video = null;
     let soundOn = false;
@@ -2418,7 +2594,8 @@
         link: cfg.link, linkLabel: cfg.linkLabel
       };
       if (Array.isArray(cfg.videos) && cfg.videos.length) {
-        return cfg.videos.map((v, i) => {
+        /* hidden:true 는 목록에서 빼고 JSON에만 보관(나중에 EP.02~10을 끼워 넣기 쉽게) */
+        return cfg.videos.filter((v) => v && v.hidden !== true && v.status !== 'hidden').map((v, i) => {
           if (v && v.status === 'soon') return Object.assign({ slot: i + 1 }, v);
           return Object.assign({ slot: i + 1, status: 'live' }, base, v || {});
         });
@@ -2471,8 +2648,9 @@
         } catch (err) {}
       }
       if (stageObserver) { stageObserver.disconnect(); stageObserver = null; }
-      $$('video, .teaser, .v-bg', stage).forEach(n => n.remove());
-      stage.classList.remove('is-vertical');
+      $$('video, iframe, .yt-poster, .teaser, .v-bg', stage).forEach(n => n.remove());
+      stage.classList.remove('is-vertical', 'is-wide');
+      playBtn.onclick = null;
       video = null;
       resumedByView = false;
       userStarted = false;
@@ -2480,6 +2658,16 @@
 
     function setMeta(v) {
       linksEl.innerHTML = '';
+      /* 🐑 20261231bz: 유튜브 에피소드(EP.01~)면 영상 아래 작은 뱃지 + 한 줄 타이틀 (5개국어) */
+      const isYt = v.type === 'youtube' && !!v.youtube;
+      if (headEl) {
+        headEl.hidden = !isYt;
+        if (isYt) {
+          badgeEl.textContent = v.badge || '';
+          badgeEl.hidden = !v.badge;
+          titleEl.textContent = v.title || '';
+        }
+      }
       /* 편의점 삑삑이 탭: 대표 영상 아래에 해당 세계의 YouTube · Instagram 링크 1줄 */
       if (curWorld !== 'oddling' && CAST[curWorld]) {
         const w = CAST[curWorld];
@@ -2559,6 +2747,41 @@
       if (v.status === 'soon') {
         soundBtn.hidden = true;
         stage.insertBefore(buildTeaser(v), playBtn);
+        return;
+      }
+
+      /* 🐑 20261231bz: 《보슬이와 친구들》 EP.01 등 유튜브 공식 임베드
+         · 클릭 전: 작은 썸네일(B안) + 투명 순백 ▶ 만 (mp4·유튜브 요청 0바이트 · 초고속 로딩)
+         · 클릭 후: 그 자리에서 youtube.com/embed/<id> 재생 → 홈에서 봐도 유튜브 조회수·구독으로 그대로 쌓인다 */
+      if (v.type === 'youtube' && v.youtube) {
+        soundBtn.hidden = true;
+        stage.classList.add('is-wide');
+        const poster = document.createElement('img');
+        poster.className = 'yt-poster swap';
+        poster.src = v.poster || v.thumb || ('https://i.ytimg.com/vi/' + encodeURIComponent(v.youtube) + '/maxresdefault.jpg');
+        poster.alt = v.title || 'YouTube';
+        poster.decoding = 'async';
+        poster.setAttribute('fetchpriority', 'high');
+        stage.insertBefore(poster, playBtn);
+        playBtn.hidden = false;
+        playBtn.onclick = () => {
+          if (stage.querySelector('iframe.yt-frame')) return;
+          userStarted = true;
+          const f = document.createElement('iframe');
+          f.className = 'yt-frame swap';
+          f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.youtube) + '?autoplay=1&rel=0&playsinline=1';
+          f.title = v.title || 'YouTube video';
+          f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+          f.setAttribute('allowfullscreen', '');
+          f.setAttribute('frameborder', '0');
+          /* YouTube 조회수 정상 집계 필수 — referrer 전달 */
+          f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          f.loading = 'eager';
+          stage.insertBefore(f, playBtn);
+          playBtn.hidden = true;
+          playBtn.onclick = null;
+          poster.remove();
+        };
         return;
       }
 
@@ -2659,9 +2882,12 @@
     function featuredSlotsFor(w) {
       if (w === 'oddling') return oddlingSlots;
       if (w === 'fairy') {
-        const need = Math.max.apply(null, FAIRY_FROM_ODDLING) + 1;
+        /* 20261231bz: 고정 id로 찾는다 — EP.01이 앞에 끼어도 동화 탭은 오프닝 댄스 + 피노 왈츠 그대로 */
+        const picked = FAIRY_FROM_ODDLING.map((id) => oddlingSlots.find((s) => s.id === id)).filter(Boolean);
+        if (picked.length === FAIRY_FROM_ODDLING.length) return picked.map((s) => Object.assign({}, s));
+        const need = Math.max.apply(null, FAIRY_FROM_ODDLING_LEGACY) + 1;
         if (oddlingSlots.length < need) return [];
-        return FAIRY_FROM_ODDLING.map((i) => Object.assign({}, oddlingSlots[i]));
+        return FAIRY_FROM_ODDLING_LEGACY.map((i) => Object.assign({}, oddlingSlots[i]));
       }
       const wf = WORLD_FEATURED[w];
       if (!wf) return [];
