@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bm';   // 2026-12-31: /card/easy/ 영상 3총사 플레이 버튼 → 유튜브식 반투명 흰 ▶ (0원)
+  var V = '20261231bn';   // 2026-12-31: /card/easy/ 2027 새해 인사 영상 돈벼락 2편(금복이·통실이) 추가 → 3+2 배치 (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -940,11 +940,12 @@
   });
 
   // ============================================================
-  // 8-B. 🎬 2027 새해 인사 영상 3총사 (보슬이 · 로지 · 통실이) — 20261231bl [한글 | EN] 토글 · 0원
+  // 8-B. 🎬 2027 새해 인사 영상 5편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 통실이 돈벼락) — 20261231bn (3+2 배치 · [한글 | EN] 토글 · 0원)
   //   · 맨 위 hero 썸네일 탭 → 오버레이 플레이어 (preload="none" · 열 때만 로드 · 음소거 토글)
   //   · 카톡 1탭: Kakao.Share.sendDefault (선택한 캐릭터 썸네일 + ?v= 딥링크)
   //   · 저장: Android Web Share(파일) 우선 → <a download> 폴백 · 카톡 인앱은 크롬 열기 안내 한 줄
-  //   · ?v=bosul|rozy|tongsil 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
+  //   · ?v=bosul|rozy|tongsil|geumbok|tongsil_gold 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
+  //   · 💰 돈벼락 2편은 한글 영상만 있다 → EN 모드에서도 같은 영상·썸네일을 쓰고 UI·버튼·공유 문구만 영어
   // ============================================================
   var NY_BASE = 'https://oddlingclub.com/card/easy/';
   // 🌍 20261231bl: 한글(ko) · English(en) 두 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
@@ -957,20 +958,30 @@
       en: { name: 'Rozy', sub: 'Wink + New Year hello', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: 'Rozy_2027_Happy_New_Year.mp4', photoFile: 'Rozy_2027_Happy_New_Year_photo.jpg' } },
     tongsil: { id: 'tongsil', w: 720, h: 1280,
       ko: { name: '통실이', sub: '폴짝! 새해 인사', video: 'ny/tongsil_2027.mp4', thumb: 'ny/tongsil_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_2027.jpg', file: '통실이_2027_새해인사.mp4', photoFile: '통실이_2027_새해인사_사진.jpg' },
-      en: { name: 'Tongsil', sub: 'Hop! New Year hello', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'Tongsil_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_2027_Happy_New_Year_photo.jpg' } }
+      en: { name: 'Tongsil', sub: 'Hop! New Year hello', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'Tongsil_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_2027_Happy_New_Year_photo.jpg' } },
+    // 💰 20261231bn: 돈벼락 2편 — 카톡본 540×960 · 10s · 영상·포스터·썸네일 모두 한글판 1벌 (EN 도 같은 파일)
+    geumbok: { id: 'geumbok', w: 720, h: 1280,
+      ko: { name: '금복이 돈벼락', sub: '대박! 복고양이 돈비', video: 'ny/geumbok_2027.mp4', thumb: 'ny/geumbok_2027_thumb.webp?v=' + V, photo: 'ny/geumbok_2027.jpg', file: '금복이_돈벼락_2027.mp4', photoFile: '금복이_돈벼락_2027_사진.jpg' },
+      en: { name: 'Geumbok Gold', sub: 'Lucky cat gold rain', video: 'ny/geumbok_2027.mp4', thumb: 'ny/geumbok_2027_thumb.webp?v=' + V, photo: 'ny/geumbok_2027.jpg', file: 'Geumbok_Gold_2027_Happy_New_Year.mp4', photoFile: 'Geumbok_Gold_2027_Happy_New_Year_photo.jpg' } },
+    tongsil_gold: { id: 'tongsil_gold', w: 720, h: 1280,
+      ko: { name: '통실이 돈벼락', sub: '대박! 복돼지 돈비', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: '통실이_돈벼락_2027.mp4', photoFile: '통실이_돈벼락_2027_사진.jpg' },
+      en: { name: 'Tongsil Gold', sub: 'Lucky pig gold rain', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: 'Tongsil_Gold_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_Gold_2027_Happy_New_Year_photo.jpg' } }
   };
-  var NY_ORDER = ['bosul', 'rozy', 'tongsil'];
-  // 🌍 20261231bl: 히어로 배지·3장 카드·플레이어·저장·공유 문구 — 한글 / English 2벌
+  var NY_ORDER = ['bosul', 'rozy', 'tongsil', 'geumbok', 'tongsil_gold'];
+  // 🌍 20261231bl: 히어로 배지·카드·플레이어·저장·공유 문구 — 한글 / English 2벌
   var NY_S = {
     ko: {
-      heroAria: '2027 새해 인사 영상 — 보슬이, 로지, 통실이',
+      heroAria: '2027 새해 인사 영상 — 보슬이, 로지, 통실이, 금복이 돈벼락, 통실이 돈벼락',
       badge: '2027 새해 인사 영상 (카톡 1탭 공유)',
       trioAria: '새해 인사 영상 고르기',
       langAria: '언어 선택 — 한글 / English',
       cardAria_bosul: '보슬이 — 에취! 재채기 + 새해 인사 영상 보내기',
       cardAria_rozy: '로지 — 윙크 + 새해 인사 영상 보내기',
       cardAria_tongsil: '통실이 — 폴짝! 새해 인사 영상 보내기',
+      cardAria_geumbok: '금복이 돈벼락 — 대박! 복고양이 돈비 영상 보내기',
+      cardAria_tongsil_gold: '통실이 돈벼락 — 대박! 복돼지 돈비 영상 보내기',
       alt_bosul: '보슬이 2027 새해 인사', alt_rozy: '로지 2027 새해 인사', alt_tongsil: '통실이 2027 새해 인사',
+      alt_geumbok: '금복이 2027 돈벼락', alt_tongsil_gold: '통실이 2027 돈벼락',
       videoAria: '2027 새해 인사 영상',
       closeAria: '영상 창 닫기', play: '재생', pause: '일시정지',
       muted: '🔇 무음', sound: '🔊 소리', mute: '음소거', unmute: '소리 켜기',
@@ -988,14 +999,17 @@
       shareTitle: '{name}의 2027 새해 인사 🎬', shareDesc: '{sub} — 누르면 영상이 바로 열려요!', shareBtn: '🎬 영상 보기'
     },
     en: {
-      heroAria: '2027 New Year greeting videos — Bosul, Rozy, Tongsil',
+      heroAria: '2027 New Year greeting videos — Bosul, Rozy, Tongsil, Geumbok Gold, Tongsil Gold',
       badge: '2027 New Year Videos (1-tap Kakao share)',
       trioAria: 'Choose a New Year video',
       langAria: 'Language — Korean / English',
       cardAria_bosul: 'Bosul — Achoo! Sneeze + New Year video',
       cardAria_rozy: 'Rozy — Wink + New Year video',
       cardAria_tongsil: 'Tongsil — Hop! New Year video',
+      cardAria_geumbok: 'Geumbok Gold — Lucky cat gold rain video',
+      cardAria_tongsil_gold: 'Tongsil Gold — Lucky pig gold rain video',
       alt_bosul: 'Bosul — 2027 New Year greeting', alt_rozy: 'Rozy — 2027 New Year greeting', alt_tongsil: 'Tongsil — 2027 New Year greeting',
+      alt_geumbok: 'Geumbok Gold — 2027 gold rain greeting', alt_tongsil_gold: 'Tongsil Gold — 2027 gold rain greeting',
       videoAria: '2027 New Year greeting video',
       closeAria: 'Close video', play: 'Play', pause: 'Pause',
       muted: '🔇 Muted', sound: '🔊 Sound', mute: 'Mute', unmute: 'Unmute',
@@ -1305,7 +1319,7 @@
     });
   }
 
-  // 🌍 20261231bl: 한글 ↔ EN 즉시 전환 — 히어로 3장(썸네일·이름·소개·aria) + 플레이어 문구·버튼
+  // 🌍 20261231bl: 한글 ↔ EN 즉시 전환 — 히어로 카드(썸네일·이름·소개·aria) + 플레이어 문구·버튼
   function nyApplyLang() {
     var t = nyT();
     if (nyHero) {
@@ -1380,7 +1394,7 @@
     nySetLang(b.dataset.lang);
   });
 
-  // ?v=bosul|rozy|tongsil 딥링크 → 해당 캐릭터 영상이 맨 위에서 바로 선택·오픈·재생
+  // ?v=bosul|rozy|tongsil|geumbok|tongsil_gold 딥링크 → 해당 캐릭터 영상이 맨 위에서 바로 선택·오픈·재생
   function nyInitDeepLink() {
     if (!nvOverlay) return;
     var id = '';

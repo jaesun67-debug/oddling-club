@@ -256,7 +256,8 @@ body{
     grid-template-areas:"nyhero nyhero" "hero hero" "make pick" "foot foot";
     column-gap:26px;row-gap:12px;align-items:start;
   }
-  .ny-hero{grid-area:nyhero;max-width:640px;width:100%;justify-self:center;margin:0}
+  /* 💰 20261231bn: 데스크톱 hero 는 900px 까지 (아래 미디어쿼리에서 5편 한 줄) */
+  .ny-hero{grid-area:nyhero;max-width:900px;width:100%;justify-self:center;margin:0}
   .hero{grid-area:hero;margin:0 0 2px}
   .hero-title{font-size:22px}
   .col-make{grid-area:make}
@@ -271,7 +272,7 @@ body{
 }
 
 /* =========================================================
-   🎬 2027 새해 인사 영상 3총사 (보슬이 · 로지 · 통실이) — 맨 위 hero (20261231bl · [한글 | EN] 토글 · 0원)
+   🎬 2027 새해 인사 영상 5편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 통실이 돈벼락) — 맨 위 hero (20261231bn · 3+2 · [한글 | EN] 토글 · 0원)
    ========================================================= */
 .ny-hero{
   margin:2px 0 10px;padding:9px 8px 8px;border-radius:24px;
@@ -288,7 +289,8 @@ body{
   white-space:nowrap;box-shadow:0 2px 0 rgba(178,80,36,.5), 0 4px 12px rgba(255,120,70,.3);
   text-shadow:0 1px 1px rgba(140,55,15,.35);
 }
-.ny-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+/* 💰 20261231bn: 5편 = 3 + 2 — 6칸 그리드(위 3장은 2칸씩, 아래 돈벼락 2장은 3칸씩 = 1.5배 크게) */
+.ny-trio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 /* 🌍 20261231bl: 초깔끔 [한글 | EN] 토글 1개 (알약 2칸 · 배지 오른쪽/좁으면 바로 아래) */
 .ny-lang{flex:none;display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#FFFBF3;border:1.5px solid #F3C68C;box-shadow:0 1px 0 rgba(206,140,86,.25)}
 .ny-lang-btn{
@@ -302,12 +304,17 @@ body{
 .ny-hero.is-en .ny-badge{padding:6px 12px;letter-spacing:-.35px}
 .ny-hero.is-en .ny-sub{letter-spacing:-.2px}
 .ny-card{
+  grid-column:span 2;
   position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;
   border:2.5px solid #fff;border-radius:17px;background:#fff;cursor:pointer;font-family:var(--font);text-align:center;
   box-shadow:0 3px 0 rgba(196,132,80,.3), 0 8px 18px rgba(140,80,40,.2);
   transition:transform .1s ease, box-shadow .12s ease;
 }
 .ny-card:active{transform:scale(.955)}
+/* 💰 20261231bn: 돈벼락 2편(금복이 · 통실이) — 둘째 줄 2장 나란히 */
+.ny-card--gold{grid-column:span 3}
+/* 통실이 돈벼락은 얼굴(눈·코·입 30~47%)이 위쪽에 꽉 차 있어 ▶를 얼굴 아래 조끼 위로 내린다 (20261231bn) */
+.ny-card[data-v="tongsil_gold"] .ny-play{top:55%}
 .ny-card.is-on{box-shadow:0 0 0 3px #FF7A59, 0 4px 0 rgba(196,132,80,.35), 0 10px 20px rgba(238,120,80,.28)}
 .ny-card:focus-visible{outline:3px solid #FF7A59;outline-offset:2px}
 .ny-thumb{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#1B2748}
@@ -343,6 +350,19 @@ body{
   .ny-play{width:34px;height:34px}
   .ny-lang-btn{height:21px;padding:0 7px;font-size:11px}
   .ny-hero.is-en .ny-badge{padding:6px 10px}
+}
+/* 💰 20261231bn: 넓은 화면(≥940 데스크톱 · 600~939 태블릿)에서는 5편을 한 줄로 — 한 화면에 다 보이게 */
+@media (min-width: 940px){
+  .ny-trio{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .ny-card,.ny-card--gold{grid-column:auto}
+}
+@media (min-width: 600px) and (max-width: 939px){
+  .ny-trio{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .ny-card,.ny-card--gold{grid-column:auto}
+  .ny-hero .ny-name{font-size:12.5px;letter-spacing:-.6px}
+  .ny-hero .ny-sub{font-size:8.5px;letter-spacing:-.5px;min-height:24px}
+  .ny-hero .ny-play{width:28px;height:28px}
+  .ny-hero .ny-card[data-v="tongsil_gold"] .ny-play{top:52%}
 }
 
 /* ---------- 🎬 영상 플레이어 오버레이 ---------- */
