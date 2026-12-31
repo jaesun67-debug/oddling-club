@@ -9267,8 +9267,25 @@
   // 20261231bc: 공유·초대 링크는 모두 초간단 모드(/card/easy/)로 (카톡 카드 KAKAO_SHARE.url 과 같은 도착지)
   const SHARE_URL = 'https://oddlingclub.com/card/easy/';
   // 🌍 20261229aq: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
+  // ⚡ 20261231bt: /card/ 언어(ko·en·es·ja·zh) → /card/easy/ 언어 코드(en·jp·cn·없음) — 초간단 페이지는 4개국어(한·영·일·중)
+  function easyLangCode() {
+    if (lang === 'en' || lang === 'es') return 'en';
+    if (lang === 'ja') return 'jp';
+    if (lang === 'zh') return 'cn';
+    return '';
+  }
+  // ⚡ 20261231bt: 상단 [초간단] 버튼 href — 지금 언어를 그대로 들려보낸다 (/card/?lang=ja → /card/easy/?lang=jp · ko 는 ?lang= 생략)
+  function easyHref() {
+    const lc = easyLangCode();
+    return './easy/' + (lc ? '?lang=' + lc : '');
+  }
+  function syncEasyLink() {
+    const a = document.getElementById('top-easy-btn');
+    if (a) a.setAttribute('href', easyHref());
+  }
   function inviteUrl() {
-    if (lang && lang !== 'ko') return SHARE_URL + '?lang=' + encodeURIComponent(lang);
+    const lc = easyLangCode();
+    if (lc) return SHARE_URL + '?lang=' + lc;
     return SHARE_URL;
   }
   function langFromQuery() {
@@ -11300,6 +11317,7 @@
     if (leftPickerOpen) renderLeftPicker();   // 🐾 왼쪽 친구 고르기 서랍도 새 언어로
     syncLeftModeUI();
     updateLangPill();
+    syncEasyLink();   // ⚡ 20261231bt: 상단 [초간단] 버튼에 지금 언어(?lang=en|jp|cn)를 실어 둔다
     renderTopShareBtn();
     renderShareLabel();
     if (lang === 'ko') ensureKakaoSdk();   // 카카오 SDK 는 한국어일 때만

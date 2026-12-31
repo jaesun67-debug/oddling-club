@@ -237,25 +237,25 @@
     .stage .swap{ animation:swapIn .28s ease both; }
     @keyframes swapIn{ from{ opacity:0; transform:scale(1.015); } to{ opacity:1; transform:none; } }
 
+    /* ▶ 20261231bt: 초간단 페이지(.ny-play)와 같은 '투명 순백 삼각형만' — 큰 원·배경 박스·테두리 0 */
     .feat-play{
       position:absolute; inset:0; z-index:2; display:grid; place-items:center;
-      border:0; background:rgba(6,12,8,.35); cursor:pointer; color:var(--cream); padding:0;
+      border:0; background:transparent; cursor:pointer; padding:0;
+      -webkit-tap-highlight-color:transparent;
     }
     .feat-play[hidden]{ display:none; }
-    .feat-play span{
-      display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-      width:clamp(78px, 17vw, 104px); height:clamp(78px, 17vw, 104px); padding:0; border-radius:50%;
-      background:radial-gradient(circle at 50% 35%, rgba(20,32,24,.84), rgba(8,14,10,.88));
-      border:1.5px solid rgba(247,201,127,.78); color:var(--cream);
-      -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-      font-size:12px; font-weight:800; letter-spacing:.02em; line-height:1;
-      box-shadow:0 14px 34px -12px rgba(0,0,0,.8), 0 0 0 6px rgba(247,201,127,.15);
-      transition:transform .18s ease, box-shadow .18s ease;
+    .feat-play svg{
+      width:clamp(38px, 7vw, 44px); height:clamp(38px, 7vw, 44px); display:block; margin-left:4px;
+      fill:rgba(255,255,255,.84);
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));
+      transition:transform .16s ease, fill .16s ease, filter .16s ease;
     }
-    .feat-play:hover span{ transform:scale(1.05); box-shadow:0 16px 40px -12px rgba(0,0,0,.85), 0 0 0 8px rgba(247,201,127,.22); }
-    .feat-play:active span{ transform:scale(.97); }
+    @media (hover:hover){
+      .feat-play:hover svg{ transform:scale(1.08); fill:rgba(255,255,255,.96); filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
+    }
     .feat-play:focus-visible{ outline:2px solid var(--gold); outline-offset:-4px; }
-    .feat-play svg{ width:26px; height:26px; margin-left:3px; }
+    .feat-play:focus-visible svg{ transform:scale(1.08); fill:rgba(255,255,255,.96); }
+    .feat-play:active svg{ transform:scale(1.05); fill:rgba(255,255,255,.96); }
 
     .feat-sound{
       position:absolute; right:10px; bottom:10px; z-index:3;
@@ -661,7 +661,6 @@
     body[data-world="bbik"] .lang-opt:hover{ background:rgba(15,48,56,.06); }
     body[data-world="bbik"] .lang-opt[aria-checked="true"]{ background:rgba(255,93,108,.12); color:#b3293f; }
     body[data-world="bbik"] .stage{ background:#0b2a2e; }
-    body[data-world="bbik"] .feat-play{ background:rgba(8,26,28,.34); }
     body[data-world="bbik"] .chip{ background:#cfeee6; }
     body[data-world="bbik"] .card{ box-shadow:0 14px 30px -22px rgba(15,48,56,.35); }
     body[data-world="bbik"] .card:hover{ box-shadow:0 20px 40px -24px rgba(15,48,56,.42); }
@@ -773,7 +772,6 @@
       background:#efe4d2; border-color:rgba(154,107,26,.24);
       box-shadow:0 28px 70px -28px rgba(74,52,110,.42), 0 0 0 1px rgba(154,107,26,.10);
     }
-    body[data-world="fairy"] .feat-play{ background:rgba(58,44,85,.34); }
     body[data-world="fairy"] .feat-sound{ background:rgba(58,44,85,.68); color:#fffaf0; border-color:rgba(255,250,240,.24); }
     body[data-world="fairy"] .chip{ background:#efe4f8; }
     body[data-world="fairy"] .card{ box-shadow:0 14px 30px -22px rgba(58,44,85,.35); }
@@ -818,8 +816,8 @@
 
   <!-- SVG icon sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
-    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8.59 6.00 Q6.80 4.90 6.80 7.00 L6.80 17.00 Q6.80 19.10 8.59 18.00 L16.61 13.10 Q18.40 12.00 16.61 10.90 Z"/>
     </symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
       <path d="M6 6l12 12M18 6 6 18"/>
@@ -888,8 +886,8 @@
     <!-- ============ 1. Featured video (featured.json) ============ -->
     <section class="hero" id="featured" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
       <div class="stage" id="feat-stage" role="region" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
-        <button class="feat-play" id="feat-play" type="button" hidden>
-          <span><svg aria-hidden="true"><use href="#i-play"/></svg> <span data-i18n="play">영상 재생</span></span>
+        <button class="feat-play" id="feat-play" type="button" hidden aria-label="영상 재생" data-i18n-aria="play">
+          <svg aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
         </button>
         <button class="feat-sound" id="feat-sound" type="button" aria-pressed="false" aria-label="소리 켜기" hidden>
           <svg aria-hidden="true"><use id="feat-sound-ico" href="#i-sound-off"/></svg>
