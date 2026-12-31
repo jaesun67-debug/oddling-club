@@ -8,11 +8,15 @@
 (function () {
   'use strict';
 
-  var V = '20261231br';   // 2026-12-31: /card/easy/ 히어로 4개국어(한글·EN·日本語·中文) 토글 + EN 돈벼락 3총사·JP 금복이·CN 통실이 라이브 (0원)
+  var V = '20261231bs';   // 2026-12-31: /card/easy/ 전체 4개국어(한글·EN·日本語·中文) — 상단바·타이틀·5칩·20장 이름/캔버스 문구·입력칸·버튼 + ✏️ 꾸미기 &lang= 연동 (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   var FONT_TEXT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  // 🌍 20261231bs: EN·JP·CN 캔버스 문구용 글꼴 — 시스템 글꼴(Noto Sans JP/SC · Hiragino · Yu Gothic · PingFang · YaHei) + sans-serif (0원 · 새 요청 0)
+  var FONT_EN = '"Baloo 2","Fredoka","Nunito","Varela Round","Arial Rounded MT Bold","Noto Sans","Helvetica Neue",Arial,"Noto Sans CJK KR",sans-serif';
+  var FONT_JP = '"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK KR","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif';
+  var FONT_CN = '"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK KR","Noto Sans JP","Noto Sans CJK JP",sans-serif';
   var SHARE_URL = 'https://oddlingclub.com/card/easy/';
   var KAKAO_JS_KEY = 'b16fc742999221899199e9d06a06b15d';   // 공개 JavaScript 키 (/card/app.js 와 동일 · 프론트 공개 값)
   var KAKAO_SDK = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
@@ -65,86 +69,321 @@
   //    cx = 캐릭터 bbox 가로 중심, size = 440 기준 그리기 크기 (기본 400)
   // ============================================================
   var CATS = [
-    { id: 'newyear',  label: '새해' },
-    { id: 'birthday', label: '생일' },
-    { id: 'cheer',    label: '축하' },
-    { id: 'hello',    label: '안부' },
-    { id: 'hwaiting', label: '응원' }
+    { id: 'newyear',  emoji: '🌅', label: '새해', en: 'New Year', jp: '新年',     cn: '新年' },
+    { id: 'birthday', emoji: '🎂', label: '생일', en: 'Birthday', jp: '誕生日',   cn: '生日' },
+    { id: 'cheer',    emoji: '🎉', label: '축하', en: 'Congrats', jp: 'お祝い',   cn: '祝贺' },
+    { id: 'hello',    emoji: '💛', label: '안부', en: 'Hello',    jp: 'ごあいさつ', cn: '问候' },
+    { id: 'hwaiting', emoji: '💪', label: '응원', en: 'Cheer',    jp: '応援',     cn: '加油' }
   ];
+  function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return null; }
+  // 🌍 20261231bs: 칩 라벨 — 한글(ko) / English(en) / 日本語(jp) / 中文(cn)
+  function catLabel(c, lang) {
+    lang = nyNormLang(lang || nyLang);
+    return c.emoji + ' ' + (lang === 'ko' ? c.label : (c[lang] || c.label));
+  }
 
+  // 🌍 20261231bs: 카드 20장 — name(제목)·msg(캔버스 리본 문구) 모두 4개국어(i18n.en / jp / cn). 한글 원문은 기존 그대로!
   var TEMPLATES = [
     // 🌅 새해
     { id: 'ny1', cat: 'newyear', name: '보슬이 눈사람', bg: 'bg_felt_snowvillage',
       chars: [{ k: 'boya_hi', cx: 700, size: 400 }],
-      msg: '새해 복 많이 받으세요!' },
+      msg: '새해 복 많이 받으세요!',
+      i18n: { en: { name: 'Bosul Snowman', msg: 'Happy New Year!' },
+              jp: { name: 'ボスル 雪だるま', msg: 'あけましておめでとう！' },
+              cn: { name: '波苏 雪人', msg: '新年快乐，万事如意！' } } },
     { id: 'ny2', cat: 'newyear', name: '금복이 대박', bg: 'bg_golden',
       chars: [{ k: 'geumbok_cheer', cx: 700, size: 400 }],
-      msg: '올해 대박 나세요!' },
+      msg: '올해 대박 나세요!',
+      i18n: { en: { name: 'Geumbok Jackpot', msg: 'Wishing you a big year!' },
+              jp: { name: '招き猫 大吉', msg: '今年も大当たり！' },
+              cn: { name: '招财猫 大吉', msg: '今年行大运！' } } },
     { id: 'ny3', cat: 'newyear', name: '로지×렉스 댄스', bg: 'bg_party',
       chars: [{ k: 'hongmi_dance2', cx: 270, size: 392 }, { k: 'rex_dance1', cx: 672, size: 392 }],
-      msg: '신나는 새해!' },
+      msg: '신나는 새해!',
+      i18n: { en: { name: 'Rozy × Rex Dance', msg: 'Happy happy New Year!' },
+              jp: { name: 'ロージー×レックス ダンス', msg: '楽しい新年！' },
+              cn: { name: '罗西×雷克斯 跳舞', msg: '欢乐新年！' } } },
     { id: 'ny4', cat: 'newyear', name: '통실이 세배', bg: 'bg_felt_hanok',
       chars: [{ k: 'bokdwaji_sebae', cx: 700, size: 400 }],
-      msg: '복 많이 받으세요!' },
+      msg: '복 많이 받으세요!',
+      i18n: { en: { name: 'Tongsil New Year Bow', msg: 'Wishing you good luck!' },
+              jp: { name: 'トンシル 新年のあいさつ', msg: '福がたくさん来ますように！' },
+              cn: { name: '通实 拜年', msg: '恭喜发财，福气满满！' } } },
 
     // 🎂 생일
     { id: 'bd1', cat: 'birthday', name: '로지 생일', bg: 'bg_birthday',
       chars: [{ k: 'hongmi_hooray', cx: 700, size: 400 }],
-      msg: '생일 축하해요!\n행복한 하루 되세요!' },
+      msg: '생일 축하해요!\n행복한 하루 되세요!',
+      i18n: { en: { name: 'Rozy Birthday', msg: 'Happy birthday!\nHave a wonderful day!' },
+              jp: { name: 'ロージー 誕生日', msg: 'お誕生日おめでとう！\n素敵な一日を！' },
+              cn: { name: '罗西 生日', msg: '生日快乐！\n祝你有美好的一天！' } } },
     { id: 'bd2', cat: 'birthday', name: '컵케이크 생일', bg: 'bg_cake',
       chars: [{ k: 'pista_p2', cx: 700, size: 400 }],
-      msg: '생일 축하해요!\n항상 사랑해요!' },
+      msg: '생일 축하해요!\n항상 사랑해요!',
+      i18n: { en: { name: 'Cupcake Birthday', msg: 'Happy birthday!\nLove you always!' },
+              jp: { name: 'カップケーキ 誕生日', msg: 'お誕生日おめでとう！\nいつも大好きだよ！' },
+              cn: { name: '纸杯蛋糕 生日', msg: '生日快乐！\n永远爱你！' } } },
     { id: 'bd3', cat: 'birthday', name: '보슬이 생일', bg: 'bg_cheer',
       chars: [{ k: 'boya_candy', cx: 700, size: 420 }],
-      msg: '생일 축하해요!\n오늘 주인공!' },
+      msg: '생일 축하해요!\n오늘 주인공!',
+      i18n: { en: { name: 'Bosul Birthday', msg: 'Happy birthday!\nToday is your day!' },
+              jp: { name: 'ボスル 誕生日', msg: 'お誕生日おめでとう！\n今日の主役はあなた！' },
+              cn: { name: '波苏 生日', msg: '生日快乐！\n今天你是主角！' } } },
     { id: 'bd4', cat: 'birthday', name: '금복이 생일', bg: 'bg_themepark',
       chars: [{ k: 'geumbok_wave', cx: 700, size: 400 }],
-      msg: '생일 축하해요!\n대박 나세요!' },
+      msg: '생일 축하해요!\n대박 나세요!',
+      i18n: { en: { name: 'Geumbok Birthday', msg: 'Happy birthday!\nWishing you big luck!' },
+              jp: { name: '招き猫 誕生日', msg: 'お誕生日おめでとう！\n大当たりの一年を！' },
+              cn: { name: '招财猫 生日', msg: '生日快乐！\n祝你好运连连！' } } },
 
     // 🎉 축하
     { id: 'ch1', cat: 'cheer', name: '로지×렉스 축하', bg: 'bg_party',
       chars: [{ k: 'hongmi_dance1', cx: 270, size: 392 }, { k: 'rex_dance2', cx: 672, size: 392 }],
-      msg: '진심으로 축하해요!\n최고예요!' },
+      msg: '진심으로 축하해요!\n최고예요!',
+      i18n: { en: { name: 'Rozy × Rex Congrats', msg: "Congratulations!\nYou're the best!" },
+              jp: { name: 'ロージー×レックス お祝い', msg: '心からおめでとう！\n最高だよ！' },
+              cn: { name: '罗西×雷克斯 祝贺', msg: '衷心祝贺你！\n你真棒！' } } },
     { id: 'ch2', cat: 'cheer', name: '금복이 합격', bg: 'bg_spacestation',
       chars: [{ k: 'geumbok_sebae', cx: 700, size: 400 }],
-      msg: '축하드려요!\n정말 최고예요!' },
+      msg: '축하드려요!\n정말 최고예요!',
+      i18n: { en: { name: 'Geumbok Passed', msg: 'Congratulations!\nYou did it!' },
+              jp: { name: '招き猫 合格', msg: 'おめでとうございます！\n本当にすごい！' },
+              cn: { name: '招财猫 考上了', msg: '恭喜恭喜！\n真是太棒了！' } } },
     { id: 'ch3', cat: 'cheer', name: '판다 축하', bg: 'bg_hanok',
       chars: [{ k: 'panda_cheer', cx: 700, size: 400 }],
-      msg: '축하해요!\n정말 잘했어요!' },
+      msg: '축하해요!\n정말 잘했어요!',
+      i18n: { en: { name: 'Panda Congrats', msg: 'Congrats!\nWell done!' },
+              jp: { name: 'パンダ お祝い', msg: 'おめでとう！\nよくがんばったね！' },
+              cn: { name: '熊猫 祝贺', msg: '恭喜！\n做得真棒！' } } },
     { id: 'ch4', cat: 'cheer', name: '로지 박수', bg: 'bg_cloudtrain',
       chars: [{ k: 'hongmi_clap', cx: 700, size: 400 }],
-      msg: '짝짝짝! 축하해요!' },
+      msg: '짝짝짝! 축하해요!',
+      i18n: { en: { name: 'Rozy Clap', msg: 'Clap clap! Congrats!' },
+              jp: { name: 'ロージー 拍手', msg: 'パチパチ！おめでとう！' },
+              cn: { name: '罗西 鼓掌', msg: '啪啪啪！恭喜你！' } } },
 
     // 💛 안부
     { id: 'hl1', cat: 'hello', name: '보슬이×뚱냥이 사랑', bg: 'bg_moon',
       chars: [{ k: 'boya_thanks', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
-      msg: '오늘도 사랑해요!' },
+      msg: '오늘도 사랑해요!',
+      i18n: { en: { name: 'Bosul × Chonky Love', msg: 'Love you today, too!' },
+              jp: { name: 'ボスル×ぽっちゃり猫 ラブ', msg: '今日も大好きだよ！' },
+              cn: { name: '波苏×胖胖猫 爱心', msg: '今天也爱你哦！' } } },
     { id: 'hl2', cat: 'hello', name: '로지 카페', bg: 'bg_cafe',
       chars: [{ k: 'hongmi_heart', cx: 700, size: 400 }],
-      msg: '잘 지내죠?\n보고 싶어요!' },
+      msg: '잘 지내죠?\n보고 싶어요!',
+      i18n: { en: { name: 'Rozy Café', msg: 'How are you?\nMiss you!' },
+              jp: { name: 'ロージー カフェ', msg: '元気にしてる？\n会いたいよ！' },
+              cn: { name: '罗西 咖啡店', msg: '最近好吗？\n想你了！' } } },
     { id: 'hl3', cat: 'hello', name: '마슈 하트', bg: 'bg_felt_cafe',
       chars: [{ k: 'mashu_p1', cx: 700, size: 400 }],
-      msg: '잘 지내죠?\n늘 건강하세요!' },
+      msg: '잘 지내죠?\n늘 건강하세요!',
+      i18n: { en: { name: 'Mashu Heart', msg: 'How are you?\nStay healthy!' },
+              jp: { name: 'マシュ ハート', msg: '元気にしてる？\nいつも元気でいてね！' },
+              cn: { name: '玛舒 爱心', msg: '最近好吗？\n祝你永远健康！' } } },
     { id: 'hl4', cat: 'hello', name: '고양이 카페 안부', bg: 'bg_catcafe',
       chars: [{ k: 'boya_hi', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
-      msg: '잘 지내죠?\n오늘도 좋은 하루!' },
+      msg: '잘 지내죠?\n오늘도 좋은 하루!',
+      i18n: { en: { name: 'Cat Café Hello', msg: 'How are you?\nHave a lovely day!' },
+              jp: { name: 'ねこカフェ ごあいさつ', msg: '元気にしてる？\n今日もいい一日を！' },
+              cn: { name: '猫咪咖啡店 问候', msg: '最近好吗？\n祝你今天也开心！' } } },
 
     // 💪 응원
     { id: 'hw1', cat: 'hwaiting', name: '내일찐 화이팅', bg: 'bg_praise',
       chars: [{ k: 'naeiljjin_p2', cx: 700, size: 400 }],
-      msg: '오늘도 화이팅!' },
+      msg: '오늘도 화이팅!',
+      i18n: { en: { name: 'Naeiljjin Fighting!', msg: 'You got this today!' },
+              jp: { name: 'ネイルチン ファイト！', msg: '今日もファイト！' },
+              cn: { name: '明日胖 加油！', msg: '今天也要加油！' } } },
     { id: 'hw2', cat: 'hwaiting', name: '로지 딸기 응원', bg: 'bg_strawberry',
       chars: [{ k: 'hongmi_greet', cx: 700, size: 400 }],
-      msg: '힘내세요!\n잘 될 거예요!' },
+      msg: '힘내세요!\n잘 될 거예요!',
+      i18n: { en: { name: 'Rozy Strawberry Cheer', msg: "Cheer up!\nIt'll all work out!" },
+              jp: { name: 'ロージー いちご応援', msg: 'がんばって！\nきっとうまくいくよ！' },
+              cn: { name: '罗西 草莓 应援', msg: '加油！\n一定会顺利的！' } } },
     { id: 'hw3', cat: 'hwaiting', name: '복호랑이 응원', bg: 'bg_ocean',
       chars: [{ k: 'tiger_cheer', cx: 700, size: 400 }],
-      msg: '힘차게!\n응원해요!' },
+      msg: '힘차게!\n응원해요!',
+      i18n: { en: { name: 'Lucky Tiger Cheer', msg: 'Go go!\nCheering for you!' },
+              jp: { name: '福とら 応援', msg: '元気いっぱい！\n応援してるよ！' },
+              cn: { name: '福虎 应援', msg: '振作起来！\n为你加油！' } } },
     { id: 'hw4', cat: 'hwaiting', name: '아기 엠버 응원', bg: 'bg_onsen',
       chars: [{ k: 'babyember_cheer', cx: 700, size: 400 }],
-      msg: '오늘도 수고했어요!\n힘내요!' }
+      msg: '오늘도 수고했어요!\n힘내요!',
+      i18n: { en: { name: 'Baby Ember Cheer', msg: 'Great job today!\nCheer up!' },
+              jp: { name: 'ベビーエンバー 応援', msg: '今日もおつかれさま！\nがんばってね！' },
+              cn: { name: '艾伯宝宝 应援', msg: '今天辛苦了！\n加油哦！' } } }
   ];
 
+  // 🌍 20261231bs: 언어별 이름·문구 꺼내기 (한글 원문 · en · jp · cn)
+  function tplNameFor(t, lang) {
+    lang = nyNormLang(lang || nyLang);
+    return (lang !== 'ko' && t.i18n && t.i18n[lang] && t.i18n[lang].name) || t.name;
+  }
+  function tplMsgFor(t, lang) {
+    lang = nyNormLang(lang || nyLang);
+    return (lang !== 'ko' && t.i18n && t.i18n[lang] && t.i18n[lang].msg) || t.msg;
+  }
+  function tplName(t) { return tplNameFor(t, nyLang); }
+  function tplMsg(t) { return tplMsgFor(t, nyLang); }
+
   function byId(id) { for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i]; return null; }
+
+  // ============================================================
+  // 2-C. 🌍 20261231bs: 페이지 전체 4개국어 사전 (한글 ko · English en · 日本語 jp · 中文 cn)
+  //   · 상단 바 · 구분선 타이틀 · 5칩 · 20장 이름/문구 · 입력칸 · 버튼 · 안내 시트 · 상태 문구까지 100% 통일
+  //   · 값 안의 {name} {to} {msg} 는 함수가 치환한다
+  // ============================================================
+  var PG = {
+    ko: {
+      title: '초간단 무료 새해카드 — 고르고 이름만 쓰면 끝 | 오드링클럽 보슬이 · Oddling Club',
+      home: '← 홈', brandAria: '오드링클럽 홈으로', brandSub: '초간단 카드',
+      deco: '꾸미기', decoAria: '꾸미기 — 전체 기능 카드 만들기로 이동', decoNameAria: '꾸미기 — 지금 고른 카드로 전체 기능 카드 만들기',
+      a2hs: '📲 홈 추가', a2hsAria: '홈 화면에 추가 — 설치 방법 안내',
+      heroTitle: '✨ 고르고 · 이름만 쓰고 · 보내면 끝! ✨',
+      catsAria: '어떤 인사인가요?', gridAria: '카드 고르기', stageAria: '카드 미리보기',
+      loading: '카드를 준비하고 있어요…',
+      nameLabel: '받는 사람 이름', nameOpt: '(안 써도 돼요)', namePh: '예: 사랑이, 엄마, 민수',
+      stageAriaTo: '{to}에게 보내는 {name} 카드 미리보기 — {msg}',
+      stageAriaSelf: '{name} 카드 미리보기 — {msg}',
+      btnShare: '💬 카톡으로 바로 보내기', btnSave: '📸 사진 저장',
+      more: '더 꾸미고 싶으신가요? 전체 기능 카드 만들기 →',
+      privacy: '개인정보처리방침', terms: '이용약관',
+      pmCloseAria: '사진 창 닫기', pmImgAlt: '방금 만든 카드 사진',
+      pmGuideTap: '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!',
+      pmGuideSaved: '저장했어요! 🎉 사진을 꾹 눌러 갤러리에 저장할 수도 있어요.',
+      pmChrome: '🌐 크롬으로 열기', pmClose: '닫기',
+      addCloseAria: '안내 닫기', addTitle: '📲 홈 화면에 추가', addSub3: '3단계면 끝나요!',
+      addSubKakao: '카톡 안에선 바로 안 돼요. 크롬으로 열면 3초면 끝나요!',
+      addChrome: '🌐 크롬으로 열기', addManual: '안 열리면 오른쪽 아래 ⋮ → 다른 브라우저로 열기',
+      addSafe: "※ 처음 설치할 때 '앱 검사 권장됨' 창이 뜨면 [앱 검사]를 눌러도 안전해요!",
+      addOk: '확인',
+      stepsKakao: ['오른쪽 아래 ⋮ 를 누르기', "'다른 브라우저로 열기'를 고르기", "열린 브라우저에서 '홈 화면에 추가'를 누르기"],
+      stepsIos: ['공유 버튼(□↑)을 누르기', "'홈 화면에 추가'를 고르기", "오른쪽 위 '추가'를 누르기"],
+      stepsOther: ['오른쪽 위 ⋮ 를 누르기', "'홈 화면에 추가' (앱 설치)를 고르기", "'추가'를 누르기"],
+      stFailMake: '사진을 만들지 못했어요. 다시 한 번 눌러 주세요.',
+      stSavedPc: '📸 사진을 저장했어요! (다운로드 폴더)',
+      stFailSave: '사진을 저장하지 못했어요. 다시 한 번 눌러 주세요.',
+      stLinkCopied: '링크를 복사했어요! 카톡 대화방에 붙여 넣어 보내세요.',
+      shareTitleTo: '{to}에게 보내는 마음 카드 💌', shareTitle: '초간단 마음 카드 💌', shareBtn: '나도 보내기 →',
+      stSending: '💬 공유 창을 여는 중…', stShared: '💌 공유 창이 열렸어요! 보낼 곳을 골라 주세요.',
+      stCantOpenShare: '공유 창을 열지 못했어요. 링크를 복사했으니 붙여 넣어 보내 주세요.',
+      stShareFail: '공유하지 못했어요. 링크를 복사했어요.', stCopied: '링크를 복사했어요!',
+      shareFileTitle: '{name} 마음 카드'
+    },
+    en: {
+      title: 'Free Quick Cards — Pick a card, type a name, done! | Oddling Club',
+      home: '← Home', brandAria: 'Back to Oddling Club home', brandSub: 'Simple Card',
+      deco: 'Customize', decoAria: 'Customize — open the full card maker', decoNameAria: 'Customize — open this card in the full card maker',
+      a2hs: '📲 Add', a2hsAria: 'Add to Home screen — how to install',
+      heroTitle: '✨ Pick · Type a name · Done! ✨',
+      catsAria: 'What kind of greeting?', gridAria: 'Choose a card', stageAria: 'Card preview',
+      loading: 'Getting your card ready…',
+      nameLabel: "Recipient's name", nameOpt: '(optional)', namePh: 'e.g. Sarah, Mom, Min',
+      stageAriaTo: 'Card for {to}: {name} — {msg}',
+      stageAriaSelf: '{name} card preview — {msg}',
+      btnShare: '📤 Share card', btnSave: '📸 Save photo',
+      more: 'Want to decorate more? Make a full card →',
+      privacy: 'Privacy Policy', terms: 'Terms of Use',
+      pmCloseAria: 'Close photo', pmImgAlt: 'Your new card photo',
+      pmGuideTap: '👇 Press and hold the photo to save it to your gallery!',
+      pmGuideSaved: 'Saved! 🎉 You can also press and hold the photo to add it to your gallery.',
+      pmChrome: '🌐 Open in Chrome', pmClose: 'Close',
+      addCloseAria: 'Close guide', addTitle: '📲 Add to Home screen', addSub3: 'Just 3 steps!',
+      addSubKakao: "Not in KakaoTalk — open in Chrome and it takes 3 seconds!",
+      addChrome: '🌐 Open in Chrome', addManual: "If it doesn't open: ⋮ at bottom right → Open in another browser",
+      addSafe: "※ If you see 'App scan recommended' while installing, it's safe to tap [App scan]!",
+      addOk: 'OK',
+      stepsKakao: ['Tap ⋮ at the bottom right', "Choose 'Open in another browser'", "In that browser, tap 'Add to Home screen'"],
+      stepsIos: ['Tap the Share button (□↑)', "Choose 'Add to Home Screen'", "Tap 'Add' at the top right"],
+      stepsOther: ['Tap ⋮ at the top right', "Choose 'Add to Home screen' (Install app)", "Tap 'Add'"],
+      stFailMake: "Couldn't make the photo. Please tap again.",
+      stSavedPc: '📸 Photo saved! (Downloads folder)',
+      stFailSave: "Couldn't save the photo. Please tap again.",
+      stLinkCopied: 'Link copied! Paste it into a chat to send.',
+      shareTitleTo: 'A card for {to} 💌', shareTitle: 'A little card for you 💌', shareBtn: 'Send one too →',
+      stSending: '💬 Opening the share sheet…', stShared: '💌 Share sheet opened! Pick who to send it to.',
+      stCantOpenShare: "Couldn't open sharing. Link copied — paste it in a chat.",
+      stShareFail: "Couldn't share. Link copied.", stCopied: 'Link copied!',
+      shareFileTitle: '{name} — Oddling card'
+    },
+    jp: {
+      title: 'かんたん無料カード — 選んで名前を書くだけ | Oddling Club ボスル',
+      home: '← ホーム', brandAria: 'Oddling Club ホームへ', brandSub: 'かんたんカード',
+      deco: 'カスタム', decoAria: 'カスタム — フル機能カードを作る', decoNameAria: 'カスタム — 選んだカードでフル機能カードを作る',
+      a2hs: '📲 追加', a2hsAria: 'ホーム画面に追加 — インストール方法',
+      heroTitle: '✨ 選んで・名前を書いて・送るだけ！ ✨',
+      catsAria: 'どんなごあいさつ？', gridAria: 'カードを選ぶ', stageAria: 'カードのプレビュー',
+      loading: 'カードを準備しています…',
+      nameLabel: '相手の名前', nameOpt: '（省略できます）', namePh: '例：さくら、ママ、けんた',
+      stageAriaTo: '{to}へ送る{name}カードのプレビュー — {msg}',
+      stageAriaSelf: '{name}カードのプレビュー — {msg}',
+      btnShare: '📤 LINE・SNSで送る', btnSave: '📸 写真を保存',
+      more: 'もっとデコりたい？ フル機能カードを作る →',
+      privacy: 'プライバシーポリシー', terms: '利用規約',
+      pmCloseAria: '写真を閉じる', pmImgAlt: '今作ったカードの写真',
+      pmGuideTap: '👇 写真を長押ししてギャラリーに保存してください！',
+      pmGuideSaved: '保存しました！🎉 長押ししてギャラリーに保存することもできます。',
+      pmChrome: '🌐 Chromeで開く', pmClose: '閉じる',
+      addCloseAria: '案内を閉じる', addTitle: '📲 ホーム画面に追加', addSub3: '3ステップで完了！',
+      addSubKakao: 'カカオトークの中ではできません。Chromeで開けば3秒で完了！',
+      addChrome: '🌐 Chromeで開く', addManual: '開けないときは右下の ⋮ →「別のブラウザで開く」',
+      addSafe: '※ 初回インストール時に「アプリのスキャンを推奨」が出たら [スキャン] を押しても安全です！',
+      addOk: 'OK',
+      stepsKakao: ['右下の ⋮ を押す', '「別のブラウザで開く」を選ぶ', '開いたブラウザで「ホーム画面に追加」を押す'],
+      stepsIos: ['共有ボタン（□↑）を押す', '「ホーム画面に追加」を選ぶ', '右上の「追加」を押す'],
+      stepsOther: ['右上の ⋮ を押す', '「ホーム画面に追加」（アプリをインストール）を選ぶ', '「追加」を押す'],
+      stFailMake: '写真を作れませんでした。もう一度押してください。',
+      stSavedPc: '📸 写真を保存しました！（ダウンロードフォルダ）',
+      stFailSave: '写真を保存できませんでした。もう一度押してください。',
+      stLinkCopied: 'リンクをコピーしました！LINEなどのトークに貼り付けて送ってください。',
+      shareTitleTo: '{to}へ送るカード 💌', shareTitle: 'かんたんカード 💌', shareBtn: '私も送る →',
+      stSending: '💬 共有シートを開いています…', stShared: '💌 共有シートが開きました！送る相手を選んでください。',
+      stCantOpenShare: '共有を開けませんでした。リンクをコピーしたのでトークに貼り付けてください。',
+      stShareFail: '共有できませんでした。リンクをコピーしました。', stCopied: 'リンクをコピーしました！',
+      shareFileTitle: '{name} カード 2027'
+    },
+    cn: {
+      title: '极简免费卡片 — 选一选，写上名字就完成 | Oddling Club 波苏',
+      home: '← 首页', brandAria: '返回 Oddling Club 首页', brandSub: '简易卡片',
+      deco: '装饰', decoAria: '装饰 — 打开完整版卡片制作', decoNameAria: '装饰 — 用选好的卡片打开完整版制作',
+      a2hs: '📲 添加', a2hsAria: '添加到主屏幕 — 安装方法',
+      heroTitle: '✨ 选一选 · 写上名字 · 一键发送！ ✨',
+      catsAria: '想送什么祝福？', gridAria: '选择卡片', stageAria: '卡片预览',
+      loading: '正在准备卡片…',
+      nameLabel: '收件人名字', nameOpt: '（可以不填）', namePh: '例：小美、妈妈、小明',
+      stageAriaTo: '送给{to}的{name}卡片预览 — {msg}',
+      stageAriaSelf: '{name} 卡片预览 — {msg}',
+      btnShare: '📤 分享到微信 / SNS', btnSave: '📸 保存图片',
+      more: '想更漂亮？ 打开完整版卡片制作 →',
+      privacy: '隐私政策', terms: '使用条款',
+      pmCloseAria: '关闭图片', pmImgAlt: '刚做好的卡片图片',
+      pmGuideTap: '👇 长按图片保存到相册！',
+      pmGuideSaved: '已保存！🎉 也可以长按图片保存到相册。',
+      pmChrome: '🌐 用 Chrome 打开', pmClose: '关闭',
+      addCloseAria: '关闭提示', addTitle: '📲 添加到主屏幕', addSub3: '3步搞定！',
+      addSubKakao: '在 KakaoTalk 里不行。用 Chrome 打开 3 秒搞定！',
+      addChrome: '🌐 用 Chrome 打开', addManual: '打不开时：右下角 ⋮ → 用其他浏览器打开',
+      addSafe: '※ 首次安装时若出现“建议进行应用检查”，点[应用检查]也安全！',
+      addOk: '确定',
+      stepsKakao: ['点右下角 ⋮', '选“用其他浏览器打开”', '在打开的浏览器里点“添加到主屏幕”'],
+      stepsIos: ['点分享按钮（□↑）', '选“添加到主屏幕”', '点右上角“添加”'],
+      stepsOther: ['点右上角 ⋮', '选“添加到主屏幕”（安装应用）', '点“添加”'],
+      stFailMake: '图片生成失败。请再按一次。',
+      stSavedPc: '📸 图片已保存！（下载文件夹）',
+      stFailSave: '图片保存失败。请再按一次。',
+      stLinkCopied: '链接已复制！请粘贴到微信等聊天窗口发送。',
+      shareTitleTo: '送给{to}的爱心卡片 💌', shareTitle: '极简爱心卡片 💌', shareBtn: '我也要送 →',
+      stSending: '💬 正在打开分享面板…', stShared: '💌 分享面板已打开！选择要发送的好友。',
+      stCantOpenShare: '无法打开分享。链接已复制，请粘贴到聊天窗口发送。',
+      stShareFail: '分享失败，链接已复制。', stCopied: '链接已复制！',
+      shareFileTitle: '{name} 卡片 2027'
+    }
+  };
+  // 🌍 20261231bs: 지금 페이지 언어의 사전 + 도착 언어(/card/) 코드 매핑 (jp→ja · cn→zh · en→en · ko=생략)
+  function pg() { return PG[nyNormLang(nyLang)] || PG.ko; }
+  function decoLangCode() { var l = nyNormLang(nyLang); return l === 'jp' ? 'ja' : l === 'cn' ? 'zh' : l === 'en' ? 'en' : ''; }
+  function shareUrl() { var l = nyNormLang(nyLang); return SHARE_URL + (l === 'ko' ? '' : '?lang=' + l); }
 
   // ============================================================
   // 3. 상태 · 이미지 캐시
@@ -181,7 +420,18 @@
   // ============================================================
   // 4. 그리기 (960×720 논리 좌표 → 1280×960 캔버스 · 회전 0° 수평 · 정적)
   // ============================================================
-  function fontStr(fs) { return fs + 'px ' + FONT; }
+  function displayFont(lang) {
+    if (lang === 'en') return FONT_EN;
+    if (lang === 'jp') return FONT_JP;
+    if (lang === 'cn') return FONT_CN;
+    return FONT;
+  }
+  // 한글(ko)은 기존 그대로 Jua · 그 외 언어는 굵게(800) 시스템 글꼴
+  function fontStr(fs, lang) {
+    lang = nyNormLang(lang || 'ko');
+    if (lang === 'ko') return fs + 'px ' + FONT;
+    return '800 ' + fs + 'px ' + displayFont(lang);
+  }
   function rr(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -202,19 +452,20 @@
   }
 
   // 리본 레이아웃 — 글씨가 길면 글씨를 줄이고, 그래도 넘치면 칩 밖으로 안 나가게 맞춘다
-  function layoutRibbon(ctx, msg) {
+  function layoutRibbon(ctx, msg, lang) {
+    lang = nyNormLang(lang || 'ko');
     var lines = String(msg || '').replace(/\r/g, '').split('\n').filter(function (s) { return s.trim() !== ''; });
     if (!lines.length) return null;
     if (lines.length > 2) lines = lines.slice(0, 2);
     var fs = lines.length === 1 ? 58 : 50;
     var MAXW = 780;
     ctx.save();
-    ctx.font = fontStr(fs);
+    ctx.font = fontStr(fs, lang);
     var tw = 0, i;
     for (i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     if (tw > MAXW) {
-      fs = Math.max(26, Math.floor(fs * MAXW / tw));
-      ctx.font = fontStr(fs);
+      fs = Math.max(24, Math.floor(fs * MAXW / tw));
+      ctx.font = fontStr(fs, lang);
       tw = 0;
       for (i = 0; i < lines.length; i++) tw = Math.max(tw, ctx.measureText(lines[i]).width);
     }
@@ -224,7 +475,7 @@
     var h = n === 1 ? Math.round(fs * 1.2 + 30) : Math.round(lineH + fs * 0.92 + 30);
     var w = Math.min(900, Math.round(tw + 92));
     var top = RIBBON_BOTTOM - h;
-    return { lines: lines, n: n, fs: fs, tw: tw, lineH: lineH, w: w, h: h, top: top, cy: top + h / 2, cx: STAGE_W / 2 };
+    return { lines: lines, n: n, fs: fs, tw: tw, lineH: lineH, w: w, h: h, top: top, cy: top + h / 2, cx: STAGE_W / 2, lang: lang };
   }
 
   function drawRibbon(ctx, L) {
@@ -249,7 +500,7 @@
     ctx.fillStyle = '#4a2c1c';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = fontStr(L.fs);
+    ctx.font = fontStr(L.fs, L.lang);
     for (var i = 0; i < L.n; i++) {
       var yy = L.n === 1 ? cy + L.fs * 0.03 : cy + (i - (L.n - 1) / 2) * L.lineH + L.fs * 0.03;
       ctx.fillText(L.lines[i], x, yy);
@@ -290,18 +541,19 @@
   }
 
   // 받는 사람 이름표 — 왼쪽 위 크림 알약 "To. 사랑이" (0° 수평 · 길면 글씨가 줄어들고, 그래도 길면 …)
-  function layoutName(ctx, name) {
+  function layoutName(ctx, name, lang) {
+    lang = nyNormLang(lang || 'ko');
     var nm = String(name || '').replace(/\s+/g, ' ').trim();
     if (!nm) return null;
     var PADX = 24, MAXW = 600, text = 'To. ' + nm, fs = 40, tw = 0;
     ctx.save();
     while (fs > 22) {
-      ctx.font = fontStr(fs);
+      ctx.font = fontStr(fs, lang);
       tw = ctx.measureText(text).width;
       if (tw + PADX * 2 <= MAXW) break;
       fs -= 2;
     }
-    ctx.font = fontStr(fs);
+    ctx.font = fontStr(fs, lang);
     tw = ctx.measureText(text).width;
     if (tw + PADX * 2 > MAXW) {
       var t = nm;
@@ -312,7 +564,7 @@
     ctx.restore();
     var h = Math.round(fs * 1.52);
     var x = 26, y = 24, w = Math.round(tw + PADX * 2);
-    return { text: text, fs: fs, x: x, y: y, w: w, h: h, padx: PADX, tw: tw, cy: y + h / 2 };
+    return { text: text, fs: fs, x: x, y: y, w: w, h: h, padx: PADX, tw: tw, cy: y + h / 2, lang: lang };
   }
 
   function drawNamePlate(ctx, NL) {
@@ -332,7 +584,7 @@
     ctx.stroke();
     ctx.save();
     ctx.fillStyle = '#4a2c1c';
-    ctx.font = fontStr(NL.fs);
+    ctx.font = fontStr(NL.fs, NL.lang);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(NL.text, x + NL.padx, NL.cy + NL.fs * 0.04);
@@ -367,7 +619,8 @@
 
   var lastDraw = null;   // 검증용 — 마지막으로 그린 리본·이름표·캐릭터 좌표 (읽기 전용)
 
-  function drawScene(ctx, W, H, tpl, name, stamp) {
+  function drawScene(ctx, W, H, tpl, name, stamp, lang) {
+    lang = nyNormLang(lang || nyLang);
     var k = W / STAGE_W;
     ctx.save();
     ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -389,7 +642,7 @@
     ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
     // 3) 리본 레이아웃 먼저 → 캐릭터 발끝은 리본 위에 서게
-    var RL = layoutRibbon(ctx, tpl.msg);
+    var RL = layoutRibbon(ctx, tplMsgFor(tpl, lang), lang);
     var gy = RL ? Math.min(560, RL.top - 12) : 560;
 
     // 4) 캐릭터
@@ -397,13 +650,13 @@
 
     // 5) 리본 → 이름표 → (내보내기만) 꼬리표
     if (RL) drawRibbon(ctx, RL);
-    var NL = layoutName(ctx, name);
+    var NL = layoutName(ctx, name, lang);
     drawNamePlate(ctx, NL);
     if (stamp) drawStamp(ctx);
 
     ctx.restore();
 
-    lastDraw = { tpl: tpl.id, ribbon: RL, name: NL, gy: gy, w: W, h: H };
+    lastDraw = { tpl: tpl.id, lang: lang, msg: tplMsgFor(tpl, lang), ribbon: RL, name: NL, gy: gy, w: W, h: H };
   }
 
   // ============================================================
@@ -427,12 +680,35 @@
   function renderStage() {
     var tpl = byId(state.tplId);
     if (!tpl) return;
-    drawScene(sctx, stage.width, stage.height, tpl, state.name, false);
+    var lang = nyNormLang(nyLang), t = pg();
+    drawScene(sctx, stage.width, stage.height, tpl, state.name, false, lang);
     var nm = state.name.trim();
-    stage.setAttribute('aria-label', (nm ? nm + '에게 보내는 ' : '') + tpl.name + ' 카드 미리보기 — ' + tpl.msg.replace(/\n/g, ' '));
+    var tn = tplNameFor(tpl, lang), msg = tplMsgFor(tpl, lang).replace(/\n/g, ' ');
+    var line = (nm ? t.stageAriaTo.replace('{to}', nm) : t.stageAriaSelf).replace('{name}', tn);
+    stage.setAttribute('aria-label', line.replace('{msg}', msg));
   }
 
+  var gridToken = 0;
+  // 🌍 20261231bs: 한글이 아닐 때는 정적 썸네일(한글 리본) 대신 그 언어 문구로 캔버스에 그려 썸네일을 만든다 (0원)
+  function localizeThumb(tpl, img, token) {
+    function paint() {
+      if (token !== gridToken) return;
+      try {
+        var c = document.createElement('canvas');
+        c.width = 480; c.height = 360;
+        var prevDraw = lastDraw;   // 썸네일 그리기가 무대 미리보기 lastDraw 를 덮지 않게
+        drawScene(c.getContext('2d'), 480, 360, tpl, '', false, nyNormLang(nyLang));
+        lastDraw = prevDraw;
+        img.src = c.toDataURL('image/jpeg', 0.86);
+      } catch (e) { /* noop */ }
+    }
+    var allReady = tplSrcs(tpl).every(function (s) { return !!readyImg(s); });
+    if (allReady) { paint(); return; }
+    loadTpl(tpl).then(paint);
+  }
   function renderGrid() {
+    var lang = nyNormLang(nyLang);
+    var token = ++gridToken;
     var list = TEMPLATES.filter(function (t) { return t.cat === state.cat; });
     gridEl.innerHTML = '';
     list.forEach(function (t) {
@@ -441,7 +717,7 @@
       b.className = 'tpl' + (t.id === state.tplId ? ' is-on' : '');
       b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', t.id === state.tplId ? 'true' : 'false');
-      b.setAttribute('aria-label', t.name + ' — ' + t.msg.replace(/\n/g, ' '));
+      b.setAttribute('aria-label', tplNameFor(t, lang) + ' — ' + tplMsgFor(t, lang).replace(/\n/g, ' '));
       b.dataset.id = t.id;
       var wrap = document.createElement('span');
       wrap.className = 'tpl-thumbwrap';
@@ -450,7 +726,8 @@
       img.width = 480; img.height = 360;
       img.loading = 'lazy'; img.decoding = 'async';
       img.alt = '';
-      img.src = 'thumbs/' + t.id + '.webp?v=' + V;
+      if (lang === 'ko') img.src = 'thumbs/' + t.id + '.webp?v=' + V;
+      else localizeThumb(t, img, token);
       var ck = document.createElement('span');
       ck.className = 'tpl-check';
       ck.setAttribute('aria-hidden', 'true');
@@ -459,7 +736,7 @@
       wrap.appendChild(ck);
       var nm = document.createElement('span');
       nm.className = 'tpl-name';
-      nm.textContent = t.name;
+      nm.textContent = tplNameFor(t, lang);
       b.appendChild(wrap);
       b.appendChild(nm);
       gridEl.appendChild(b);
@@ -542,7 +819,8 @@
   function cardBgOf(bg) { var raw = String(bg || '').replace(/^bg_/, ''); return CARD_BG[raw] || raw; }
   function decoHref() {
     var tpl = byId(state.tplId);
-    if (!tpl) return '../';
+    var lc = decoLangCode();   // 🌍 20261231bs: jp→ja · cn→zh · en→en · ko=생략 (/card/app.js applyLang 이 ?lang= 를 읽는다)
+    if (!tpl) return '../' + (lc ? '?lang=' + lc : '');
     var q = ['from=easy'];
     var keys = tpl.chars.map(function (c) { return cardCharOf(c.k); }).filter(function (k) { return !!k; });
     if (keys[0]) q.push('char=' + encodeURIComponent(keys[0]));
@@ -550,9 +828,10 @@
     q.push('bg=' + encodeURIComponent(cardBgOf(tpl.bg)));
     var nm = String(state.name || '').trim();
     if (nm) q.push('to=' + encodeURIComponent(nm));
-    var msg = String(tpl.msg || '').trim();
+    var msg = String(tplMsg(tpl) || '').trim();   // 🌍 20261231bs: 지금 고른 언어의 리본 문구를 그대로 /card/ 로
     if (msg) q.push('msg=' + encodeURIComponent(msg));
     q.push('tpl=' + encodeURIComponent(tpl.id));
+    if (lc) q.push('lang=' + encodeURIComponent(lc));
     return '../?' + q.join('&');
   }
   var decoBtn = $('deco-btn'), decoBtnName = $('deco-btn-name'), moreLink = document.querySelector('.foot .more');
@@ -629,7 +908,8 @@
   function openPhotoModal(src, inApp, downloaded) {
     if (!src) return;
     pmImg.src = src;
-    pmGuide.textContent = inApp ? '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!' : (downloaded ? '저장했어요! 🎉 사진을 꾹 눌러 갤러리에 저장할 수도 있어요.' : '👇 사진을 꾹~ 눌러 갤러리에 저장하세요!');
+    var pt = pg();
+    pmGuide.textContent = inApp ? pt.pmGuideTap : (downloaded ? pt.pmGuideSaved : pt.pmGuideTap);
     pmChrome.hidden = !inApp;
     pmEl.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -656,7 +936,7 @@
     c.toBlob(function (blob) {
       saveBusy = false;
       btn.disabled = false;
-      if (!blob) { setStatus('사진을 만들지 못했어요. 다시 한 번 눌러 주세요.', true); return; }
+      if (!blob) { setStatus(pg().stFailMake, true); return; }
       if (isInAppBrowser()) { openPhotoModal(dataUrl, true, false); return; }
       if (isMobile()) {
         var ok = false;
@@ -664,8 +944,8 @@
         openPhotoModal(dataUrl, false, ok);
         return;
       }
-      if (triggerDownload(blob, exportFileName())) setStatus('📸 사진을 저장했어요! (다운로드 폴더)');
-      else setStatus('사진을 저장하지 못했어요. 다시 한 번 눌러 주세요.', true);
+      if (triggerDownload(blob, exportFileName())) setStatus(pg().stSavedPc);
+      else setStatus(pg().stFailSave, true);
     }, 'image/jpeg', 0.92);
   }
   $('btn-save').addEventListener('click', onSaveClick);
@@ -690,8 +970,8 @@
     return Promise.resolve(legacyCopy(t));
   }
   function copyLinkFallback(msg) {
-    return copyText(SHARE_URL).then(function () {
-      setStatus(msg || '링크를 복사했어요! 카톡 대화방에 붙여 넣어 보내세요.');
+    return copyText(shareUrl()).then(function () {
+      setStatus(msg || pg().stLinkCopied);
     });
   }
 
@@ -724,20 +1004,21 @@
   // 첫 사용자 터치 뒤에만 SDK 를 미리 받아 둔다 (첫 로딩 요청 0 유지 · 버튼 누를 땐 이미 준비)
   function warmKakao() {
     if (kakaoWanted) return;
+    if (nyNormLang(nyLang) !== 'ko') return;   // 🌍 20261231bs: 한글일 때만 카카오 SDK 예열 (EN·JP·CN 은 OS 공유 시트)
     kakaoWanted = true;
     setTimeout(function () { loadKakaoSdk(); }, 60);
   }
 
   function shareTemplate(imageUrl, w, h) {
     var tpl = byId(state.tplId) || TEMPLATES[0];
-    var nm = state.name.trim();
-    var title = nm ? (nm + '에게 보내는 마음 카드 💌') : '초간단 마음 카드 💌';
-    var desc = tpl.msg.replace(/\n/g, ' ');
-    var link = { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL };
+    var nm = state.name.trim(), pt = pg(), url = shareUrl();
+    var title = nm ? pt.shareTitleTo.replace('{to}', nm) : pt.shareTitle;
+    var desc = tplMsg(tpl).replace(/\n/g, ' ');
+    var link = { mobileWebUrl: url, webUrl: url };
     return {
       objectType: 'feed',
       content: { title: title, description: desc, imageUrl: imageUrl, imageWidth: w, imageHeight: h, link: link },
-      buttons: [{ title: '나도 보내기 →', link: link }]
+      buttons: [{ title: pt.shareBtn, link: link }]
     };
   }
   function closePreWin(w) { try { if (w && !w.closed) w.close(); } catch (e) { /* noop */ } }
@@ -829,7 +1110,44 @@
       void err;
     });
   }
-  $('btn-kakao').addEventListener('click', onKakaoClick);
+  // 🌍 20261231bs: EN·JP·CN — 카카오 대신 OS 공유 시트(카드 이미지 파일 → 안 되면 링크) · 실패 시 링크 복사
+  function onShareSheetClick() {
+    if (kakaoBusy) return;
+    var pt = pg(), btn = $('btn-kakao'), nm = state.name.trim();
+    var tpl = byId(state.tplId) || TEMPLATES[0];
+    var title = nm ? pt.shareTitleTo.replace('{to}', nm) : pt.shareTitle;
+    var desc = tplMsg(tpl).replace(/\n/g, ' ');
+    var url = shareUrl();
+    function copyFallback(warn) {
+      copyText(url).then(function () { setStatus(warn ? pt.stCantOpenShare : pt.stLinkCopied, !!warn); });
+    }
+    if (typeof navigator.share !== 'function') { copyFallback(false); return; }
+    kakaoBusy = true; btn.disabled = true;
+    setStatus(pt.stSending);
+    function done() { kakaoBusy = false; btn.disabled = false; }
+    exportBlob().then(function (blob) {
+      var file = null;
+      try { if (blob) file = new File([blob], exportFileName(), { type: 'image/jpeg' }); } catch (e0) { file = null; }
+      var data;
+      try {
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) data = { files: [file], title: title, text: title + '\n' + desc };
+        else data = { title: title, text: title + '\n' + desc + '\n' + url };
+        var p = navigator.share(data);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { done(); setStatus(pt.stShared); }, function (err) {
+            done();
+            if (err && err.name === 'AbortError') { setStatus(''); return; }
+            copyFallback(true);
+          });
+        } else { done(); setStatus(pt.stShared); }
+      } catch (e1) { done(); copyFallback(true); }
+    }).catch(function () { done(); copyFallback(true); });
+  }
+  function onSharePick() {
+    if (nyNormLang(nyLang) === 'ko') { onKakaoClick(); return; }
+    onShareSheetClick();
+  }
+  $('btn-kakao').addEventListener('click', onSharePick);
 
   // ============================================================
   // 8. 📲 홈 추가 (헤더 알약) + 카톡 인앱 [🌐 크롬으로 열기] intent 폴백
@@ -842,21 +1160,21 @@
   function syncA2hs() { if (addBtn) addBtn.hidden = addInstalled || isStandalone(); }
   function addPlatform() { if (isKakaoInApp()) return 'kakao'; if (isIOS()) return 'ios'; return 'other'; }
   function refreshAddSheet() {
-    var p = addPlatform();
+    var p = addPlatform(), pt = pg();
     var chromeBtn = $('add-chrome'), manual = $('add-manual'), safe = $('add-safe'), sub = $('add-sub');
     var steps;
     if (p === 'kakao') {
-      sub.textContent = '카톡 안에선 바로 안 돼요. 크롬으로 열면 3초면 끝나요!';
+      sub.textContent = pt.addSubKakao;
       chromeBtn.hidden = false; manual.hidden = true;
-      steps = ['오른쪽 아래 ⋮ 를 누르기', "'다른 브라우저로 열기'를 고르기", "열린 브라우저에서 '홈 화면에 추가'를 누르기"];
+      steps = pt.stepsKakao;
     } else if (p === 'ios') {
-      sub.textContent = '3단계면 끝나요!';
+      sub.textContent = pt.addSub3;
       chromeBtn.hidden = true; manual.hidden = true;
-      steps = ['공유 버튼(□↑)을 누르기', "'홈 화면에 추가'를 고르기", "오른쪽 위 '추가'를 누르기"];
+      steps = pt.stepsIos;
     } else {
-      sub.textContent = '3단계면 끝나요!';
+      sub.textContent = pt.addSub3;
       chromeBtn.hidden = true; manual.hidden = true;
-      steps = ['오른쪽 위 ⋮ 를 누르기', "'홈 화면에 추가' (앱 설치)를 고르기", "'추가'를 누르기"];
+      steps = pt.stepsOther;
     }
     for (var i = 0; i < 3; i++) $('add-s' + (i + 1)).textContent = steps[i];
     safe.hidden = !/Android/i.test(uaStr());
@@ -1497,6 +1815,7 @@
     if (nyIsOpen) nyClose();
     nyLang = lang;
     nyApplyLang();
+    applyPageLang();   // 🌍 20261231bs: 아래 카드 생성기 영역도 같은 언어로 즉시 전환
     if (opts.silent) return;
     try {
       var u = new URL(location.href);
@@ -1512,6 +1831,7 @@
     try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) { q = ''; }
     nyLang = nyNormLang(q);
     nyApplyLang();
+    applyPageLang();
   }
 
   if (nyLangWrap) nyLangWrap.addEventListener('click', function (e) {
@@ -1535,6 +1855,57 @@
   function loadFont() {
     if (!(document.fonts && document.fonts.load)) return Promise.resolve();
     return document.fonts.load('40px "OD Jua"', '새해 복 많이 받으세요 사랑이').then(function () { renderStage(); }, function () { /* noop */ });
+  }
+
+  // 🌍 20261231bs: /card/easy/ 페이지 전체 4개국어 적용 — 상단 바 · 타이틀 · 5칩 · 20장 · 입력칸 · 버튼 · 안내 시트 · 하단 링크
+  function applyPageLang() {
+    var lang = nyNormLang(nyLang), t = PG[lang] || PG.ko;
+    var d = document.documentElement;
+    var hl = lang === 'jp' ? 'ja' : lang === 'cn' ? 'zh' : lang;
+    d.setAttribute('lang', hl);
+    d.className = (d.className || '').replace(/\blang-(ko|en|jp|cn)\b/g, '').replace(/\s+/g, ' ').trim();
+    d.classList.add('lang-' + lang);
+    document.title = t.title;
+    var bh = document.querySelector('.brand-home'); if (bh) bh.textContent = t.home;
+    var brand = document.querySelector('.topbar .brand'); if (brand) brand.setAttribute('aria-label', t.brandAria);
+    var bsub = document.querySelector('.brand-text small'); if (bsub) bsub.textContent = t.brandSub;
+    if (decoBtn) { decoBtn.innerHTML = '<span class="deco-ico" aria-hidden="true">✏️</span> ' + t.deco; decoBtn.setAttribute('aria-label', t.decoAria); }
+    if (decoBtnName) { decoBtnName.innerHTML = '<span class="deco-ico" aria-hidden="true">✏️</span> ' + t.deco; decoBtnName.setAttribute('aria-label', t.decoNameAria); }
+    if (addBtn) { addBtn.textContent = t.a2hs; addBtn.setAttribute('aria-label', t.a2hsAria); }
+    var ht = document.querySelector('.hero-title'); if (ht) ht.textContent = t.heroTitle;
+    if (catsEl) {
+      catsEl.setAttribute('aria-label', t.catsAria);
+      for (var i = 0; i < catsEl.children.length; i++) {
+        var cb = catsEl.children[i], c = catById(cb.dataset.cat);
+        if (c) cb.textContent = catLabel(c, lang);
+      }
+    }
+    if (gridEl) gridEl.setAttribute('aria-label', t.gridAria);
+    var sc = document.querySelector('.stage-card'); if (sc) sc.setAttribute('aria-label', t.stageAria);
+    var sl = document.querySelector('#stage-loading span'); if (sl) sl.textContent = t.loading;
+    var nl = document.querySelector('.name-label');
+    if (nl) nl.innerHTML = t.nameLabel + ' <span class="name-opt">' + t.nameOpt + '</span>';
+    if (nameInput) nameInput.setAttribute('placeholder', t.namePh);
+    var bk = $('btn-kakao'); if (bk) bk.textContent = t.btnShare;
+    var bs = $('btn-save'); if (bs) bs.textContent = t.btnSave;
+    if (moreLink) moreLink.textContent = t.more;
+    var fl = document.querySelectorAll('.foot-legal a');
+    if (fl[0]) fl[0].textContent = t.privacy;
+    if (fl[1]) fl[1].textContent = t.terms;
+    var pmx = $('pm-x'); if (pmx) pmx.setAttribute('aria-label', t.pmCloseAria);
+    if (pmImg) pmImg.setAttribute('alt', t.pmImgAlt);
+    if (pmChrome) pmChrome.textContent = t.pmChrome;
+    if (pmClose) pmClose.textContent = t.pmClose;
+    var ax = $('add-x'); if (ax) ax.setAttribute('aria-label', t.addCloseAria);
+    var at = $('add-title'); if (at) at.textContent = t.addTitle;
+    if ($('add-chrome')) $('add-chrome').textContent = t.addChrome;
+    if ($('add-manual')) $('add-manual').textContent = t.addManual;
+    if ($('add-safe')) $('add-safe').textContent = t.addSafe;
+    if ($('add-ok')) $('add-ok').textContent = t.addOk;
+    refreshAddSheet();
+    renderGrid();
+    renderStage();
+    syncDecoLink();
   }
 
   function init() {
@@ -1567,6 +1938,9 @@
     setCat: setCat,
     setCatQuiet: function (c) { state.cat = c; },
     get lastDraw() { return lastDraw; },
+    get pageLang() { return nyNormLang(nyLang); },
+    tplName: function (id, lang) { var t = byId(id); return t ? tplNameFor(t, lang || nyLang) : ''; },
+    tplMsg: function (id, lang) { var t = byId(id); return t ? tplMsgFor(t, lang || nyLang) : ''; },
     bgSrc: bgSrc,
     sprites: SPR,
     renderThumbDataUrl: function (id, w, h) {

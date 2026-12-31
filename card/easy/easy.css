@@ -440,3 +440,38 @@ body{
 }
 @keyframes nvPulse{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 .nv-note.is-pulse{animation:nvPulse .5s ease}
+
+/* =========================================================
+   🌍 20261231bs: /card/easy/ 전체 4개국어(EN · 日本語 · 中文) 레이아웃 보정
+   · 상단 바 알약 글자 수가 늘어도 390px 한 줄 유지 · 칩·카드 이름·타이틀 넘침 0
+   ========================================================= */
+html.lang-jp body, html.lang-cn body{font-family:"Pretendard","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html.lang-en .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:13.5px;letter-spacing:-.1px}
+html.lang-en .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:9.5px}
+html.lang-en .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{font-size:12px;padding:0 8px;gap:2px;letter-spacing:-.2px}
+html.lang-en .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{font-size:12px;padding:0 9px;gap:2px}
+html.lang-en .hero-title,html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:16px;letter-spacing:-.2px}
+html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:15px}
+html.lang-en .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:14px;letter-spacing:-.2px;padding:0 7px}
+html.lang-en .tpl-name,html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:12px;letter-spacing:-.2px}
+html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:11.5px;letter-spacing:-.4px}
+html.lang-en .tpl,html.lang-jp .tpl,html.lang-cn .tpl{min-width:0}
+html.lang-en .name-label,html.lang-jp .name-label,html.lang-cn .name-label{font-size:14px;gap:5px}
+html.lang-en .name-opt,html.lang-jp .name-opt,html.lang-cn .name-opt{font-size:11px}
+html.lang-en .name-input::placeholder,html.lang-jp .name-input::placeholder,html.lang-cn .name-input::placeholder{font-size:16.5px;letter-spacing:-.2px}
+html.lang-en .btn-kakao,html.lang-jp .btn-kakao,html.lang-cn .btn-kakao{font-size:18px;letter-spacing:-.3px}
+html.lang-en .more,html.lang-jp .more,html.lang-cn .more{font-size:12.5px}
+html.lang-en .foot-legal,html.lang-jp .foot-legal,html.lang-cn .foot-legal{font-size:11.5px}
+html.lang-en .pm-guide,html.lang-jp .pm-guide,html.lang-cn .pm-guide{font-size:16px}
+@media (max-width:374px){
+  html.lang-en .brand-mark,html.lang-jp .brand-mark,html.lang-cn .brand-mark{display:none}
+  html.lang-en .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{padding:0 6px;font-size:11px}
+  html.lang-en .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{padding:0 7px;font-size:11px}
+  html.lang-en .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:12.5px;padding:0 5px}
+  html.lang-en .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:12px}
+  html.lang-en .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:8.5px}
+  html.lang-en .brand-home,html.lang-jp .brand-home,html.lang-cn .brand-home{font-size:10px;padding:0 6px}
+  html.lang-en .brand,html.lang-jp .brand,html.lang-cn .brand{gap:4px}
+  html.lang-en .tpl-name{font-size:11px}
+  html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:10.5px}
+}
