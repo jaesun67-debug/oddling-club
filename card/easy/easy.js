@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bo';   // 2026-12-31: /card/easy/ 2027 새해 인사 영상에 '로지 돈벼락' 추가 → 3×2 완벽 대칭 6편 (0원)
+  var V = '20261231bp';   // 2026-12-31: 로지 돈벼락 v2 '깔깔 웃음' 음성 교체 + 캐시 버스터 범프 (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -965,8 +965,8 @@
       en: { name: 'Geumbok Gold', sub: 'Lucky cat gold rain', video: 'ny/geumbok_2027.mp4', thumb: 'ny/geumbok_2027_thumb.webp?v=' + V, photo: 'ny/geumbok_2027.jpg', file: 'Geumbok_Gold_2027_Happy_New_Year.mp4', photoFile: 'Geumbok_Gold_2027_Happy_New_Year_photo.jpg' } },
     // 💰 20261231bo: 로지 돈벼락 — 아랫줄 정중앙 센터 · 카톡본 540×960 · 10s · EN 도 같은 한글 영상·포스터
     rozy_gold: { id: 'rozy_gold', w: 720, h: 1280,
-      ko: { name: '로지 돈벼락', sub: '2027 붉은 양띠 대박!', video: 'ny/rozy_gold_2027.mp4', thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: '로지_돈벼락_2027.mp4', photoFile: '로지_돈벼락_2027_사진.jpg' },
-      en: { name: 'Rozy Gold', sub: '2027 Red Sheep luck!', video: 'ny/rozy_gold_2027.mp4', thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: 'Rozy_Gold_2027_Happy_New_Year.mp4', photoFile: 'Rozy_Gold_2027_Happy_New_Year_photo.jpg' } },
+      ko: { name: '로지 돈벼락', sub: '2027 붉은 양띠 대박!', video: 'ny/rozy_gold_2027.mp4?v=' + V, thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: '로지_돈벼락_2027.mp4', photoFile: '로지_돈벼락_2027_사진.jpg' },
+      en: { name: 'Rozy Gold', sub: '2027 Red Sheep luck!', video: 'ny/rozy_gold_2027.mp4?v=' + V, thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: 'Rozy_Gold_2027_Happy_New_Year.mp4', photoFile: 'Rozy_Gold_2027_Happy_New_Year_photo.jpg' } },
     tongsil_gold: { id: 'tongsil_gold', w: 720, h: 1280,
       ko: { name: '통실이 돈벼락', sub: '대박! 복돼지 돈비', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: '통실이_돈벼락_2027.mp4', photoFile: '통실이_돈벼락_2027_사진.jpg' },
       en: { name: 'Tongsil Gold', sub: 'Lucky pig gold rain', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: 'Tongsil_Gold_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_Gold_2027_Happy_New_Year_photo.jpg' } }
