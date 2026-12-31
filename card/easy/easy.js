@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bj';   // 2026-12-31: /card/easy/ 맨 위 2027 새해 인사 영상 3총사(보슬이·로지·통실이) hero 추가
+  var V = '20261231bl';   // 2026-12-31: /card/easy/ 맨 위 영상 3총사 [한글 | EN] 토글 + 옛 이름(보슬이·로지·통실이) 정리
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -24,7 +24,7 @@
   // 1. 스프라이트 (../assets/ 실재 파일 · bbox = 440px 스프라이트 알파 실측값 · /card/app.js 와 동일 수치)
   // ============================================================
   var SPR = {
-    // 홍미 (poses/)
+    // 로지 (poses/) — 구 홍미
     hongmi_sebae:  ['poses/hongmi_h02.webp', [26, 33, 409, 411]],
     hongmi_greet:  ['poses/hongmi_h03.webp', [62, 23, 381, 416]],
     hongmi_heart:  ['poses/hongmi_h06.webp', [50, 25, 385, 414]],
@@ -35,12 +35,12 @@
     // 렉스 (worlds/dino/)
     rex_dance1: ['worlds/dino/rex_dance_1.webp', [67, 13, 373, 427]],
     rex_dance2: ['worlds/dino/rex_dance_2.webp', [68, 13, 372, 427]],
-    // 뽀야 (worlds/oddling/boya7_*)
+    // 보슬이 (worlds/oddling/boya7_*) — 구 뽀야 · 파일키 boya7 유지
     boya_hi:     ['worlds/oddling/boya7_hi.webp', [55, 8, 384, 432]],
     boya_happy:  ['worlds/oddling/boya7_happy.webp', [55, 8, 384, 432]],
     boya_thanks: ['worlds/oddling/boya7_thanks.webp', [55, 8, 384, 432]],
     boya_candy:  ['worlds/oddling/boya7_candy.webp', [130, 23, 309, 431]],
-    // 금복이 · 복돼지
+    // 금복이 · 통실이(구 복돼지 · 파일키 bokdwaji 유지)
     geumbok_sebae: ['worlds/oddling/geumbok_sebae.webp', [27, 37, 412, 407]],
     geumbok_cheer: ['worlds/oddling/geumbok_cheer.webp', [60, 27, 384, 413]],
     geumbok_wave:  ['worlds/oddling/geumbok_wave.webp', [82, 24, 360, 415]],
@@ -74,27 +74,27 @@
 
   var TEMPLATES = [
     // 🌅 새해
-    { id: 'ny1', cat: 'newyear', name: '뽀야 눈사람', bg: 'bg_felt_snowvillage',
+    { id: 'ny1', cat: 'newyear', name: '보슬이 눈사람', bg: 'bg_felt_snowvillage',
       chars: [{ k: 'boya_hi', cx: 700, size: 400 }],
       msg: '새해 복 많이 받으세요!' },
     { id: 'ny2', cat: 'newyear', name: '금복이 대박', bg: 'bg_golden',
       chars: [{ k: 'geumbok_cheer', cx: 700, size: 400 }],
       msg: '올해 대박 나세요!' },
-    { id: 'ny3', cat: 'newyear', name: '홍미×렉스 댄스', bg: 'bg_party',
+    { id: 'ny3', cat: 'newyear', name: '로지×렉스 댄스', bg: 'bg_party',
       chars: [{ k: 'hongmi_dance2', cx: 270, size: 392 }, { k: 'rex_dance1', cx: 672, size: 392 }],
       msg: '신나는 새해!' },
-    { id: 'ny4', cat: 'newyear', name: '복돼지 세배', bg: 'bg_felt_hanok',
+    { id: 'ny4', cat: 'newyear', name: '통실이 세배', bg: 'bg_felt_hanok',
       chars: [{ k: 'bokdwaji_sebae', cx: 700, size: 400 }],
       msg: '복 많이 받으세요!' },
 
     // 🎂 생일
-    { id: 'bd1', cat: 'birthday', name: '홍미 생일', bg: 'bg_birthday',
+    { id: 'bd1', cat: 'birthday', name: '로지 생일', bg: 'bg_birthday',
       chars: [{ k: 'hongmi_hooray', cx: 700, size: 400 }],
       msg: '생일 축하해요!\n행복한 하루 되세요!' },
     { id: 'bd2', cat: 'birthday', name: '컵케이크 생일', bg: 'bg_cake',
       chars: [{ k: 'pista_p2', cx: 700, size: 400 }],
       msg: '생일 축하해요!\n항상 사랑해요!' },
-    { id: 'bd3', cat: 'birthday', name: '뽀야 생일', bg: 'bg_cheer',
+    { id: 'bd3', cat: 'birthday', name: '보슬이 생일', bg: 'bg_cheer',
       chars: [{ k: 'boya_candy', cx: 700, size: 420 }],
       msg: '생일 축하해요!\n오늘 주인공!' },
     { id: 'bd4', cat: 'birthday', name: '금복이 생일', bg: 'bg_themepark',
@@ -102,7 +102,7 @@
       msg: '생일 축하해요!\n대박 나세요!' },
 
     // 🎉 축하
-    { id: 'ch1', cat: 'cheer', name: '홍미×렉스 축하', bg: 'bg_party',
+    { id: 'ch1', cat: 'cheer', name: '로지×렉스 축하', bg: 'bg_party',
       chars: [{ k: 'hongmi_dance1', cx: 270, size: 392 }, { k: 'rex_dance2', cx: 672, size: 392 }],
       msg: '진심으로 축하해요!\n최고예요!' },
     { id: 'ch2', cat: 'cheer', name: '금복이 합격', bg: 'bg_spacestation',
@@ -111,15 +111,15 @@
     { id: 'ch3', cat: 'cheer', name: '판다 축하', bg: 'bg_hanok',
       chars: [{ k: 'panda_cheer', cx: 700, size: 400 }],
       msg: '축하해요!\n정말 잘했어요!' },
-    { id: 'ch4', cat: 'cheer', name: '홍미 박수', bg: 'bg_cloudtrain',
+    { id: 'ch4', cat: 'cheer', name: '로지 박수', bg: 'bg_cloudtrain',
       chars: [{ k: 'hongmi_clap', cx: 700, size: 400 }],
       msg: '짝짝짝! 축하해요!' },
 
     // 💛 안부
-    { id: 'hl1', cat: 'hello', name: '뽀야×뚱냥이 사랑', bg: 'bg_moon',
+    { id: 'hl1', cat: 'hello', name: '보슬이×뚱냥이 사랑', bg: 'bg_moon',
       chars: [{ k: 'boya_thanks', cx: 270, size: 388 }, { k: 'chonky', cx: 672, size: 388 }],
       msg: '오늘도 사랑해요!' },
-    { id: 'hl2', cat: 'hello', name: '홍미 카페', bg: 'bg_cafe',
+    { id: 'hl2', cat: 'hello', name: '로지 카페', bg: 'bg_cafe',
       chars: [{ k: 'hongmi_heart', cx: 700, size: 400 }],
       msg: '잘 지내죠?\n보고 싶어요!' },
     { id: 'hl3', cat: 'hello', name: '마슈 하트', bg: 'bg_felt_cafe',
@@ -133,7 +133,7 @@
     { id: 'hw1', cat: 'hwaiting', name: '내일찐 화이팅', bg: 'bg_praise',
       chars: [{ k: 'naeiljjin_p2', cx: 700, size: 400 }],
       msg: '오늘도 화이팅!' },
-    { id: 'hw2', cat: 'hwaiting', name: '홍미 딸기 응원', bg: 'bg_strawberry',
+    { id: 'hw2', cat: 'hwaiting', name: '로지 딸기 응원', bg: 'bg_strawberry',
       chars: [{ k: 'hongmi_greet', cx: 700, size: 400 }],
       msg: '힘내세요!\n잘 될 거예요!' },
     { id: 'hw3', cat: 'hwaiting', name: '복호랑이 응원', bg: 'bg_ocean',
@@ -940,23 +940,92 @@
   });
 
   // ============================================================
-  // 8-B. 🎬 2027 새해 인사 영상 3총사 (보슬이 · 로지 · 통실이) — 20261231bj · 0원
+  // 8-B. 🎬 2027 새해 인사 영상 3총사 (보슬이 · 로지 · 통실이) — 20261231bl [한글 | EN] 토글 · 0원
   //   · 맨 위 hero 썸네일 탭 → 오버레이 플레이어 (preload="none" · 열 때만 로드 · 음소거 토글)
   //   · 카톡 1탭: Kakao.Share.sendDefault (선택한 캐릭터 썸네일 + ?v= 딥링크)
   //   · 저장: Android Web Share(파일) 우선 → <a download> 폴백 · 카톡 인앱은 크롬 열기 안내 한 줄
   //   · ?v=bosul|rozy|tongsil 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
   // ============================================================
   var NY_BASE = 'https://oddlingclub.com/card/easy/';
+  // 🌍 20261231bl: 한글(ko) · English(en) 두 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
   var NY = {
-    bosul:   { id: 'bosul',   name: '보슬이', sub: '에취! 재채기 + 새해 인사', video: 'ny/bosul_2027.mp4',   thumb: 'ny/bosul_2027_thumb.webp', photo: 'ny/bosul_2027.jpg',   file: '보슬이_2027_새해인사.mp4',   photoFile: '보슬이_2027_새해인사_사진.jpg',   w: 720, h: 1280 },
-    rozy:    { id: 'rozy',    name: '로지',   sub: '윙크 + 새해 인사',        video: 'ny/rozy_2027.mp4',    thumb: 'ny/rozy_2027_thumb.webp',  photo: 'ny/rozy_2027.jpg',    file: '로지_2027_새해인사.mp4',     photoFile: '로지_2027_새해인사_사진.jpg',     w: 720, h: 1280 },
-    tongsil: { id: 'tongsil', name: '통실이', sub: '폴짝! 새해 인사',          video: 'ny/tongsil_2027.mp4', thumb: 'ny/tongsil_2027_thumb.webp', photo: 'ny/tongsil_2027.jpg', file: '통실이_2027_새해인사.mp4',   photoFile: '통실이_2027_새해인사_사진.jpg',   w: 720, h: 1280 }
+    bosul: { id: 'bosul', w: 720, h: 1280,
+      ko: { name: '보슬이', sub: '에취! 재채기 + 새해 인사', video: 'ny/bosul_2027.mp4', thumb: 'ny/bosul_2027_thumb.webp?v=' + V, photo: 'ny/bosul_2027.jpg', file: '보슬이_2027_새해인사.mp4', photoFile: '보슬이_2027_새해인사_사진.jpg' },
+      en: { name: 'Bosul', sub: 'Achoo! Sneeze + New Year hello', video: 'ny/bosul_2027_en.mp4', thumb: 'ny/bosul_2027_en_thumb.webp?v=' + V, photo: 'ny/bosul_2027_en.jpg', file: 'Bosul_2027_Happy_New_Year.mp4', photoFile: 'Bosul_2027_Happy_New_Year_photo.jpg' } },
+    rozy: { id: 'rozy', w: 720, h: 1280,
+      ko: { name: '로지', sub: '윙크 + 새해 인사', video: 'ny/rozy_2027.mp4', thumb: 'ny/rozy_2027_thumb.webp?v=' + V, photo: 'ny/rozy_2027.jpg', file: '로지_2027_새해인사.mp4', photoFile: '로지_2027_새해인사_사진.jpg' },
+      en: { name: 'Rozy', sub: 'Wink + New Year hello', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: 'Rozy_2027_Happy_New_Year.mp4', photoFile: 'Rozy_2027_Happy_New_Year_photo.jpg' } },
+    tongsil: { id: 'tongsil', w: 720, h: 1280,
+      ko: { name: '통실이', sub: '폴짝! 새해 인사', video: 'ny/tongsil_2027.mp4', thumb: 'ny/tongsil_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_2027.jpg', file: '통실이_2027_새해인사.mp4', photoFile: '통실이_2027_새해인사_사진.jpg' },
+      en: { name: 'Tongsil', sub: 'Hop! New Year hello', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'Tongsil_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_2027_Happy_New_Year_photo.jpg' } }
   };
   var NY_ORDER = ['bosul', 'rozy', 'tongsil'];
+  // 🌍 20261231bl: 히어로 배지·3장 카드·플레이어·저장·공유 문구 — 한글 / English 2벌
+  var NY_S = {
+    ko: {
+      heroAria: '2027 새해 인사 영상 — 보슬이, 로지, 통실이',
+      badge: '2027 새해 인사 영상 (카톡 1탭 공유)',
+      trioAria: '새해 인사 영상 고르기',
+      langAria: '언어 선택 — 한글 / English',
+      cardAria_bosul: '보슬이 — 에취! 재채기 + 새해 인사 영상 보내기',
+      cardAria_rozy: '로지 — 윙크 + 새해 인사 영상 보내기',
+      cardAria_tongsil: '통실이 — 폴짝! 새해 인사 영상 보내기',
+      alt_bosul: '보슬이 2027 새해 인사', alt_rozy: '로지 2027 새해 인사', alt_tongsil: '통실이 2027 새해 인사',
+      videoAria: '2027 새해 인사 영상',
+      closeAria: '영상 창 닫기', play: '재생', pause: '일시정지',
+      muted: '🔇 무음', sound: '🔊 소리', mute: '음소거', unmute: '소리 켜기',
+      kakao: '💬 카톡으로 보내기', save: '📥 영상 저장', photo: '🖼️ 사진 카드 저장',
+      note: '카톡 안에선 저장이 잘 안 돼요.', chrome: '🌐 크롬으로 열어 저장',
+      prepVideo: '📥 영상 준비 중…', prepPhoto: '📥 사진 카드 준비 중…',
+      doneVideo: '📥 영상을 저장했어요!', donePhoto: '🖼️ 사진 카드를 저장했어요!',
+      failVideo: '영상을 저장하지 못했어요. 길게 눌러 저장해 보세요.', failPhoto: '사진 카드를 저장하지 못했어요. 길게 눌러 저장해 보세요.',
+      shareSheet: '공유 창에서 카톡이나 저장을 골라 주세요!',
+      shareFileTitle: '{name} 2027 새해 인사',
+      sharing: '💬 카톡으로 보내는 중…', shared: '💌 카톡이 열렸어요! 친구를 골라 보내세요.',
+      popupBlocked: '팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.',
+      linkCopied: '카톡을 열지 못했어요. 링크를 복사했으니 대화방에 붙여 넣어 보내 주세요.',
+      videoFail: '영상을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.',
+      shareTitle: '{name}의 2027 새해 인사 🎬', shareDesc: '{sub} — 누르면 영상이 바로 열려요!', shareBtn: '🎬 영상 보기'
+    },
+    en: {
+      heroAria: '2027 New Year greeting videos — Bosul, Rozy, Tongsil',
+      badge: '2027 New Year Videos (1-tap Kakao share)',
+      trioAria: 'Choose a New Year video',
+      langAria: 'Language — Korean / English',
+      cardAria_bosul: 'Bosul — Achoo! Sneeze + New Year video',
+      cardAria_rozy: 'Rozy — Wink + New Year video',
+      cardAria_tongsil: 'Tongsil — Hop! New Year video',
+      alt_bosul: 'Bosul — 2027 New Year greeting', alt_rozy: 'Rozy — 2027 New Year greeting', alt_tongsil: 'Tongsil — 2027 New Year greeting',
+      videoAria: '2027 New Year greeting video',
+      closeAria: 'Close video', play: 'Play', pause: 'Pause',
+      muted: '🔇 Muted', sound: '🔊 Sound', mute: 'Mute', unmute: 'Unmute',
+      kakao: '💬 Send on KakaoTalk', save: '📥 Save video', photo: '🖼️ Save photo',
+      note: 'Saving inside KakaoTalk can fail.', chrome: '🌐 Open in Chrome to save',
+      prepVideo: '📥 Preparing video…', prepPhoto: '📥 Preparing photo…',
+      doneVideo: '📥 Video saved!', donePhoto: '🖼️ Photo saved!',
+      failVideo: "Couldn't save the video. Long-press to save.", failPhoto: "Couldn't save the photo. Long-press to save.",
+      shareSheet: 'Choose KakaoTalk or Save in the share sheet!',
+      shareFileTitle: '{name} — Happy New Year 2027',
+      sharing: '💬 Opening KakaoTalk…', shared: '💌 KakaoTalk is open! Pick a friend to send.',
+      popupBlocked: 'Popup blocked. Allow popups and tap again.',
+      linkCopied: "Couldn't open KakaoTalk. Link copied — paste it in a chat.",
+      videoFail: "Couldn't load the video. Tap again in a moment.",
+      shareTitle: '{name} — 2027 New Year Greeting 🎬', shareDesc: '{sub} — tap to play right away!', shareBtn: '🎬 Watch video'
+    }
+  };
+  var nyLang = 'ko';
+  function nyDict(lang) { return NY_S[lang === 'en' ? 'en' : 'ko']; }
+  function nyT() { return nyDict(nyLang); }
+  function nyLoc(c, lang) { return c[lang || nyLang] || c.ko; }
+  function nyFill(s, c, lang) {
+    var L = nyLoc(c, lang);
+    return String(s).replace('{name}', L.name).replace('{sub}', L.sub);
+  }
   var nyHero = $('ny-hero'), nvOverlay = $('nv-overlay'), nvStage = $('nv-stage'), nvVideo = $('nv-video');
   var nvTitle = $('nv-title'), nvSub = $('nv-sub'), nvPlay = $('nv-play'), nvMute = $('nv-mute'), nvBarFill = $('nv-bar-fill');
   var nvKakao = $('nv-kakao'), nvSave = $('nv-save'), nvPhoto = $('nv-photo'), nvStatus = $('nv-status');
-  var nvNote = $('nv-note'), nvChrome = $('nv-chrome');
+  var nvNote = $('nv-note'), nvChrome = $('nv-chrome'), nvNoteTxt = $('nv-note-txt'), nvClose = $('nv-x');
+  var nyLangWrap = $('ny-lang'), nyBadgeTxt = $('ny-badge-txt');
   var nyCur = null, nyIsOpen = false, nyBusy = false, nyStatusTimer = 0;
 
   function nyAbs(rel) { return NY_BASE + rel; }
@@ -972,9 +1041,9 @@
 
   function nySyncMute() {
     if (!nvMute || !nvVideo) return;
-    var muted = !!nvVideo.muted;
-    nvMute.textContent = muted ? '🔇 무음' : '🔊 소리';
-    nvMute.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
+    var t = nyT(), muted = !!nvVideo.muted;
+    nvMute.textContent = muted ? t.muted : t.sound;
+    nvMute.setAttribute('aria-label', muted ? t.unmute : t.mute);
     nvMute.setAttribute('aria-pressed', muted ? 'true' : 'false');
   }
 
@@ -982,7 +1051,7 @@
     if (!nvStage || !nvVideo) return;
     var playing = !nvVideo.paused && !nvVideo.ended;
     nvStage.classList.toggle('is-playing', playing);
-    if (nvPlay) nvPlay.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    if (nvPlay) nvPlay.setAttribute('aria-label', playing ? nyT().pause : nyT().play);
   }
 
   function nySetSel(id) {
@@ -1017,17 +1086,18 @@
   function nyOpen(id, opts) {
     var c = NY[id];
     if (!c || !nvOverlay || !nvVideo) return;
+    var L = nyLoc(c);
     opts = opts || {};
     if (nyIsOpen && nyCur && nyCur.id === id) return;
     nyCur = c; nyIsOpen = true;
     nySetSel(id);
-    if (nvTitle) nvTitle.textContent = c.name;
-    if (nvSub) nvSub.textContent = c.sub;
+    if (nvTitle) nvTitle.textContent = L.name;
+    if (nvSub) nvSub.textContent = L.sub;
     try { nvVideo.pause(); } catch (e0) { /* noop */ }
     nvVideo.muted = false;
-    nvVideo.poster = c.photo;
-    nvVideo.setAttribute('aria-label', c.name + ' — ' + c.sub);
-    nvVideo.src = c.video;
+    nvVideo.poster = L.photo;
+    nvVideo.setAttribute('aria-label', L.name + ' — ' + L.sub);
+    nvVideo.src = L.video;
     try { nvVideo.load(); } catch (e1) { /* noop */ }
     if (nvBarFill) nvBarFill.style.width = '0%';
     nySyncMute(); nySyncPlay();
@@ -1038,6 +1108,7 @@
     try {
       var u = new URL(location.href);
       u.searchParams.set('v', id);
+      if (nyLang === 'en') u.searchParams.set('lang', 'en');   // 🌍 영어 모드로 연 경우 공유·새로고침에도 lang=en 유지
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e2) { /* noop */ }
     warmKakao();
@@ -1071,43 +1142,49 @@
     } catch (e2) { /* noop */ }
   }
 
-  function nyShareTemplate(c) {
-    var link = { mobileWebUrl: NY_BASE + '?v=' + c.id, webUrl: NY_BASE + '?v=' + c.id };
+  // 🌍 20261231bl: 공유 딥링크 — 영어는 ?v=bosul&lang=en (받는 사람도 영어로 바로 열림)
+  function nyShareLink(c, lang) {
+    var l = lang ? (lang === 'en' ? 'en' : 'ko') : nyLang;
+    return NY_BASE + '?v=' + c.id + (l === 'en' ? '&lang=en' : '');
+  }
+
+  function nyShareTemplate(c, lang) {
+    var t = nyDict(lang || nyLang), L = nyLoc(c, lang), link = { mobileWebUrl: nyShareLink(c, lang), webUrl: nyShareLink(c, lang) };
     return {
       objectType: 'feed',
       content: {
-        title: c.name + '의 2027 새해 인사 🎬',
-        description: c.sub + ' — 누르면 영상이 바로 열려요!',
-        imageUrl: nyAbs(c.photo),
+        title: nyFill(t.shareTitle, c, lang),
+        description: nyFill(t.shareDesc, c, lang),
+        imageUrl: nyAbs(L.photo),
         imageWidth: c.w,
         imageHeight: c.h,
         link: link
       },
-      buttons: [{ title: '🎬 영상 보기', link: link }]
+      buttons: [{ title: t.shareBtn, link: link }]
     };
   }
 
   function nyCopyLink(c) {
-    copyText(NY_BASE + '?v=' + c.id).then(function () {
-      nySetStatus('카톡을 열지 못했어요. 링크를 복사했으니 대화방에 붙여 넣어 보내 주세요.');
+    copyText(nyShareLink(c)).then(function () {
+      nySetStatus(nyT().linkCopied);
     });
   }
 
   function nyShare() {
     if (!nyCur || nyBusy) return;
-    var c = nyCur;
+    var t = nyT(), c = nyCur;
     var desktopPopup = !isMobile() && !isInAppBrowser();
     var preWin = null;
     if (desktopPopup) {
       try { preWin = window.open('', 'sharer', 'width=480,height=700,scrollbars=yes,resizable=1'); } catch (e) { preWin = null; }
       if (!preWin) {
-        nySetStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+        nySetStatus(t.popupBlocked, true);
         return;
       }
     }
     nyBusy = true;
     if (nvKakao) { nvKakao.disabled = true; nvKakao.setAttribute('aria-busy', 'true'); }
-    nySetStatus('💬 카톡으로 보내는 중…');
+    nySetStatus(t.sharing);
     function done() {
       nyBusy = false;
       if (nvKakao) { nvKakao.disabled = false; nvKakao.removeAttribute('aria-busy'); }
@@ -1121,10 +1198,10 @@
         done();
         if (desktopPopup && !ret) {
           closePreWin(preWin);
-          nySetStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+          nySetStatus(t.popupBlocked, true);
           return;
         }
-        nySetStatus('💌 카톡이 열렸어요! 친구를 골라 보내세요.');
+        nySetStatus(t.shared);
       } catch (e2) {
         closePreWin(preWin); done(); nyCopyLink(c);
       }
@@ -1144,13 +1221,14 @@
   // 저장(영상·사진 카드): 카톡 인앱은 크롬 열기 안내 → Web Share(파일) 우선 → <a download> 폴백
   function nySave(kind) {
     if (!nyCur || nyBusy) return;
-    var c = nyCur;
-    var url = kind === 'photo' ? c.photo : c.video;
-    var name = kind === 'photo' ? c.photoFile : c.file;
+    var t = nyT(), c = nyCur, L = nyLoc(c);
+    var url = kind === 'photo' ? L.photo : L.video;
+    var name = kind === 'photo' ? L.photoFile : L.file;
     var mime = kind === 'photo' ? 'image/jpeg' : 'video/mp4';
     var btn = kind === 'photo' ? nvPhoto : nvSave;
-    var what = kind === 'photo' ? '사진 카드' : '영상';
-    var doneText = kind === 'photo' ? '🖼️ 사진 카드를 저장했어요!' : '📥 영상을 저장했어요!';
+    var prep = kind === 'photo' ? t.prepPhoto : t.prepVideo;
+    var doneText = kind === 'photo' ? t.donePhoto : t.doneVideo;
+    var failText = kind === 'photo' ? t.failPhoto : t.failVideo;
     if (isKakaoInApp()) {
       if (nvNote) {
         nvNote.hidden = false;
@@ -1163,11 +1241,11 @@
     }
     nyBusy = true;
     if (btn) btn.disabled = true;
-    nySetStatus('📥 ' + what + ' 준비 중…');
+    nySetStatus(prep);
     function fin(msg, warn) { nyBusy = false; if (btn) btn.disabled = false; if (msg !== '') nySetStatus(msg, warn); }
     function dl() {
       if (nyAnchorDownload(url, name)) fin(doneText);
-      else fin(what + '을 저장하지 못했어요. 길게 눌러 저장해 보세요.', true);
+      else fin(failText, true);
     }
     if (!(navigator.share && navigator.canShare)) { dl(); return; }
     fetch(url).then(function (r) {
@@ -1177,8 +1255,8 @@
       var file;
       try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
       if (!file || !navigator.canShare({ files: [file] })) throw new Error('no share');
-      return navigator.share({ files: [file], title: c.name + ' 2027 새해 인사' }).then(function () {
-        fin('공유 창에서 카톡이나 저장을 골라 주세요!');
+      return navigator.share({ files: [file], title: nyFill(t.shareFileTitle, c) }).then(function () {
+        fin(t.shareSheet);
       }, function (err) {
         if (err && err.name === 'AbortError') { fin(''); return; }
         dl();
@@ -1192,7 +1270,7 @@
   });
 
   if (nvOverlay) {
-    $('nv-x').addEventListener('click', nyClose);
+    nvClose.addEventListener('click', nyClose);
     nvOverlay.addEventListener('click', function (e) { if (e.target === nvOverlay) nyClose(); });
     nvKakao.addEventListener('click', nyShare);
     nvSave.addEventListener('click', function () { nySave('video'); });
@@ -1223,9 +1301,84 @@
     });
     nvVideo.addEventListener('error', function () {
       if (!nyIsOpen) return;
-      nySetStatus('영상을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.', true);
+      nySetStatus(nyT().videoFail, true);
     });
   }
+
+  // 🌍 20261231bl: 한글 ↔ EN 즉시 전환 — 히어로 3장(썸네일·이름·소개·aria) + 플레이어 문구·버튼
+  function nyApplyLang() {
+    var t = nyT();
+    if (nyHero) {
+      nyHero.classList.toggle('is-en', nyLang === 'en');
+      nyHero.setAttribute('aria-label', t.heroAria);
+      if (nyBadgeTxt) nyBadgeTxt.textContent = t.badge;
+      var trio = nyHero.querySelector('.ny-trio');
+      if (trio) trio.setAttribute('aria-label', t.trioAria);
+      var cards = nyHero.querySelectorAll('.ny-card');
+      for (var i = 0; i < cards.length; i++) {
+        var b = cards[i], id = b.dataset.v, c = NY[id];
+        if (!c) continue;
+        var L = nyLoc(c);
+        b.setAttribute('aria-label', t['cardAria_' + id]);
+        var im = b.querySelector('.ny-thumb img');
+        if (im) { if (im.getAttribute('src') !== L.thumb) im.src = L.thumb; im.alt = t['alt_' + id]; }
+        var nm = b.querySelector('.ny-name'); if (nm) nm.textContent = L.name;
+        var sb = b.querySelector('.ny-sub'); if (sb) sb.textContent = L.sub;
+      }
+    }
+    if (nyLangWrap) {
+      nyLangWrap.setAttribute('aria-label', t.langAria);
+      var lb = nyLangWrap.querySelectorAll('.ny-lang-btn');
+      for (var j = 0; j < lb.length; j++) {
+        var on = lb[j].dataset.lang === nyLang;
+        lb[j].classList.toggle('is-on', on);
+        lb[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    if (nvClose) nvClose.setAttribute('aria-label', t.closeAria);
+    if (nvVideo && !nyIsOpen) nvVideo.setAttribute('aria-label', t.videoAria);
+    if (nvKakao) nvKakao.textContent = t.kakao;
+    if (nvSave) nvSave.textContent = t.save;
+    if (nvPhoto) nvPhoto.textContent = t.photo;
+    if (nvNoteTxt) nvNoteTxt.textContent = t.note;
+    if (nvChrome) nvChrome.textContent = t.chrome;
+    if (nyIsOpen && nyCur) {
+      var O = nyLoc(nyCur);
+      if (nvTitle) nvTitle.textContent = O.name;
+      if (nvSub) nvSub.textContent = O.sub;
+      if (nvVideo) nvVideo.setAttribute('aria-label', O.name + ' — ' + O.sub);
+    }
+    nySyncMute(); nySyncPlay();
+  }
+
+  function nySetLang(lang, opts) {
+    opts = opts || {};
+    lang = lang === 'en' ? 'en' : 'ko';
+    if (nyIsOpen) nyClose();
+    nyLang = lang;
+    nyApplyLang();
+    if (opts.silent) return;
+    try {
+      var u = new URL(location.href);
+      if (nyLang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      var qs = u.searchParams.toString();
+      history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+    } catch (e) { /* noop */ }
+  }
+
+  // ?lang=en 이면 처음부터 영어(공유 링크로 들어온 외국 손님) — 아니면 한글
+  function nyInitLang() {
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) { q = ''; }
+    nyLang = q === 'en' ? 'en' : 'ko';
+    nyApplyLang();
+  }
+
+  if (nyLangWrap) nyLangWrap.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ny-lang-btn') : null;
+    if (!b || !b.dataset.lang || b.dataset.lang === nyLang) return;
+    nySetLang(b.dataset.lang);
+  });
 
   // ?v=bosul|rozy|tongsil 딥링크 → 해당 캐릭터 영상이 맨 위에서 바로 선택·오픈·재생
   function nyInitDeepLink() {
@@ -1258,6 +1411,7 @@
       renderStage();
       window.__easyReady = true;
     });
+    nyInitLang();
     nyInitDeepLink();
   }
 
@@ -1300,11 +1454,18 @@
     },
     ny: {
       ids: NY_ORDER,
-      info: function (id) { var c = NY[id]; return c ? { id: c.id, name: c.name, sub: c.sub, video: c.video, photo: c.photo, file: c.file, photoFile: c.photoFile } : null; },
+      get lang() { return nyLang; },
+      info: function (id, lang) {
+        var c = NY[id]; if (!c) return null;
+        var L = nyLoc(c, lang);
+        return { id: c.id, lang: lang || nyLang, name: L.name, sub: L.sub, video: L.video, thumb: L.thumb, photo: L.photo, file: L.file, photoFile: L.photoFile, w: c.w, h: c.h };
+      },
       get cur() { return nyCur ? nyCur.id : null; },
       get isOpen() { return nyIsOpen; },
       get busy() { return nyBusy; },
-      shareTemplate: function (id) { return nyShareTemplate(NY[id] || NY.bosul); },
+      shareLink: function (id, lang) { return nyShareLink(NY[id] || NY.bosul, lang); },
+      shareTemplate: function (id, lang) { return nyShareTemplate(NY[id] || NY.bosul, lang); },
+      setLang: function (lang) { nySetLang(lang); },
       show: function (id) { nyOpen(id, { autoplay: true }); },
       close: nyClose
     }

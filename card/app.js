@@ -73,8 +73,8 @@
   const LANG_NAME = { ko: '한국어', en: 'English', es: 'Español', ja: '日本語', zh: '中文' };
   const I18N = {
     ko: {
-      docTitle: '캐릭터로 인사하기 · 무료 새해카드 — 오드링클럽 뽀야 | Oddling Club',
-      metaDesc: '오드링클럽(오들링클럽, Oddling Club)의 뽀야·홍미와 내 사진 한 장을 넣어 캐릭터로 인사하기 — 무료 새해카드를 30초 만에 만들어요. 양모펠트 배경도 고를 수 있고, 사진은 기기 안에서만 처리됩니다.',
+      docTitle: '캐릭터로 인사하기 · 무료 새해카드 — 오드링클럽 보슬이 | Oddling Club',
+      metaDesc: '오드링클럽(오들링클럽, Oddling Club)의 보슬이·로지와 내 사진 한 장을 넣어 캐릭터로 인사하기 — 무료 새해카드를 30초 만에 만들어요. 양모펠트 배경도 고를 수 있고, 사진은 기기 안에서만 처리됩니다.',
       langAria: '언어 선택', langNameKo: '한국어',
       homeLink: '홈', homeAria: '홈 — 메인 홈페이지로 돌아가기',
       easyBtn: '초간단', easyAria: '초간단 카드 — 고르고 이름만 쓰면 3초 완성',
