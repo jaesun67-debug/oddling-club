@@ -83,7 +83,7 @@ body{
 
 /* ---------- ① 상황 칩 (한 줄) ---------- */
 .cats{
-  display:flex;gap:5px;overflow-x:auto;padding:2px 1px 7px;margin:0 -1px;
+  display:flex;gap:5px;overflow-x:auto;padding:2px 0 7px;margin:0;   /* 🎯 20261231bv: 좌우 끝선 = 아래 카드 그리드와 같은 선 */
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   position:sticky;top:0;z-index:20;background:var(--cream);
 }
@@ -257,7 +257,7 @@ body{
     column-gap:26px;row-gap:12px;align-items:start;
   }
   /* 💰 20261231bo: 데스크톱 hero 는 900px 까지 (아래 미디어쿼리에서 6편 한 줄) */
-  .ny-hero{grid-area:nyhero;max-width:900px;width:100%;justify-self:center;margin:0}
+  .ny-hero{grid-area:nyhero;width:100%;justify-self:stretch;margin:0}   /* 🎯 20261231bv: 아래 그리드와 같은 좌우 끝선(전폭) */
   .hero{grid-area:hero;margin:0 0 2px}
   .hero-title{font-size:22px}
   .col-make{grid-area:make}
@@ -275,46 +275,40 @@ body{
    🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 맨 위 hero (20261231bo · 3×2 대칭 · [한글 | EN] 토글 · 0원)
    ========================================================= */
 .ny-hero{
-  margin:2px 0 10px;padding:9px 8px 8px;border-radius:24px;
+  /* 🎯 20261231bv: 히어로 박스 좌·우 끝선 = 아래 카드 그리드·칩 바와 같은 선(14px).
+     안쪽 좌우 패딩 0 → 비디오 카드(사각형 박스)가 아래 2열 그리드와 같은 왼쪽/오른쪽 끝선에 딱 붙는다.
+     테두리(2px)는 레이아웃을 밀지 않는 바깥 box-shadow 링으로 대신한다 */
+  margin:2px 0 10px;padding:9px 0 8px;border-radius:17px;
   background:linear-gradient(155deg,#FFF3E8 0%,#FFE4D2 42%,#FFF3CF 100%);
-  border:2px solid #F3C68C;
+  border:0;
   box-shadow:0 3px 0 rgba(206,140,86,.28), 0 12px 26px rgba(238,120,80,.16), inset 0 1px 0 #fff;
 }
-.ny-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 7px;margin:0 0 8px}
+/* 🎯 20261231bv: 헤더 2줄 고정 — ① 배지 가운데 ② 언어 토글은 오른쪽 끝에 딱 (언어를 바꿔도 위치·높이 0px 변동) */
+.ny-top{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 0 8px;padding:0}
 .ny-badge{
   margin:0;display:flex;align-items:center;justify-content:center;gap:4px;
-  width:fit-content;max-width:100%;padding:6px 15px;border-radius:999px;
+  width:fit-content;max-width:100%;padding:6px 12px;border-radius:999px;
   background:linear-gradient(90deg,#FF6B4A 0%,#FF8E4F 45%,#F0AE3A 100%);
-  color:#fff;font-size:clamp(11px,3.5vw,13.5px);font-weight:900;letter-spacing:-.3px;line-height:1.15;
+  color:#fff;font-size:clamp(10.5px,3.4vw,13px);font-weight:900;letter-spacing:-.3px;line-height:1.15;
   white-space:nowrap;box-shadow:0 2px 0 rgba(178,80,36,.5), 0 4px 12px rgba(255,120,70,.3);
   text-shadow:0 1px 1px rgba(140,55,15,.35);
 }
-/* 💰 20261231bo: 6편 = 3 × 2 완벽 대칭 — 6칸 그리드(한 줄 3장 · 카드마다 2칸씩) / 윗줄 보슬이·로지·통실이 · 아랫줄 돈벼락 3총사(금복이·로지·통실이) */
-.ny-trio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-/* 🌍 20261231bl: 초깔끔 [한글 | EN] 토글 1개 (알약 2칸 · 배지 오른쪽/좁으면 바로 아래) */
-.ny-lang{flex:none;display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#FFFBF3;border:1.5px solid #F3C68C;box-shadow:0 1px 0 rgba(206,140,86,.25)}
+/* 🎯 20261231bv: 6편 = 3 × 2 균등 — 5개 언어 모두 같은 순서·같은 크기(대표 1편 강조 없음) · gap = 아래 카드 그리드와 같은 9px */
+.ny-trio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+/* 🌍 20261231bl · 🎯 20261231bv: 5개국어 알약 — .ny-top 두 번째 줄 오른쪽 끝에 딱 고정 */
+.ny-lang{flex:none;align-self:flex-end;margin-left:auto;display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#FFFBF3;border:1.5px solid #F3C68C;box-shadow:0 1px 0 rgba(206,140,86,.25)}
 .ny-lang-btn{
   appearance:none;-webkit-appearance:none;border:0;background:transparent;margin:0;
   height:22px;padding:0 8px;border-radius:999px;cursor:pointer;
   font-family:var(--font);font-size:11.5px;font-weight:900;letter-spacing:-.1px;line-height:1;color:#9A6A45;white-space:nowrap;
   transition:background .12s ease,color .12s ease;
 }
+.ny-lang-btn .lg-mini{display:none}
 .ny-lang-btn.is-on{background:linear-gradient(180deg,#FF8E4F,#FF6B4A);color:#fff;box-shadow:0 1px 0 rgba(178,80,36,.45)}
+/* 🇪🇸 20261231bv: 5개국어 알약 — 좁은 화면에서 한 줄 넘침이 생기면 한 | EN | ES | 日 | 中 컴팩트로 */
+/* 🎯 20261231bv: 320px 에서도 [한글 | EN | ES | 日本語 | 中文] 풀 라벨이 한 줄에 들어간다(실측 166px ≤ 276px) → 컴팩트는 320px 미만에서만 */
+@media (max-width:319px){.ny-lang-btn .lg-full{display:none}.ny-lang-btn .lg-mini{display:inline}}
 .ny-lang-btn:focus-visible{outline:2px solid #FF7A59;outline-offset:1px}
-.ny-hero.is-en .ny-badge{padding:6px 12px;letter-spacing:-.35px}
-.ny-hero.is-en .ny-sub{letter-spacing:-.2px}
-/* 🌍 20261231bo: EN 이름(Geumbok Gold 등)이 3×2 좁은 카드(110px)에 꽉 차게 들어가도록 영문 이름만 살짝 줄임 */
-.ny-hero.is-en .ny-name{font-size:14.5px;letter-spacing:-.45px}
-/* 🌍 20261231bq: JP·CN 좁은 카드 이름(ロージー 金運 · 罗西 金运 등)이 115px 카드 안에 들어가게 clamp — 320px 까지 넘침 0 */
-.ny-hero.is-jp .ny-card:not(.is-feat) .ny-name,
-.ny-hero.is-cn .ny-card:not(.is-feat) .ny-name{font-size:clamp(11px,3.7vw,14.5px);letter-spacing:-.45px}
-/* 🌍 20261231bq: JP·CN 대표 1편(일본 금복이 · 중국 통실이)을 맨 앞·크게(.is-feat 70% — 혼자 한 줄) + 나머지 5편은 작게 3×2 */
-.ny-trio.is-focus{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px}
-.ny-trio.is-focus .ny-card{flex:0 0 calc((100% - 12px)/3);grid-column:auto;min-width:0}
-.ny-trio.is-focus .ny-card.is-feat{flex:0 0 70%;border-radius:20px;border-color:#FFE9A8;box-shadow:0 0 0 3px #FFC93C, 0 6px 0 rgba(196,132,80,.35), 0 14px 26px rgba(238,120,80,.32)}
-.ny-trio.is-focus .ny-card.is-feat .ny-play{width:54px;height:54px}
-.ny-trio.is-focus .ny-card.is-feat .ny-name{font-size:clamp(15px,5.4vw,21px);letter-spacing:-.5px;padding:22px 4px 8px}
-.ny-trio.is-focus .ny-card.is-feat .ny-sub{font-size:12px;min-height:30px;padding:5px 4px 6px;letter-spacing:-.2px}
 .ny-card{
   grid-column:span 2;
   position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;
@@ -348,31 +342,28 @@ body{
 .ny-name{
   position:absolute;left:0;right:0;bottom:0;padding:16px 2px 5px;
   background:linear-gradient(180deg,rgba(16,10,30,0) 0%,rgba(16,10,30,.8) 100%);
-  color:#fff;font-size:18px;font-weight:900;letter-spacing:-.5px;line-height:1.15;
-  text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;
+  /* 🎯 20261231bv: 이름 — 5개 언어 모두 같은 크기·굵기·줄높이·가운데 정렬 (언어별 따로 크기 주던 규칙 전부 제거) */
+  color:#fff;font-size:clamp(11px,3.7vw,14.5px);font-weight:900;letter-spacing:-.4px;line-height:1.15;
+  text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap;
 }
 .ny-sub{
-  display:flex;align-items:center;justify-content:center;min-height:27px;padding:4px 2px 5px;
-  font-size:10.5px;font-weight:800;color:#7B4628;line-height:1.2;letter-spacing:-.35px;
+  /* 🎯 20261231bv: 설명(부제) — 가운데 정렬 · 글자 크기/굵기/줄높이/높이 5개 언어·6장 모두 완전 통일 (2줄 고정 높이 35px) */
+  display:flex;align-items:center;justify-content:center;height:35px;padding:4px 3px 5px;
+  font-size:10.5px;font-weight:800;color:#7B4628;line-height:1.2;letter-spacing:-.3px;
+  text-align:center;overflow:hidden;
 }
 @media (max-width:374px){
-  .ny-trio{gap:5px}
-  .ny-hero{padding:8px 6px 7px}
-  .ny-name{font-size:14.5px;letter-spacing:-.55px}
-  .ny-sub{font-size:9.5px;letter-spacing:-.45px}
+  .ny-trio{gap:9px}
+  .ny-hero{padding:8px 0 7px}
+  .ny-name{letter-spacing:-.45px}
+  .ny-sub{height:33px;font-size:9.5px;letter-spacing:-.35px}
   .ny-play{width:34px;height:34px}
-  .ny-lang-btn{height:21px;padding:0 7px;font-size:11px}
-  .ny-hero.is-en .ny-badge{padding:6px 10px}
-  .ny-hero.is-en .ny-name{font-size:11.5px;letter-spacing:-.45px}
+  .ny-lang-btn{height:21px;padding:0 6px;font-size:10.5px}
 }
-/* 💰 20261231bo: 넓은 화면(≥940 데스크톱)에서는 6편을 한 줄로 — 한 화면에 다 보이게 */
+/* 💰 20261231bo · 🎯 20261231bv: 넓은 화면(≥940 데스크톱)에서는 6편을 한 줄로 — 한 줄 6장 균등(언어별 대표 카드 없음) */
 @media (min-width: 940px){
-  .ny-trio{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .ny-trio{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
   .ny-card{grid-column:auto}
-  /* 🌍 20261231bq: JP·CN 대표 1편은 한 줄에 300px 로 크게, 나머지 5편은 오른쪽에 나란히 */
-  .ny-trio.is-focus{flex-wrap:nowrap;align-items:flex-start;gap:8px}
-  .ny-trio.is-focus .ny-card.is-feat{flex:0 0 300px}
-  .ny-trio.is-focus .ny-card:not(.is-feat){flex:1 1 0;min-width:0}
 }
 
 /* ---------- 🎬 영상 플레이어 오버레이 ---------- */
@@ -445,33 +436,39 @@ body{
    🌍 20261231bs: /card/easy/ 전체 4개국어(EN · 日本語 · 中文) 레이아웃 보정
    · 상단 바 알약 글자 수가 늘어도 390px 한 줄 유지 · 칩·카드 이름·타이틀 넘침 0
    ========================================================= */
+html.lang-es body{font-family:"Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* 🇪🇸 20261231bv: ES 'Personalizar' 가 길어 좁은 화면(≤430px)에서 상단 바 브랜드 얼굴 숨김 + ≤374px 글씨 살짝 조임 → "Oddling Clu" 잘림 0 */
+@media (max-width:430px){html.lang-es .brand-mark{display:none}html.lang-es .brand{gap:4px}}
+html.lang-es .hero-title,html.lang-es .more{letter-spacing:-.2px}
 html.lang-jp body, html.lang-cn body{font-family:"Pretendard","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-html.lang-en .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:13.5px;letter-spacing:-.1px}
-html.lang-en .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:9.5px}
-html.lang-en .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{font-size:12px;padding:0 8px;gap:2px;letter-spacing:-.2px}
-html.lang-en .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{font-size:12px;padding:0 9px;gap:2px}
-html.lang-en .hero-title,html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:16px;letter-spacing:-.2px}
+html.lang-en .brand-text strong,html.lang-es .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:13.5px;letter-spacing:-.1px}
+html.lang-en .brand-text small,html.lang-es .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:9.5px}
+html.lang-en .deco-btn,html.lang-es .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{font-size:12px;padding:0 8px;gap:2px;letter-spacing:-.2px}
+html.lang-en .a2hs-btn,html.lang-es .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{font-size:12px;padding:0 9px;gap:2px}
+html.lang-en .hero-title,html.lang-es .hero-title,html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:16px;letter-spacing:-.2px}
 html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:15px}
-html.lang-en .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:14px;letter-spacing:-.2px;padding:0 7px}
-html.lang-en .tpl-name,html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:12px;letter-spacing:-.2px}
+html.lang-en .cat,html.lang-es .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:14px;letter-spacing:-.2px;padding:0 7px}
+html.lang-en .tpl-name,html.lang-es .tpl-name,html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:12px;letter-spacing:-.2px}
 html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:11.5px;letter-spacing:-.4px}
-html.lang-en .tpl,html.lang-jp .tpl,html.lang-cn .tpl{min-width:0}
-html.lang-en .name-label,html.lang-jp .name-label,html.lang-cn .name-label{font-size:14px;gap:5px}
-html.lang-en .name-opt,html.lang-jp .name-opt,html.lang-cn .name-opt{font-size:11px}
-html.lang-en .name-input::placeholder,html.lang-jp .name-input::placeholder,html.lang-cn .name-input::placeholder{font-size:16.5px;letter-spacing:-.2px}
-html.lang-en .btn-kakao,html.lang-jp .btn-kakao,html.lang-cn .btn-kakao{font-size:18px;letter-spacing:-.3px}
-html.lang-en .more,html.lang-jp .more,html.lang-cn .more{font-size:12.5px}
-html.lang-en .foot-legal,html.lang-jp .foot-legal,html.lang-cn .foot-legal{font-size:11.5px}
-html.lang-en .pm-guide,html.lang-jp .pm-guide,html.lang-cn .pm-guide{font-size:16px}
+html.lang-en .tpl,html.lang-es .tpl,html.lang-jp .tpl,html.lang-cn .tpl{min-width:0}
+html.lang-en .name-label,html.lang-es .name-label,html.lang-jp .name-label,html.lang-cn .name-label{font-size:14px;gap:5px}
+html.lang-en .name-opt,html.lang-es .name-opt,html.lang-jp .name-opt,html.lang-cn .name-opt{font-size:11px}
+html.lang-en .name-input::placeholder,html.lang-es .name-input::placeholder,html.lang-jp .name-input::placeholder,html.lang-cn .name-input::placeholder{font-size:16.5px;letter-spacing:-.2px}
+html.lang-en .btn-kakao,html.lang-es .btn-kakao,html.lang-jp .btn-kakao,html.lang-cn .btn-kakao{font-size:18px;letter-spacing:-.3px}
+html.lang-en .more,html.lang-es .more,html.lang-jp .more,html.lang-cn .more{font-size:12.5px}
+html.lang-en .foot-legal,html.lang-es .foot-legal,html.lang-jp .foot-legal,html.lang-cn .foot-legal{font-size:11.5px}
+html.lang-en .pm-guide,html.lang-es .pm-guide,html.lang-jp .pm-guide,html.lang-cn .pm-guide{font-size:16px}
 @media (max-width:374px){
-  html.lang-en .brand-mark,html.lang-jp .brand-mark,html.lang-cn .brand-mark{display:none}
-  html.lang-en .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{padding:0 6px;font-size:11px}
-  html.lang-en .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{padding:0 7px;font-size:11px}
-  html.lang-en .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:12.5px;padding:0 5px}
-  html.lang-en .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:12px}
-  html.lang-en .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:8.5px}
-  html.lang-en .brand-home,html.lang-jp .brand-home,html.lang-cn .brand-home{font-size:10px;padding:0 6px}
-  html.lang-en .brand,html.lang-jp .brand,html.lang-cn .brand{gap:4px}
-  html.lang-en .tpl-name{font-size:11px}
+  html.lang-en .brand-mark,html.lang-es .brand-mark,html.lang-jp .brand-mark,html.lang-cn .brand-mark{display:none}
+  html.lang-en .deco-btn,html.lang-es .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{padding:0 6px;font-size:11px}
+  html.lang-en .a2hs-btn,html.lang-es .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{padding:0 7px;font-size:11px}
+  html.lang-en .cat,html.lang-es .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:12.5px;padding:0 5px}
+  html.lang-en .brand-text strong,html.lang-es .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:12px}
+  html.lang-en .brand-text small,html.lang-es .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:8.5px}
+  html.lang-en .brand-home,html.lang-es .brand-home,html.lang-jp .brand-home,html.lang-cn .brand-home{font-size:10px;padding:0 6px}
+  html.lang-en .brand,html.lang-es .brand,html.lang-jp .brand,html.lang-cn .brand{gap:4px}
+  html.lang-en .tpl-name,html.lang-es .tpl-name{font-size:11px}
   html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:10.5px}
 }
+/* 🇪🇸 20261231bv: ES ≤374px — 상단 바 브랜드 글씨 11.5px (기존 ≤374 규칙보다 뒤에 와서 이김) → 320px 잘림 0 */
+@media (max-width:374px){html.lang-es .brand-text strong{font-size:11px;letter-spacing:-.3px}}

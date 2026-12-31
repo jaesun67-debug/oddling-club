@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231icon">
 <link rel="manifest" href="manifest.json?v=20261231icon">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Jua-Regular.subset.woff2" crossorigin>
-<link rel="stylesheet" href="easy.css?v=20261231bs">
+<link rel="stylesheet" href="easy.css?v=20261231bv">
 </head>
 <body>
 
@@ -56,12 +56,13 @@
   <section id="ny-hero" class="ny-hero" aria-label="2027 새해 인사 영상 — 보슬이, 로지, 통실이, 금복이 돈벼락, 로지 돈벼락, 통실이 돈벼락">
     <div class="ny-top">
       <p class="ny-badge"><span aria-hidden="true">🎬</span> <span id="ny-badge-txt">2027 새해 인사 영상 (카톡 1탭 공유)</span></p>
-      <!-- 🌍 20261231br: 초깔끔 [한글 | EN | 日本語 | 中文] 4개국어 토글 — 영상·플레이어·저장 버튼·공유 링크가 그 언어로 즉시 전환 (JP=일본 금복이·CN=중국 통실이 맨 앞·크게) -->
-      <div id="ny-lang" class="ny-lang" role="group" aria-label="언어 선택 — 한글 / English / 日本語 / 中文">
-        <button class="ny-lang-btn is-on" type="button" data-lang="ko" aria-pressed="true">한글</button>
+      <!-- 🌍 20261231br~bv: 초깔끔 [한글 | EN | ES | 日本語 | 中文] 5개국어 토글 — 오른쪽 끝 고정 · 영상·플레이어·저장 버튼·공유 링크가 그 언어로 즉시 전환 (카드 순서·크기는 5개 언어 모두 고정 · JP=일본 금복이·CN=중국 통실이 원어 영상 · ES=영문 영상 그대로) -->
+      <div id="ny-lang" class="ny-lang" role="group" aria-label="언어 선택 — 한글 / EN / ES / 日本語 / 中文">
+        <button class="ny-lang-btn is-on" type="button" data-lang="ko" aria-pressed="true"><span class="lg-full">한글</span><span class="lg-mini">한</span></button>
         <button class="ny-lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button class="ny-lang-btn" type="button" data-lang="jp" aria-pressed="false">日本語</button>
-        <button class="ny-lang-btn" type="button" data-lang="cn" aria-pressed="false">中文</button>
+        <button class="ny-lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button class="ny-lang-btn" type="button" data-lang="jp" aria-pressed="false"><span class="lg-full">日本語</span><span class="lg-mini">日</span></button>
+        <button class="ny-lang-btn" type="button" data-lang="cn" aria-pressed="false"><span class="lg-full">中文</span><span class="lg-mini">中</span></button>
       </div>
     </div>
     <div class="ny-trio" role="group" aria-label="새해 인사 영상 고르기">
@@ -221,6 +222,6 @@
 </div>
 
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="easy.js?v=20261231bu"></script>
+<script src="easy.js?v=20261231bv"></script>
 </body>
 </html>

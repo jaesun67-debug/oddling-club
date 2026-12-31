@@ -9267,9 +9267,10 @@
   // 20261231bc: 공유·초대 링크는 모두 초간단 모드(/card/easy/)로 (카톡 카드 KAKAO_SHARE.url 과 같은 도착지)
   const SHARE_URL = 'https://oddlingclub.com/card/easy/';
   // 🌍 20261229aq: 해외 완전체 — ?lang= · LINE/WhatsApp · 언어별 공유 링크
-  // ⚡ 20261231bt: /card/ 언어(ko·en·es·ja·zh) → /card/easy/ 언어 코드(en·jp·cn·없음) — 초간단 페이지는 4개국어(한·영·일·중)
+  // ⚡ 20261231bt~bv: /card/ 언어(ko·en·es·ja·zh) → /card/easy/ 언어 코드(en·es·jp·cn·없음) — 초간단 페이지도 5개국어(한·영·스페인어·일·중)
   function easyLangCode() {
-    if (lang === 'en' || lang === 'es') return 'en';
+    if (lang === 'en') return 'en';
+    if (lang === 'es') return 'es';   // 🌍 20261231bv: es → es (더 이상 en 으로 뭉개지 않는다)
     if (lang === 'ja') return 'jp';
     if (lang === 'zh') return 'cn';
     return '';

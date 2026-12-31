@@ -2010,7 +2010,7 @@
       } catch (e) { /* 무시 */ }
     }
     // ⚡ 20261231bu: 홈 → /card/easy/ · /card/ 링크에 지금 언어를 그대로 실어 보낸다 (홈 ↔ 초간단 ↔ 꾸미기 언어 끊김 0)
-    function easyLangCode() { return lang === 'ja' ? 'jp' : lang === 'zh' ? 'cn' : (lang === 'en' || lang === 'es') ? 'en' : ''; }
+    function easyLangCode() { return lang === 'ja' ? 'jp' : lang === 'zh' ? 'cn' : lang === 'es' ? 'es' : lang === 'en' ? 'en' : ''; }   // 🌍 20261231bv: es → es
     function localizeCardLinks() {
       $$('a[href]').forEach((a) => {
         const raw = a.getAttribute('href');
