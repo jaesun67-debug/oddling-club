@@ -115,31 +115,8 @@
     .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
     .top-cta:active{ transform:scale(.97); }
 
-    /* ---------------- 📸 첫 화면 큰 사진 찍기 CTA (헤더 바로 아래 · ./card/easy/ · 5개 국어 · 20261231bc) ----------------
-       2026-12-29 사장님 실폰 피드백: "맨 위 사진 찍기가 눈에 전혀 안 띄어" → 스크롤 없이 0.5초 만에 보이는 큰 핑크→코랄→골드 그라데이션 알약(높이 60px+) */
-    .hero-cta-wrap{
-      max-width:var(--maxw); margin:8px auto 0; padding:0 var(--pad);
-      display:flex; flex-direction:column; align-items:center; gap:0;
-    }
-    .hero-cta{
-      display:flex; align-items:center; justify-content:center; gap:9px;
-      width:min(100%, 620px); min-height:60px; padding:9px 16px 9px 14px;
-      border-radius:999px;
-      background:linear-gradient(135deg, #ff9db4 0%, #ff9a8b 38%, #ffb56e 68%, #ffd47e 100%);
-      color:#3d1707; text-decoration:none;
-      border:2px solid rgba(255,255,255,.6);
-      box-shadow:0 14px 30px -10px rgba(255,124,140,.65), 0 4px 0 rgba(196,88,86,.32), inset 0 1px 0 rgba(255,255,255,.65);
-      transition:transform .18s ease, box-shadow .18s ease;
-      -webkit-tap-highlight-color:transparent;
-    }
-    .hero-cta:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -10px rgba(255,124,140,.75), 0 4px 0 rgba(196,88,86,.32), inset 0 1px 0 rgba(255,255,255,.65); }
-    .hero-cta:active{ transform:scale(.985); }
-    .hero-cta:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
-    .hero-cta-emo{ flex:none; font-size:clamp(22px, 6vw, 28px); line-height:1; filter:drop-shadow(0 2px 2px rgba(120,40,30,.25)); }
-    .hero-cta-tx{ display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; min-width:0; text-align:left; }
-    .hero-cta-tx strong{ font-size:clamp(17px, 4.6vw, 21px); font-weight:900; letter-spacing:-.02em; }
-    .hero-cta-tx small{ font-size:clamp(10.5px, 2.9vw, 12.5px); font-weight:700; color:#7a2f14; letter-spacing:-.01em; opacity:.92; }
-    .hero-cta-arrow{ flex:none; font-size:clamp(18px, 5vw, 22px); font-weight:900; line-height:1; margin-left:1px; }
+    /* 20261231cc: 첫 화면 큰 사진 찍기 CTA(네온 핑크→오렌지 그라디언트·글로우) 완전 제거 — 헤더 바로 아래 EP.01 16:9 영상이 즉시 꽉 차게 올라온다.
+       사진 카드 CTA는 아래 도감 탭 줄 옆 은은한 샴페인 골드 슬림 버튼(.dex-cta)으로 이동. */
 
     /* ---------------- Language pill (🌐 KO ▾) ---------------- */
     .top-right{ display:flex; align-items:center; gap:6px; flex:none; min-width:0; }
@@ -212,7 +189,6 @@
       /* 휴대폰: 좌우 여백 최소화(4px) — 영상이 화면 폭을 거의 꽉 채운다 */
       .hero{ padding:8px 4px 0; }
       .stage.is-wide{ border-radius:14px; }
-      .hero-cta-wrap{ margin-top:6px; }
     }
     .v-bg{
       position:absolute; inset:-8%; width:116%; height:116%; z-index:0;
@@ -339,11 +315,28 @@
     }
     .dex-title{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
     .dex-title h2{ margin:0; font-size:clamp(19px, 2.4vw, 25px); font-weight:800; letter-spacing:-.01em; }
-    .dex-en{ font-size:11.5px; font-weight:600; letter-spacing:.14em; color:var(--muted-2); }
+    /* ---------------- 📸 도감 탭 줄 옆 사진 카드 CTA (20261231cc · 은은한 샴페인 골드 1줄 슬림 · 네온/글로우 0) ----------------
+       기존 ODDLING · 도감 자리 → 📸 사진 카드 →  (/card/easy/?lang= 링크 그대로) */
+    .dex-cta{
+      flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+      height:36px; padding:0 13px; border-radius:999px;
+      background:linear-gradient(90deg, rgba(240,208,148,.22), rgba(226,182,114,.14));
+      border:1px solid rgba(240,208,148,.45);
+      color:#f6ead2; text-decoration:none; white-space:nowrap;
+      font-size:clamp(12px, 3.2vw, 13.5px); font-weight:700; letter-spacing:-.01em; line-height:1;
+      box-shadow:none; -webkit-tap-highlight-color:transparent;
+      transition:border-color .2s ease, background-color .2s ease, transform .16s ease;
+    }
+    .dex-cta:hover{ border-color:rgba(240,208,148,.72); background:linear-gradient(90deg, rgba(240,208,148,.3), rgba(226,182,114,.2)); }
+    .dex-cta:active{ transform:scale(.97); }
+    .dex-cta:focus-visible{ outline:2px solid var(--cream); outline-offset:2px; }
+    .dex-cta-emo{ flex:none; font-size:1.05em; line-height:1; }
+    .dex-cta-arrow{ flex:none; font-size:1em; font-weight:800; line-height:1; opacity:.85; }
     .dex-hint{ font-size:11.5px; color:var(--muted-2); letter-spacing:.02em; }
 
     /* ---------------- World tabs (친구들 / 삑삑이 / 동화) ---------------- */
-    .dex-title-tabs{ align-items:center; }
+    /* 20261231cc: 탭 줄 + 📸 사진 카드 → 항상 한 줄 (모바일 390px·5개 국어 가로 넘침 0) */
+    .dex-title-tabs{ align-items:center; flex-wrap:nowrap; gap:8px; min-width:0; }
     .world-tabs{
       display:inline-flex; align-items:center; gap:4px; padding:4px; max-width:100%;
       border-radius:999px; background:rgba(245,238,223,.06); border:1px solid var(--line);
@@ -366,6 +359,13 @@
     }
     @media (max-width:400px){
       .world-tab{ padding:0 9px; font-size:13px; }
+    }
+    /* 20261231cc: 좁은 휴대폰(390px) — 탭 3개 + 📸 사진 카드 → 한 줄, 5개 국어 가로 넘침 0 (영어·스페인어 라벨이 김) */
+    @media (max-width:430px){
+      .dex-title-tabs{ gap:6px; }
+      .world-tabs{ gap:2px; padding:2px; }
+      .world-tab{ padding:0 7px; font-size:12px; letter-spacing:-.02em; }
+      .dex-cta{ padding:0 10px; gap:4px; font-size:12px; }
     }
     .world-tab:hover{ color:var(--cream); background:rgba(245,238,223,.08); }
     .world-tab:active{ transform:scale(.96); }
@@ -789,19 +789,7 @@
   <main>
     <h1 class="sr-only" data-i18n="h1">이상한 나라의 친구들 — Oddling Club</h1>
 
-    <!-- ============ 0. 📸 첫 화면 큰 사진 찍기 CTA — 헤더 바로 아래, 스크롤 없이 0.5초 만에 보임 (5개 국어 · ./card/easy/ · 20261231bc 초간단 모드 통일) ============ -->
-    <div class="hero-cta-wrap">
-      <a class="hero-cta" id="hero-cta" href="./card/easy/" data-i18n-aria="ctaAria">
-        <span class="hero-cta-emo" aria-hidden="true">📸</span>
-        <span class="hero-cta-tx">
-          <strong data-i18n="cta">캐릭터와 사진 찍기</strong>
-          <small data-i18n="ctaSub">무료 · 내 사진 한 장이면 30초 완성!</small>
-        </span>
-        <span class="hero-cta-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <!-- ============ 1. Featured video (featured.json) ============ -->
+    <!-- ============ 1. Featured video (featured.json) — 20261231cc: CTA 제거, 헤더 바로 아래 16:9 EP.01 이 즉시 꽉 차게 ============ -->
     <section class="hero" id="featured" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
       <div class="stage" id="feat-stage" role="region" aria-label="캐릭터 동영상" data-i18n-aria="featuredAria">
         <button class="feat-play" id="feat-play" type="button" hidden aria-label="영상 재생" data-i18n-aria="play">
@@ -836,7 +824,7 @@
             <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
             <button class="world-tab" type="button" role="tab" id="tab-fairy" data-world-tab="fairy" aria-selected="false" aria-controls="grid-fairy" tabindex="-1" data-i18n="tabFairy">동화</button>
           </div>
-          <span class="dex-en" id="dex-en">ODDLING · 도감</span>
+          <a class="dex-cta" id="dex-cta" href="./card/easy/" data-i18n-aria="ctaAria"><span class="dex-cta-emo" aria-hidden="true">📸</span><span data-i18n="dexCta">사진 카드</span><span class="dex-cta-arrow" aria-hidden="true">→</span></a>
         </div>
         <span class="dex-hint" data-i18n="dexHint">카드를 눌러 자세히 보기</span>
       </div>
@@ -1773,7 +1761,7 @@
         docTitle: '오드링클럽 — 이상한 나라의 친구들 Oddling Club · 뽀야와 무료 새해카드',
         metaDesc: '오드링클럽(오들링클럽, Oddling Club)은 이상한 나라의 친구들 — 뽀야와 귀여운 캐릭터들의 영상·도감, 양모펠트 미니어처 세계를 소개합니다. 내 사진 한 장으로 캐릭터로 인사하기 무료 새해카드도 30초 만에 만들어 보세요.',
         brandAria: '이상한 나라의 친구들 — 맨 위로', brandTitle: '이상한 나라의 친구들', h1: '이상한 나라의 친구들 — Oddling Club',
-        cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동', ctaSub: '무료 · 내 사진 한 장이면 30초 완성!',
+        cta: '캐릭터와 사진 찍기', ctaAria: '캐릭터와 사진 찍기 — 카드 만들기로 이동', ctaSub: '무료 · 내 사진 한 장이면 30초 완성!', dexCta: '사진 카드',
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
@@ -1801,7 +1789,7 @@
         docTitle: 'Oddlings in Wonderland — Oddling Club',
         metaDesc: 'Oddlings in Wonderland — Oddling Club. Character videos, 18 friends, and make free photos and cards with a character using your own photo.',
         brandAria: 'Oddlings in Wonderland — back to top', brandTitle: 'Oddlings in Wonderland', h1: 'Oddlings in Wonderland — Oddling Club',
-        cta: 'Take a Photo', ctaAria: 'Take a photo with a character', ctaSub: 'Free · your photo, ready in 30 seconds!',
+        cta: 'Take a Photo', ctaAria: 'Take a photo with a character', ctaSub: 'Free · your photo, ready in 30 seconds!', dexCta: 'Photo Card',
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
@@ -1829,7 +1817,7 @@
         docTitle: 'Amigos del País de las Maravillas — Oddling Club',
         metaDesc: 'Amigos del País de las Maravillas — Oddling Club. Videos de personajes, 18 amigos y fotos y tarjetas gratis con tu personaje.',
         brandAria: 'Amigos del País de las Maravillas — volver arriba', brandTitle: 'Amigos del País de las Maravillas', h1: 'Amigos del País de las Maravillas — Oddling Club',
-        cta: 'Foto con personaje', ctaAria: 'Foto con personaje', ctaSub: 'Gratis · ¡tu foto lista en 30 segundos!',
+        cta: 'Foto con personaje', ctaAria: 'Foto con personaje', ctaSub: 'Gratis · ¡tu foto lista en 30 segundos!', dexCta: 'Tarjeta foto',
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
@@ -1857,7 +1845,7 @@
         docTitle: 'ふしぎな国の友だち — Oddling Club',
         metaDesc: 'ふしぎな国の友だち — Oddling Club。キャラクター動画と18人の友だち、写真1枚でキャラクターと一緒の写真・カードを無料で作れます。',
         brandAria: 'ふしぎな国の友だち — ページの先頭へ', brandTitle: 'ふしぎな国の友だち', h1: 'ふしぎな国の友だち — Oddling Club',
-        cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る', ctaSub: '無料・写真1枚で30秒かんせい！',
+        cta: 'キャラと写真を撮る', ctaAria: 'キャラと写真を撮る', ctaSub: '無料・写真1枚で30秒かんせい！', dexCta: '写真カード',
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
@@ -1885,7 +1873,7 @@
         docTitle: '奇幻王国的小伙伴 — Oddling Club',
         metaDesc: '奇幻王国的小伙伴 — Oddling Club。角色视频、18位朋友，用你的照片和角色一起免费制作照片和卡片。',
         brandAria: '奇幻王国的小伙伴 — 回到顶部', brandTitle: '奇幻王国的小伙伴', h1: '奇幻王国的小伙伴 — Oddling Club',
-        cta: '和角色合影', ctaAria: '和角色合影', ctaSub: '免费 · 一张照片30秒搞定！',
+        cta: '和角色合影', ctaAria: '和角色合影', ctaSub: '免费 · 一张照片30秒搞定！', dexCta: '照片卡',
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',
@@ -2340,7 +2328,7 @@
        ===================================================================== */
     /* featured.json 을 못 불러올 때(file:// · 오프라인) 쓰는 기본값 — featured.json 과 같은 구조(featured.json 과 함께 갱신) */
     const FEATURED_FALLBACK = {
-      "version": "20261231cb",
+      "version": "20261231cc",
       "type": "mp4",
       "src": "assets/featured_demo.mp4",
       "webm": "assets/featured_demo.webm",
