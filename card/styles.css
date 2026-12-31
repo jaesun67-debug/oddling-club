@@ -859,6 +859,27 @@ body.left-picker-open .panel{visibility:hidden}
 .kakaosave-note{margin:0;font-size:11px;font-weight:700;color:#8A6A44;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
 .kakaosave-status{margin:0;font-size:11px;font-weight:800;color:#B4475C;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
 
+/* ---------- 🦊 20261231bk: Firefox(Gecko) — [🎬 영상 저장] 대신 초깔끔 안내 시트 (제목 1줄 · 본문 1줄 · 버튼 2개 · ✕) ---------- */
+.ffsave-sheet{z-index:213}
+.ffsave-card{gap:10px;text-align:center;padding:24px 16px 16px}
+.ffsave-title{margin:0;padding:0 22px;font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.3px;line-height:1.35;word-break:keep-all}
+.ffsave-sub{margin:0;font-size:13.5px;font-weight:800;color:#7A5B36;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+.ffsave-photo{
+  height:54px;margin-top:6px;border-radius:15px;border:1.5px solid #ED849A;
+  background:linear-gradient(180deg,#FFA9B9,#F38DA2);color:#642C3C;
+  font:inherit;font-weight:900;font-size:16.5px;letter-spacing:-.3px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.38), 0 3px 0 #D5758B;
+}
+.ffsave-photo:active{transform:translateY(1px);box-shadow:none}
+.ffsave-alt{
+  height:48px;border-radius:14px;border:1.5px solid #80B1DB;
+  background:linear-gradient(180deg,#A9D4F4,#88BCE7);color:#234B69;
+  font:inherit;font-weight:900;font-size:15px;letter-spacing:-.3px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.38), 0 3px 0 #6B9BC5;
+}
+.ffsave-alt:active{transform:translateY(1px);box-shadow:none}
+.ffsave-alt.is-copied{border-color:#7FC6A4;background:#EAF7F0;color:#2E7D5B;box-shadow:none}
+
 /* 하단 법적 링크 한 줄 (개인정보처리방침 · 이용약관 · © RIO STUDIO) */
 .card-foot{
   flex:none;display:flex;justify-content:center;align-items:center;gap:5px;

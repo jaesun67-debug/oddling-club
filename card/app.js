@@ -86,6 +86,13 @@
       kakaosaveGo: '🌐 크롬으로 열어 저장',
       kakaosaveClose: '닫기', kakaosaveCloseAria: '안내 닫기',
       kakaosaveManual: '안 열리면 오른쪽 ⋮ → 다른 브라우저로 열기',
+      ffTitle: '크롬·사파리에서 저장해 주세요',
+      ffSub: '파이어폭스 영상은 카톡에서 안 열려요.',
+      ffPhoto: '📸 사진으로 저장',
+      ffChrome: '🌐 크롬으로 열기',
+      ffCopy: '링크 복사',
+      ffCopied: '복사됨 ✓',
+      ffCloseAria: '닫기',
       gifKakaoBtn: '💬 움직이는 카드로 카톡 보내기', gifBuilding: '🎞️ 움직이는 카드 만드는 중…', gifBuildFail: '움직이는 카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.', gifUploadFail: '카드를 카톡에 올리지 못했어요. 잠시 후 다시 눌러 주세요.',
       namePh: '이름', nameAria: '이름 (선택)', nameHintPreview: '💬 이름·대사',
       msgPh: '메시지 (선택)', msgAria: '메시지 (선택)', bubbleAria: '말풍선 대사',
@@ -210,7 +217,7 @@
       vidDone: '✅ 영상 저장 완료 — {file} ({dur}초 · 12fps · {ext})',
       vidSavedOnly: '✅ 저장 완료 · {file} ({mb} MB) — 갤러리에서 직접 보내세요!',
       vidUnsupported: '이 브라우저는 영상 만들기를 지원하지 않아요. 최신 크롬·엣지·사파리에서 열어 주세요.',
-      vidWebmWarn: '⚠️ 이 기기는 MP4 미지원이라 WebM으로 저장됐어요 — 카카오톡에는 MP4가 필요해요.',
+      vidWebmWarn: '⚠️ WebM으로 저장됨 — 카톡 안 되면 사진으로 보내 주세요',
       errRecStart: '영상 녹화를 시작하지 못했어요: {e}',
       errPhotoType: '사진 파일(JPG·PNG·WEBP)만 열 수 있어요.',
       errPhotoSize: '40MB 이하 사진을 넣어 주세요.',
@@ -452,6 +459,13 @@
       kakaosaveGo: '🌐 Open in Chrome to save',
       kakaosaveClose: 'Close', kakaosaveCloseAria: 'Close the guide',
       kakaosaveManual: "If it doesn't open: ⋮ → Open in another browser",
+      ffTitle: 'Save in Chrome or Safari',
+      ffSub: "Firefox videos won't open in KakaoTalk.",
+      ffPhoto: '📸 Save as photo',
+      ffChrome: '🌐 Open in Chrome',
+      ffCopy: 'Copy link',
+      ffCopied: 'Copied ✓',
+      ffCloseAria: 'Close',
       gifKakaoBtn: '💬 Share a moving card', gifBuilding: '🎞️ Making your moving card…', gifBuildFail: 'Couldn\'t make the moving card. Please try again in a moment.', gifUploadFail: 'Couldn\'t share the card. Please try again in a moment.',
       namePh: 'Name', nameAria: 'Name (optional)', nameHintPreview: '💬 Add text',
       msgPh: 'Message (opt.)', msgAria: 'Message (optional)', bubbleAria: 'Speech bubble line',
@@ -575,7 +589,7 @@
       vidDone: '✅ Video saved — {file} ({dur}s · 12fps · {ext})',
       vidSavedOnly: '✅ Saved · {file} ({mb} MB) — open it in your gallery to send it yourself.',
       vidUnsupported: 'This browser can\'t make videos. Please open in the latest Chrome, Edge, or Safari.',
-      vidWebmWarn: '⚠️ This device does not support MP4, so it was saved as WebM — WhatsApp works best with MP4.',
+      vidWebmWarn: "⚠️ Saved as WebM — send a photo if KakaoTalk won't take it",
       errRecStart: 'Couldn\'t start recording: {e}',
       errPhotoType: 'Only image files (JPG, PNG, WEBP) are supported.',
       errPhotoSize: 'Please choose a photo under 40 MB.',
@@ -815,6 +829,13 @@
       kakaosaveGo: '🌐 Abrir en Chrome y guardar',
       kakaosaveClose: 'Cerrar', kakaosaveCloseAria: 'Cerrar la guía',
       kakaosaveManual: 'Si no se abre: ⋮ → Abrir en otro navegador',
+      ffTitle: 'Guarda en Chrome o Safari',
+      ffSub: 'El video de Firefox no se abre en KakaoTalk.',
+      ffPhoto: '📸 Guardar como foto',
+      ffChrome: '🌐 Abrir en Chrome',
+      ffCopy: 'Copiar enlace',
+      ffCopied: 'Copiado ✓',
+      ffCloseAria: 'Cerrar',
       gifKakaoBtn: '💬 Compartir una tarjeta animada', gifBuilding: '🎞️ Creando tu tarjeta animada…', gifBuildFail: 'No se pudo crear la tarjeta animada. Inténtalo de nuevo en un momento.', gifUploadFail: 'No se pudo compartir la tarjeta. Inténtalo de nuevo en un momento.',
       namePh: 'Nombre', nameAria: 'Nombre (opcional)', nameHintPreview: '💬 Texto',
       msgPh: 'Mensaje (opc.)', msgAria: 'Mensaje (opcional)', bubbleAria: 'Frase del globo',
@@ -938,7 +959,7 @@
       vidDone: '✅ Video guardado — {file} ({dur}s · 12fps · {ext})',
       vidSavedOnly: '✅ Guardado · {file} ({mb} MB) — ábrelo en tu galería para enviarlo tú mismo.',
       vidUnsupported: 'Este navegador no puede crear videos. Abre con Chrome, Edge o Safari actualizados.',
-      vidWebmWarn: '⚠️ Este dispositivo no admite MP4, así que se guardó como WebM — WhatsApp necesita MP4.',
+      vidWebmWarn: '⚠️ Guardado como WebM — si KakaoTalk no lo acepta, envía una foto',
       errRecStart: 'No se pudo empezar a grabar: {e}',
       errPhotoType: 'Solo se pueden abrir imágenes (JPG, PNG, WEBP).',
       errPhotoSize: 'Usa una foto de menos de 40 MB.',
@@ -1178,6 +1199,13 @@
       kakaosaveGo: '🌐 Chromeで開いて保存',
       kakaosaveClose: '閉じる', kakaosaveCloseAria: '案内を閉じる',
       kakaosaveManual: '開かないとき：⋮ → 別のブラウザで開く',
+      ffTitle: 'Chrome・Safariで保存してください',
+      ffSub: 'Firefoxの動画はカカオトークで開けません。',
+      ffPhoto: '📸 写真として保存',
+      ffChrome: '🌐 Chromeで開く',
+      ffCopy: 'リンクをコピー',
+      ffCopied: 'コピーしました ✓',
+      ffCloseAria: '閉じる',
       gifKakaoBtn: '💬 動くカードをシェア', gifBuilding: '🎞️ 動くカードを作成中…', gifBuildFail: '動くカードを作れませんでした。少ししてからもう一度タップしてください。', gifUploadFail: 'カードをシェアできませんでした。少ししてからもう一度タップしてください。',
       namePh: '名前', nameAria: '名前（任意）', nameHintPreview: '💬 文字',
       msgPh: 'メッセージ', msgAria: 'メッセージ（任意）', bubbleAria: '吹き出しのセリフ',
@@ -1301,7 +1329,7 @@
       vidDone: '✅ 動画を保存しました — {file} ({dur}秒・12fps・{ext})',
       vidSavedOnly: '✅ 保存完了 · {file} ({mb} MB) — ギャラリーから直接送ってください！',
       vidUnsupported: 'このブラウザは動画作成に対応していません。最新の Chrome・Edge・Safari でお試しください。',
-      vidWebmWarn: '⚠️ この端末はMP4非対応のためWebMで保存しました — LINEにはMP4が必要です。',
+      vidWebmWarn: '⚠️ WebMで保存されました — カカオトークで開けない時は写真で送ってください',
       errRecStart: '録画を開始できませんでした: {e}',
       errPhotoType: '画像ファイル（JPG・PNG・WEBP）のみ対応しています。',
       errPhotoSize: '40MB以下の写真を選んでください。',
@@ -1541,6 +1569,13 @@
       kakaosaveGo: '🌐 用 Chrome 打开并保存',
       kakaosaveClose: '关闭', kakaosaveCloseAria: '关闭指引',
       kakaosaveManual: '打不开时：⋮ → 在其他浏览器中打开',
+      ffTitle: '请在 Chrome 或 Safari 中保存',
+      ffSub: 'Firefox 的视频在 KakaoTalk 里打不开。',
+      ffPhoto: '📸 保存为照片',
+      ffChrome: '🌐 用 Chrome 打开',
+      ffCopy: '复制链接',
+      ffCopied: '已复制 ✓',
+      ffCloseAria: '关闭',
       gifKakaoBtn: '💬 分享动态卡片', gifBuilding: '🎞️ 正在制作动态卡片…', gifBuildFail: '动态卡片制作失败。请稍后再点一次。', gifUploadFail: '卡片分享失败。请稍后再点一次。',
       namePh: '名字', nameAria: '名字（选填）', nameHintPreview: '💬 文字',
       msgPh: '留言（选填）', msgAria: '留言（选填）', bubbleAria: '对话气泡台词',
@@ -1664,7 +1699,7 @@
       vidDone: '✅ 视频已保存 — {file} ({dur}秒 · 12fps · {ext})',
       vidSavedOnly: '✅ 已保存 · {file} ({mb} MB) — 请在相册中直接发送！',
       vidUnsupported: '此浏览器不支持制作视频，请使用最新版 Chrome、Edge 或 Safari。',
-      vidWebmWarn: '⚠️ 此设备不支持MP4，已保存为WebM — WhatsApp 需要 MP4。',
+      vidWebmWarn: '⚠️ 已保存为 WebM — KakaoTalk 打不开时请用照片发送',
       errRecStart: '无法开始录制：{e}',
       errPhotoType: '仅支持图片文件（JPG·PNG·WEBP）。',
       errPhotoSize: '请选择 40MB 以下的照片。',
@@ -2017,7 +2052,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261231bi';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bi: 루모 l1·l3 매끈한 금빛 링 교정본으로 교체)
+  const CARD_VER = '20261231bk';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bk: /card/ Firefox 초깔끔 안내 시트 + WebM 1줄 경고)
   // 20261231bi (2026-12-31): 루모 l1·l3 매끈한 금빛 링 교정본(2장) 교체 — 나머지 7장은 20261231bh 그대로 · 같은 파일명 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bh (2026-12-31): Qwen 3.5 구출 9장(루모 l1~l4 · 씰로 s3 · 마슈 p1~p2 · 레티 p1~p2) 교체 — 같은 파일명 그대로 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bg (2026-12-31): Qwen Image 3.5 양모펠트 투명 스티커 10종(떡국·복주머니·붕어빵·꿀호떡·호롱불·첫 해·꽃다발·케이크·아기 까치·귤 바구니)을 겨울·새해 탭 맨 앞에 추가 — assets/stickers/winter/q01~q10_*.webp 신규 파일
@@ -9818,6 +9853,78 @@
     if (go) go.addEventListener('click', onKakaoSaveGo);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ksSheetOpen) closeKakaoSaveSheet(); });
   }
+  // ============================================================
+  // 20261231bk: Firefox(Gecko) — 영상은 WebM만 나와 카톡에서 안 열린다 → [🎬 영상 저장] 대신 초깔끔 안내 시트
+  //   · Firefox 데스크톱·Android Gecko만 해당(FxiOS = WebKit 이라 제외) · Chrome·삼성 인터넷·Safari·카톡 인앱은 그대로 통과
+  //   · 제목 1줄 + 본문 1줄 + 버튼 2개(📸 사진으로 저장 · 모바일=크롬으로 열기 / PC=링크 복사) + ✕
+  // ============================================================
+  let ffSheetOpen = false;
+  let ffCopiedTimer = 0;
+  function isGeckoFirefox() {
+    try {
+      const ua = navigator.userAgent || '';
+      return /Firefox\//i.test(ua) && !/FxiOS/i.test(ua);
+    } catch (e) { return false; }
+  }
+  function syncFfSaveAlt() {
+    const alt = document.getElementById('ffsave-alt');
+    if (!alt) return;
+    const isMob = isMobileDevice();
+    alt.textContent = t(isMob ? 'ffChrome' : 'ffCopy');
+    alt.setAttribute('data-mode', isMob ? 'chrome' : 'copy');
+  }
+  function openFirefoxSaveSheet() {
+    const sheet = document.getElementById('ffsave-sheet');
+    if (!sheet) return;
+    ffSheetOpen = true;
+    const alt = document.getElementById('ffsave-alt');
+    if (alt) alt.classList.remove('is-copied');
+    syncFfSaveAlt();
+    sheet.hidden = false;
+    const photo = document.getElementById('ffsave-photo');
+    if (photo) { try { photo.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function closeFirefoxSaveSheet() {
+    const sheet = document.getElementById('ffsave-sheet');
+    if (!sheet || !ffSheetOpen) return;
+    ffSheetOpen = false;
+    clearTimeout(ffCopiedTimer); ffCopiedTimer = 0;
+    sheet.hidden = true;
+  }
+  function onFfSavePhoto() { closeFirefoxSaveSheet(); exportPng(); }
+  function onFfSaveAlt() {
+    const alt = document.getElementById('ffsave-alt');
+    if (!alt) return;
+    if (isMobileDevice()) {
+      // 모바일 Firefox — Chrome 직행 intent (kakaosaveUrls 재사용)
+      const u = kakaosaveUrls();
+      if (u.intent) ksTapLink(u.intent);
+      return;
+    }
+    // PC Firefox — 지금 주소(언어·버전 쿼리 유지)를 클립보드에 복사
+    copyText(topShareUrl()).then(function () {
+      alt.classList.add('is-copied');
+      alt.textContent = t('ffCopied');
+      clearTimeout(ffCopiedTimer);
+      ffCopiedTimer = setTimeout(function () {
+        if (!ffSheetOpen) return;
+        alt.classList.remove('is-copied');
+        syncFfSaveAlt();
+      }, 1800);
+    }, function () { /* 복사 실패 — 조용히 */ });
+  }
+  function bindFirefoxSave() {
+    const sheet = document.getElementById('ffsave-sheet');
+    if (!sheet) return;
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeFirefoxSaveSheet(); });
+    const x = document.getElementById('ffsave-x');
+    if (x) x.addEventListener('click', closeFirefoxSaveSheet);
+    const photo = document.getElementById('ffsave-photo');
+    if (photo) photo.addEventListener('click', onFfSavePhoto);
+    const alt = document.getElementById('ffsave-alt');
+    if (alt) alt.addEventListener('click', onFfSaveAlt);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ffSheetOpen) closeFirefoxSaveSheet(); });
+  }
   // 스마트폰(안드로이드·아이폰·인앱 포함) 판별 — 모바일은 꾹 눌러 갤러리 저장 모달, PC는 자동 다운로드
   function isMobileDevice() {
     try {
@@ -10205,7 +10312,9 @@
     // 🎬 영상은 갤러리/PC 저장 전용 — 분홍 공유 버튼도 노란 GIF 버튼도 빨간 긴 경고도 없이 한 줄로 깔끔하게
     clearShare();
     hideGifKakaoButton();
-    setStatus(fmt(t('vidSavedOnly'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) }));
+    // 🦊 20261231bk: WebM 폴백(ext=webm)은 카톡이 "지원 안 되는 형식"으로 거부 → 상태줄 딱 1줄 경고
+    if (ext === 'webm') setStatus(t('vidWebmWarn'), true);
+    else setStatus(fmt(t('vidSavedOnly'), { file: fileName, mb: (blob.size / 1048576).toFixed(2) }));
     dirty = true;
   }
 
@@ -10522,6 +10631,8 @@
     if (videoInfo.active) return;
     // 20261230au: Android 카톡 인앱 — blob 저장이 막혀 있다 → 녹화 대신 [🌐 크롬으로 열어 저장] 안내 시트 (다른 브라우저·iOS·홈 화면 앱은 그대로 통과)
     if (isAndroidKakaoInApp()) { openKakaoSaveSheet(); return; }
+    // 🦊 20261231bk: Firefox(Gecko) — 영상은 WebM만 나와 카톡에서 안 열린다 → 녹화 대신 초깔끔 안내 시트(사진 저장 · 크롬 열기)
+    if (isGeckoFirefox()) { openFirefoxSaveSheet(); return; }
     // 🖼️ lazy 배경 — 먼저 불러온 뒤 녹화 시작
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportVideo(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지가 아직 안 왔으면 먼저 받은 뒤 녹화 시작
@@ -11194,6 +11305,7 @@
     if (lang === 'ko') ensureKakaoSdk();   // 카카오 SDK 는 한국어일 때만
     syncShareChannels();                    // 🌍 언어별 공유 버튼 (ko 카카오 / ja LINE / en·es·zh WhatsApp)
     refreshA2hsSheet();                     // 📲 홈 화면에 추가 안내 팝업이 열려 있으면 단계 문구도 새 언어로
+    syncFfSaveAlt();                        // 🦊 Firefox 안내 시트 보조 버튼 라벨(모바일 크롬 열기 / PC 링크 복사)도 새 언어로
     // 이전 언어로 남은 상태 문구는 지운다 (녹화 중이면 진행률은 계속 현재 언어로 갱신됨)
     if (prevLang !== lang) setStatus('');
     if (persist !== false) { saveLang(lang); syncLangUrl(); }   // ?lang= URL 도 함께 동기화 (받는 사람도 같은 언어로)
@@ -11737,6 +11849,7 @@
     bindLangUI();
     bindA2hs();
     bindKakaoSave();
+    bindFirefoxSave();
     kakaoInit();   // 카카오 JS SDK 가 이미 로드됐으면 바로 초기화(아니면 클릭·onload 때 재시도)
     renderMascotChips(state.world);   // 친구들 탭 = 기존 6마리 + 🦕 아기 공룡 5종 (정적 HTML 6개를 세계 목록으로 다시 그린다)
     // 🌍 ?lang=ko|en|es|ja|zh URL 파라미터가 localStorage 보다 최우선 — 공유 링크로 받은 사람도 같은 언어로 첫 화면
@@ -11946,6 +12059,16 @@
         title: t('kakaosaveTitle'), sub: t('kakaosaveSub'), note: t('kakaosaveNote'),
         goLabel: go ? go.textContent : '', intent: u.intent, fallback: u.fallback, target: u.target,
         lastNav: ksLastNav, statusVisible: !!(st && !st.hidden), status: st ? st.textContent : '' };
+    },
+    get ffsave() {
+      const sheet = document.getElementById('ffsave-sheet');
+      const alt = document.getElementById('ffsave-alt');
+      const photo = document.getElementById('ffsave-photo');
+      const u = kakaosaveUrls();
+      return { firefox: isGeckoFirefox(), sheetOpen: ffSheetOpen, sheetVisible: !!(sheet && !sheet.hidden),
+        title: t('ffTitle'), sub: t('ffSub'), photoLabel: photo ? photo.textContent : '', altLabel: alt ? alt.textContent : '',
+        altMode: alt ? (alt.getAttribute('data-mode') || '') : '', intent: u.intent, target: u.target,
+        copied: !!(alt && alt.classList.contains('is-copied')) };
     },
     get world() { return state.world; },
     get worlds() {
