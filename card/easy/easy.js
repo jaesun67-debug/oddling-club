@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bl';   // 2026-12-31: /card/easy/ 맨 위 영상 3총사 [한글 | EN] 토글 + 옛 이름(보슬이·로지·통실이) 정리
+  var V = '20261231bm';   // 2026-12-31: /card/easy/ 영상 3총사 플레이 버튼 → 유튜브식 반투명 흰 ▶ (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
