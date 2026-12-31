@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bp';   // 2026-12-31: 로지 돈벼락 v2 '깔깔 웃음' 음성 교체 + 캐시 버스터 범프 (0원)
+  var V = '20261231bq';   // 2026-12-31: /card/easy/ 히어로 4개국어(한글·EN·日本語·中文) 토글 + EN 돈벼락 3총사·JP 금복이·CN 통실이 라이브 (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -940,38 +940,59 @@
   });
 
   // ============================================================
-  // 8-B. 🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 20261231bo (3×2 대칭 배치 · [한글 | EN] 토글 · 0원)
+  // 8-B. 🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 20261231bq (3×2 대칭 배치 · [한글 | EN | 日本語 | 中文] 4개국어 토글 · 0원)
   //   · 맨 위 hero 썸네일 탭 → 오버레이 플레이어 (preload="none" · 열 때만 로드 · 음소거 토글)
   //   · 카톡 1탭: Kakao.Share.sendDefault (선택한 캐릭터 썸네일 + ?v= 딥링크)
   //   · 저장: Android Web Share(파일) 우선 → <a download> 폴백 · 카톡 인앱은 크롬 열기 안내 한 줄
   //   · ?v=bosul|rozy|tongsil|geumbok|rozy_gold|tongsil_gold 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
-  //   · 💰 돈벼락 3편은 한글 영상만 있다 → EN 모드에서도 같은 영상·썸네일을 쓰고 UI·버튼·공유 문구만 영어
+  //   · 🌍 20261231bq: 4개국어(ko·en·jp·cn) — EN 돈벼락 3총사 = 영문 영상 / JP 금복이 = 일본어 영상 / CN 통실이 = 중국어 영상
+  //   · JP·CN 에서 원어 영상이 없는 나머지 편은 영문 영상·썸네일 + 일본어·중국어 UI 라벨, 대표 1편을 맨 앞·크게
   // ============================================================
   var NY_BASE = 'https://oddlingclub.com/card/easy/';
-  // 🌍 20261231bl: 한글(ko) · English(en) 두 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
+  // 🌍 20261231bq: 한글(ko) · English(en) · 日本語(jp) · 中文(cn) 네 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
   var NY = {
     bosul: { id: 'bosul', w: 720, h: 1280,
       ko: { name: '보슬이', sub: '에취! 재채기 + 새해 인사', video: 'ny/bosul_2027.mp4', thumb: 'ny/bosul_2027_thumb.webp?v=' + V, photo: 'ny/bosul_2027.jpg', file: '보슬이_2027_새해인사.mp4', photoFile: '보슬이_2027_새해인사_사진.jpg' },
-      en: { name: 'Bosul', sub: 'Achoo! Sneeze + New Year hello', video: 'ny/bosul_2027_en.mp4', thumb: 'ny/bosul_2027_en_thumb.webp?v=' + V, photo: 'ny/bosul_2027_en.jpg', file: 'Bosul_2027_Happy_New_Year.mp4', photoFile: 'Bosul_2027_Happy_New_Year_photo.jpg' } },
+      en: { name: 'Bosul', sub: 'Achoo! Sneeze + New Year hello', video: 'ny/bosul_2027_en.mp4', thumb: 'ny/bosul_2027_en_thumb.webp?v=' + V, photo: 'ny/bosul_2027_en.jpg', file: 'Bosul_2027_Happy_New_Year.mp4', photoFile: 'Bosul_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: 'ボスル', sub: 'くしゃみ＋新年のごあいさつ', video: 'ny/bosul_2027_en.mp4', thumb: 'ny/bosul_2027_en_thumb.webp?v=' + V, photo: 'ny/bosul_2027_en.jpg', file: 'ボスル_2027_新年あいさつ.mp4', photoFile: 'ボスル_2027_新年あいさつ_写真.jpg' },
+      cn: { name: '波苏', sub: '打喷嚏＋新年问候', video: 'ny/bosul_2027_en.mp4', thumb: 'ny/bosul_2027_en_thumb.webp?v=' + V, photo: 'ny/bosul_2027_en.jpg', file: '波苏_2027_新年问候.mp4', photoFile: '波苏_2027_新年问候_图片.jpg' } },
     rozy: { id: 'rozy', w: 720, h: 1280,
       ko: { name: '로지', sub: '윙크 + 새해 인사', video: 'ny/rozy_2027.mp4', thumb: 'ny/rozy_2027_thumb.webp?v=' + V, photo: 'ny/rozy_2027.jpg', file: '로지_2027_새해인사.mp4', photoFile: '로지_2027_새해인사_사진.jpg' },
-      en: { name: 'Rozy', sub: 'Wink + New Year hello', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: 'Rozy_2027_Happy_New_Year.mp4', photoFile: 'Rozy_2027_Happy_New_Year_photo.jpg' } },
+      en: { name: 'Rozy', sub: 'Wink + New Year hello', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: 'Rozy_2027_Happy_New_Year.mp4', photoFile: 'Rozy_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: 'ロージー', sub: 'ウインク＋新年のごあいさつ', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: 'ロージー_2027_新年あいさつ.mp4', photoFile: 'ロージー_2027_新年あいさつ_写真.jpg' },
+      cn: { name: '罗西', sub: '眨眼＋新年问候', video: 'ny/rozy_2027_en.mp4', thumb: 'ny/rozy_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_2027_en.jpg', file: '罗西_2027_新年问候.mp4', photoFile: '罗西_2027_新年问候_图片.jpg' } },
     tongsil: { id: 'tongsil', w: 720, h: 1280,
       ko: { name: '통실이', sub: '폴짝! 새해 인사', video: 'ny/tongsil_2027.mp4', thumb: 'ny/tongsil_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_2027.jpg', file: '통실이_2027_새해인사.mp4', photoFile: '통실이_2027_새해인사_사진.jpg' },
-      en: { name: 'Tongsil', sub: 'Hop! New Year hello', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'Tongsil_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_2027_Happy_New_Year_photo.jpg' } },
-    // 💰 20261231bn~bo: 돈벼락 3편 — 카톡본 540×960 · 10s · 영상·포스터·썸네일 모두 한글판 1벌 (EN 도 같은 파일)
+      en: { name: 'Tongsil', sub: 'Hop! New Year hello', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'Tongsil_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: 'トンシル', sub: 'ぴょん！新年のごあいさつ', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: 'トンシル_2027_新年あいさつ.mp4', photoFile: 'トンシル_2027_新年あいさつ_写真.jpg' },
+      cn: { name: '通实', sub: '蹦蹦！新年问候', video: 'ny/tongsil_2027_en.mp4', thumb: 'ny/tongsil_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_2027_en.jpg', file: '通实_2027_新年问候.mp4', photoFile: '通实_2027_新年问候_图片.jpg' } },
+    // 💰 20261231bn~bq: 돈벼락 3편 — 카톡본 540×960 · 10s · EN = 영문 영상 / JP 금복이 = 일본어 영상 / CN 통실이 = 중국어 영상
     geumbok: { id: 'geumbok', w: 720, h: 1280,
       ko: { name: '금복이 돈벼락', sub: '대박! 복고양이 돈비', video: 'ny/geumbok_2027.mp4', thumb: 'ny/geumbok_2027_thumb.webp?v=' + V, photo: 'ny/geumbok_2027.jpg', file: '금복이_돈벼락_2027.mp4', photoFile: '금복이_돈벼락_2027_사진.jpg' },
-      en: { name: 'Geumbok Gold', sub: 'Lucky cat gold rain', video: 'ny/geumbok_2027.mp4', thumb: 'ny/geumbok_2027_thumb.webp?v=' + V, photo: 'ny/geumbok_2027.jpg', file: 'Geumbok_Gold_2027_Happy_New_Year.mp4', photoFile: 'Geumbok_Gold_2027_Happy_New_Year_photo.jpg' } },
-    // 💰 20261231bo: 로지 돈벼락 — 아랫줄 정중앙 센터 · 카톡본 540×960 · 10s · EN 도 같은 한글 영상·포스터
+      en: { name: 'Geumbok Gold', sub: 'Lucky cat gold rain', video: 'ny/geumbok_2027_en.mp4', thumb: 'ny/geumbok_2027_en_thumb.webp?v=' + V, photo: 'ny/geumbok_2027_en.jpg', file: 'Geumbok_Gold_2027_Happy_New_Year.mp4', photoFile: 'Geumbok_Gold_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: '金運アップ！ 招き猫', sub: '2027年 大吉！ 金運アップ', video: 'ny/geumbok_2027_jp.mp4', thumb: 'ny/geumbok_2027_jp_thumb.webp?v=' + V, photo: 'ny/geumbok_2027_jp.jpg', file: '金運アップ_招き猫_2027.mp4', photoFile: '金運アップ_招き猫_2027_写真.jpg' },
+      cn: { name: '招财猫 金运', sub: '2027 大吉！ 招财猫送财', video: 'ny/geumbok_2027_en.mp4', thumb: 'ny/geumbok_2027_en_thumb.webp?v=' + V, photo: 'ny/geumbok_2027_en.jpg', file: '招财猫_金运_2027.mp4', photoFile: '招财猫_金运_2027_图片.jpg' } },
+    // 💰 20261231bo: 로지 돈벼락 — 아랫줄 정중앙 센터 · 카톡본 540×960 · 10s · EN = 영문 영상 (v2 깔깔 웃음)
     rozy_gold: { id: 'rozy_gold', w: 720, h: 1280,
       ko: { name: '로지 돈벼락', sub: '2027 붉은 양띠 대박!', video: 'ny/rozy_gold_2027.mp4?v=' + V, thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: '로지_돈벼락_2027.mp4', photoFile: '로지_돈벼락_2027_사진.jpg' },
-      en: { name: 'Rozy Gold', sub: '2027 Red Sheep luck!', video: 'ny/rozy_gold_2027.mp4?v=' + V, thumb: 'ny/rozy_gold_2027_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027.jpg', file: 'Rozy_Gold_2027_Happy_New_Year.mp4', photoFile: 'Rozy_Gold_2027_Happy_New_Year_photo.jpg' } },
+      en: { name: 'Rozy Gold', sub: '2027 Red Sheep luck!', video: 'ny/rozy_gold_2027_en.mp4', thumb: 'ny/rozy_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027_en.jpg', file: 'Rozy_Gold_2027_Happy_New_Year.mp4', photoFile: 'Rozy_Gold_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: 'ロージー 金運', sub: '2027 ひつじ年 大吉！', video: 'ny/rozy_gold_2027_en.mp4', thumb: 'ny/rozy_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027_en.jpg', file: 'ロージー_金運_2027.mp4', photoFile: 'ロージー_金運_2027_写真.jpg' },
+      cn: { name: '罗西 金运', sub: '2027 红羊年 大吉！', video: 'ny/rozy_gold_2027_en.mp4', thumb: 'ny/rozy_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027_en.jpg', file: '罗西_金运_2027.mp4', photoFile: '罗西_金运_2027_图片.jpg' } },
     tongsil_gold: { id: 'tongsil_gold', w: 720, h: 1280,
       ko: { name: '통실이 돈벼락', sub: '대박! 복돼지 돈비', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: '통실이_돈벼락_2027.mp4', photoFile: '통실이_돈벼락_2027_사진.jpg' },
-      en: { name: 'Tongsil Gold', sub: 'Lucky pig gold rain', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: 'Tongsil_Gold_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_Gold_2027_Happy_New_Year_photo.jpg' } }
+      en: { name: 'Tongsil Gold', sub: 'Lucky pig gold rain', video: 'ny/tongsil_gold_2027_en.mp4', thumb: 'ny/tongsil_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_en.jpg', file: 'Tongsil_Gold_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_Gold_2027_Happy_New_Year_photo.jpg' },
+      jp: { name: 'トンシル 金運', sub: '2027年 大吉！ 福ぶたの金運', video: 'ny/tongsil_gold_2027_en.mp4', thumb: 'ny/tongsil_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_en.jpg', file: 'トンシル_金運_2027.mp4', photoFile: 'トンシル_金運_2027_写真.jpg' },
+      cn: { name: '恭喜发财！ 金猪', sub: '2027 暴富！ 金猪送财', video: 'ny/tongsil_gold_2027_cn.mp4', thumb: 'ny/tongsil_gold_2027_cn_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_cn.jpg', file: '恭喜发财_金猪_2027.mp4', photoFile: '恭喜发财_金猪_2027_图片.jpg' } }
   };
   var NY_ORDER = ['bosul', 'rozy', 'tongsil', 'geumbok', 'rozy_gold', 'tongsil_gold'];
+  // 🌍 20261231bq: 언어별 카드 순서·대표로 크게 강조하는 1편 (ko·en 은 기존 3×2 그대로)
+  var NY_ORDERS = {
+    ko: NY_ORDER,
+    en: NY_ORDER,
+    jp: ['geumbok', 'bosul', 'rozy', 'tongsil', 'rozy_gold', 'tongsil_gold'],
+    cn: ['tongsil_gold', 'bosul', 'rozy', 'tongsil', 'geumbok', 'rozy_gold']
+  };
+  var NY_FEAT = { jp: 'geumbok', cn: 'tongsil_gold' };
   // 🌍 20261231bl: 히어로 배지·카드·플레이어·저장·공유 문구 — 한글 / English 2벌
   var NY_S = {
     ko: {
@@ -1031,12 +1052,80 @@
       linkCopied: "Couldn't open KakaoTalk. Link copied — paste it in a chat.",
       videoFail: "Couldn't load the video. Tap again in a moment.",
       shareTitle: '{name} — 2027 New Year Greeting 🎬', shareDesc: '{sub} — tap to play right away!', shareBtn: '🎬 Watch video'
+    },
+    // 🇯🇵 20261231bq: 日本語 — 금복이 돈벼락(일본어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 일본어 UI, 공유는 OS 공유 시트(LINE 등)
+    jp: {
+      heroAria: '2027 新年あいさつ動画 — 金運アップ！ 招き猫、ボスル、ロージー、トンシル、ロージー 金運、トンシル 金運',
+      badge: '2027 新年あいさつ動画（1タップで送る）',
+      trioAria: '新年あいさつ動画を選ぶ',
+      langAria: '言語を選ぶ — 한글 / EN / 日本語 / 中文',
+      cardAria_bosul: 'ボスル — くしゃみ＋新年のごあいさつ動画を送る',
+      cardAria_rozy: 'ロージー — ウインク＋新年のごあいさつ動画を送る',
+      cardAria_tongsil: 'トンシル — ぴょん！ 新年のごあいさつ動画を送る',
+      cardAria_geumbok: '金運アップ！ 招き猫 — 2027年 大吉！ 金運アップ動画を送る',
+      cardAria_rozy_gold: 'ロージー 金運 — 2027 ひつじ年 大吉！ 動画を送る',
+      cardAria_tongsil_gold: 'トンシル 金運 — 2027年 大吉！ 福ぶたの金運動画を送る',
+      alt_bosul: 'ボスル 2027 新年のごあいさつ', alt_rozy: 'ロージー 2027 新年のごあいさつ', alt_tongsil: 'トンシル 2027 新年のごあいさつ',
+      alt_geumbok: '金運アップ！ 招き猫 2027 金運動画', alt_rozy_gold: 'ロージー 金運 2027', alt_tongsil_gold: 'トンシル 金運 2027',
+      videoAria: '2027 新年あいさつ動画',
+      closeAria: '動画を閉じる', play: '再生', pause: '一時停止',
+      muted: '🔇 消音', sound: '🔊 音声', mute: '消音', unmute: '音を出す',
+      kakao: '📤 LINE・SNSで送る', save: '📥 動画を保存', photo: '🖼️ 写真カードを保存',
+      note: 'アプリ内ブラウザでは保存できないことがあります。', chrome: '🌐 Chromeで開いて保存',
+      prepVideo: '📥 動画を準備中…', prepPhoto: '📥 写真カードを準備中…',
+      doneVideo: '📥 動画を保存しました！', donePhoto: '🖼️ 写真カードを保存しました！',
+      failVideo: '動画を保存できませんでした。長押しで保存してみてください。', failPhoto: '写真カードを保存できませんでした。長押しで保存してみてください。',
+      shareSheet: '共有シートから LINE や保存を選んでください！',
+      shareFileTitle: '{name} 2027 新年のごあいさつ',
+      sharing: '💬 送信準備中…', shared: '💌 共有シートが開きました！送る相手を選んでください。',
+      popupBlocked: 'ポップアップがブロックされました。許可してからもう一度押してください。',
+      linkCopied: 'リンクをコピーしました。LINE などのトークに貼り付けて送ってください。',
+      videoFail: '動画を読み込めませんでした。少し待ってからもう一度押してください。',
+      shareTitle: '{name} の 2027 新年あいさつ 🎬', shareDesc: '{sub} — 押すとすぐ動画が再生されます！', shareBtn: '🎬 動画を見る'
+    },
+    // 🇨🇳 20261231bq: 中文(간체) — 통실이 돈벼락(중국어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 중국어 UI, 공유는 OS 공유 시트(微信 등)
+    cn: {
+      heroAria: '2027 新年祝福视频 — 恭喜发财！ 金猪、波苏、罗西、通实、招财猫 金运、罗西 金运',
+      badge: '2027 新年祝福视频（一键分享）',
+      trioAria: '选择新年祝福视频',
+      langAria: '选择语言 — 한글 / EN / 日本語 / 中文',
+      cardAria_bosul: '波苏 — 打喷嚏＋新年问候视频',
+      cardAria_rozy: '罗西 — 眨眼＋新年问候视频',
+      cardAria_tongsil: '通实 — 蹦蹦！新年问候视频',
+      cardAria_geumbok: '招财猫 金运 — 2027 大吉！招财猫送财视频',
+      cardAria_rozy_gold: '罗西 金运 — 2027 红羊年 大吉！视频',
+      cardAria_tongsil_gold: '恭喜发财！ 金猪 — 2027 暴富！金猪送财视频',
+      alt_bosul: '波苏 2027 新年问候', alt_rozy: '罗西 2027 新年问候', alt_tongsil: '通实 2027 新年问候',
+      alt_geumbok: '招财猫 金运 2027 送财视频', alt_rozy_gold: '罗西 金运 2027', alt_tongsil_gold: '恭喜发财！ 金猪 2027',
+      videoAria: '2027 新年祝福视频',
+      closeAria: '关闭视频', play: '播放', pause: '暂停',
+      muted: '🔇 静音', sound: '🔊 声音', mute: '静音', unmute: '打开声音',
+      kakao: '📤 分享到微信 / SNS', save: '📥 保存视频', photo: '🖼️ 保存图片卡片',
+      note: '在应用内浏览器里可能无法保存。', chrome: '🌐 用 Chrome 打开并保存',
+      prepVideo: '📥 正在准备视频…', prepPhoto: '📥 正在准备图片卡片…',
+      doneVideo: '📥 视频已保存！', donePhoto: '🖼️ 图片卡片已保存！',
+      failVideo: '视频保存失败。请长按尝试保存。', failPhoto: '图片卡片保存失败。请长按尝试保存。',
+      shareSheet: '在分享面板中选择微信或保存！',
+      shareFileTitle: '{name} 2027 新年问候',
+      sharing: '💬 正在准备分享…', shared: '💌 分享面板已打开！选择要发送的好友。',
+      popupBlocked: '弹窗被拦截。请允许弹窗后再按一次。',
+      linkCopied: '链接已复制，请粘贴到微信等聊天窗口发送。',
+      videoFail: '视频加载失败，请稍后再试。',
+      shareTitle: '{name} 的 2027 新年祝福 🎬', shareDesc: '{sub} — 点一下马上播放！', shareBtn: '🎬 观看视频'
     }
   };
   var nyLang = 'ko';
-  function nyDict(lang) { return NY_S[lang === 'en' ? 'en' : 'ko']; }
+  // 🌍 20261231bq: ?lang=en|jp|cn|ja|zh → ko·en·jp·cn 4개국어 (그 외 값은 한글)
+  function nyNormLang(l) {
+    l = String(l || '').toLowerCase();
+    if (l === 'en') return 'en';
+    if (l === 'jp' || l === 'ja') return 'jp';
+    if (l === 'cn' || l === 'zh' || l === 'zh-cn' || l === 'zh_cn') return 'cn';
+    return 'ko';
+  }
+  function nyDict(lang) { return NY_S[nyNormLang(lang || nyLang)] || NY_S.ko; }
   function nyT() { return nyDict(nyLang); }
-  function nyLoc(c, lang) { return c[lang || nyLang] || c.ko; }
+  function nyLoc(c, lang) { var l = nyNormLang(lang || nyLang); return c[l] || c.ko; }
   function nyFill(s, c, lang) {
     var L = nyLoc(c, lang);
     return String(s).replace('{name}', L.name).replace('{sub}', L.sub);
@@ -1128,10 +1217,10 @@
     try {
       var u = new URL(location.href);
       u.searchParams.set('v', id);
-      if (nyLang === 'en') u.searchParams.set('lang', 'en');   // 🌍 영어 모드로 연 경우 공유·새로고침에도 lang=en 유지
+      if (nyLang !== 'ko') u.searchParams.set('lang', nyLang);   // 🌍 20261231bq: 연 언어(EN·JP·CN)를 공유·새로고침에도 유지
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e2) { /* noop */ }
-    warmKakao();
+    if (nyLang === 'ko' || nyLang === 'en') warmKakao();   // JP·CN 은 카카오 SDK 없이 OS 공유 시트만 사용
     if (opts.autoplay !== false) nyTryPlay();
     try { window.scrollTo(0, 0); } catch (e3) { /* noop */ }
   }
@@ -1162,10 +1251,10 @@
     } catch (e2) { /* noop */ }
   }
 
-  // 🌍 20261231bl: 공유 딥링크 — 영어는 ?v=bosul&lang=en (받는 사람도 영어로 바로 열림)
+  // 🌍 20261231bq: 공유 딥링크 — en·jp·cn 은 ?v=bosul&lang=en|jp|cn (받는 사람도 그 언어로 바로 열림)
   function nyShareLink(c, lang) {
-    var l = lang ? (lang === 'en' ? 'en' : 'ko') : nyLang;
-    return NY_BASE + '?v=' + c.id + (l === 'en' ? '&lang=en' : '');
+    var l = nyNormLang(lang || nyLang);
+    return NY_BASE + '?v=' + c.id + (l === 'ko' ? '' : '&lang=' + l);
   }
 
   function nyShareTemplate(c, lang) {
@@ -1193,6 +1282,24 @@
   function nyShare() {
     if (!nyCur || nyBusy) return;
     var t = nyT(), c = nyCur;
+    // 🇯🇵🇨🇳 20261231bq: JP·CN 은 카카오 대신 OS 공유 시트(LINE·WeChat 등)로 제목·링크 전송 → 안 되면 링크 복사
+    if (nyLang === 'jp' || nyLang === 'cn') {
+      var link = nyShareLink(c), title = nyFill(t.shareTitle, c), text = title + ' — ' + nyFill(t.shareDesc, c);
+      if (navigator.share && !isKakaoInApp()) {
+        nyBusy = true;
+        try {
+          var sp = navigator.share({ title: title, text: text, url: link });
+          if (sp && typeof sp.then === 'function') {
+            sp.then(function () { nyBusy = false; nySetStatus(t.shared); }, function (err) {
+              nyBusy = false;
+              if (err && err.name === 'AbortError') { nySetStatus(''); return; }
+              nyCopyLink(c);
+            });
+          } else { nyBusy = false; nySetStatus(t.shared); }
+        } catch (e) { nyBusy = false; nyCopyLink(c); }
+      } else nyCopyLink(c);
+      return;
+    }
     var desktopPopup = !isMobile() && !isInAppBrowser();
     var preWin = null;
     if (desktopPopup) {
@@ -1325,15 +1432,28 @@
     });
   }
 
-  // 🌍 20261231bl: 한글 ↔ EN 즉시 전환 — 히어로 카드(썸네일·이름·소개·aria) + 플레이어 문구·버튼
+  // 🌍 20261231bq: 한글 ↔ EN ↔ 日本語 ↔ 中文 즉시 전환 — 히어로 카드(썸네일·이름·소개·aria) + 플레이어 문구·버튼
+  //   · 카드 순서(JP=금복이 / CN=통실이 맨 앞) + 대표 카드 크게(.is-feat · .ny-trio.is-focus)
   function nyApplyLang() {
     var t = nyT();
     if (nyHero) {
       nyHero.classList.toggle('is-en', nyLang === 'en');
+      nyHero.classList.toggle('is-jp', nyLang === 'jp');
+      nyHero.classList.toggle('is-cn', nyLang === 'cn');
       nyHero.setAttribute('aria-label', t.heroAria);
       if (nyBadgeTxt) nyBadgeTxt.textContent = t.badge;
       var trio = nyHero.querySelector('.ny-trio');
-      if (trio) trio.setAttribute('aria-label', t.trioAria);
+      if (trio) {
+        trio.setAttribute('aria-label', t.trioAria);
+        var order = NY_ORDERS[nyLang] || NY_ORDERS.ko, feat = NY_FEAT[nyLang] || '';
+        trio.classList.toggle('is-focus', !!feat);
+        for (var k = 0; k < order.length; k++) {
+          var el = trio.querySelector('.ny-card[data-v="' + order[k] + '"]');
+          if (el) trio.appendChild(el);
+        }
+        var fc = trio.querySelectorAll('.ny-card');
+        for (var k2 = 0; k2 < fc.length; k2++) fc[k2].classList.toggle('is-feat', fc[k2].dataset.v === feat);
+      }
       var cards = nyHero.querySelectorAll('.ny-card');
       for (var i = 0; i < cards.length; i++) {
         var b = cards[i], id = b.dataset.v, c = NY[id];
@@ -1373,24 +1493,24 @@
 
   function nySetLang(lang, opts) {
     opts = opts || {};
-    lang = lang === 'en' ? 'en' : 'ko';
+    lang = nyNormLang(lang);
     if (nyIsOpen) nyClose();
     nyLang = lang;
     nyApplyLang();
     if (opts.silent) return;
     try {
       var u = new URL(location.href);
-      if (nyLang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      if (nyLang !== 'ko') u.searchParams.set('lang', nyLang); else u.searchParams.delete('lang');
       var qs = u.searchParams.toString();
       history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
     } catch (e) { /* noop */ }
   }
 
-  // ?lang=en 이면 처음부터 영어(공유 링크로 들어온 외국 손님) — 아니면 한글
+  // ?lang=en|jp|cn 이면 처음부터 그 언어(공유 링크로 들어온 외국 손님) — 아니면 한글
   function nyInitLang() {
     var q = '';
     try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) { q = ''; }
-    nyLang = q === 'en' ? 'en' : 'ko';
+    nyLang = nyNormLang(q);
     nyApplyLang();
   }
 
@@ -1474,7 +1594,10 @@
     },
     ny: {
       ids: NY_ORDER,
+      langs: ['ko', 'en', 'jp', 'cn'],
       get lang() { return nyLang; },
+      get feat() { return NY_FEAT[nyLang] || ''; },
+      get order() { return (NY_ORDERS[nyLang] || NY_ORDER).slice(); },
       info: function (id, lang) {
         var c = NY[id]; if (!c) return null;
         var L = nyLoc(c, lang);
