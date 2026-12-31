@@ -9283,6 +9283,11 @@
     const a = document.getElementById('top-easy-btn');
     if (a) a.setAttribute('href', easyHref());
   }
+  // ⚡ 20261231bu: 상단 [← 홈] 버튼에도 지금 언어(?lang=en|es|ja|zh · ko 는 생략)를 실어 홈까지 언어가 이어진다
+  function syncHomeLink() {
+    const a = document.querySelector('.topbar .brand');
+    if (a) a.setAttribute('href', lang && lang !== 'ko' ? '../?lang=' + encodeURIComponent(lang) : '../');
+  }
   function inviteUrl() {
     const lc = easyLangCode();
     if (lc) return SHARE_URL + '?lang=' + lc;
@@ -11318,6 +11323,7 @@
     syncLeftModeUI();
     updateLangPill();
     syncEasyLink();   // ⚡ 20261231bt: 상단 [초간단] 버튼에 지금 언어(?lang=en|jp|cn)를 실어 둔다
+    syncHomeLink();   // ⚡ 20261231bu: 상단 [← 홈] 버튼에도 지금 언어(?lang=en|es|ja|zh)를 실어 둔다
     renderTopShareBtn();
     renderShareLabel();
     if (lang === 'ko') ensureKakaoSdk();   // 카카오 SDK 는 한국어일 때만

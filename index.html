@@ -205,7 +205,6 @@
       transition:color .45s ease;
     }
     body[data-world="bbik"] .intro-line{ color:#0f3038; text-shadow:none; }
-    body[data-world="saengjon"] .intro-line{ color:#8ae9ff; text-shadow:none; }
     body[data-world="fairy"] .intro-line{ color:#7c5510; text-shadow:none; }
     .hero{
       max-width:var(--maxw); margin:0 auto;
@@ -344,7 +343,7 @@
     .dex-en{ font-size:11.5px; font-weight:600; letter-spacing:.14em; color:var(--muted-2); }
     .dex-hint{ font-size:11.5px; color:var(--muted-2); letter-spacing:.02em; }
 
-    /* ---------------- World tabs (친구들 / 삑삑이 / 생존 / 동화) ---------------- */
+    /* ---------------- World tabs (친구들 / 삑삑이 / 동화) ---------------- */
     .dex-title-tabs{ align-items:center; }
     .world-tabs{
       display:inline-flex; align-items:center; gap:4px; padding:4px; max-width:100%;
@@ -361,7 +360,7 @@
       white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent;
       transition:background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .16s ease;
     }
-    /* 4탭(친구들·삑삑이·생존·동화) 한 줄 정렬 — 좁은 화면에서 여백·글자 살짝 축소 (가로 넘침 0, 5개 국어 모두 한 줄) */
+    /* 3탭(친구들·삑삑이·동화) 한 줄 정렬 — 좁은 화면에서 여백·글자 살짝 축소 (가로 넘침 0, 5개 국어 모두 한 줄) */
     @media (max-width:560px){
       .world-tabs{ gap:2px; padding:3px; }
       .world-tab{ min-height:36px; padding:0 clamp(8px, 2.2vw, 14px); font-size:clamp(12.5px, 3.4vw, 15px); }
@@ -377,7 +376,7 @@
       color:#231607;
       box-shadow:0 8px 20px -10px rgba(240,178,90,.6), inset 0 1px 0 rgba(255,255,255,.45);
     }
-    /* 4세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 스르르 펼침 */
+    /* 세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이는 [더 보기 ▾]로 스르르 펼침 */
     .world-more{ display:inline-flex; align-items:center; gap:4px; }
     .world-more[hidden]{ display:none; }
     .world-more-btn{
@@ -611,23 +610,17 @@
     }
 
     /* ============================================================
-       WORLD THEMES — body[data-world="oddling | bbik | saengjon"]
-       oddling = 기본(이 CSS 그대로) · bbik = 밤 편의점 민트·코랄 · saengjon = 딥 네이비·엠버·시안
+       WORLD THEMES — body[data-world="oddling | bbik | fairy"]
+       oddling = 기본(이 CSS 그대로) · bbik = 밤 편의점 민트·코랄 · fairy = 따뜻한 라벤더·크림·골드
        ============================================================ */
     body{ position:relative; }
     .world-bg{ position:absolute; top:0; left:0; right:0; height:100vh; z-index:-1; pointer-events:none; overflow:hidden; }
     .world-bg .wb{ position:absolute; inset:0; opacity:0; transition:opacity .65s ease; background-size:cover; background-position:center; background-repeat:no-repeat; }
-    /* 숨은 세계(삑삑이·생존·동화) 배경은 그 세계가 활성(body[data-world])일 때만 받아온다 — 첫 화면(친구들) 배경 요청 0건 */
+    /* 숨은 세계(삑삑이·동화) 배경은 그 세계가 활성(body[data-world])일 때만 받아온다 — 첫 화면(친구들) 배경 요청 0건 */
     body[data-world="bbik"] .wb-bbik{
       background-image:
         linear-gradient(180deg, rgba(233,249,244,.56) 0%, rgba(233,249,244,.56) 36%, rgba(233,249,244,.88) 74%, rgba(233,249,244,1) 100%),
         url("assets/bg_bbik.webp");
-      opacity:1;
-    }
-    body[data-world="saengjon"] .wb-saengjon{
-      background-image:
-        linear-gradient(180deg, rgba(5,10,20,.46) 0%, rgba(5,10,20,.50) 36%, rgba(5,10,20,.86) 74%, rgba(5,10,20,1) 100%),
-        url("assets/bg_saengjon.webp");
       opacity:1;
     }
     body[data-world="fairy"] .wb-fairy{
@@ -690,60 +683,6 @@
     body[data-world="bbik"] .m-nav:hover,
     body[data-world="bbik"] .m-close:hover{ border-color:rgba(255,93,108,.7); color:#c9344b; }
     body[data-world="bbik"] .toast{ background:linear-gradient(180deg,#fff3ef,#ffd9d3); color:#3c0a12; }
-
-    /* —— world: saengjon (딥 네이비·엠버 불꽃·시안 상태창) —— */
-    body[data-world="saengjon"]{
-      --bg:#050a15;
-      --bg-soft:#0a1425;
-      --panel:#0c192c;
-      --cream:#e9f1ff;
-      --muted:#8ea3c0;
-      --muted-2:#7c91af;
-      --line:rgba(233,241,255,.10);
-      --line-2:rgba(233,241,255,.20);
-      --gold:#ff8a3d;
-      --gold-b:#ffb066;
-      --gold-d:#e4662a;
-      background:
-        radial-gradient(900px 480px at 50% -12%, rgba(255,122,60,.17), transparent 66%),
-        radial-gradient(760px 480px at 8% 36%, rgba(63,224,255,.10), transparent 70%),
-        var(--bg);
-    }
-    body[data-world="saengjon"] .top{ background:rgba(5,10,21,.76); }
-    body[data-world="saengjon"] .lang-btn{ background:rgba(10,20,37,.7); }
-    body[data-world="saengjon"] .lang-menu{ background:#0c192c; }
-    body[data-world="saengjon"] .lang-opt[aria-checked="true"]{ background:rgba(63,224,255,.14); color:#8ae9ff; }
-    body[data-world="saengjon"] .stage{
-      background:#03070f; border-color:rgba(63,224,255,.28);
-      box-shadow:0 28px 70px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(63,224,255,.10);
-    }
-    body[data-world="saengjon"] .chip{ background:#091425; }
-    body[data-world="saengjon"] .card-media{ background:#08111f; }
-    body[data-world="saengjon"] .card-num{ background:rgba(5,10,20,.64); }
-    body[data-world="saengjon"] .card-line{ color:#9db2cf; }
-    body[data-world="saengjon"] .world-tabs{ background:rgba(233,241,255,.07); }
-    body[data-world="saengjon"] .world-tab:hover{ background:rgba(233,241,255,.09); }
-    body[data-world="saengjon"] .world-tab[aria-selected="true"]{
-      color:#03131f; background:linear-gradient(180deg,#8bf0ff,#2fb4e8);
-      box-shadow:0 8px 22px -10px rgba(63,224,255,.7), inset 0 1px 0 rgba(255,255,255,.5);
-    }
-    body[data-world="saengjon"] .top-cta,
-    body[data-world="saengjon"] .cta-big{
-      background:linear-gradient(180deg,#ffa55c,#ff7a3d); color:#2a1206;
-      box-shadow:0 14px 34px -14px rgba(255,122,60,.6), inset 0 1px 0 rgba(255,255,255,.4);
-    }
-    body[data-world="saengjon"] .m-cta{
-      background:linear-gradient(180deg,#8bf0ff,#2fb4e8); color:#03131f;
-      box-shadow:0 12px 30px -12px rgba(63,224,255,.55), inset 0 1px 0 rgba(255,255,255,.5);
-    }
-    body[data-world="saengjon"] .cta-share{ border-color:rgba(255,138,61,.55); background:rgba(255,138,61,.08); color:#ffb066; }
-    body[data-world="saengjon"] .cta-share:hover{ background:rgba(255,138,61,.16); border-color:rgba(255,138,61,.85); }
-    body[data-world="saengjon"] .modal-backdrop{ background:rgba(1,4,10,.84); }
-    body[data-world="saengjon"] .modal-panel{ background:linear-gradient(155deg,#0e1c34,#060d1a); }
-    body[data-world="saengjon"] .m-media{ background:#040911; }
-    body[data-world="saengjon"] .m-nav,
-    body[data-world="saengjon"] .m-close,
-    body[data-world="saengjon"] .m-count{ background:rgba(5,10,20,.64); }
 
     /* —— world: fairy (따뜻한 라벤더·크림·골드 동화책 — 4번째 탭 [동화]) —— */
     body[data-world="fairy"]{
@@ -811,8 +750,8 @@
 </head>
 <body id="top" data-world="oddling">
 
-  <!-- world ambient background (friend / bbik / saengjon / fairy — fixed, no external requests) -->
-  <div class="world-bg" id="world-bg" aria-hidden="true"><i class="wb wb-bbik"></i><i class="wb wb-saengjon"></i><i class="wb wb-fairy"></i></div>
+  <!-- world ambient background (friend / bbik / fairy — fixed, no external requests) -->
+  <div class="world-bg" id="world-bg" aria-hidden="true"><i class="wb wb-bbik"></i><i class="wb wb-fairy"></i></div>
 
   <!-- SVG icon sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
@@ -903,7 +842,7 @@
       </div>
     </section>
 
-    <!-- ============ 2. Character dex — 4 world tabs: 친구들 (Oddling) / 삑삑이 (편의점 삑삑이) / 생존 (《생존》) / 동화 (퍼블릭 도메인 동화) ============ -->
+    <!-- ============ 2. Character dex — 3 world tabs: 친구들 (Oddling) / 삑삑이 (편의점 삑삑이) / 동화 (퍼블릭 도메인 동화) ============ -->
     <section class="dex" id="dex" aria-labelledby="dex-title">
       <h2 class="sr-only" id="dex-title" data-i18n="dexTitle">친구들</h2>
       <div class="dex-head">
@@ -913,7 +852,6 @@
             <button class="world-tab" type="button" role="tab" id="tab-fairy" data-world-tab="fairy" aria-selected="false" aria-controls="grid-fairy" tabindex="-1" data-i18n="tabFairy">동화</button>
             <span class="world-more" id="world-more" role="presentation" hidden>
               <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
-              <button class="world-tab" type="button" role="tab" id="tab-saengjon" data-world-tab="saengjon" aria-selected="false" aria-controls="grid-saengjon" tabindex="-1" data-i18n="tabSaengjon">생존</button>
             </span>
             <button class="world-more-btn" id="world-more-btn" type="button" aria-expanded="false" aria-controls="world-more" data-i18n="worldMore">더 보기 ▾</button>
           </div>
@@ -1292,9 +1230,8 @@
         </article>
       </div>
 
-      <!-- 세계 탭 2: 편의점 삑삑이 · 3: 《생존》 · 4: 동화 — 카드 목록은 스크립트(`CAST`)가 렌더링 -->
+      <!-- 세계 탭 2: 편의점 삑삑이 · 3: 동화 — 카드 목록은 스크립트(`CAST`)가 렌더링 -->
       <div class="grid" id="grid-bbik" role="tabpanel" aria-labelledby="tab-bbik" hidden></div>
-      <div class="grid" id="grid-saengjon" role="tabpanel" aria-labelledby="tab-saengjon" hidden></div>
       <div class="grid" id="grid-fairy" role="tabpanel" aria-labelledby="tab-fairy" hidden></div>
     </section>
 
@@ -1599,7 +1536,7 @@
     ];
 
     /* =====================================================================
-       1-B. WORLD CAST — 탭 2 「삑삑이」(《편의점 삑삑이》) · 탭 3 「생존」(《생존》)
+       1-B. WORLD CAST — 탭 2 「삑삑이」(《편의점 삑삑이》) · 탭 3 「동화」 (퍼블릭 도메인 동화)
        · 카드 = assets/cast_<world>/<key>.jpg (600×750) · 모달 = <key>_view.jpg (720×1280)
        · loc = ko / en / es / ja / zh { name, sub, line, long }
        ===================================================================== */
@@ -1741,94 +1678,6 @@
             } }
         ]
       },
-      saengjon: {
-        channel: 'https://www.youtube.com/@SurvivalWithAIOfficial',
-        handle: '@SurvivalWithAIOfficial',
-        ig: 'https://www.instagram.com/survivalwithai/',
-        igHandle: '@survivalwithai',
-        items: [
-          { key:'rio', code:'RIO', accent:'#ff8a4c', card:'assets/cast_saengjon/rio.jpg', view:'assets/cast_saengjon/rio_view.jpg',
-            loc: {
-              ko: { name:'리오', sub:'RIO', line:'Lv.1, 스킬 0개로 이세계에 떨어진 평범한 인간', long:'AI 로이를 머리에 이식받고 눈을 뜬 곳은 모르는 세계. 능력도 스킬도 없지만 머리와 손으로 살아남는 주인공이에요.' },
-              en: { name:'RIO', sub:'', line:'An ordinary human — Lv.1, zero skills — dropped into another world', long:'He woke up in an unknown world with an AI named Roy in his head. No powers, no skills — just his wits and his hands to survive.' },
-              es: { name:'RIO', sub:'', line:'Un humano común —nivel 1, cero habilidades— en otro mundo', long:'Despertó en un mundo desconocido con un AI llamado Roy en la cabeza. Sin poderes ni habilidades: solo su ingenio y sus manos para sobrevivir.' },
-              ja: { name:'リオ', sub:'', line:'Lv.1・スキル0で異世界に落ちた普通の人間', long:'AIのロイを頭に移植され、目を覚ましたのは見知らぬ世界。力もスキルもないけれど、知恵と手で生き延びる主人公。' },
-              zh: { name:'里奥', sub:'', line:'Lv.1、零技能掉进异世界的普通人', long:'脑中植入了AI罗伊，醒来时已身处陌生世界。没有能力也没有技能，只靠头脑和双手活下去的主角。' }
-            } },
-          { key:'roy', code:'ROY', accent:'#5fe3ff', card:'assets/cast_saengjon/roy.jpg', view:'assets/cast_saengjon/roy_view.jpg',
-            loc: {
-              ko: { name:'로이', sub:'ROY', line:'리오의 머릿속에 사는 중성 AI 동반자', long:'자아와 과거가 있는 반투명 시안 홀로그램 AI. 평소에는 목소리와 상태창 하나로 리오 곁에 머물러요.' },
-              en: { name:'ROY', sub:'', line:'The genderless AI companion living inside Rio’s head', long:'A translucent cyan hologram AI with a will and a past of his own. Most of the time he stays beside Rio as a voice and a single status window.' },
-              es: { name:'ROY', sub:'', line:'El compañero AI sin género que vive en la cabeza de Rio', long:'Un AI holográfico cian y translúcido con voluntad y pasado propios. Casi siempre acompaña a Rio como una voz y una sola ventana de estado.' },
-              ja: { name:'ロイ', sub:'', line:'リオの頭の中に住む中性的なAIの相棒', long:'自我と過去を持つ、半透明のシアンのホログラムAI。ふだんは声とステータスウィンドウひとつでリオのそばにいる。' },
-              zh: { name:'罗伊', sub:'', line:'住在里奥脑海里的中性AI伙伴', long:'拥有自我与过去的半透明青色全息AI。平时只以声音和一块状态窗陪在里奥身边。' }
-            } },
-          { key:'ember', code:'EMBER', accent:'#ff7a3c', card:'assets/cast_saengjon/ember.jpg', view:'assets/cast_saengjon/ember_view.jpg',
-            loc: {
-              ko: { name:'엠버', sub:'EMBER', line:'꼬리 끝 숯불이 생명인 아기 뿔 삵', long:'애쉬가 남긴 불씨에서 태어난 아기 뿔 삵. 리오의 슬링백 속에 있다가 위험 1초 전, 눈이 새빨갛게 빛나 경고해요.' },
-              en: { name:'EMBER', sub:'', line:'The baby horned lynx whose tail-tip ember is its life', long:'A baby horned lynx born from the ember Ash left behind. He rides in Rio’s sling bag and, one second before danger, his eyes glow red.' },
-              es: { name:'EMBER', sub:'', line:'El cachorro de lince con cuernos cuya brasa en la cola es su vida', long:'Un cachorro de lince con cuernos nacido de la brasa que dejó Ash. Viaja en la bolsa de Rio y, un segundo antes del peligro, sus ojos brillan rojos.' },
-              ja: { name:'エンバー', sub:'', line:'しっぽ先の炭火が命の子ツノヤマネコ', long:'アッシュが残した火種から生まれた子ツノヤマネコ。リオのスリングバッグの中にいて、危険の1秒前に目が真っ赤に光って警告する。' },
-              zh: { name:'恩伯', sub:'', line:'尾尖炭火即生命的角猫宝宝', long:'从阿什留下的火种中诞生的角猫宝宝。平时待在里奥的斜挎包里，危险来临前一秒，眼睛会亮得通红发出警告。' }
-            } },
-          { key:'ash', code:'ASH', accent:'#c9a06a', card:'assets/cast_saengjon/ash.jpg', view:'assets/cast_saengjon/ash_view.jpg',
-            loc: {
-              ko: { name:'애쉬', sub:'ASH', line:'리오에게는 고양이, 로이에게는 괴물인 뿔 달린 삵', long:'잿빛 몸과 페일 베이지 발털, 호박빛 눈을 가진 뿔 달린 삵. 엠버의 엄마이자 리오를 지켜 준 포식자예요.' },
-              en: { name:'ASH', sub:'', line:'A horned lynx — a cat to Rio, a monster to Roy', long:'A horned lynx with ash-grey fur, pale beige paws and amber eyes. Mother of Ember and a predator who watched over Rio.' },
-              es: { name:'ASH', sub:'', line:'Un lince con cuernos: gato para Rio, monstruo para Roy', long:'Un lince con cuernos de pelaje gris ceniza, patas beige pálido y ojos ámbar. Madre de Ember y depredadora que cuidó de Rio.' },
-              ja: { name:'アッシュ', sub:'', line:'リオには猫、ロイには怪物に見えるツノヤマネコ', long:'灰がかった体にペールベージュの足先、琥珀色の目を持つツノヤマネコ。エンバーの母であり、リオを見守った捕食者。' },
-              zh: { name:'阿什', sub:'', line:'对里奥是猫、对罗伊是怪物的角猞猁', long:'灰烬色身体、浅米色脚毛、琥珀色眼睛的角猞猁。是恩伯的母亲，也是守护里奥的掠食者。' }
-            } },
-          { key:'scar', code:'SCAR', accent:'#ff5545', card:'assets/cast_saengjon/scar.jpg', view:'assets/cast_saengjon/scar_view.jpg',
-            loc: {
-              ko: { name:'스카', sub:'SCAR', line:'부러진 왼뿔과 우윳빛 왼눈의 차콜 삵', long:'오래된 숙적, 설원의 황제라 불리는 거대한 차콜 삵. 우윳빛으로 빛나는 왼눈과 꼬리를 감싸는 번개가 트레이드마크예요.' },
-              en: { name:'SCAR', sub:'', line:'The charcoal lynx with a broken left horn and a milky-white left eye', long:'The old rival — a huge charcoal lynx called the Emperor of the Snowfield. His glowing milky-white left eye and the lightning around his tail are his mark.' },
-              es: { name:'SCAR', sub:'', line:'El lince carbón de cuerno izquierdo roto y ojo izquierdo lechoso', long:'El viejo rival: un enorme lince carbón llamado el Emperador del Campo de Nieve. Su ojo izquierdo de brillo lechoso y el rayo que enrosca su cola son su marca.' },
-              ja: { name:'スカー', sub:'', line:'折れた左角と乳白色の左目を持つチャコール色のヤマネコ', long:'宿敵――雪原の皇帝と呼ばれる巨大なチャコール色のヤマネコ。乳白色に光る左目と、しっぽを巻く稲妻が目印。' },
-              zh: { name:'斯卡', sub:'', line:'左角折断、左眼乳白的炭黑猞猁', long:'宿敌——被称为雪原皇帝的巨大炭黑猞猁。乳白色发亮的左眼与缠绕尾巴的闪电是他的标志。' }
-            } },
-          { key:'dami', code:'DAMI', accent:'#d9c3a0', card:'assets/cast_saengjon/dami.jpg', view:'assets/cast_saengjon/dami_view.jpg',
-            loc: {
-              ko: { name:'다미', sub:'DAMI', line:'절벽 마을의 억척스러운 아가씨', long:'20대 초중반, 낮은 포니테일의 절벽 마을 아가씨. 검은 끈에 단 돌 유물 목걸이를 늘 걸고 다녀요.' },
-              en: { name:'DAMI', sub:'', line:'The plucky young woman of the cliffside village', long:'A twenty-something from the cliff village with a low ponytail — never seen without the stone relic pendant on its black cord.' },
-              es: { name:'DAMI', sub:'', line:'La joven resuelta de la aldea del acantilado', long:'Una veinteañera de la aldea del acantilado, con coleta baja y el colgante de piedra relicta siempre al cuello.' },
-              ja: { name:'ダミ', sub:'', line:'崖の村のたくましいお姉さん', long:'20代前半、低いポニーテールの崖の村の娘。黒い紐に下げた石の遺物ペンダントをいつも身につけている。' },
-              zh: { name:'达米', sub:'', line:'悬崖村里能干的姑娘', long:'二十出头的悬崖村姑娘，扎着低马尾，黑绳石制遗物吊坠从不离身。' }
-            } },
-          { key:'ian', code:'IAN', accent:'#8fae7a', card:'assets/cast_saengjon/ian.jpg', view:'assets/cast_saengjon/ian_view.jpg',
-            loc: {
-              ko: { name:'이안', sub:'IAN', line:'숲속의 사냥꾼, 활과 화살의 명수', long:'짙은 회녹색 후드 망토를 쓴 숲속 사냥꾼. 날카로운 눈빛과 굵게 땋은 머리, 가죽 화살통이 트레이드마크예요.' },
-              en: { name:'IAN', sub:'', line:'The forest hunter with a steady bow', long:'A forest hunter in a dark grey-green hooded cloak — sharp eyes, thick braids and a leather quiver on her back.' },
-              es: { name:'IAN', sub:'', line:'La cazadora del bosque, experta en arco y flecha', long:'Una cazadora del bosque con capa oscura de capucha gris verdosa: mirada filosa, trenzas gruesas y carcaj de cuero.' },
-              ja: { name:'イアン', sub:'', line:'森の狩人、弓と矢の名手', long:'濃い灰緑のフード付きマントをまとった森の狩人。鋭いまなざしと太い三つ編み、革の矢筒が目印。' },
-              zh: { name:'伊安', sub:'', line:'森林里的猎人，弓箭好手', long:'披着深灰绿兜帽斗篷的森林猎人——锐利的眼神、粗辫子和皮质箭筒是她的标志。' }
-            } },
-          { key:'elf', code:'ELF', accent:'#6fe0b0', card:'assets/cast_saengjon/elf.jpg', view:'assets/cast_saengjon/elf_view.jpg',
-            loc: {
-              ko: { name:'엘프 공주', sub:'ELF PRINCESS', line:'에메랄드 망토의 엘프 마을 공주', long:'얇은 은빛 나뭇잎 서클릿과 아이보리-실버 롱 로브, 딥 에메랄드 벨벳 망토. 긴 뾰족 귀가 돋보이는 신비로운 공주예요.' },
-              en: { name:'ELF PRINCESS', sub:'', line:'The elf village princess in an emerald velvet cloak', long:'A thin silver leaf circlet, an ivory-silver long robe and a deep emerald velvet cloak — a mysterious princess with long pointed ears.' },
-              es: { name:'PRINCESA ELFA', sub:'', line:'La princesa de la aldea élfica, con capa esmeralda', long:'Una fina diadema de hojas de plata, túnica larga marfil-plata y capa de terciopelo esmeralda. Una princesa misteriosa de largas orejas puntiagudas.' },
-              ja: { name:'エルフの姫', sub:'', line:'エメラルドのマントをまとったエルフの村の姫', long:'細い銀の葉のサークレット、アイボリーとシルバーのローブ、深いエメラルドのベルベットマント。長いとがり耳が印象的な神秘の姫。' },
-              zh: { name:'精灵公主', sub:'', line:'披着祖母绿斗篷的精灵村公主', long:'纤细的银叶头冠、象牙银长袍与深祖母绿丝绒斗篷——长尖耳的神秘公主。' }
-            } },
-          { key:'dewfairy', code:'DEW', accent:'#a8e6ff', card:'assets/cast_saengjon/dewfairy.jpg', view:'assets/cast_saengjon/dewfairy_view.jpg',
-            loc: {
-              ko: { name:'이슬요정', sub:'DEW FAIRY', line:'이슬방울에 깃든 작은 빛의 요정', long:'숲의 이슬 한 방울에서 태어난 작은 요정. 물방울 같은 몸에 새싹 같은 잎, 동그란 눈을 가졌어요.' },
-              en: { name:'DEW FAIRY', sub:'', line:'A tiny light fairy born inside a dewdrop', long:'A little fairy born from a single dewdrop in the forest — a droplet body, sprout-like leaves and round, bright eyes.' },
-              es: { name:'HADA DEL ROCÍO', sub:'', line:'Una pequeña hada de luz nacida en una gota de rocío', long:'Una hadita nacida de una gota de rocío del bosque: cuerpo de gota, hojas como brotes y ojos redondos.' },
-              ja: { name:'露の妖精', sub:'', line:'露のしずくに宿る小さな光の妖精', long:'森の露ひとしずくから生まれた小さな妖精。しずくのような体に新芽のような葉、まんまるの目をしている。' },
-              zh: { name:'露水精灵', sub:'', line:'住在露珠里的小小光之精灵', long:'从森林的一滴露水中诞生的小精灵——水滴般的身体、嫩芽似的叶子，还有圆圆的亮眼睛。' }
-            } },
-          { key:'predator', code:'PREDATOR', accent:'#ff6a4a', card:'assets/cast_saengjon/predator.jpg', view:'assets/cast_saengjon/predator_view.jpg',
-            loc: {
-              ko: { name:'포식자', sub:'PREDATOR', line:'마을을 노리는 뿔 달린 삵형 포식자', long:'긴 뿔과 날렵한 이빨을 가진 삵형 포식자. 무리 지어 마을을 살피고, 물가에 숨어 기회를 노려요.' },
-              en: { name:'PREDATOR', sub:'', line:'The horned lynx-like predators that prowl near the village', long:'Horned lynx-like predators with sharp teeth that prowl in packs, keeping an eye on the village and waiting by the water.' },
-              es: { name:'DEPREDADOR', sub:'', line:'Los depredadores con cuernos que rondan la aldea', long:'Depredadores con cuernos y dientes filosos como linces que merodean en manada, vigilan la aldea y esperan junto al agua.' },
-              ja: { name:'捕食者', sub:'', line:'村をうかがうツノ付きヤマネコ型の捕食者', long:'長いツノと鋭い牙を持つヤマネコ型の捕食者。群れで村の様子をうかがい、水辺に身をひそめてチャンスをねらう。' },
-              zh: { name:'掠食者', sub:'', line:'觊觎村庄的长角猞猁型掠食者', long:'长着长角和利齿的猞猁型掠食者，成群在村庄附近徘徊，躲在水边伺机而动。' }
-            } }
-        ]
-      },
       fairy: {
         channel: 'https://www.youtube.com/@OddlingClub',
         handle: '@OddlingClub',
@@ -1948,14 +1797,14 @@
         featuredAria: '캐릭터 동영상', play: '영상 재생', soundOn: '소리 켜기', soundOff: '소리 끄기', soundOnNow: '소리 켜짐',
         chipsAria: '캐릭터 동영상 고르기',
         dexTitle: '친구들', dexEn: 'ODDLING · 도감', dexHint: '카드를 눌러 자세히 보기',
-        tabsAria: '세계 고르기', tabOddling: '친구들', tabBbik: '삑삑이', tabSaengjon: '생존', tabFairy: '동화',
+        tabsAria: '세계 고르기', tabOddling: '친구들', tabBbik: '삑삑이', tabFairy: '동화',
         worldMore: '더 보기 ▾', worldLess: '접기 ▴',
         introLine: '귀여운 친구들과 무료로 사진·카드를 만들어 보세요!',
         mCtaOther: '다른 친구와 카드 만들기',
         privacyPolicy: '개인정보처리방침', termsOfUse: '이용약관',
         castAria: '{name} — 자세히 보기', mYt: '유튜브에서 더 보기',
-        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI', worldFairy: 'FAIRY TALES',
-        dexEnBbik: 'BBIK-BBIK-I · 도감', dexEnSaengjon: 'SURVIVAL WITH AI · 도감', dexEnFairy: 'FAIRY TALES · 도감',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldFairy: 'FAIRY TALES',
+        dexEnBbik: 'BBIK-BBIK-I · 도감', dexEnFairy: 'FAIRY TALES · 도감',
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구', mCta: '이 친구와 사진 찍기',
         footerInquiry: '고화질·맞춤 제작 문의:',
@@ -1978,14 +1827,14 @@
         featuredAria: 'Character videos', play: 'Play video', soundOn: 'Sound on', soundOff: 'Sound off', soundOnNow: 'Sound on',
         chipsAria: 'Choose a character video',
         dexTitle: 'Friends', dexEn: 'ODDLING · FIELD GUIDE', dexHint: 'Tap a card for details',
-        tabsAria: 'Choose a world', tabOddling: 'Friends', tabBbik: 'BBik-bbik-i', tabSaengjon: 'Survival', tabFairy: 'Fairy Tales',
+        tabsAria: 'Choose a world', tabOddling: 'Friends', tabBbik: 'BBik-bbik-i', tabFairy: 'Fairy Tales',
         worldMore: 'More ▾', worldLess: 'Less ▴',
         introLine: 'Make free photos and cards with adorable friends!',
         mCtaOther: 'Make a card with another friend',
         privacyPolicy: 'Privacy Policy', termsOfUse: 'Terms of Use',
         castAria: '{name} — view details', mYt: 'Watch more on YouTube',
-        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI', worldFairy: 'FAIRY TALES',
-        dexEnBbik: 'BBIK-BBIK-I · FIELD GUIDE', dexEnSaengjon: 'SURVIVAL WITH AI · FIELD GUIDE', dexEnFairy: 'FAIRY TALES · FIELD GUIDE',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldFairy: 'FAIRY TALES',
+        dexEnBbik: 'BBIK-BBIK-I · FIELD GUIDE', dexEnFairy: 'FAIRY TALES · FIELD GUIDE',
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend', mCta: 'Take a photo with this friend',
         footerInquiry: 'HD & custom requests:',
@@ -2008,14 +1857,14 @@
         featuredAria: 'Videos de personajes', play: 'Reproducir video', soundOn: 'Activar sonido', soundOff: 'Quitar sonido', soundOnNow: 'Sonido activado',
         chipsAria: 'Elige un video de personaje',
         dexTitle: 'Amigos', dexEn: 'ODDLING · GUÍA', dexHint: 'Toca una tarjeta para ver más',
-        tabsAria: 'Elige un mundo', tabOddling: 'Amigos', tabBbik: 'BBik-bbik-i', tabSaengjon: 'Supervivencia', tabFairy: 'Cuentos',
+        tabsAria: 'Elige un mundo', tabOddling: 'Amigos', tabBbik: 'BBik-bbik-i', tabFairy: 'Cuentos',
         worldMore: 'Más ▾', worldLess: 'Menos ▴',
         introLine: '¡Crea fotos y tarjetas gratis con amigos adorables!',
         mCtaOther: 'Hacer una tarjeta con otro amigo',
         privacyPolicy: 'Privacidad', termsOfUse: 'Términos de uso',
         castAria: '{name} — ver detalles', mYt: 'Ver más en YouTube',
-        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI', worldFairy: 'FAIRY TALES',
-        dexEnBbik: 'BBIK-BBIK-I · GUÍA', dexEnSaengjon: 'SURVIVAL WITH AI · GUÍA', dexEnFairy: 'FAIRY TALES · GUÍA',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldFairy: 'FAIRY TALES',
+        dexEnBbik: 'BBIK-BBIK-I · GUÍA', dexEnFairy: 'FAIRY TALES · GUÍA',
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo', mCta: 'Foto con este amigo',
         footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
@@ -2038,14 +1887,14 @@
         featuredAria: 'キャラクター動画', play: '動画を再生', soundOn: '音声をオン', soundOff: '音声をオフ', soundOnNow: '音声オン',
         chipsAria: 'キャラクター動画を選ぶ',
         dexTitle: '友だち', dexEn: 'ODDLING · ずかん', dexHint: 'カードをタップして詳しく見る',
-        tabsAria: '世界を選ぶ', tabOddling: '友だち', tabBbik: 'BBik-bbik-i', tabSaengjon: 'サバイバル', tabFairy: '童話',
+        tabsAria: '世界を選ぶ', tabOddling: '友だち', tabBbik: 'BBik-bbik-i', tabFairy: '童話',
         worldMore: 'もっと ▾', worldLess: '閉じる ▴',
         introLine: 'かわいい友だちと無料で写真・カードを作ってみよう！',
         mCtaOther: '別の友だちとカードを作る',
         privacyPolicy: 'プライバシーポリシー', termsOfUse: '利用規約',
         castAria: '{name} — 詳しく見る', mYt: 'YouTubeで続きを見る',
-        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI', worldFairy: 'FAIRY TALES',
-        dexEnBbik: 'BBik-bbik-i · ずかん', dexEnSaengjon: 'SURVIVAL WITH AI · ずかん', dexEnFairy: 'FAIRY TALES · ずかん',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldFairy: 'FAIRY TALES',
+        dexEnBbik: 'BBik-bbik-i · ずかん', dexEnFairy: 'FAIRY TALES · ずかん',
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち', mCta: 'この友だちと写真を撮る',
         footerInquiry: '高画質・オーダーメイドのご相談：',
@@ -2068,14 +1917,14 @@
         featuredAria: '角色视频', play: '播放视频', soundOn: '开启声音', soundOff: '关闭声音', soundOnNow: '声音已开',
         chipsAria: '选择角色视频',
         dexTitle: '小伙伴们', dexEn: 'ODDLING · 图鉴', dexHint: '点击卡片查看详情',
-        tabsAria: '选择世界', tabOddling: '小伙伴们', tabBbik: 'BBik-bbik-i', tabSaengjon: '生存', tabFairy: '童话',
+        tabsAria: '选择世界', tabOddling: '小伙伴们', tabBbik: 'BBik-bbik-i', tabFairy: '童话',
         worldMore: '更多 ▾', worldLess: '收起 ▴',
         introLine: '和可爱的朋友们一起免费制作照片和卡片吧！',
         mCtaOther: '和其他朋友一起做卡片',
         privacyPolicy: '隐私政策', termsOfUse: '使用条款',
         castAria: '{name} — 查看详情', mYt: '在 YouTube 观看更多',
-        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldSaengjon: 'SURVIVAL WITH AI', worldFairy: 'FAIRY TALES',
-        dexEnBbik: 'BBik-bbik-i · 图鉴', dexEnSaengjon: 'SURVIVAL WITH AI · 图鉴', dexEnFairy: 'FAIRY TALES · 图鉴',
+        worldOddling: 'ODDLING', worldBbik: 'BBIK-BBIK-I', worldFairy: 'FAIRY TALES',
+        dexEnBbik: 'BBik-bbik-i · 图鉴', dexEnFairy: 'FAIRY TALES · 图鉴',
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友', mCta: '和这位朋友合影',
         footerInquiry: '高清·定制咨询：',
@@ -2147,6 +1996,41 @@
       try { const v = localStorage.getItem(LANG_KEY); return LANGS.indexOf(v) >= 0 ? v : 'ko'; } catch (e) { return 'ko'; }
     }
     function saveLang(v) { try { localStorage.setItem(LANG_KEY, v); } catch (e) { /* 무시 */ } }
+    // ⚡ 20261231bu: ?lang=ko|en|es|ja|zh URL 파라미터도 읽는다 — /card/easy/ · /card/ 에서 "← 홈"으로 돌아올 때 언어가 그대로 이어진다
+    function langFromQuery() {
+      try { const raw = new URLSearchParams(location.search).get('lang'); if (raw) { const v = String(raw).toLowerCase(); if (LANGS.indexOf(v) >= 0) return v; } } catch (e) { /* 무시 */ }
+      return null;
+    }
+    function syncLangUrl() {
+      try {
+        const u = new URL(location.href);
+        if (u.searchParams.get('lang') === lang) return;
+        u.searchParams.set('lang', lang);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* 무시 */ }
+    }
+    // ⚡ 20261231bu: 홈 → /card/easy/ · /card/ 링크에 지금 언어를 그대로 실어 보낸다 (홈 ↔ 초간단 ↔ 꾸미기 언어 끊김 0)
+    function easyLangCode() { return lang === 'ja' ? 'jp' : lang === 'zh' ? 'cn' : (lang === 'en' || lang === 'es') ? 'en' : ''; }
+    function localizeCardLinks() {
+      $$('a[href]').forEach((a) => {
+        const raw = a.getAttribute('href');
+        if (!raw) return;
+        const isEasy = /^\.\/card\/easy\/?(\?|#|$)/.test(raw);
+        const isCard = !isEasy && /^\.\/card\/?(\?|#|$)/.test(raw);
+        if (!isEasy && !isCard) return;
+        const hashAt = raw.indexOf('#');
+        const hash = hashAt >= 0 ? raw.slice(hashAt) : '';
+        let base = hashAt >= 0 ? raw.slice(0, hashAt) : raw;
+        let qs = '';
+        const qAt = base.indexOf('?');
+        if (qAt >= 0) { qs = base.slice(qAt + 1); base = base.slice(0, qAt); }
+        const p = new URLSearchParams(qs);
+        const lc = isEasy ? easyLangCode() : (lang === 'ko' ? '' : lang);
+        if (lc) p.set('lang', lc); else p.delete('lang');
+        const s = p.toString();
+        a.setAttribute('href', base + (s ? '?' + s : '') + hash);
+      });
+    }
     function locOf(o) { return o.loc[lang] || o.loc.ko; }
     function localizeSlot(v) {
       const z = (v.loc && (v.loc[lang] || v.loc.ko)) || (VIDEO_I18N[v.slot] || {})[lang];
@@ -2245,7 +2129,7 @@
       mCount.textContent = (cur + 1) + ' / ' + list.length;
       panel.style.setProperty('--acc', o.accent);
       $$('.m-dot', mDots).forEach((d, k) => d.classList.toggle('on', k === cur));
-      // 📸 이 친구와 사진 찍기 — 친구들(Oddling)은 지원 6명만 ./card/?world=oddling&char=... 딥링크, 미지원 7명은 문구를 "다른 친구와 카드 만들기"로 구분 / 삑삑이·생존·동화는 지원 캐릭터만 그 세계 딥링크, 나머지는 숨김(YouTube 버튼만)
+      // 📸 이 친구와 사진 찍기 — 친구들(Oddling)은 지원 6명만 ./card/?world=oddling&char=... 딥링크, 미지원 7명은 문구를 "다른 친구와 카드 만들기"로 구분 / 삑삑이·동화는 지원 캐릭터만 그 세계 딥링크, 나머지는 숨김(YouTube 버튼만)
       //   · 20261231bc: 캐릭터 지정 딥링크(초간단 모드가 char 미지원 → 풀모드 유지) 외에 캐릭터 없는 일반 링크는 초간단 모드(./card/easy/)로
       if (mCta) {
         let ctaLabel = t('mCta');
@@ -2258,6 +2142,7 @@
         else if (o.cardChar) { mCta.hidden = false; mCta.href = './card/?world=' + encodeURIComponent(modalWorld) + '&char=' + encodeURIComponent(o.cardChar) + '&v=20261230av'; mCta.setAttribute('data-char', o.cardChar); }
         else { mCta.hidden = true; mCta.removeAttribute('data-char'); }
         if (mCtaTxt) mCtaTxt.textContent = ctaLabel;
+        localizeCardLinks();   // ⚡ 20261231bu: 모달의 [이 친구와 사진 찍기] 링크에도 지금 언어(?lang=)를 붙인다
       }
       if (mYt) {
         mYt.hidden = !isCast;
@@ -2299,21 +2184,20 @@
     });
 
     /* =====================================================================
-       1-C. WORLD TABS — 친구들(oddling) / 삑삑이(bbik) / 생존(saengjon)
+       1-C. WORLD TABS — 친구들(oddling) / 삑삑이(bbik) / 동화(fairy)
        · 탭 클릭 → 표시 캐릭터 목록(grid) + body[data-world] 배경 분위기 전환
        · cast 카드 클릭 → 같은 모달에 그 세계 목록으로 열림
        ===================================================================== */
     const worldTabs = $$('.world-tab');
     const gridBbik = $('#grid-bbik');
-    const gridSaengjon = $('#grid-saengjon');
     const gridFairy = $('#grid-fairy');
     const dexEnEl = $('#dex-en');
-    const WORLD_LABEL = { oddling: 'worldOddling', bbik: 'worldBbik', saengjon: 'worldSaengjon', fairy: 'worldFairy' };
-    const DEX_EN_KEY = { oddling: 'dexEn', bbik: 'dexEnBbik', saengjon: 'dexEnSaengjon', fairy: 'dexEnFairy' };
+    const WORLD_LABEL = { oddling: 'worldOddling', bbik: 'worldBbik', fairy: 'worldFairy' };
+    const DEX_EN_KEY = { oddling: 'dexEn', bbik: 'dexEnBbik', fairy: 'dexEnFairy' };
     let curWorld = 'oddling';
 
-    /* 4세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이·생존은 [더 보기 ▾]로 펼침 (?world=bbik|saengjon 딥링크면 자동 펼침) */
-    const EXTRA_WORLDS = ['bbik', 'saengjon'];
+    /* 세계 탭 접기 — 기본 화면은 친구들·동화만, 삑삑이는 [더 보기 ▾]로 펼침 (?world=bbik 딥링크면 자동 펼침) */
+    const EXTRA_WORLDS = ['bbik'];
     const worldMore = $('#world-more');
     const worldMoreBtn = $('#world-more-btn');
     let moreOpen = false;
@@ -2331,7 +2215,6 @@
 
     function castGridOf(world) {
       if (world === 'bbik') return gridBbik;
-      if (world === 'saengjon') return gridSaengjon;
       if (world === 'fairy') return gridFairy;
       return null;
     }
@@ -2436,7 +2319,6 @@
       const gOdd = $('#grid');
       if (gOdd) gOdd.hidden = w !== 'oddling';
       if (gridBbik) gridBbik.hidden = w !== 'bbik';
-      if (gridSaengjon) gridSaengjon.hidden = w !== 'saengjon';
       if (gridFairy) gridFairy.hidden = w !== 'fairy';
       if (w !== 'oddling') {
         const wrap = castGridOf(w);
@@ -2462,7 +2344,7 @@
       });
     });
 
-    [gridBbik, gridSaengjon, gridFairy].forEach((g) => {
+    [gridBbik, gridFairy].forEach((g) => {
       if (!g) return;
       g.addEventListener('click', (e) => {
         const btn = e.target.closest('.card-btn');
@@ -2514,9 +2396,9 @@
     };
 
     /* =====================================================================
-       WORLD FEATURED — 탭별 상단 대표 동영상 자동 전환 (삑삑이 · 생존 · 동화)
+       WORLD FEATURED — 탭별 상단 대표 동영상 자동 전환 (삑삑이 · 동화)
        · oddling 탭: featured.json 의 기존 6슬롯 그대로 (무변경)
-       · bbik / saengjon: 그 세계의 ≤4MB 480p MP4 2개씩 (assets/feat_<world>_N.mp4)
+       · bbik: 그 세계의 ≤4MB 480p MP4 2개씩 (assets/feat_<world>_N.mp4)
        · fairy: oddling 대표 동화/오프닝 영상을 그대로 재사용 (추가 다운로드 0)
        · 해당 탭을 누를 때만 렌더 → 첫 화면 용량 영향 0 (lazy)
        ===================================================================== */
@@ -2541,26 +2423,6 @@
             } }
         ]
       },
-      saengjon: {
-        slots: [
-          { status:'live', type:'mp4', aspect:'9:16', src:'assets/feat_saengjon_1.mp4', webm:'assets/feat_saengjon_1.webm', poster:'assets/posters/saengjon_01.jpg', thumb:'assets/posters/saengjon_01.jpg',
-            loc: {
-              ko: { title:'이세계 여행 ASMR — 엠버와 함께', subtitle:'《생존》 · 15초 · 480p' },
-              en: { title:'Otherworld Travel ASMR — with Ember', subtitle:'《Survival》 · 15s · 480p' },
-              es: { title:'ASMR de viaje a otro mundo — con Ember', subtitle:'《Supervivencia》 · 15s · 480p' },
-              ja: { title:'異世界の旅ASMR — エンバーと一緒に', subtitle:'《サバイバル》 · 15秒 · 480p' },
-              zh: { title:'异世界旅行 ASMR——和恩伯一起', subtitle:'《生存》 · 15秒 · 480p' }
-            } },
-          { status:'live', type:'mp4', aspect:'9:16', src:'assets/feat_saengjon_2.mp4', webm:'assets/feat_saengjon_2.webm', poster:'assets/posters/saengjon_02.jpg', thumb:'assets/posters/saengjon_02.jpg',
-            loc: {
-              ko: { title:'엠버 — 나뭇잎 우산', subtitle:'《생존》 · 18초 · 480p' },
-              en: { title:'Ember — Leaf Umbrella', subtitle:'《Survival》 · 18s · 480p' },
-              es: { title:'Ember — paraguas de hoja', subtitle:'《Supervivencia》 · 18s · 480p' },
-              ja: { title:'エンバー — 木の葉の傘', subtitle:'《サバイバル》 · 18秒 · 480p' },
-              zh: { title:'恩伯——树叶雨伞', subtitle:'《生存》 · 18秒 · 480p' }
-            } }
-        ]
-      }
     };
     /* fairy 탭은 oddling 슬롯을 재사용: 1번(오프닝 V3+종이오림 댄스) · 5번(피노의 태엽 왈츠 2.5D 종이 디오라마) */
     const FAIRY_FROM_ODDLING = [0, 4];
@@ -2651,7 +2513,7 @@
 
     function setMeta(v) {
       linksEl.innerHTML = '';
-      /* 편의점 삑삑이 · 《생존》 탭: 대표 영상 아래에 해당 세계의 YouTube · Instagram 링크 1줄 */
+      /* 편의점 삑삑이 탭: 대표 영상 아래에 해당 세계의 YouTube · Instagram 링크 1줄 */
       if (curWorld !== 'oddling' && CAST[curWorld]) {
         const w = CAST[curWorld];
         const mk = (href, label, aria) => {
@@ -2862,7 +2724,7 @@
       $$('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
       $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))));
       localizeGrid();
-      ['bbik', 'saengjon', 'fairy'].forEach((w) => {
+      ['bbik', 'fairy'].forEach((w) => {
         const g = castGridOf(w);
         if (g && g.dataset.rendered === '1') renderCastGrid(w);
       });
@@ -2875,7 +2737,8 @@
       }
       if (!modal.hidden) renderModal(cur);
       updateLangPill();
-      if (persist !== false) saveLang(lang);
+      localizeCardLinks();
+      if (persist !== false) { saveLang(lang); syncLangUrl(); }
     }
 
     function openLangMenu(open) {
@@ -2987,7 +2850,8 @@
     if (EXTRA_WORLDS.indexOf(deepWorld) >= 0) setMoreOpen(true);
     shuffleOddlingGrid();   /* 🎲 친구들 카드 순서를 접속할 때마다 랜덤 셔플 */
     setWorld(deepWorld || 'oddling');
-    applyLang(readLang(), false);
+    const qLang = langFromQuery();
+    applyLang(qLang || readLang(), !!qLang);
     initFeatured();
   })();
   </script>

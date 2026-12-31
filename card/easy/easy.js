@@ -1867,7 +1867,7 @@
     d.classList.add('lang-' + lang);
     document.title = t.title;
     var bh = document.querySelector('.brand-home'); if (bh) bh.textContent = t.home;
-    var brand = document.querySelector('.topbar .brand'); if (brand) brand.setAttribute('aria-label', t.brandAria);
+    var brand = document.querySelector('.topbar .brand'); if (brand) { brand.setAttribute('aria-label', t.brandAria); brand.setAttribute('href', hl === 'ko' ? '../../' : '../../?lang=' + hl); }   // ⚡ 20261231bu: ← 홈 버튼에도 지금 언어(?lang=en|ja|zh · ko 생략) — 홈까지 언어가 이어진다
     var bsub = document.querySelector('.brand-text small'); if (bsub) bsub.textContent = t.brandSub;
     if (decoBtn) { decoBtn.innerHTML = '<span class="deco-ico" aria-hidden="true">✏️</span> ' + t.deco; decoBtn.setAttribute('aria-label', t.decoAria); }
     if (decoBtnName) { decoBtnName.innerHTML = '<span class="deco-ico" aria-hidden="true">✏️</span> ' + t.deco; decoBtnName.setAttribute('aria-label', t.decoNameAria); }
