@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bi';   // 2026-12-31: 루모 l1·l3 금빛 링 교정본 교체 캐시 무효화
+  var V = '20261231bj';   // 2026-12-31: /card/easy/ 맨 위 2027 새해 인사 영상 3총사(보슬이·로지·통실이) hero 추가
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -935,8 +935,305 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (addSheetOpen) closeAddSheet();
+    else if (nyIsOpen) nyClose();
     else if (!pmEl.hidden) closePhotoModal();
   });
+
+  // ============================================================
+  // 8-B. 🎬 2027 새해 인사 영상 3총사 (보슬이 · 로지 · 통실이) — 20261231bj · 0원
+  //   · 맨 위 hero 썸네일 탭 → 오버레이 플레이어 (preload="none" · 열 때만 로드 · 음소거 토글)
+  //   · 카톡 1탭: Kakao.Share.sendDefault (선택한 캐릭터 썸네일 + ?v= 딥링크)
+  //   · 저장: Android Web Share(파일) 우선 → <a download> 폴백 · 카톡 인앱은 크롬 열기 안내 한 줄
+  //   · ?v=bosul|rozy|tongsil 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
+  // ============================================================
+  var NY_BASE = 'https://oddlingclub.com/card/easy/';
+  var NY = {
+    bosul:   { id: 'bosul',   name: '보슬이', sub: '에취! 재채기 + 새해 인사', video: 'ny/bosul_2027.mp4',   thumb: 'ny/bosul_2027_thumb.webp', photo: 'ny/bosul_2027.jpg',   file: '보슬이_2027_새해인사.mp4',   photoFile: '보슬이_2027_새해인사_사진.jpg',   w: 720, h: 1280 },
+    rozy:    { id: 'rozy',    name: '로지',   sub: '윙크 + 새해 인사',        video: 'ny/rozy_2027.mp4',    thumb: 'ny/rozy_2027_thumb.webp',  photo: 'ny/rozy_2027.jpg',    file: '로지_2027_새해인사.mp4',     photoFile: '로지_2027_새해인사_사진.jpg',     w: 720, h: 1280 },
+    tongsil: { id: 'tongsil', name: '통실이', sub: '폴짝! 새해 인사',          video: 'ny/tongsil_2027.mp4', thumb: 'ny/tongsil_2027_thumb.webp', photo: 'ny/tongsil_2027.jpg', file: '통실이_2027_새해인사.mp4',   photoFile: '통실이_2027_새해인사_사진.jpg',   w: 720, h: 1280 }
+  };
+  var NY_ORDER = ['bosul', 'rozy', 'tongsil'];
+  var nyHero = $('ny-hero'), nvOverlay = $('nv-overlay'), nvStage = $('nv-stage'), nvVideo = $('nv-video');
+  var nvTitle = $('nv-title'), nvSub = $('nv-sub'), nvPlay = $('nv-play'), nvMute = $('nv-mute'), nvBarFill = $('nv-bar-fill');
+  var nvKakao = $('nv-kakao'), nvSave = $('nv-save'), nvPhoto = $('nv-photo'), nvStatus = $('nv-status');
+  var nvNote = $('nv-note'), nvChrome = $('nv-chrome');
+  var nyCur = null, nyIsOpen = false, nyBusy = false, nyStatusTimer = 0;
+
+  function nyAbs(rel) { return NY_BASE + rel; }
+
+  function nySetStatus(text, warn) {
+    if (!nvStatus) return;
+    nvStatus.textContent = text || '';
+    nvStatus.hidden = !text;
+    nvStatus.className = 'nv-status' + (warn ? ' warn' : '');
+    if (nyStatusTimer) { clearTimeout(nyStatusTimer); nyStatusTimer = 0; }
+    if (text && !warn) nyStatusTimer = setTimeout(function () { nvStatus.hidden = true; nvStatus.textContent = ''; }, 7000);
+  }
+
+  function nySyncMute() {
+    if (!nvMute || !nvVideo) return;
+    var muted = !!nvVideo.muted;
+    nvMute.textContent = muted ? '🔇 무음' : '🔊 소리';
+    nvMute.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
+    nvMute.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  }
+
+  function nySyncPlay() {
+    if (!nvStage || !nvVideo) return;
+    var playing = !nvVideo.paused && !nvVideo.ended;
+    nvStage.classList.toggle('is-playing', playing);
+    if (nvPlay) nvPlay.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  }
+
+  function nySetSel(id) {
+    if (!nyHero) return;
+    var cards = nyHero.querySelectorAll('.ny-card');
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].dataset.v === id;
+      cards[i].classList.toggle('is-on', on);
+      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  // 재생 시도 → 소리 있는 자동재생이 막히면(NotAllowedError) 음소거로라도 바로 재생 (무음 버튼으로 소리 켜기)
+  function nyTryPlay() {
+    if (!nvVideo) return;
+    try {
+      var p = nvVideo.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () { nySyncPlay(); }, function (err) {
+          if (err && err.name === 'NotAllowedError' && !nvVideo.muted) {
+            nvVideo.muted = true; nySyncMute();
+            try {
+              var p2 = nvVideo.play();
+              if (p2 && typeof p2.then === 'function') p2.then(nySyncPlay, nySyncPlay);
+            } catch (e2) { nySyncPlay(); }
+          } else nySyncPlay();
+        });
+      }
+    } catch (e) { nySyncPlay(); }
+  }
+
+  function nyOpen(id, opts) {
+    var c = NY[id];
+    if (!c || !nvOverlay || !nvVideo) return;
+    opts = opts || {};
+    if (nyIsOpen && nyCur && nyCur.id === id) return;
+    nyCur = c; nyIsOpen = true;
+    nySetSel(id);
+    if (nvTitle) nvTitle.textContent = c.name;
+    if (nvSub) nvSub.textContent = c.sub;
+    try { nvVideo.pause(); } catch (e0) { /* noop */ }
+    nvVideo.muted = false;
+    nvVideo.poster = c.photo;
+    nvVideo.setAttribute('aria-label', c.name + ' — ' + c.sub);
+    nvVideo.src = c.video;
+    try { nvVideo.load(); } catch (e1) { /* noop */ }
+    if (nvBarFill) nvBarFill.style.width = '0%';
+    nySyncMute(); nySyncPlay();
+    nySetStatus('');
+    if (nvNote) { nvNote.hidden = true; nvNote.classList.remove('is-pulse'); }
+    nvOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('v', id);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e2) { /* noop */ }
+    warmKakao();
+    if (opts.autoplay !== false) nyTryPlay();
+    try { window.scrollTo(0, 0); } catch (e3) { /* noop */ }
+  }
+
+  function nyClose() {
+    if (!nyIsOpen) return;
+    nyIsOpen = false;
+    if (nvVideo) {
+      try { nvVideo.pause(); } catch (e) { /* noop */ }
+      nvVideo.removeAttribute('src');
+      nvVideo.removeAttribute('poster');
+      try { nvVideo.load(); } catch (e) { /* noop */ }
+    }
+    if (nvOverlay) nvOverlay.hidden = true;
+    document.body.style.overflow = '';
+    nySetSel('');
+    nySyncPlay();
+    nyCur = null;
+    nySetStatus('');
+    if (nvNote) nvNote.hidden = true;
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('v')) {
+        u.searchParams.delete('v');
+        var qs = u.searchParams.toString();
+        history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+      }
+    } catch (e2) { /* noop */ }
+  }
+
+  function nyShareTemplate(c) {
+    var link = { mobileWebUrl: NY_BASE + '?v=' + c.id, webUrl: NY_BASE + '?v=' + c.id };
+    return {
+      objectType: 'feed',
+      content: {
+        title: c.name + '의 2027 새해 인사 🎬',
+        description: c.sub + ' — 누르면 영상이 바로 열려요!',
+        imageUrl: nyAbs(c.photo),
+        imageWidth: c.w,
+        imageHeight: c.h,
+        link: link
+      },
+      buttons: [{ title: '🎬 영상 보기', link: link }]
+    };
+  }
+
+  function nyCopyLink(c) {
+    copyText(NY_BASE + '?v=' + c.id).then(function () {
+      nySetStatus('카톡을 열지 못했어요. 링크를 복사했으니 대화방에 붙여 넣어 보내 주세요.');
+    });
+  }
+
+  function nyShare() {
+    if (!nyCur || nyBusy) return;
+    var c = nyCur;
+    var desktopPopup = !isMobile() && !isInAppBrowser();
+    var preWin = null;
+    if (desktopPopup) {
+      try { preWin = window.open('', 'sharer', 'width=480,height=700,scrollbars=yes,resizable=1'); } catch (e) { preWin = null; }
+      if (!preWin) {
+        nySetStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+        return;
+      }
+    }
+    nyBusy = true;
+    if (nvKakao) { nvKakao.disabled = true; nvKakao.setAttribute('aria-busy', 'true'); }
+    nySetStatus('💬 카톡으로 보내는 중…');
+    function done() {
+      nyBusy = false;
+      if (nvKakao) { nvKakao.disabled = false; nvKakao.removeAttribute('aria-busy'); }
+    }
+    loadKakaoSdk().then(function (ok) {
+      if (!ok || !window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== 'function') {
+        closePreWin(preWin); done(); nyCopyLink(c); return;
+      }
+      try {
+        var ret = window.Kakao.Share.sendDefault(nyShareTemplate(c));
+        done();
+        if (desktopPopup && !ret) {
+          closePreWin(preWin);
+          nySetStatus('팝업이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.', true);
+          return;
+        }
+        nySetStatus('💌 카톡이 열렸어요! 친구를 골라 보내세요.');
+      } catch (e2) {
+        closePreWin(preWin); done(); nyCopyLink(c);
+      }
+    });
+  }
+
+  function nyAnchorDownload(url, name) {
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // 저장(영상·사진 카드): 카톡 인앱은 크롬 열기 안내 → Web Share(파일) 우선 → <a download> 폴백
+  function nySave(kind) {
+    if (!nyCur || nyBusy) return;
+    var c = nyCur;
+    var url = kind === 'photo' ? c.photo : c.video;
+    var name = kind === 'photo' ? c.photoFile : c.file;
+    var mime = kind === 'photo' ? 'image/jpeg' : 'video/mp4';
+    var btn = kind === 'photo' ? nvPhoto : nvSave;
+    var what = kind === 'photo' ? '사진 카드' : '영상';
+    var doneText = kind === 'photo' ? '🖼️ 사진 카드를 저장했어요!' : '📥 영상을 저장했어요!';
+    if (isKakaoInApp()) {
+      if (nvNote) {
+        nvNote.hidden = false;
+        nvNote.classList.remove('is-pulse');
+        void nvNote.offsetWidth;
+        nvNote.classList.add('is-pulse');
+      }
+      nySetStatus('');
+      return;
+    }
+    nyBusy = true;
+    if (btn) btn.disabled = true;
+    nySetStatus('📥 ' + what + ' 준비 중…');
+    function fin(msg, warn) { nyBusy = false; if (btn) btn.disabled = false; if (msg !== '') nySetStatus(msg, warn); }
+    function dl() {
+      if (nyAnchorDownload(url, name)) fin(doneText);
+      else fin(what + '을 저장하지 못했어요. 길게 눌러 저장해 보세요.', true);
+    }
+    if (!(navigator.share && navigator.canShare)) { dl(); return; }
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      var file;
+      try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
+      if (!file || !navigator.canShare({ files: [file] })) throw new Error('no share');
+      return navigator.share({ files: [file], title: c.name + ' 2027 새해 인사' }).then(function () {
+        fin('공유 창에서 카톡이나 저장을 골라 주세요!');
+      }, function (err) {
+        if (err && err.name === 'AbortError') { fin(''); return; }
+        dl();
+      });
+    }).catch(function () { dl(); });
+  }
+
+  if (nyHero) nyHero.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ny-card') : null;
+    if (b && b.dataset.v) nyOpen(b.dataset.v, { autoplay: true });
+  });
+
+  if (nvOverlay) {
+    $('nv-x').addEventListener('click', nyClose);
+    nvOverlay.addEventListener('click', function (e) { if (e.target === nvOverlay) nyClose(); });
+    nvKakao.addEventListener('click', nyShare);
+    nvSave.addEventListener('click', function () { nySave('video'); });
+    nvPhoto.addEventListener('click', function () { nySave('photo'); });
+    nvChrome.addEventListener('click', function () { openInChrome(); });
+    nvMute.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!nvVideo) return;
+      nvVideo.muted = !nvVideo.muted;
+      if (!nvVideo.muted) { try { nvVideo.volume = 1; } catch (er) { /* noop */ } }
+      nySyncMute();
+    });
+    nvStage.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#nv-mute')) return;
+      if (!nvVideo) return;
+      if (nvVideo.paused || nvVideo.ended) {
+        if (nvVideo.ended) { try { nvVideo.currentTime = 0; } catch (er) { /* noop */ } }
+        nyTryPlay();
+      } else nvVideo.pause();
+      nySyncPlay();
+    });
+    nvVideo.addEventListener('play', nySyncPlay);
+    nvVideo.addEventListener('pause', function () { nySyncPlay(); nySyncMute(); });
+    nvVideo.addEventListener('ended', function () { nySyncPlay(); if (nvBarFill) nvBarFill.style.width = '100%'; });
+    nvVideo.addEventListener('timeupdate', function () {
+      var d = nvVideo.duration;
+      if (d && isFinite(d) && nvBarFill) nvBarFill.style.width = Math.max(0, Math.min(100, (nvVideo.currentTime / d) * 100)) + '%';
+    });
+    nvVideo.addEventListener('error', function () {
+      if (!nyIsOpen) return;
+      nySetStatus('영상을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.', true);
+    });
+  }
+
+  // ?v=bosul|rozy|tongsil 딥링크 → 해당 캐릭터 영상이 맨 위에서 바로 선택·오픈·재생
+  function nyInitDeepLink() {
+    if (!nvOverlay) return;
+    var id = '';
+    try { id = new URLSearchParams(location.search).get('v') || ''; } catch (e) { id = ''; }
+    if (id && NY[id]) setTimeout(function () { nyOpen(id, { autoplay: true }); }, 20);
+  }
 
   // ============================================================
   // 9. 시작
@@ -961,6 +1258,7 @@
       renderStage();
       window.__easyReady = true;
     });
+    nyInitDeepLink();
   }
 
   // 검증·썸네일 빌드용 읽기 전용 훅
@@ -999,6 +1297,16 @@
     get infra() {
       return { inApp: isInAppBrowser(), kakao: isKakaoInApp(), mobile: isMobile(), ios: isIOS(), standalone: isStandalone(),
         addBtnShown: !!(addBtn && !addBtn.hidden), addSheetOpen: addSheetOpen, lastNav: lastNav, chrome: chromeUrls() };
+    },
+    ny: {
+      ids: NY_ORDER,
+      info: function (id) { var c = NY[id]; return c ? { id: c.id, name: c.name, sub: c.sub, video: c.video, photo: c.photo, file: c.file, photoFile: c.photoFile } : null; },
+      get cur() { return nyCur ? nyCur.id : null; },
+      get isOpen() { return nyIsOpen; },
+      get busy() { return nyBusy; },
+      shareTemplate: function (id) { return nyShareTemplate(NY[id] || NY.bosul); },
+      show: function (id) { nyOpen(id, { autoplay: true }); },
+      close: nyClose
     }
   };
 
