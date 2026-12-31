@@ -1,5 +1,5 @@
 {
-  "version": "20261231ca",
+  "version": "20261231cb",
   "type": "mp4",
   "src": "assets/featured_demo.mp4",
   "webm": "assets/featured_demo.webm",
@@ -26,13 +26,13 @@
       "link": "https://www.youtube.com/watch?v=E0DW4Lp88Ug",
       "badge": "EP.01",
       "title": "《보슬이와 친구들》 EP.01 — 술래잡기 까꿍!",
-      "subtitle": "양모펠트 한옥 스톱모션 · 69초",
+      "subtitle": "양모펠트 한옥 스톱모션 · 83초",
       "loc": {
-        "ko": { "badge": "EP.01", "title": "보슬이와 친구들 — 술래잡기 까꿍!", "subtitle": "양모펠트 한옥 스톱모션 · 69초", "linkLabel": "YouTube에서 보기" },
-        "en": { "badge": "EP.01", "title": "Bosul & Friends — Peekaboo! Hide & Seek", "subtitle": "Wool felt hanok stop-motion · 69s", "linkLabel": "Watch on YouTube" },
-        "es": { "badge": "EP.01", "title": "Bosul y sus amigos — ¡Cucú! Escondite", "subtitle": "Stop-motion de fieltro de lana · 69 s", "linkLabel": "Ver en YouTube" },
-        "ja": { "badge": "EP.01", "title": "ボスルとなかまたち — ばあ！かくれんぼ", "subtitle": "羊毛フェルトの韓屋ストップモーション・69秒", "linkLabel": "YouTubeで見る" },
-        "zh": { "badge": "EP.01", "title": "波苏和朋友们 — 躲猫猫 捉迷藏！", "subtitle": "羊毛毡韩屋定格动画 · 69 秒", "linkLabel": "在 YouTube 观看" }
+        "ko": { "badge": "EP.01", "title": "보슬이와 친구들 — 술래잡기 까꿍!", "subtitle": "양모펠트 한옥 스톱모션 · 83초", "linkLabel": "YouTube에서 보기" },
+        "en": { "badge": "EP.01", "title": "Bosul & Friends — Peekaboo! Hide & Seek", "subtitle": "Wool felt hanok stop-motion · 83s", "linkLabel": "Watch on YouTube" },
+        "es": { "badge": "EP.01", "title": "Bosul y sus amigos — ¡Cucú! Escondite", "subtitle": "Stop-motion de fieltro de lana · 83 s", "linkLabel": "Ver en YouTube" },
+        "ja": { "badge": "EP.01", "title": "ボスルとなかまたち — ばあ！かくれんぼ", "subtitle": "羊毛フェルトの韓屋ストップモーション・83秒", "linkLabel": "YouTubeで見る" },
+        "zh": { "badge": "EP.01", "title": "波苏和朋友们 — 躲猫猫 捉迷藏！", "subtitle": "羊毛毡韩屋定格动画 · 83 秒", "linkLabel": "在 YouTube 观看" }
       }
     },
     {
