@@ -8765,6 +8765,16 @@
     const pr = panel.getBoundingClientRect();
     const vw = window.innerWidth || document.documentElement.clientWidth || 0;
     const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    // 20261231by: 모바일(≤979px)은 스티커 서랍과 같이 문서 좌표(absolute) — 페이지 스크롤과 함께 .panel 을 따라간다
+    if (mobileDrawerInFlow()) {
+      const sx = window.pageXOffset || window.scrollX || 0;
+      const sy = window.pageYOffset || window.scrollY || 0;
+      d.style.left = Math.round(pr.left + sx) + 'px';
+      d.style.top = Math.round(pr.top + sy) + 'px';
+      d.style.width = Math.max(120, Math.round(pr.width)) + 'px';
+      d.style.height = Math.max(120, Math.round(pr.height)) + 'px';
+      return;
+    }
     const left = Math.round(pr.left);
     const top = Math.max(4, Math.round(pr.top));
     let w = Math.round(pr.width);
@@ -8849,6 +8859,7 @@
     renderLeftPicker();
     preloadLeftPickerTab(leftPickerTab);
     positionLeftPicker();
+    revealDrawerInViewport(els.drawer);
     dirty = true;
   }
   function closeLeftPicker() {
@@ -9052,7 +9063,12 @@
     if (els.toggle) els.toggle.setAttribute('aria-pressed', stickersOpen ? 'true' : 'false');
     if (els.drawer) els.drawer.classList.toggle('has-sel', !!cur);
   }
-  // 서랍은 .panel 자리를 정확히 덮는다 (position:fixed · 뷰포트 좌표 — 캡컷식 편집 패널과 같은 방식)
+  // 20261231by: 모바일(≤979px)은 서랍이 문서 좌표(position:absolute) — .panel 자리에 정확히 붙어 페이지 스크롤과 함께 움직인다
+  //   · 예전엔 fixed + body overflow:hidden 이라 짧은 폰(360×640 등)에서 스크롤 잠김 → 상단 바가 잘린 채 안 움직였다
+  //   · 데스크톱(≥980px)은 한 화면 고정이라 기존대로 fixed + 뷰포트 좌표 (CSS @media 980 과 짝)
+  function mobileDrawerInFlow() {
+    try { return !!(window.matchMedia && window.matchMedia('(max-width:979px)').matches); } catch (e) { return false; }
+  }
   function positionStickerDrawer() {
     const els = stickerEls();
     const d = els.drawer;
@@ -9062,6 +9078,15 @@
     const pr = panel.getBoundingClientRect();
     const vw = window.innerWidth || document.documentElement.clientWidth || 0;
     const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (mobileDrawerInFlow()) {
+      const sx = window.pageXOffset || window.scrollX || 0;
+      const sy = window.pageYOffset || window.scrollY || 0;
+      d.style.left = Math.round(pr.left + sx) + 'px';
+      d.style.top = Math.round(pr.top + sy) + 'px';
+      d.style.width = Math.max(120, Math.round(pr.width)) + 'px';
+      d.style.height = Math.max(120, Math.round(pr.height)) + 'px';
+      return;
+    }
     const left = Math.round(pr.left);
     const top = Math.max(4, Math.round(pr.top));
     let w = Math.round(pr.width);
@@ -9073,6 +9098,22 @@
     d.style.width = Math.max(120, w) + 'px';
     d.style.height = Math.max(120, h) + 'px';
   }
+  // 20261231by: 모바일에서 서랍을 열면 서랍 전체가 화면 안에 들어오도록 페이지만 최소한으로 스크롤 (잠금 아님 — 그 뒤에도 위아래 자유 스크롤)
+  function revealDrawerInViewport(d) {
+    if (!mobileDrawerInFlow()) return;
+    if (!d || d.hidden) return;
+    const r = d.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (!vh) return;
+    let dy = 0;
+    if (r.bottom > vh - 4) dy = Math.ceil(r.bottom - (vh - 4));
+    if (r.top - dy < 4) dy = Math.max(0, Math.floor(r.top - 4));   // 서랍이 화면보다 길면 윗쪽(머리·탭)을 우선 보여 준다
+    if (dy) window.scrollBy(0, dy);
+  }
+  function revealStickerDrawer() {
+    if (!mobileDrawerInFlow()) return;
+    revealDrawerInViewport(stickerEls().drawer);
+  }
   function openStickerDrawer() {
     if (videoInfo.active) return;   // 영상 녹화 중에는 편집 잠금
     if (inline) closeInline(false);
@@ -9083,6 +9124,7 @@
     if (els.drawer) els.drawer.hidden = false;
     if (document.body) document.body.classList.add('sticker-drawer-open');
     positionStickerDrawer();
+    revealStickerDrawer();
     // 열 때마다 맨 위(1줄째)부터 — 2줄 + 3번째 줄 살짝(peek)이 첫 화면 · 20261230as: 지금 골라 둔 분류 탭 그대로
     setStickerTab(stickerTab);
     if (els.scroll) els.scroll.scrollTop = 0;

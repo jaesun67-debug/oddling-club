@@ -151,6 +151,15 @@ body{
   display:flex;flex-direction:column;justify-content:center;gap:6px;
   padding:6px 8px 8px;
 }
+/* 20261231by: 모바일(≤979px) 페이지 흐름 — 화면이 짧은 폰에서 상단 바가 캔버스에 가려 잘리고 스크롤이 안 되던 문제 수정
+ *   · body 높이를 내용에 맡김(height:auto · min-height:100dvh) → 내용이 길면 페이지가 자연스럽게 위아래 스크롤 · 푸터가 조작판과 안 겹침
+ *   · .app 은 center 대신 flex-start + 첫/끝 자식 margin:auto (남는 높이는 예전처럼 가운데 정렬, 모자랄 땐 위에서부터 = safe center) */
+@media (max-width:979px){
+  body{height:auto}
+  .app{justify-content:flex-start}
+  .app > .stage-col{margin-top:auto}
+  .app > .panel{margin-bottom:auto}
+}
 .stage-col{min-width:0;flex:none}
 @media (max-width:979px){
   /* 세로가 짧은 휴대폰에서도 한 화면 유지: 남는 높이에 맞춰 캔버스가 조금 줄어든다 */
@@ -635,16 +644,22 @@ textarea.txt.two-lines{padding-top:3px}
  *   · [머리 ✨ 스티커 · n/15 · ✕] [스티커 칩 20종 한 격자 4×5 세로 스크롤 · 창 높이 = 2줄 + 3번째 줄 살짝(peek)] [안내 한 줄] [－/＋ · ↺/↻ · 🗑️ 삭제 · ✓ 완료]
  *   · 20261229am: 1/2 페이지 나누기 삭제 — 20종 전체를 한 격자 세로 스크롤로 한눈에 쭉 (페이지 버튼 0 · 가로 스크롤 0)
  *   · 20261229an: 평상시 정적 2줄 안내 숨김 → 모바일 스크롤 창 = 3줄(12개) + 4번째 줄 peek · 안내는 선택/최대(15개)일 때만 한 줄 */
+/* 20261231by: 모바일 버그 2건 수정 — ①탭 아래 빈 여백 제거(격자가 탭 바로 6px 아래에서 시작 · 남는 높이는 격자가 채움 · 조작 줄은 바닥 고정)
+ *   ②서랍을 문서 좌표(position:absolute)로 .panel 자리에 붙여 페이지 스크롤과 함께 움직인다 · body 스크롤 잠금은 데스크톱만 (모바일에선 위로 스크롤해 상단 바에 닿는다) */
 .sticker-drawer{
   --stk-chip-h:54px;--stk-gap:4px;--stk-peek:14px;
-  position:fixed;z-index:95;left:0;top:0;width:320px;height:280px;
-  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  position:absolute;z-index:95;left:0;top:0;width:320px;height:280px;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:6px;
   padding:8px 9px;border-radius:var(--radius-panel);
   background:var(--paper);border:2px solid var(--line);
   box-shadow:var(--shadow-panel), 0 -6px 22px rgba(70,45,20,.14);
   -webkit-tap-highlight-color:transparent;
 }
-body.sticker-drawer-open{overflow:hidden}
+/* 데스크톱(≥980px)은 한 화면 고정 레이아웃이라 서랍이 .panel(뷰포트 좌표·fixed)을 덮고 스크롤을 잠근다 */
+@media (min-width:980px){
+  .sticker-drawer{position:fixed}
+  body.sticker-drawer-open{overflow:hidden}
+}
 body.sticker-drawer-open .panel{visibility:hidden}
 .sticker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
 .sticker-title{font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap}
@@ -675,8 +690,10 @@ body.sticker-drawer-open .panel{visibility:hidden}
  *   · 스크롤 창 높이 = 칩 3줄 + 간격×2 + peek(4번째 줄 윗부분이 살짝 걸려 보인다) → 글로 설명 안 해도 "밑에 더 있네!"
  *   · 세로 스크롤(엄지로 밀기 쉬움) · 가로 스크롤 0 · 라벨 안 잘림 · 위아래 auto 여백으로 머리·조작 줄 사이 가운데 정렬
  *   · 20261229an: 안내 줄은 평상시 hidden(표시 0) · 선택/최대(15개)일 때만 나타나고(has-hint) 그 자리는 peek 를 내준다 */
-.sticker-scroll{flex:0 1 auto;min-height:0;width:100%;margin-top:auto;height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2 + var(--stk-peek));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
-.sticker-drawer.has-hint .sticker-scroll{height:calc(var(--stk-chip-h) * 3 + var(--stk-gap) * 2)}
+/* 20261231by: 모바일 스크롤 창 = 남는 높이를 그대로 채운다 (flex:1 1 auto · fixed height·margin-top:auto 삭제 → 탭 바로 아래에서 시작, 아래 빈칸 0)
+ *   · 데스크톱(≥980px)은 기존 고정 높이(4줄+peek) 규칙을 그대로 쓴다 */
+/* 20261231by: 모바일은 overscroll-behavior:auto — 격자가 맨 위/끝에 닿으면 그대로 페이지 스크롤로 이어진다 (격자 위에서 아래로 밀면 상단 바로 · 데스크톱은 contain 유지) */
+.sticker-scroll{flex:1 1 auto;min-height:0;width:100%;margin-top:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
 .sticker-scroll::-webkit-scrollbar{display:none}
 @media (min-width:980px){ .sticker-scroll{scrollbar-width:thin;scrollbar-color:#E5D6BF transparent} .sticker-scroll::-webkit-scrollbar{display:block;width:6px} .sticker-scroll::-webkit-scrollbar-thumb{background:#E5D6BF;border-radius:999px} }
 .sticker-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--stk-gap);align-content:start;min-width:0}
@@ -724,15 +741,19 @@ img.sticker-prev{object-fit:contain;-webkit-user-drag:none}
 @media (hover:hover){ .sticker-done:hover{filter:brightness(.98)} }
 /* ---------- 🐾 2026-12-29 ai: 왼쪽 친구 고르기 서랍 — ⇄ 캐릭터 변경을 누르면 .panel 자리를 통째로 덮는다 (스티커 서랍과 같은 패턴) ----------
  *   · position:fixed · 열려 있는 동안 .panel 은 visibility:hidden · 탭 7종 가로 스크롤 + 얼굴 칩 그리드(세로 스크롤은 서랍 안에서만) */
+/* 20261231by: 왼쪽 친구 고르기 서랍도 스티커 서랍과 같은 모바일 규칙 — ≤979px 은 문서 좌표(absolute · 페이지 스크롤과 함께 .panel 따라감) · 스크롤 잠금은 데스크톱만 */
 .left-picker{
-  position:fixed;z-index:96;left:0;top:0;width:320px;height:280px;
+  position:absolute;z-index:96;left:0;top:0;width:320px;height:280px;
   display:flex;flex-direction:column;gap:5px;
   padding:8px 9px;border-radius:var(--radius-panel);
   background:var(--paper);border:2px solid var(--line);
   box-shadow:var(--shadow-panel), 0 -6px 22px rgba(70,45,20,.14);
   -webkit-tap-highlight-color:transparent;
 }
-body.left-picker-open{overflow:hidden}
+@media (min-width:980px){
+  .left-picker{position:fixed}
+  body.left-picker-open{overflow:hidden}
+}
 body.left-picker-open .panel{visibility:hidden}
 .left-picker-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
 .left-picker-title{flex:1 1 auto;min-width:0;font-family:var(--display);font-size:15px;font-weight:400;color:#493C36;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1244,10 +1265,10 @@ button:focus-visible,.btn:focus-within,.txt:focus-visible,.brand:focus-visible{o
   .export{height:62px;font-size:18px}
   .export-status{font-size:12.5px}
   /* ✨ 스티커 서랍 — 데스크톱은 .panel(356×451) 자리를 다 덮으므로 칩·버튼을 조금 더 크게: 머리·칩은 위, 안내·조작은 아래 */
-  .sticker-drawer{justify-content:flex-start;gap:8px;padding:14px 14px 12px;--stk-chip-h:68px;--stk-gap:6px;--stk-peek:22px}
+  .sticker-drawer{position:fixed;justify-content:flex-start;gap:8px;padding:14px 14px 12px;--stk-chip-h:68px;--stk-gap:6px;--stk-peek:22px}
   /* 데스크톱: 머리 바로 아래에서 격자가 시작 · 안내·조작 줄은 바닥 고정 (좁은 폰은 가운데 정렬 유지)
    * 20261229an: 안내 숨김(기본)에도 4줄+peek 유지 · 안내가 없을 땐 조작 줄이 바닥을 붙든다 (조작 줄 위치 고정) */
-  .sticker-scroll{height:calc(var(--stk-chip-h) * 4 + var(--stk-gap) * 3 + var(--stk-peek));margin-top:0}
+  .sticker-scroll{flex:0 1 auto;height:calc(var(--stk-chip-h) * 4 + var(--stk-gap) * 3 + var(--stk-peek));margin-top:0;overscroll-behavior:contain}
   .sticker-drawer.has-hint .sticker-scroll{height:calc(var(--stk-chip-h) * 4 + var(--stk-gap) * 3 + var(--stk-peek))}
   .sticker-hint{margin-top:auto}
   .sticker-ctrls{margin-top:0}
