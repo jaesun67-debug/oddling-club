@@ -194,8 +194,8 @@
       st_trumpet: '트럼펫',
       st_balloon: '풍선',
       st_trophy: '트로피',
-      // ===== 20261230as: ✨ 스티커 분류 4탭 — 기본(20) · 겨울·새해(12) · 스포츠(8) · MBTI(캐릭터 2동작 16) =====
-      stickerTabsAria: '스티커 분류', stab_basic: '기본', stab_winter: '겨울·새해', stab_sports: '스포츠', stab_mbti: 'MBTI',
+      // ===== 20261231bx: ✨ 스티커 분류 4탭 — 기본(20) · 겨울·새해(22) · 스포츠(8) · 캐릭터(18) =====
+      stickerTabsAria: '스티커 분류', stab_basic: '기본', stab_winter: '겨울·새해', stab_sports: '스포츠', stab_chars: '캐릭터',
       st_w_bungeoppang: '붕어빵', st_w_hoppang: '호빵', st_w_gungoguma: '군고구마', st_w_eomuk: '어묵꼬치',
       st_w_snowglobe: '스노우볼', st_w_snowman: '눈사람', st_w_bokjumeoni: '복주머니', st_w_tteokguk: '떡국',
       st_w_cheers: '건배', st_w_santahat: '산타모자', st_w_tree: '트리', st_w_tangerine: '귤',
@@ -205,10 +205,6 @@
       st_wq_magpie: '아기 까치', st_wq_tangerine: '귤 바구니',
       st_s_soccer_ball: '축구공', st_s_baseball: '야구공', st_s_basketball: '농구공', st_s_megaphone: '응원 메가폰',
       st_s_gold_medal: '금메달', st_s_shuttlecock: '셔틀콕', st_s_tennis_ball: '테니스공', st_s_cheer_flag: '응원 깃발',
-      st_mbti_kw_intj: '쿨', st_mbti_kw_intp: '몽글', st_mbti_kw_entj: '리더', st_mbti_kw_entp: '장난',
-      st_mbti_kw_infj: '다정', st_mbti_kw_infp: '감성', st_mbti_kw_enfj: '응원', st_mbti_kw_enfp: '신나',
-      st_mbti_kw_istj: '차분', st_mbti_kw_isfj: '포옹', st_mbti_kw_estj: '반장', st_mbti_kw_esfj: '인싸',
-      st_mbti_kw_istp: '무심', st_mbti_kw_isfp: '예술', st_mbti_kw_estp: '엄지척', st_mbti_kw_esfp: '흥부자',
       modalImgAlt: '방금 만든 축하 카드 사진 — 꾹 누르면 저장할 수 있어요',
       vidProgress: '🎬 영상 만드는 중… {t} / {dur}초 ({p}%)',
       vidFinishing: '🎬 영상 마무리 중… 100%',
@@ -578,8 +574,8 @@
       st_trumpet: 'Trumpet',
       st_balloon: 'Balloon',
       st_trophy: 'Trophy',
-      // ===== 20261230as: sticker tabs — Basic(20) · Winter·New Year(12) · Sports(8) · MBTI(character 2-pose 16) =====
-      stickerTabsAria: 'Sticker categories', stab_basic: 'Basic', stab_winter: 'Winter·New Year', stab_sports: 'Sports', stab_mbti: 'MBTI',
+      // ===== 20261231bx: sticker tabs — Basic(20) · Winter·New Year(22) · Sports(8) · Characters(18) =====
+      stickerTabsAria: 'Sticker categories', stab_basic: 'Basic', stab_winter: 'Winter·New Year', stab_sports: 'Sports', stab_chars: 'Characters',
       st_w_bungeoppang: 'Fish Bread', st_w_hoppang: 'Hot Bun', st_w_gungoguma: 'Sweet Potato', st_w_eomuk: 'Fish Cake',
       st_w_snowglobe: 'Snow Globe', st_w_snowman: 'Snowman', st_w_bokjumeoni: 'Lucky Pouch', st_w_tteokguk: 'Rice Cake Soup',
       st_w_cheers: 'Cheers', st_w_santahat: 'Santa Hat', st_w_tree: 'Xmas Tree', st_w_tangerine: 'Tangerine',
@@ -588,10 +584,6 @@
       st_wq_magpie: 'Baby Magpie', st_wq_tangerine: 'Tangerine Basket',
       st_s_soccer_ball: 'Soccer Ball', st_s_baseball: 'Baseball', st_s_basketball: 'Basketball', st_s_megaphone: 'Megaphone',
       st_s_gold_medal: 'Gold Medal', st_s_shuttlecock: 'Shuttlecock', st_s_tennis_ball: 'Tennis Ball', st_s_cheer_flag: 'Cheer Flag',
-      st_mbti_kw_intj: 'Cool', st_mbti_kw_intp: 'Pensive', st_mbti_kw_entj: 'Leader', st_mbti_kw_entp: 'Mischief',
-      st_mbti_kw_infj: 'Gentle', st_mbti_kw_infp: 'Dreamy', st_mbti_kw_enfj: 'Cheer', st_mbti_kw_enfp: 'Excited',
-      st_mbti_kw_istj: 'Calm', st_mbti_kw_isfj: 'Hug', st_mbti_kw_estj: 'Boss', st_mbti_kw_esfj: 'Social',
-      st_mbti_kw_istp: 'Chill', st_mbti_kw_isfp: 'Artsy', st_mbti_kw_estp: 'Thumbs Up', st_mbti_kw_esfp: 'Playful',
       modalImgAlt: 'Your celebration card photo — press and hold to save',
       vidProgress: '🎬 Making video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Finishing video… 100%',
@@ -958,8 +950,8 @@
       st_trumpet: 'Trompeta',
       st_balloon: 'Globo',
       st_trophy: 'Trofeo',
-      // ===== 20261230as: pestañas de stickers — Básico(20) · Invierno·Año Nuevo(12) · Deportes(8) · MBTI(16 personajes 2 poses) =====
-      stickerTabsAria: 'Categorías de stickers', stab_basic: 'Básico', stab_winter: 'Invierno·Año Nuevo', stab_sports: 'Deportes', stab_mbti: 'MBTI',
+      // ===== 20261231bx: pestañas de stickers — Básico(20) · Invierno·Año Nuevo(22) · Deportes(8) · Personajes(18) =====
+      stickerTabsAria: 'Categorías de stickers', stab_basic: 'Básico', stab_winter: 'Invierno·Año Nuevo', stab_sports: 'Deportes', stab_chars: 'Personajes',
       st_w_bungeoppang: 'Bungeoppang', st_w_hoppang: 'Pan caliente', st_w_gungoguma: 'Batata asada', st_w_eomuk: 'Pastel pescado',
       st_w_snowglobe: 'Bola de nieve', st_w_snowman: 'Muñeco', st_w_bokjumeoni: 'Bolsa fortuna', st_w_tteokguk: 'Sopa de arroz',
       st_w_cheers: '¡Salud!', st_w_santahat: 'Gorro Santa', st_w_tree: 'Árbol', st_w_tangerine: 'Mandarina',
@@ -968,10 +960,6 @@
       st_wq_magpie: 'Urraca bebé', st_wq_tangerine: 'Cesta mandarinas',
       st_s_soccer_ball: 'Balón fútbol', st_s_baseball: 'Béisbol', st_s_basketball: 'Baloncesto', st_s_megaphone: 'Megáfono',
       st_s_gold_medal: 'Medalla oro', st_s_shuttlecock: 'Volante', st_s_tennis_ball: 'Pelota tenis', st_s_cheer_flag: 'Bandera',
-      st_mbti_kw_intj: 'Cool', st_mbti_kw_intp: 'Pensativo', st_mbti_kw_entj: 'Líder', st_mbti_kw_entp: 'Travieso',
-      st_mbti_kw_infj: 'Amable', st_mbti_kw_infp: 'Soñador', st_mbti_kw_enfj: 'Ánimo', st_mbti_kw_enfp: 'Energía',
-      st_mbti_kw_istj: 'Sereno', st_mbti_kw_isfj: 'Abrazo', st_mbti_kw_estj: 'Jefe', st_mbti_kw_esfj: 'Social',
-      st_mbti_kw_istp: 'Relajado', st_mbti_kw_isfp: 'Artista', st_mbti_kw_estp: '¡Genial!', st_mbti_kw_esfp: 'Fiestero',
       modalImgAlt: 'Tu foto de la tarjeta de felicitación — mantén pulsada para guardar',
       vidProgress: '🎬 Creando video… {t} / {dur}s ({p}%)',
       vidFinishing: '🎬 Terminando el video… 100%',
@@ -1338,8 +1326,8 @@
       st_trumpet: 'トランペット',
       st_balloon: '風船',
       st_trophy: 'トロフィー',
-      // ===== 20261230as: シール分類 4タブ — 基本(20) · 冬・新年(12) · スポーツ(8) · MBTI(キャラ2ポーズ 16) =====
-      stickerTabsAria: 'シールの分類', stab_basic: '基本', stab_winter: '冬・新年', stab_sports: 'スポーツ', stab_mbti: 'MBTI',
+      // ===== 20261231bx: シール分類 4タブ — 基本(20) · 冬・新年(22) · スポーツ(8) · キャラ(18) =====
+      stickerTabsAria: 'シールの分類', stab_basic: '基本', stab_winter: '冬・新年', stab_sports: 'スポーツ', stab_chars: 'キャラ',
       st_w_bungeoppang: 'たい焼き', st_w_hoppang: 'ホッパン', st_w_gungoguma: '焼きいも', st_w_eomuk: 'かまぼこ串',
       st_w_snowglobe: 'スノーグローブ', st_w_snowman: '雪だるま', st_w_bokjumeoni: '福袋', st_w_tteokguk: 'トック',
       st_w_cheers: '乾杯', st_w_santahat: 'サンタ帽', st_w_tree: 'ツリー', st_w_tangerine: 'みかん',
@@ -1348,10 +1336,6 @@
       st_wq_magpie: '子カササギ', st_wq_tangerine: 'みかん籠',
       st_s_soccer_ball: 'サッカーボール', st_s_baseball: '野球ボール', st_s_basketball: 'バスケボール', st_s_megaphone: 'メガホン',
       st_s_gold_medal: '金メダル', st_s_shuttlecock: 'シャトル', st_s_tennis_ball: 'テニスボール', st_s_cheer_flag: '応援旗',
-      st_mbti_kw_intj: 'クール', st_mbti_kw_intp: 'ぼんやり', st_mbti_kw_entj: 'リーダー', st_mbti_kw_entp: 'いたずら',
-      st_mbti_kw_infj: 'やさしい', st_mbti_kw_infp: 'ロマン', st_mbti_kw_enfj: '応援', st_mbti_kw_enfp: 'わくわく',
-      st_mbti_kw_istj: 'おっとり', st_mbti_kw_isfj: 'ぎゅっ', st_mbti_kw_estj: '委員長', st_mbti_kw_esfj: '人気者',
-      st_mbti_kw_istp: 'マイペース', st_mbti_kw_isfp: 'アート', st_mbti_kw_estp: 'いいね', st_mbti_kw_esfp: 'ノリノリ',
       modalImgAlt: '作ったばかりのお祝いカードの写真 — 長押しで保存できます',
       vidProgress: '🎬 動画を作成中… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 動画を仕上げ中… 100%',
@@ -1718,8 +1702,8 @@
       st_trumpet: '小号',
       st_balloon: '气球',
       st_trophy: '奖杯',
-      // ===== 20261230as: 贴纸 4 个分类 — 基础(20) · 冬·新年(12) · 运动(8) · MBTI(角色 2 动作 16) =====
-      stickerTabsAria: '贴纸分类', stab_basic: '基础', stab_winter: '冬·新年', stab_sports: '运动', stab_mbti: 'MBTI',
+      // ===== 20261231bx: 贴纸 4 个分类 — 基础(20) · 冬·新年(22) · 运动(8) · 角色(18) =====
+      stickerTabsAria: '贴纸分类', stab_basic: '基础', stab_winter: '冬·新年', stab_sports: '运动', stab_chars: '角色',
       st_w_bungeoppang: '鲷鱼烧', st_w_hoppang: '热包子', st_w_gungoguma: '烤红薯', st_w_eomuk: '鱼糕串',
       st_w_snowglobe: '水晶球', st_w_snowman: '雪人', st_w_bokjumeoni: '福袋', st_w_tteokguk: '年糕汤',
       st_w_cheers: '干杯', st_w_santahat: '圣诞帽', st_w_tree: '圣诞树', st_w_tangerine: '橘子',
@@ -1728,10 +1712,6 @@
       st_wq_magpie: '小喜鹊', st_wq_tangerine: '橘子篮',
       st_s_soccer_ball: '足球', st_s_baseball: '棒球', st_s_basketball: '篮球', st_s_megaphone: '应援喇叭',
       st_s_gold_medal: '金牌', st_s_shuttlecock: '羽毛球', st_s_tennis_ball: '网球', st_s_cheer_flag: '应援旗',
-      st_mbti_kw_intj: '高冷', st_mbti_kw_intp: '发呆', st_mbti_kw_entj: '领导', st_mbti_kw_entp: '捣蛋',
-      st_mbti_kw_infj: '温柔', st_mbti_kw_infp: '感性', st_mbti_kw_enfj: '应援', st_mbti_kw_enfp: '元气',
-      st_mbti_kw_istj: '沉稳', st_mbti_kw_isfj: '拥抱', st_mbti_kw_estj: '班长', st_mbti_kw_esfj: '社牛',
-      st_mbti_kw_istp: '随性', st_mbti_kw_isfp: '艺术', st_mbti_kw_estp: '点赞', st_mbti_kw_esfp: '气氛组',
       modalImgAlt: '刚做好的祝福卡片照片 — 长按可保存',
       vidProgress: '🎬 正在制作视频… {t} / {dur}秒 ({p}%)',
       vidFinishing: '🎬 视频收尾中… 100%',
@@ -2103,7 +2083,7 @@
   //   · bbox = 440px 스프라이트 실측값 (work/card4world/build_world_sprites.py · Σ canvas 안에서 x·y·바닥 정렬)
   //   · 스프라이트는 그 세계 탭을 누를 때(또는 ?world= 딥링크)만 lazy load — 첫 화면 용량은 기존 그대로
   // ============================================================
-  const CARD_VER = '20261231bw';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bw: 글로벌 양모 무대 6종 배경 + 배경 썸네일 타일 그리드 + 편집 중 캐릭터 정지·톡/드래그 끝 까딱·영상 저장 중에만 연속)
+  const CARD_VER = '20261231bx';   // 캐시 버스터 — card/index.html 의 app.js?v= · 얼굴칩 ?v= 와 함께 갱신 (20261231bx: 스티커 서랍 성격유형 탭 삭제 → 캐릭터 스티커 탭 18종(기존 투명 스프라이트 crop · 0원) + 글씨 없는 캐릭터 칩)
   // 20261231bi (2026-12-31): 루모 l1·l3 매끈한 금빛 링 교정본(2장) 교체 — 나머지 7장은 20261231bh 그대로 · 같은 파일명 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bh (2026-12-31): Qwen 3.5 구출 9장(루모 l1~l4 · 씰로 s3 · 마슈 p1~p2 · 레티 p1~p2) 교체 — 같은 파일명 그대로 440×440 RGBA WebP q92 · orig_bbox bottom-center 정렬(app.js bbox 무변경)
   // 20261231bg (2026-12-31): Qwen Image 3.5 양모펠트 투명 스티커 10종(떡국·복주머니·붕어빵·꿀호떡·호롱불·첫 해·꽃다발·케이크·아기 까치·귤 바구니)을 겨울·새해 탭 맨 앞에 추가 — assets/stickers/winter/q01~q10_*.webp 신규 파일
@@ -5810,13 +5790,13 @@
   const STICKER_SIZE_MIN = 0.42, STICKER_SIZE_MAX = 2.6, STICKER_SIZE_STEP = 1.15, STICKER_ROT_STEP = Math.PI / 18;
 
   // ============================================================
-  // 4-C-2. 20261230as: ✨ 스티커 분류 4탭 — 기본(벡터 20) · 겨울·새해(양모 12) · 스포츠·응원(양모 8) · MBTI(기존 캐릭터 2동작 16)
+  // 4-C-2. 20261231bx: ✨ 스티커 분류 4탭 — 기본(벡터 20) · 겨울·새해(양모 22) · 스포츠·응원(양모 8) · 캐릭터(투명 캐릭터 18)
   //   · 겨울·스포츠 WebP(card/assets/stickers/) 는 탭을 처음 누를 때만 DOM 에 들어간다 → 첫 화면 요청 0건 · 0KB (lazy load)
-  //   · MBTI 는 새 이미지 0KB — 이미 card/assets 에 있는 스프라이트 2포즈를 12fps 까딱까닥 + 0.83초(10프레임)마다 번갈아 토글
-  //   · kind 접두사 w_ / wq_(20261231bg 양모 10종) / s_ / mbti_ — state.stickers[] · 임시저장 · 사진(JPEG) · 영상(MP4/WebM) 모두 기존 경로 그대로
-  //   · MBTI 16종은 전부 '실제 2포즈 파일이 있는 캐릭터'만 실측 매칭 (1포즈 캐릭터 제외) · 줄 순서 = NT · NF · SJ · SP 4색 4줄
+  //   · 캐릭터 탭 — 이미 있던 깨끗한 투명 스프라이트(card/assets/poses · worlds)를 제 크기에 맞춰 잘라(crop) 쓴다 · 새 생성 0원 · 0회
+  //     칩 그림 = assets/stickers/chars/{key}.webp (160×160 투명 썸네일 · 탭 누를 때만) · 글씨 없이 캐릭터 그림만
+  //   · kind 접두사 w_ / wq_(20261231bg 양모 10종) / s_ / ch_ — state.stickers[] · 임시저장 · 사진(JPEG) · 영상(MP4/WebM) 모두 기존 경로 그대로
   // ============================================================
-  const STICKER_TABS = ['basic', 'winter', 'sports', 'mbti'];
+  const STICKER_TABS = ['basic', 'winter', 'sports', 'chars'];
   const STICKER_IMG_BASE = 'assets/stickers/';
   const STICKER_WINTER = [
     // 20261231bg: Qwen Image 3.5 양모펠트 투명 스티커 10종 (0원) — 겨울·새해 탭 맨 앞 · kind 접두사 wq_
@@ -5832,44 +5812,43 @@
     ['s_soccer_ball', 'soccer_ball.webp'], ['s_baseball', 'baseball.webp'], ['s_basketball', 'basketball.webp'], ['s_megaphone', 'megaphone.webp'],
     ['s_gold_medal', 'gold_medal.webp'], ['s_shuttlecock', 'shuttlecock.webp'], ['s_tennis_ball', 'tennis_ball.webp'], ['s_cheer_flag', 'cheer_flag.webp'],
   ];
-  const MBTI_DEFS = [
-    // 분석가 NT (라벤더)
-    { id: 'mbti_intj', type: 'INTJ', key: 'ember',      poses: ['assets/poses/ember_e23.webp', 'assets/poses/ember_e24.webp'] },
-    { id: 'mbti_intp', type: 'INTP', key: 'nimbo',      poses: ['assets/poses/nimbo_n1.webp', 'assets/poses/nimbo_n3.webp'] },
-    { id: 'mbti_entj', type: 'ENTJ', key: 'tiger',      poses: ['assets/worlds/oddling/tiger.webp', 'assets/worlds/oddling/tiger_cheer.webp'] },
-    { id: 'mbti_entp', type: 'ENTP', key: 'patoge',     poses: ['assets/worlds/oddling/patoge_p1.webp', 'assets/worlds/oddling/patoge_p2.webp'] },
-    // 외교관 NF (민트)
-    { id: 'mbti_infj', type: 'INFJ', key: 'lumo',       poses: ['assets/poses/lumo_l1.webp', 'assets/poses/lumo_l3.webp'] },
-    { id: 'mbti_infp', type: 'INFP', key: 'hongmi',     poses: ['assets/poses/hongmi_h06.webp', 'assets/poses/hongmi_h11.webp'] },
-    { id: 'mbti_enfj', type: 'ENFJ', key: 'babyember',  poses: ['assets/worlds/oddling/babyember_ok.webp', 'assets/worlds/oddling/babyember_cheer.webp'] },
-    { id: 'mbti_enfp', type: 'ENFP', key: 'boya7',      poses: ['assets/worlds/oddling/boya7_hi.webp', 'assets/worlds/oddling/boya7_happy.webp'] },
-    // 관리자 SJ (스카이)
-    { id: 'mbti_istj', type: 'ISTJ', key: 'sealo',      poses: ['assets/poses/sealo_s1.webp', 'assets/poses/sealo_s3.webp'] },
-    { id: 'mbti_isfj', type: 'ISFJ', key: 'bodeumkong', poses: ['assets/worlds/oddling/bodeumkong_p1.webp', 'assets/worlds/oddling/bodeumkong_p2.webp'] },
-    { id: 'mbti_estj', type: 'ESTJ', key: 'kkubeoksoe', poses: ['assets/worlds/oddling/kkubeoksoe_p1.webp', 'assets/worlds/oddling/kkubeoksoe_p2.webp'] },
-    { id: 'mbti_esfj', type: 'ESFJ', key: 'geumbok',    poses: ['assets/worlds/oddling/geumbok_wave.webp', 'assets/worlds/oddling/geumbok_cheer.webp'] },
-    // 탐험가 SP (버터)
-    { id: 'mbti_istp', type: 'ISTP', key: 'seuchimchi', poses: ['assets/worlds/oddling/seuchimchi_p1.webp', 'assets/worlds/oddling/seuchimchi_p2.webp'] },
-    { id: 'mbti_isfp', type: 'ISFP', key: 'pino',       poses: ['assets/poses/pino_p23.webp', 'assets/poses/pino_p24.webp'] },
-    { id: 'mbti_estp', type: 'ESTP', key: 'gampposil',  poses: ['assets/worlds/oddling/gampposil_p1.webp', 'assets/worlds/oddling/gampposil_p2.webp'] },
-    { id: 'mbti_esfp', type: 'ESFP', key: 'bokdwaji',   poses: ['assets/worlds/oddling/bokdwaji_pouch.webp', 'assets/worlds/oddling/bokdwaji_coins.webp'] },
+  // 20261231bx: ✨ 캐릭터 스티커 18종 — 기존 투명 스프라이트를 그대로 쓴다 (새 이미지 생성 0 · 유료 API 0회)
+  //   · crop = [x0, y0, x1, y1] 원본 440px 스프라이트 안 캐릭터 알파 실측 박스(+2% 여백) — 이 상자만 잘라 정사각 스티커 칸에 꽉 차게 그린다
+  //   · 칩 썸네일(assets/stickers/chars/{key}.webp 160×160)도 같은 crop 으로 만들어 칩 그림 = 카드에 붙는 그림
+  //   · bbik·obok 은 삑삑이 월드 스프라이트 버전(20261231be)을 그대로 따라 캐시를 같이 쓴다
+  const CHAR_STICKER_DEFS = [
+    { key: 'boya7',      src: 'assets/worlds/oddling/boya7_hi.webp',        crop: [47, 0, 393, 440] },
+    { key: 'hongmi',     src: 'assets/poses/hongmi_h06.webp',               crop: [46, 20, 389, 420] },
+    { key: 'bokdwaji',   src: 'assets/worlds/oddling/bokdwaji_pouch.webp',  crop: [64, 18, 373, 421] },
+    { key: 'geumbok',    src: 'assets/worlds/oddling/geumbok_wave.webp',    crop: [79, 18, 363, 421] },
+    { key: 'feltrex',    src: 'assets/worlds/oddling/feltrex_hi.webp',      crop: [84, 12, 356, 440] },
+    { key: 'bbik',       src: 'assets/worlds/bbik/bbik.webp',     ver: '20261231be', crop: [98, 12, 341, 440] },
+    { key: 'babyember',  src: 'assets/worlds/oddling/babyember_ok.webp',    crop: [38, 23, 401, 417] },
+    { key: 'kkubeoksoe', src: 'assets/worlds/oddling/kkubeoksoe_p1.webp',   crop: [22, 20, 423, 418] },
+    { key: 'mashu',      src: 'assets/worlds/oddling/mashu_p1.webp',        crop: [78, 18, 365, 421] },
+    { key: 'leti',       src: 'assets/worlds/oddling/leti_p1.webp',         crop: [18, 31, 422, 410] },
+    { key: 'bodeumkong', src: 'assets/worlds/oddling/bodeumkong_p1.webp',   crop: [20, 113, 420, 336] },
+    { key: 'tiger',      src: 'assets/worlds/oddling/tiger.webp',           crop: [69, 17, 372, 422] },
+    { key: 'obok',       src: 'assets/worlds/bbik/obok.webp',     ver: '20261231be', crop: [72, 12, 367, 440] },
+    { key: 'ember',      src: 'assets/poses/ember_e23.webp',                crop: [62, 26, 377, 419] },
+    { key: 'pino',       src: 'assets/poses/pino_p23.webp',                 crop: [20, 28, 419, 410] },
+    { key: 'nimbo',      src: 'assets/poses/nimbo_n1.webp',                 crop: [88, 37, 351, 437] },
+    { key: 'sealo',      src: 'assets/poses/sealo_s1.webp',                 crop: [63, 31, 377, 440] },
+    { key: 'lumo',       src: 'assets/poses/lumo_l1.webp',                  crop: [96, 28, 343, 440] },
   ];
-  const MBTI_TOGGLE_FRAMES = 10;   // 12fps × 10프레임 = 0.833초마다 다른 포즈로 톡! (약 0.7~0.9초)
   const STICKER_CATS = {
     basic: STICKER_IDS.slice(),
     winter: STICKER_WINTER.map(function (x) { return x[0]; }),
     sports: STICKER_SPORTS.map(function (x) { return x[0]; }),
-    mbti: MBTI_DEFS.map(function (x) { return x.id; }),
+    chars: CHAR_STICKER_DEFS.map(function (x) { return 'ch_' + x.key; }),
   };
   // 겨울·새해 / 스포츠 — 정사각 256 WebP 양모 스티커 · 논리 기본 크기 150
   STICKER_WINTER.forEach(function (it) { STICKER_DEFS[it[0]] = { w: 150, h: 150, rot0: -0.06, cat: 'winter', img: STICKER_IMG_BASE + 'winter/' + it[1] + '?v=' + CARD_VER }; });
   STICKER_SPORTS.forEach(function (it) { STICKER_DEFS[it[0]] = { w: 150, h: 150, rot0: 0.05, cat: 'sports', img: STICKER_IMG_BASE + 'sports/' + it[1] + '?v=' + CARD_VER }; });
-  // MBTI — 스프라이트(정사각 440) + 발밑 MBTI 알약 배지 · w 190 / h 228
-  MBTI_DEFS.forEach(function (m) {
-    STICKER_DEFS[m.id] = { w: 190, h: 228, rot0: 0.0, cat: 'mbti', type: m.type, key: m.key,
-      group: (m.type[1] === 'N' && m.type[2] === 'T') ? 'nt' : (m.type[1] === 'N' ? 'nf' : (m.type[3] === 'J' ? 'sj' : 'sp')),
-      poses: m.poses.map(function (p) { return p + '?v=' + CARD_VER; }),
-      face: WORLDS.oddling.faces[m.key] };
+  // 캐릭터 — 정사각 논리 크기 190 · 원본 스프라이트의 crop 상자를 잘라 그린다 · 이름은 name_{key} (aria-label·선택 안내에만, 칩에 글씨는 없다)
+  CHAR_STICKER_DEFS.forEach(function (m) {
+    STICKER_DEFS['ch_' + m.key] = { w: 190, h: 190, rot0: 0.0, cat: 'chars', key: m.key,
+      img: m.src + '?v=' + (m.ver || CARD_VER), crop: m.crop, thumb: STICKER_IMG_BASE + 'chars/' + m.key + '.webp?v=' + CARD_VER };
   });
 
   // 스티커 이미지 lazy 캐시 — URL 하나당 Image 1개 · 도착하면 바로 다시 그린다 (다음 12fps 틱을 안 기다림)
@@ -5891,7 +5870,7 @@
   }
   function stickerImgOK(url) { const rec = stickerImgs[url]; return !!(rec && rec.ok && rec.img.naturalWidth > 0); }
   function stickerImgGet(url) { return stickerImgOK(url) ? stickerImgs[url].img : null; }
-  function stickerKindUrls(kind) { const d = STICKER_DEFS[kind]; if (!d) return []; if (d.poses) return d.poses; if (d.img) return [d.img]; return []; }
+  function stickerKindUrls(kind) { const d = STICKER_DEFS[kind]; return d && d.img ? [d.img] : []; }
   function stickerKindPreload(kind) { stickerKindUrls(kind).forEach(function (u) { stickerImgLoad(u); }); }
   function stickersPending() {
     for (let i = 0; i < state.stickers.length; i++) {
@@ -7143,7 +7122,7 @@
   function drawSticker(ctx, st, tick, sel, anim) {
     const d = STICKER_DEFS[st.kind];
     if (!d) return null;
-    if (!STICKER_ART[st.kind]) return drawStickerImg(ctx, st, d, tick, sel, anim);   // 20261230as: 양모 이미지(겨울·스포츠) · MBTI 2동작 스프라이트
+    if (!STICKER_ART[st.kind]) return drawStickerImg(ctx, st, d, tick, sel, anim);   // 20261230as: 양모 이미지(겨울·스포츠) · 20261231bx: 캐릭터 스티커
     const pulse = st.kind === 'sparkle' ? (1 + 0.05 * Math.sin(tick * 0.45)) : (st.kind === 'fire' ? (1 + 0.035 * Math.sin(tick * 0.5)) : 1);   // 반짝이·불꽃만 살랑살랑 (tick 결정적 → 미리보기·영상 동일)
     const size = st.size * pulse;
     const h = size * (d.h / d.w);
@@ -7176,43 +7155,11 @@
   }
 
   // ============================================================
-  // 20261230as: 이미지 스티커 — 겨울·새해 / 스포츠(단일 256 WebP) · MBTI(스프라이트 2포즈 자동 토글 + 발밑 알약 배지)
-  //   · 기존 벡터 스티커와 똑같은 12fps 까딱까닥(회전 ±0.075rad · 위아래 ±3.5px) 위에,
-  //     MBTI 만 10프레임(0.833초)마다 다른 포즈로 번갈아 톡! — tick 결정함수라 미리보기·영상 동일, 정적 사진은 첫 포즈
+  // 20261231bx: 이미지 스티커 — 겨울·새해 / 스포츠(단일 256 WebP) · 캐릭터(투명 스프라이트 crop 정사각)
+  //   · 기존 벡터 스티커와 똑같은 12fps 까딱까닥(회전 ±0.075rad · 위아래 ±3.5px)
+  //   · 캐릭터는 d.crop 상자(알파 실측 박스)만 잘라 정사각 칸에 꽉 차게 — 칩 썸네일과 같은 구도
+  //   · tick 결정함수라 미리보기·영상 동일 · 정적 사진은 anim=null (정지)
   // ============================================================
-  const MBTI_PAL = {
-    nt: { bg: '#EFE6FF', bd: '#C4ACEF', tx: '#54378F' },
-    nf: { bg: '#E1F6E6', bd: '#9FD5B1', tx: '#28613F' },
-    sj: { bg: '#E2F0FC', bd: '#9FC7E7', tx: '#23527A' },
-    sp: { bg: '#FFF3D1', bd: '#E5C673', tx: '#75520C' },
-  };
-  let lastMbtiDraw = null;   // 검증용 — 마지막으로 그린 MBTI 스티커 { kind, type, pose, tick, anim }
-  function mbtiPoseAt(tick, anim) {
-    if (!anim) return 0;   // 정적 사진 · 선택/드래그 중엔 첫 포즈
-    const f = Math.floor(tick);
-    return ((Math.floor(f / MBTI_TOGGLE_FRAMES) % 2) + 2) % 2;
-  }
-  function mbtiKeyword(d) { return t('st_mbti_kw_' + d.type.toLowerCase()); }
-  function drawMbtiPill(ctx, d, size) {
-    const pal = MBTI_PAL[d.group] || MBTI_PAL.nt;
-    const label = d.type + ' · ' + mbtiKeyword(d);
-    let fs = size * 0.125;
-    ctx.save();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT_TEXT;
-    let tw = 0; try { tw = ctx.measureText(label).width; } catch (e) { tw = fs * label.length * 0.6; }
-    const maxTw = size * 0.9;   // 알약이 스프라이트보다 넓어져도 다시 줄여 맞춘다 (스페인어 긴 키워드 등)
-    if (tw > maxTw) { fs = fs * maxTw / tw; ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT_TEXT; tw = maxTw; }
-    const ph = size * 0.19, padX = size * 0.09;
-    const pw = Math.max(ph * 2.2, tw + padX * 2);
-    const py = -size * 0.6 + size * 0.02 + size + ph * 0.5 - size * 0.04;   // 스프라이트 발밑 알약
-    rr(ctx, -pw / 2, py - ph / 2, pw, ph, ph / 2);
-    ctx.fillStyle = pal.bg; ctx.fill();
-    ctx.lineWidth = Math.max(1.5, size * 0.014); ctx.strokeStyle = pal.bd; ctx.stroke();
-    ctx.fillStyle = pal.tx;
-    ctx.fillText(label, 0, py + fs * 0.06);
-    ctx.restore();
-  }
   function drawStickerImg(ctx, st, d, tick, sel, anim) {
     const size = st.size;
     const h = size * (d.h / d.w);
@@ -7225,22 +7172,17 @@
     ctx.save();
     ctx.translate(st.x, st.y + bounceY);
     ctx.rotate((st.rot || 0) + rotW);
-    if (d.poses) {
-      // MBTI — 2포즈 스프라이트 자동 토글 · 도착 전엔 얼굴로 먼저 (빈칸 깜빡임 0)
-      const poseIdx = mbtiPoseAt(tick, anim);
-      if (d.poses.some(function (u) { return !stickerImgs[u]; })) stickerKindPreload(st.kind);
-      let im = stickerImgGet(d.poses[poseIdx]) || stickerImgGet(d.poses[0]);
-      if (!im && d.face) im = stickerImgGet(d.face);
-      if (im) {
-        const S = size, y0 = -h / 2 + size * 0.02;
-        ctx.drawImage(im, -S / 2, y0, S, S);
+    stickerImgLoad(d.img);
+    const im = stickerImgGet(d.img);
+    if (im) {
+      if (d.crop) {
+        const c = d.crop, sw = c[2] - c[0], sh = c[3] - c[1];
+        const k = Math.min(size / sw, size / sh);
+        const dw = sw * k, dh = sh * k;
+        ctx.drawImage(im, c[0], c[1], sw, sh, -dw / 2, -dh / 2, dw, dh);
+      } else {
+        ctx.drawImage(im, -size / 2, -size / 2, size, size);
       }
-      drawMbtiPill(ctx, d, size);
-      lastMbtiDraw = { kind: st.kind, type: d.type, pose: poseIdx, tick: Math.floor(tick), anim: !!anim };
-    } else {
-      stickerImgLoad(d.img);
-      const im = stickerImgGet(d.img);
-      if (im) ctx.drawImage(im, -size / 2, -size / 2, size, size);
     }
     ctx.restore();
     if (sel) {
@@ -8978,14 +8920,16 @@
   }
   function selectedSticker() { return stickersOpen ? stickerById(selectedStickerId) : null; }
   function stickerName(kind) {
-    if (kind.indexOf('mbti_') === 0) { const d = STICKER_DEFS[kind]; return d ? (d.type + ' ' + mbtiKeyword(d)) : t('st_' + kind); }
+    const d = STICKER_DEFS[kind];
+    if (d && d.key) return t('name_' + d.key);   // 20261231bx: 캐릭터 스티커 — 캐릭터 이름
     return t('st_' + kind);
   }
 
-  // ---- 20261230as: 스티커 분류 4탭 — 기본 · 겨울·새해 · 스포츠 · MBTI ----
+  // ---- 20261231bx: 스티커 분류 4탭 — 기본 · 겨울·새해 · 스포츠 · 캐릭터 ----
   //   · 칩은 탭을 처음 누를 때 그림이 들어간 DOM 을 만든다 → 첫 화면은 기본 20종(벡터 canvas) 그대로, 이미지 요청 0건
+  //   · 캐릭터 탭 칩 = 글씨 없는 투명 캐릭터 그림만 (aria-label·title 에만 이름) — 탭하면 카드에 스티커로 붙는다
   let stickerTab = 'basic';
-  const stickerPaneBuilt = { basic: true, winter: false, sports: false, mbti: false };
+  const stickerPaneBuilt = { basic: true, winter: false, sports: false, chars: false };
   function stickerPaneId(tab) { return tab === 'basic' ? 'sticker-chips' : 'sticker-pane-' + tab; }
   function buildStickerPane(tab) {
     if (tab === 'basic' || stickerPaneBuilt[tab]) return;
@@ -9006,37 +8950,34 @@
         b.appendChild(im); b.appendChild(sp);
         frag.appendChild(b);
       });
-    } else if (tab === 'mbti') {
-      MBTI_DEFS.forEach(function (m) {
-        const d = STICKER_DEFS[m.id];
+    } else if (tab === 'chars') {
+      CHAR_STICKER_DEFS.forEach(function (m) {
+        const id = 'ch_' + m.key;
+        const d = STICKER_DEFS[id];
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'sticker-chip mbti-chip'; b.setAttribute('data-sticker', m.id); b.setAttribute('data-group', d.group);
-        const fw = document.createElement('span'); fw.className = 'mbti-face';
-        const im = document.createElement('img'); im.alt = ''; im.width = 28; im.height = 28; im.draggable = false; im.src = d.face;
-        fw.appendChild(im);
-        const meta = document.createElement('span'); meta.className = 'mbti-meta';
-        const bd = document.createElement('span'); bd.className = 'mbti-badge'; bd.textContent = m.type;
-        const kw = document.createElement('span'); kw.className = 'mbti-kw'; kw.textContent = t('st_mbti_kw_' + m.type.toLowerCase());
-        meta.appendChild(bd); meta.appendChild(kw);
-        b.appendChild(fw); b.appendChild(meta);
+        b.type = 'button'; b.className = 'sticker-chip char-chip'; b.setAttribute('data-sticker', id);
+        const im = document.createElement('img');
+        im.className = 'sticker-prev char-thumb'; im.alt = ''; im.width = 48; im.height = 48; im.draggable = false;
+        im.src = d.thumb;
+        b.appendChild(im);
+        b.setAttribute('aria-label', t('name_' + d.key));
+        b.setAttribute('title', t('name_' + d.key));
         frag.appendChild(b);
-        stickerImgLoad(d.face);   // 얼굴은 캔버스 폴백용 캐시에도 — 탭 칩 <img> 와 같은 URL 이라 브라우저가 한 번만 받는다
       });
     }
     pane.appendChild(frag);
     refreshStickerPaneText();
   }
   function refreshStickerPaneText() {
-    ['winter', 'sports', 'mbti'].forEach(function (tab) {
+    ['winter', 'sports', 'chars'].forEach(function (tab) {
       if (!stickerPaneBuilt[tab]) return;
       const pane = document.getElementById(stickerPaneId(tab));
       if (!pane) return;
       pane.querySelectorAll('.sticker-chip').forEach(function (b) {
         const kind = b.getAttribute('data-sticker');
-        if (tab === 'mbti') {
+        if (tab === 'chars') {
           const d = STICKER_DEFS[kind]; if (!d) return;
-          const kw = b.querySelector('.mbti-kw'); if (kw) kw.textContent = mbtiKeyword(d);
-          b.setAttribute('aria-label', d.type + ' · ' + mbtiKeyword(d) + ' — ' + t('name_' + d.key));
+          b.setAttribute('aria-label', t('name_' + d.key));
           b.setAttribute('title', t('name_' + d.key));
         } else {
           const sp = b.querySelector('.stk-nm'); if (sp) sp.textContent = t('st_' + kind);
@@ -9087,7 +9028,7 @@
   function syncStickerUI() {
     const els = stickerEls();
     if (!els.drawer) return;
-    refreshStickerPaneText();   // 20261230as: 지금까지 만들어진 탭(겨울·스포츠·MBTI) 칩 이름도 새 언어로
+    refreshStickerPaneText();   // 20261230as: 지금까지 만들어진 탭(겨울·스포츠·캐릭터) 칩 이름도 새 언어로
     const n = state.stickers.length;
     const full = n >= STICKER_MAX;
     if (els.count) els.count.textContent = n + ' / ' + STICKER_MAX;
@@ -9234,7 +9175,7 @@
     if (els.toggle) els.toggle.addEventListener('click', function () {
       if (stickersOpen) closeStickerDrawer(); else openStickerDrawer();
     });
-    // 20261230as: 분류 탭 (기본 · 겨울·새해 · 스포츠 · MBTI) — 처음 누를 때 그 탭 칩을 만들고 이미지를 받는다
+    // 20261230as: 분류 탭 (기본 · 겨울·새해 · 스포츠 · 캐릭터) — 처음 누를 때 그 탭 칩을 만들고 이미지를 받는다
     if (els.tabs) els.tabs.addEventListener('click', function (e) {
       const tb = e.target && e.target.closest ? e.target.closest('.sticker-tab') : null;
       if (!tb) return;
@@ -9254,7 +9195,7 @@
     if (els.rotL) els.rotL.addEventListener('click', function () { stepStickerRot(-1); });
     if (els.rotR) els.rotR.addEventListener('click', function () { stepStickerRot(1); });
     if (els.del) els.del.addEventListener('click', function () { deleteSelectedSticker(); });
-    // 20261230as: 손가락이 칩에 닿는 순간(MBTI 는 2포즈) 미리 받아 둔다 → 탭하고 바로 그려진다
+    // 20261230as: 손가락이 칩에 닿는 순간 미리 받아 둔다 → 탭하고 바로 그려진다 (캐릭터는 원본 스프라이트)
     if (els.drawer) els.drawer.addEventListener('pointerdown', function (e) {
       e.stopPropagation();
       const b = e.target && e.target.closest ? e.target.closest('.sticker-chip') : null;
@@ -10260,7 +10201,7 @@
     if (pngBusy || videoInfo.active) return;
     // 🖼️ lazy 배경 — 아직 안 불러온 배경 1장이 있으면 먼저 불러온 뒤 출력 (빈 배경으로 찍히지 않게)
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportPng(); }); return; }
-    // ✨ 20261230as: lazy 스티커 이미지(겨울·스포츠·MBTI)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 스티커로 찍히지 않게)
+    // ✨ 20261230as: lazy 스티커 이미지(겨울·스포츠·캐릭터)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 스티커로 찍히지 않게)
     if (stickersPending()) { stickersLoadAll().then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
     // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 캐릭터로 찍히지 않게)
     if (lazyPosesPending(state.mascot)) { ensureLazyPosesLoaded(state.mascot).then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
@@ -11890,7 +11831,7 @@
           size: clamp(draftNum(it.size, d.w), d.w * STICKER_SIZE_MIN, d.w * STICKER_SIZE_MAX),
           rot: draftNum(it.rot, d.rot0),
         });
-        stickerKindPreload(it.kind);   // 20261230as: 저장본에 들어 있던 양모·MBTI 스티커도 복원되면 그때 받는다
+        stickerKindPreload(it.kind);   // 20261230as: 저장본에 들어 있던 양모·캐릭터 스티커도 복원되면 그때 받는다
       }
     }
     const auto = s.auto !== false;
@@ -12406,13 +12347,12 @@
         kinds: STICKER_IDS.slice(),
         tab: stickerTab,
         tabs: Array.from(document.querySelectorAll('.sticker-tab')).map(function (b) { return { k: b.getAttribute('data-stab'), label: b.textContent, on: b.getAttribute('aria-selected') }; }),
-        cats: { basic: STICKER_CATS.basic.length, winter: STICKER_CATS.winter.length, sports: STICKER_CATS.sports.length, mbti: STICKER_CATS.mbti.length },
+        cats: { basic: STICKER_CATS.basic.length, winter: STICKER_CATS.winter.length, sports: STICKER_CATS.sports.length, chars: STICKER_CATS.chars.length },
         built: Object.assign({}, stickerPaneBuilt),
         panes: STICKER_TABS.map(function (k) { const p = document.getElementById(stickerPaneId(k)); return { k: k, hidden: p ? p.hidden : null, n: p ? p.querySelectorAll('.sticker-chip').length : 0 }; }),
         imgLoaded: Object.keys(stickerImgs).filter(function (u) { return stickerImgs[u].ok; }).length,
         imgTotal: Object.keys(stickerImgs).length,
         pending: stickersPending(),
-        mbtiLast: lastMbtiDraw ? Object.assign({}, lastMbtiDraw) : null,
         scroll: (function () { const sc = document.getElementById('sticker-scroll'); return sc ? { top: Math.round(sc.scrollTop), clientH: sc.clientHeight, scrollH: sc.scrollHeight, canScroll: sc.scrollHeight > sc.clientHeight + 1, atEnd: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1 } : null; })(),
         list: state.stickers.map(function (s) {
           const d = STICKER_DEFS[s.kind] || { w: 100, h: 100 };
@@ -12436,9 +12376,9 @@
           const k = Math.min(c.width * 0.84 / 100, c.height * 0.84 / boxH);
           x.save(); x.translate(c.width / 2, c.height / 2); x.scale(k, k); STICKER_ART[kind](x, 0); x.restore();
         } else {
-          // 20261230as: 이미지 스티커(겨울·스포츠 · MBTI 첫 포즈) 미리보기 — 아직 안 받은 탭이면 빈 판
-          const im = d.poses ? (stickerImgGet(d.poses[0]) || stickerImgGet(d.face)) : stickerImgGet(d.img);
-          if (im) { const k = Math.min(c.width, c.height) * 0.84; x.drawImage(im, (c.width - k) / 2, d.poses ? 4 : (c.height - k) / 2, k, k); }
+          // 20261230as: 이미지 스티커(겨울·스포츠 · 20261231bx 캐릭터) 미리보기 — 아직 안 받은 탭이면 빈 판
+          const im = stickerImgGet(d.img);
+          if (im) { const k = Math.min(c.width, c.height) * 0.84; x.drawImage(im, (c.width - k) / 2, (c.height - k) / 2, k, k); }
         }
       }
       return c.toDataURL('image/png');
