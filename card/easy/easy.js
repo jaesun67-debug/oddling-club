@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var V = '20261231bq';   // 2026-12-31: /card/easy/ 히어로 4개국어(한글·EN·日本語·中文) 토글 + EN 돈벼락 3총사·JP 금복이·CN 통실이 라이브 (0원)
+  var V = '20261231br';   // 2026-12-31: /card/easy/ 히어로 4개국어(한글·EN·日本語·中文) 토글 + EN 돈벼락 3총사·JP 금복이·CN 통실이 라이브 (0원)
   var ASSET = '../assets/';
   var STAGE_W = 960, STAGE_H = 720;
   var FONT = '"OD Jua","Do Hyeon","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -940,16 +940,16 @@
   });
 
   // ============================================================
-  // 8-B. 🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 20261231bq (3×2 대칭 배치 · [한글 | EN | 日本語 | 中文] 4개국어 토글 · 0원)
+  // 8-B. 🎬 2027 새해 인사 영상 6편 (보슬이 · 로지 · 통실이 + 💰금복이 돈벼락 · 로지 돈벼락 · 통실이 돈벼락) — 20261231br (3×2 대칭 배치 · [한글 | EN | 日本語 | 中文] 4개국어 토글 · 0원)
   //   · 맨 위 hero 썸네일 탭 → 오버레이 플레이어 (preload="none" · 열 때만 로드 · 음소거 토글)
   //   · 카톡 1탭: Kakao.Share.sendDefault (선택한 캐릭터 썸네일 + ?v= 딥링크)
   //   · 저장: Android Web Share(파일) 우선 → <a download> 폴백 · 카톡 인앱은 크롬 열기 안내 한 줄
   //   · ?v=bosul|rozy|tongsil|geumbok|rozy_gold|tongsil_gold 딥링크로 들어오면 그 영상이 바로 열려 재생 + 저장
-  //   · 🌍 20261231bq: 4개국어(ko·en·jp·cn) — EN 돈벼락 3총사 = 영문 영상 / JP 금복이 = 일본어 영상 / CN 통실이 = 중국어 영상
+  //   · 🌍 20261231br: 4개국어(ko·en·jp·cn) — EN 돈벼락 3총사 = 영문 영상 / JP 금복이 = 일본어 영상 / CN 통실이 = 중국어 영상
   //   · JP·CN 에서 원어 영상이 없는 나머지 편은 영문 영상·썸네일 + 일본어·중국어 UI 라벨, 대표 1편을 맨 앞·크게
   // ============================================================
   var NY_BASE = 'https://oddlingclub.com/card/easy/';
-  // 🌍 20261231bq: 한글(ko) · English(en) · 日本語(jp) · 中文(cn) 네 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
+  // 🌍 20261231br: 한글(ko) · English(en) · 日本語(jp) · 中文(cn) 네 벌 — 이름·한 줄 소개·영상·썸네일·포스터·저장 파일명
   var NY = {
     bosul: { id: 'bosul', w: 720, h: 1280,
       ko: { name: '보슬이', sub: '에취! 재채기 + 새해 인사', video: 'ny/bosul_2027.mp4', thumb: 'ny/bosul_2027_thumb.webp?v=' + V, photo: 'ny/bosul_2027.jpg', file: '보슬이_2027_새해인사.mp4', photoFile: '보슬이_2027_새해인사_사진.jpg' },
@@ -985,7 +985,7 @@
       cn: { name: '恭喜发财！ 金猪', sub: '2027 暴富！ 金猪送财', video: 'ny/tongsil_gold_2027_cn.mp4', thumb: 'ny/tongsil_gold_2027_cn_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_cn.jpg', file: '恭喜发财_金猪_2027.mp4', photoFile: '恭喜发财_金猪_2027_图片.jpg' } }
   };
   var NY_ORDER = ['bosul', 'rozy', 'tongsil', 'geumbok', 'rozy_gold', 'tongsil_gold'];
-  // 🌍 20261231bq: 언어별 카드 순서·대표로 크게 강조하는 1편 (ko·en 은 기존 3×2 그대로)
+  // 🌍 20261231br: 언어별 카드 순서·대표로 크게 강조하는 1편 (ko·en 은 기존 3×2 그대로)
   var NY_ORDERS = {
     ko: NY_ORDER,
     en: NY_ORDER,
@@ -1053,7 +1053,7 @@
       videoFail: "Couldn't load the video. Tap again in a moment.",
       shareTitle: '{name} — 2027 New Year Greeting 🎬', shareDesc: '{sub} — tap to play right away!', shareBtn: '🎬 Watch video'
     },
-    // 🇯🇵 20261231bq: 日本語 — 금복이 돈벼락(일본어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 일본어 UI, 공유는 OS 공유 시트(LINE 등)
+    // 🇯🇵 20261231br: 日本語 — 금복이 돈벼락(일본어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 일본어 UI, 공유는 OS 공유 시트(LINE 등)
     jp: {
       heroAria: '2027 新年あいさつ動画 — 金運アップ！ 招き猫、ボスル、ロージー、トンシル、ロージー 金運、トンシル 金運',
       badge: '2027 新年あいさつ動画（1タップで送る）',
@@ -1083,7 +1083,7 @@
       videoFail: '動画を読み込めませんでした。少し待ってからもう一度押してください。',
       shareTitle: '{name} の 2027 新年あいさつ 🎬', shareDesc: '{sub} — 押すとすぐ動画が再生されます！', shareBtn: '🎬 動画を見る'
     },
-    // 🇨🇳 20261231bq: 中文(간체) — 통실이 돈벼락(중국어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 중국어 UI, 공유는 OS 공유 시트(微信 등)
+    // 🇨🇳 20261231br: 中文(간체) — 통실이 돈벼락(중국어 영상)을 맨 앞·크게, 나머지 편은 영문 영상 + 중국어 UI, 공유는 OS 공유 시트(微信 등)
     cn: {
       heroAria: '2027 新年祝福视频 — 恭喜发财！ 金猪、波苏、罗西、通实、招财猫 金运、罗西 金运',
       badge: '2027 新年祝福视频（一键分享）',
@@ -1115,7 +1115,7 @@
     }
   };
   var nyLang = 'ko';
-  // 🌍 20261231bq: ?lang=en|jp|cn|ja|zh → ko·en·jp·cn 4개국어 (그 외 값은 한글)
+  // 🌍 20261231br: ?lang=en|jp|cn|ja|zh → ko·en·jp·cn 4개국어 (그 외 값은 한글)
   function nyNormLang(l) {
     l = String(l || '').toLowerCase();
     if (l === 'en') return 'en';
@@ -1217,7 +1217,7 @@
     try {
       var u = new URL(location.href);
       u.searchParams.set('v', id);
-      if (nyLang !== 'ko') u.searchParams.set('lang', nyLang);   // 🌍 20261231bq: 연 언어(EN·JP·CN)를 공유·새로고침에도 유지
+      if (nyLang !== 'ko') u.searchParams.set('lang', nyLang);   // 🌍 20261231br: 연 언어(EN·JP·CN)를 공유·새로고침에도 유지
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e2) { /* noop */ }
     if (nyLang === 'ko' || nyLang === 'en') warmKakao();   // JP·CN 은 카카오 SDK 없이 OS 공유 시트만 사용
@@ -1251,7 +1251,7 @@
     } catch (e2) { /* noop */ }
   }
 
-  // 🌍 20261231bq: 공유 딥링크 — en·jp·cn 은 ?v=bosul&lang=en|jp|cn (받는 사람도 그 언어로 바로 열림)
+  // 🌍 20261231br: 공유 딥링크 — en·jp·cn 은 ?v=bosul&lang=en|jp|cn (받는 사람도 그 언어로 바로 열림)
   function nyShareLink(c, lang) {
     var l = nyNormLang(lang || nyLang);
     return NY_BASE + '?v=' + c.id + (l === 'ko' ? '' : '&lang=' + l);
@@ -1282,7 +1282,7 @@
   function nyShare() {
     if (!nyCur || nyBusy) return;
     var t = nyT(), c = nyCur;
-    // 🇯🇵🇨🇳 20261231bq: JP·CN 은 카카오 대신 OS 공유 시트(LINE·WeChat 등)로 제목·링크 전송 → 안 되면 링크 복사
+    // 🇯🇵🇨🇳 20261231br: JP·CN 은 카카오 대신 OS 공유 시트(LINE·WeChat 등)로 제목·링크 전송 → 안 되면 링크 복사
     if (nyLang === 'jp' || nyLang === 'cn') {
       var link = nyShareLink(c), title = nyFill(t.shareTitle, c), text = title + ' — ' + nyFill(t.shareDesc, c);
       if (navigator.share && !isKakaoInApp()) {
@@ -1432,7 +1432,7 @@
     });
   }
 
-  // 🌍 20261231bq: 한글 ↔ EN ↔ 日本語 ↔ 中文 즉시 전환 — 히어로 카드(썸네일·이름·소개·aria) + 플레이어 문구·버튼
+  // 🌍 20261231br: 한글 ↔ EN ↔ 日本語 ↔ 中文 즉시 전환 — 히어로 카드(썸네일·이름·소개·aria) + 플레이어 문구·버튼
   //   · 카드 순서(JP=금복이 / CN=통실이 맨 앞) + 대표 카드 크게(.is-feat · .ny-trio.is-focus)
   function nyApplyLang() {
     var t = nyT();
