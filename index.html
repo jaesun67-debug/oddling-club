@@ -40,7 +40,7 @@
     /* ============================================================
        이상한 나라의 친구들 · Oddling Club — clean home preview
        Dark forest + cream · local only (no external requests)
-       Order: logo + featured video → 13 characters (1st = HONGMI #013) → photo CTA → footer
+       Order: logo + featured video → Friends dex (1st = BOSUL #029, then HONGMI #013) → photo CTA → footer
        ============================================================ */
     :root{
       --bg:#0a120d;
@@ -830,6 +830,20 @@
       </div>
 
       <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-oddling">
+        <!-- 🐑 보슬이 BOSUL (#029) — 2027-01-01 · 《보슬이와 친구들》 주인공 · 친구들 칸 맨 앞(1번) · 카드 assets/cards/029.jpg · 모달 assets/wallpapers/029.jpg -->
+        <article class="card" data-id="029">
+          <button class="card-btn" type="button" data-id="029" aria-haspopup="dialog" aria-label="No.029 BOSUL 보슬이 — 자세히 보기">
+            <div class="card-media">
+              <img src="assets/cards/029.jpg" alt="Oddling #029 BOSUL 보슬이 — 크림 강아지귀 비니 아기 양 · 양모펠트 주인공" width="600" height="750" loading="eager" fetchpriority="high" decoding="async">
+              <span class="card-num">#029</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">BOSUL <span class="card-kr">보슬이</span></h3>
+              <p class="card-line">크림 강아지귀 비니 아기 양 · 양모펠트 주인공</p>
+            </div>
+          </button>
+        </article>
+
         <article class="card" data-id="013">
           <button class="card-btn" type="button" data-id="013" aria-haspopup="dialog" aria-label="No.013 HONGMI 홍미 — 자세히 보기">
             <div class="card-media">
@@ -1271,9 +1285,18 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     /* =====================================================================
-       1. CHARACTER DEX (HONGMI #013 first, then 001 ~ 012) — data for the detail modal
+       1. CHARACTER DEX (BOSUL #029 first, then HONGMI #013, then 001 ~ 012) — data for the detail modal
        ===================================================================== */
     const ODDLINGS = [
+      /* 🐑 보슬이 BOSUL (#029) — 2027-01-01 · 《보슬이와 친구들》 주인공 · 친구들 칸 맨 앞(1번) · 5개국어 · /card/ 캐릭터 미지원(모달 CTA는 '다른 친구와 카드 만들기') */
+      { id:'029', name:'BOSUL', accent:'#e3a857', wallpaper:'assets/wallpapers/029.jpg',
+        loc: {
+          ko: { kr:'보슬이', line:'크림 강아지귀 비니 아기 양 · 양모펠트 주인공', long:'크림빛 강아지귀 니트 비니와 머스터드·레드 스트라이프 목도리, 크림 니트 카디건을 두른 양모펠트 아기 양. 《보슬이와 친구들》의 주인공으로, 큰 반짝 눈과 환한 미소로 매일 밤 포근한 양모 이야기를 들려줘요.' },
+          en: { kr:'', line:'A baby sheep in a cream puppy-ear beanie · wool-felt star', long:'A wool-felt baby sheep in a cream puppy-ear knit beanie, a mustard-and-red striped scarf and a cream knit cardigan — the star of Bosul & Friends, here to tell warm wool-felt bedtime stories with big sparkling eyes and a sunny smile.' },
+          es: { kr:'', line:'Ovejita con gorro de perrito crema · estrella de fieltro', long:'Una ovejita de fieltro de lana con gorro de punto de orejas de perrito color crema, bufanda a rayas mostaza y roja y cárdigan de punto crema: la protagonista de Bosul y sus amigos, que cada noche cuenta historias cálidas de fieltro de lana.' },
+          ja: { kr:'ボスル', line:'クリーム色の子犬耳ニット帽の子羊 · 羊毛フェルトの主役', long:'クリーム色の子犬耳ニット帽にマスタードと赤のボーダーマフラー、クリーム色のニットカーディガンを着た羊毛フェルトの子羊。『ボスルと友だち』の主役で、大きなキラキラの瞳と笑顔で毎晩あたたかい羊毛のお話を聞かせてくれます。' },
+          zh: { kr:'波苏', line:'戴奶油色小狗耳毛线帽的小羊 · 羊毛毡主角', long:'戴着奶油色小狗耳针织帽、围着芥末黄与红色条纹围巾、穿着奶油色针织开衫的羊毛毡小羊。《波苏和朋友们》的主角，眨着闪亮的大眼睛，每晚讲述温暖的羊毛毡故事。' }
+        } },
       { id:'013', name:'HONGMI', accent:'#e85a52', wallpaper:'assets/wallpapers/013.jpg',
         loc: {
           ko: { kr:'홍미', line:'2027 정미년 붉은 아기 양 · 복을 가져다줘요', long:'2027 정미년(丁未年) 새해를 맞아 태어난 붉은 아기 양. 나선형 황금 뿔과 딸기빛 양털로 새해 복을 가득 안고 찾아와요.' },
