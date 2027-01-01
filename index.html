@@ -2356,7 +2356,7 @@
        ===================================================================== */
     /* featured.json 을 못 불러올 때(file:// · 오프라인) 쓰는 기본값 — featured.json 과 같은 구조(featured.json 과 함께 갱신) */
     const FEATURED_FALLBACK = {
-      "version": "20270101b",
+      "version": "20270101f",
       "type": "mp4",
       "src": "assets/featured_demo.mp4",
       "webm": "assets/featured_demo.webm",
@@ -2369,6 +2369,53 @@
       "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
       "linkLabel": "More on @OddlingClub",
       "videos": [
+        {
+          "id": "bosul_ep03",
+          "status": "live",
+          "type": "youtube",
+          "series": "bosul",
+          "ep": 3,
+          "aspect": "16:9",
+          "youtube": "b9IMuiDaAN0",
+          "poster": "assets/ep03_bosul_thumb.webp",
+          "thumb": "assets/ep03_bosul_chip.webp",
+          "link": "https://www.youtube.com/watch?v=b9IMuiDaAN0",
+          "badge": "EP.03",
+          "title": "《보슬이와 친구들》 EP.03 — 무지개 공룡 정글!",
+          "subtitle": "양모펠트 스톱모션 · 34초",
+          "loc": {
+            "ko": {
+              "badge": "EP.03",
+              "title": "보슬이와 친구들 — 무지개 공룡 정글!",
+              "subtitle": "양모펠트 스톱모션 · 34초",
+              "linkLabel": "YouTube에서 보기"
+            },
+            "en": {
+              "badge": "EP.03",
+              "title": "Bosul & Friends — Rainbow Dino Jungle!",
+              "subtitle": "Wool felt stop-motion · 34s",
+              "linkLabel": "Watch on YouTube"
+            },
+            "es": {
+              "badge": "EP.03",
+              "title": "Bosul y sus amigos — ¡Jungla de dinosaurios arcoíris!",
+              "subtitle": "Stop-motion de fieltro de lana · 34 s",
+              "linkLabel": "Ver en YouTube"
+            },
+            "ja": {
+              "badge": "EP.03",
+              "title": "ボスルとなかまたち — にじいろ恐竜ジャングル！",
+              "subtitle": "羊毛フェルトのストップモーション・34秒",
+              "linkLabel": "YouTubeで見る"
+            },
+            "zh": {
+              "badge": "EP.03",
+              "title": "波苏和朋友们 — 彩虹恐龙丛林！",
+              "subtitle": "羊毛毡定格动画 · 34 秒",
+              "linkLabel": "在 YouTube 观看"
+            }
+          }
+        },
         {
           "id": "bosul_ep02",
           "status": "live",
@@ -2527,6 +2574,7 @@
         {
           "id": "hongmi_2027",
           "status": "live",
+          "hidden": true,
           "type": "mp4",
           "aspect": "16:9",
           "src": "assets/videos/06_hongmi_2027_newyear.mp4",
@@ -2590,7 +2638,8 @@
     /* fairy 탭은 oddling 슬롯을 재사용: 오프닝 V3+종이오림 댄스
        · 20261231bz: 슬롯 번호(0,4) 대신 고정 id로 찾는다 — EP.01이 맨 앞에 들어와도 동화 탭은 그대로
        · 20270101a: 피노의 태엽 왈츠(pino_waltz)는 featured.json에서 hidden(6개 유지) → 동화 탭은 ember_spark 1편
-       · 20270101b: 1번 = EP.02(기본 선택) · 2번 = EP.01 로 맞바꿈(순서만) — 동화 탭은 고정 id(ember_spark)라 그대로 */
+       · 20270101b: 1번 = EP.02(기본 선택) · 2번 = EP.01 로 맞바꿈(순서만) — 동화 탭은 고정 id(ember_spark)라 그대로
+       · 20270101f: 1번 = EP.03(b9IMuiDaAN0) · 2번 = EP.02 · 3번 = EP.01 · 6개 유지(hongmi_2027 hidden) — 동화 탭은 고정 id(ember_spark)라 그대로 */
     const FAIRY_FROM_ODDLING = ['ember_spark'];
     const FAIRY_FROM_ODDLING_LEGACY = [1, 4];   /* id가 없는 예전 featured.json용(예전 1번·5번 = 인덱스 0·4) */
 

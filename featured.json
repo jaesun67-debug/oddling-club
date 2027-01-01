@@ -1,5 +1,5 @@
 {
-  "version": "20270101b",
+  "version": "20270101f",
   "type": "mp4",
   "src": "assets/featured_demo.mp4",
   "webm": "assets/featured_demo.webm",
@@ -13,6 +13,28 @@
   "linkLabel": "More on @OddlingClub",
 
   "videos": [
+    {
+      "id": "bosul_ep03",
+      "status": "live",
+      "type": "youtube",
+      "series": "bosul",
+      "ep": 3,
+      "aspect": "16:9",
+      "youtube": "b9IMuiDaAN0",
+      "poster": "assets/ep03_bosul_thumb.webp",
+      "thumb": "assets/ep03_bosul_chip.webp",
+      "link": "https://www.youtube.com/watch?v=b9IMuiDaAN0",
+      "badge": "EP.03",
+      "title": "《보슬이와 친구들》 EP.03 — 무지개 공룡 정글!",
+      "subtitle": "양모펠트 스톱모션 · 34초",
+      "loc": {
+        "ko": { "badge": "EP.03", "title": "보슬이와 친구들 — 무지개 공룡 정글!", "subtitle": "양모펠트 스톱모션 · 34초", "linkLabel": "YouTube에서 보기" },
+        "en": { "badge": "EP.03", "title": "Bosul & Friends — Rainbow Dino Jungle!", "subtitle": "Wool felt stop-motion · 34s", "linkLabel": "Watch on YouTube" },
+        "es": { "badge": "EP.03", "title": "Bosul y sus amigos — ¡Jungla de dinosaurios arcoíris!", "subtitle": "Stop-motion de fieltro de lana · 34 s", "linkLabel": "Ver en YouTube" },
+        "ja": { "badge": "EP.03", "title": "ボスルとなかまたち — にじいろ恐竜ジャングル！", "subtitle": "羊毛フェルトのストップモーション・34秒", "linkLabel": "YouTubeで見る" },
+        "zh": { "badge": "EP.03", "title": "波苏和朋友们 — 彩虹恐龙丛林！", "subtitle": "羊毛毡定格动画 · 34 秒", "linkLabel": "在 YouTube 观看" }
+      }
+    },
     {
       "id": "bosul_ep02",
       "status": "live",
@@ -121,6 +143,7 @@
     {
       "id": "hongmi_2027",
       "status": "live",
+      "hidden": true,
       "type": "mp4",
       "aspect": "16:9",
       "src": "assets/videos/06_hongmi_2027_newyear.mp4",
