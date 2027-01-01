@@ -1,5 +1,5 @@
 {
-  "version": "20261231cc",
+  "version": "20270101a",
   "type": "mp4",
   "src": "assets/featured_demo.mp4",
   "webm": "assets/featured_demo.webm",
@@ -33,6 +33,28 @@
         "es": { "badge": "EP.01", "title": "Bosul y sus amigos — ¡Cucú! Escondite", "subtitle": "Stop-motion de fieltro de lana · 83 s", "linkLabel": "Ver en YouTube" },
         "ja": { "badge": "EP.01", "title": "ボスルとなかまたち — ばあ！かくれんぼ", "subtitle": "羊毛フェルトの韓屋ストップモーション・83秒", "linkLabel": "YouTubeで見る" },
         "zh": { "badge": "EP.01", "title": "波苏和朋友们 — 躲猫猫 捉迷藏！", "subtitle": "羊毛毡韩屋定格动画 · 83 秒", "linkLabel": "在 YouTube 观看" }
+      }
+    },
+    {
+      "id": "bosul_ep02",
+      "status": "live",
+      "type": "youtube",
+      "series": "bosul",
+      "ep": 2,
+      "aspect": "16:9",
+      "youtube": "SV9szjS-i7I",
+      "poster": "assets/ep02_bosul_thumb.webp",
+      "thumb": "assets/ep02_bosul_chip.webp",
+      "link": "https://www.youtube.com/watch?v=SV9szjS-i7I",
+      "badge": "EP.02",
+      "title": "《보슬이와 친구들》 EP.02 — 붕어빵 × 왕 딱지!",
+      "subtitle": "양모펠트 한옥 스톱모션 · 72초",
+      "loc": {
+        "ko": { "badge": "EP.02", "title": "보슬이와 친구들 — 붕어빵 × 왕 딱지!", "subtitle": "양모펠트 한옥 스톱모션 · 72초", "linkLabel": "YouTube에서 보기" },
+        "en": { "badge": "EP.02", "title": "Bosul & Friends — Fish-Shaped Bread × King Ddakji!", "subtitle": "Wool felt hanok stop-motion · 72s", "linkLabel": "Watch on YouTube" },
+        "es": { "badge": "EP.02", "title": "Bosul y sus amigos — ¡Pan de pez × Rey Ddakji!", "subtitle": "Stop-motion de fieltro de lana · 72 s", "linkLabel": "Ver en YouTube" },
+        "ja": { "badge": "EP.02", "title": "ボスルとなかまたち — たい焼き × 王さまダッキ！", "subtitle": "羊毛フェルトの韓屋ストップモーション・72秒", "linkLabel": "YouTubeで見る" },
+        "zh": { "badge": "EP.02", "title": "波苏和朋友们 — 鲫鱼饼 × 王画片！", "subtitle": "羊毛毡韩屋定格动画 · 72 秒", "linkLabel": "在 YouTube 观看" }
       }
     },
     {
@@ -83,6 +105,7 @@
     {
       "id": "pino_waltz",
       "status": "live",
+      "hidden": true,
       "type": "mp4",
       "aspect": "16:9",
       "src": "assets/videos/06_pinos_wind_up_waltz_v3_sharp.mp4",

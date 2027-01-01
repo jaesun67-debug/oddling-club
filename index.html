@@ -2328,7 +2328,7 @@
        ===================================================================== */
     /* featured.json 을 못 불러올 때(file:// · 오프라인) 쓰는 기본값 — featured.json 과 같은 구조(featured.json 과 함께 갱신) */
     const FEATURED_FALLBACK = {
-      "version": "20261231cc",
+      "version": "20270101a",
       "type": "mp4",
       "src": "assets/featured_demo.mp4",
       "webm": "assets/featured_demo.webm",
@@ -2389,6 +2389,53 @@
           }
         },
         {
+          "id": "bosul_ep02",
+          "status": "live",
+          "type": "youtube",
+          "series": "bosul",
+          "ep": 2,
+          "aspect": "16:9",
+          "youtube": "SV9szjS-i7I",
+          "poster": "assets/ep02_bosul_thumb.webp",
+          "thumb": "assets/ep02_bosul_chip.webp",
+          "link": "https://www.youtube.com/watch?v=SV9szjS-i7I",
+          "badge": "EP.02",
+          "title": "《보슬이와 친구들》 EP.02 — 붕어빵 × 왕 딱지!",
+          "subtitle": "양모펠트 한옥 스톱모션 · 72초",
+          "loc": {
+            "ko": {
+              "badge": "EP.02",
+              "title": "보슬이와 친구들 — 붕어빵 × 왕 딱지!",
+              "subtitle": "양모펠트 한옥 스톱모션 · 72초",
+              "linkLabel": "YouTube에서 보기"
+            },
+            "en": {
+              "badge": "EP.02",
+              "title": "Bosul & Friends — Fish-Shaped Bread × King Ddakji!",
+              "subtitle": "Wool felt hanok stop-motion · 72s",
+              "linkLabel": "Watch on YouTube"
+            },
+            "es": {
+              "badge": "EP.02",
+              "title": "Bosul y sus amigos — ¡Pan de pez × Rey Ddakji!",
+              "subtitle": "Stop-motion de fieltro de lana · 72 s",
+              "linkLabel": "Ver en YouTube"
+            },
+            "ja": {
+              "badge": "EP.02",
+              "title": "ボスルとなかまたち — たい焼き × 王さまダッキ！",
+              "subtitle": "羊毛フェルトの韓屋ストップモーション・72秒",
+              "linkLabel": "YouTubeで見る"
+            },
+            "zh": {
+              "badge": "EP.02",
+              "title": "波苏和朋友们 — 鲫鱼饼 × 王画片！",
+              "subtitle": "羊毛毡韩屋定格动画 · 72 秒",
+              "linkLabel": "在 YouTube 观看"
+            }
+          }
+        },
+        {
           "id": "ember_spark",
           "status": "live",
           "type": "mp4",
@@ -2436,6 +2483,7 @@
         {
           "id": "pino_waltz",
           "status": "live",
+          "hidden": true,
           "type": "mp4",
           "aspect": "16:9",
           "src": "assets/videos/06_pinos_wind_up_waltz_v3_sharp.mp4",
@@ -2511,9 +2559,10 @@
         ]
       },
     };
-    /* fairy 탭은 oddling 슬롯을 재사용: 오프닝 V3+종이오림 댄스 · 피노의 태엽 왈츠 2.5D 종이 디오라마
-       · 20261231bz: 슬롯 번호(0,4) 대신 고정 id로 찾는다 — EP.01이 맨 앞에 들어와도 동화 탭은 그대로 */
-    const FAIRY_FROM_ODDLING = ['ember_spark', 'pino_waltz'];
+    /* fairy 탭은 oddling 슬롯을 재사용: 오프닝 V3+종이오림 댄스
+       · 20261231bz: 슬롯 번호(0,4) 대신 고정 id로 찾는다 — EP.01이 맨 앞에 들어와도 동화 탭은 그대로
+       · 20270101a: 피노의 태엽 왈츠(pino_waltz)는 featured.json에서 hidden(EP.02 2번 칸 · 6개 유지) → 동화 탭은 ember_spark 1편 */
+    const FAIRY_FROM_ODDLING = ['ember_spark'];
     const FAIRY_FROM_ODDLING_LEGACY = [1, 4];   /* id가 없는 예전 featured.json용(예전 1번·5번 = 인덱스 0·4) */
 
     const stage    = $('#feat-stage');
