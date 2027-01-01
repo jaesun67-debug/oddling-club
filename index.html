@@ -2204,11 +2204,16 @@
       if (!castOrder[world]) castOrder[world] = shuffleArr(CAST[world].items.map((_, i) => i));
       return castOrder[world];
     }
-    /* 친구들 탭 — 정적 HTML 카드 18장을 섞고, eager 로딩은 셔플된 맨 앞 4장에만 (나머지 lazy 유지 · 첫 로딩 용량 그대로) */
+    /* 친구들 탭 — 정적 HTML 카드 29장을 섞고, eager 로딩은 셔플된 맨 앞 4장에만 (나머지 lazy 유지 · 첫 로딩 용량 그대로)
+       🐑 20270101c: 보슬이(#029)는 항상 맨 앞 1번 자리 고정 (나머지 28장만 랜덤 셔플) */
+    const PINNED_FIRST = ['029'];
     function shuffleOddlingGrid() {
       const g = $('#grid');
       if (!g) return;
-      const cards = shuffleArr($$('.card', g));
+      const all = $$('.card', g);
+      const pinned = PINNED_FIRST.map((id) => all.find((c) => c.dataset.id === id)).filter(Boolean);
+      const rest = shuffleArr(all.filter((c) => !PINNED_FIRST.includes(c.dataset.id)));
+      const cards = pinned.concat(rest);
       cards.forEach((c) => g.appendChild(c));
       cards.forEach((c, i) => {
         const im = $('img', c);
