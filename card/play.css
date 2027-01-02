@@ -454,3 +454,46 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
 @media (max-width: 899px) {
   .pb-side { display: contents; }
 }
+
+/* ============================================================
+   ✨ 20270102r — ① 📖 하단 2줄 설명 직접 탭 인라인 입력칸(#pb-cap-float) · ② 💾 캔버스 오른쪽 아래 1탭 저장 버튼(#pb-fast-save) · ③ 5개국어 글씨 여백
+   ============================================================ */
+/* ① 캔버스 자막 알약(반투명 크림 · 갈색 테두리 · Jua 가운데 정렬)과 똑같은 모습의 인라인 textarea
+     — 자리·크기·글씨 크기·둥근 모서리·테두리 두께는 play.js(syncInlineCapPos)가 자막과 같은 규칙으로 매 프레임 계산해 넣는다 */
+.pb-cap-float {
+  background: rgba(255, 249, 238, 0.97); color: #3D2C22;
+  border: 3px solid rgba(96, 72, 54, 0.82); border-radius: 24px;
+  padding: 3px 10px; margin: 0;
+  font-family: "Jua", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  font-weight: 400; text-align: center; line-height: 1.24; letter-spacing: 0;
+  resize: none; overflow: hidden; white-space: pre-wrap; word-break: break-word;
+  caret-color: #3D2C22;
+}
+.pb-cap-float::placeholder { color: #B7A48F; }
+.pb-cap-float::selection { background: #FFD98A; color: #3D2C22; }
+
+/* ② 💾 캔버스 오른쪽 아래 구석 — 작은 반투명 디스켓 버튼 (DOM 오버레이 → 사진 PNG·동영상 저장에 절대 안 찍힘)
+     z-index 6: 캔버스·토스트(5) 위 · 인라인 입력칸(7) 아래 */
+.pb-stage-save {
+  /* 모바일 .pb-stagewrap 좌우 여백 8px 을 빼고 캔버스(#pb-stage) 안쪽 오른쪽 10px · 아래 10px 에 딱 */
+  position: absolute; right: 18px; bottom: 10px; z-index: 6;
+  width: 34px; height: 34px; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(24, 18, 14, 0.46); color: #FFF6E6;
+  font-size: 17px; line-height: 1; cursor: pointer;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  -webkit-tap-highlight-color: transparent; opacity: 0.86;
+  transition: transform .06s ease, opacity .15s ease, background-color .15s ease;
+}
+.pb-stage-save:hover { opacity: 1; background: rgba(24, 18, 14, 0.62); }
+.pb-stage-save:active { transform: scale(0.94); opacity: 1; }
+.pb-stage-save:focus-visible { outline: 3px solid #2FA455; outline-offset: 2px; }
+
+@media (min-width: 900px) { .pb-stage-save { right: 10px; } }   /* PC: .pb-stagewrap 여백 0 → 캔버스 오른쪽 10px */
+/* 03 5개국어 — 라틴 글씨(EN·ES)는 4버튼 글씨가 조금 길어서 살짝 줄여 한 줄에 꼭 맞춘다 (Background→Backdrop · Pegatina) */
+html[lang="en"] .pb-btn, html[lang="es"] .pb-btn { font-size: 14.5px; letter-spacing: -0.3px; }
+.pb-btn > span:last-child { white-space: nowrap; }
+/* 일본어·중국어 글씨가 자연스럽게 나오도록 놀이판 기본 글꼴 스택에 CJK 글꼴을 덧붙인다 */
+:root { --pb-font: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "PingFang SC", "Noto Sans SC", "Malgun Gothic", "Nanum Gothic", system-ui, -apple-system, sans-serif; }

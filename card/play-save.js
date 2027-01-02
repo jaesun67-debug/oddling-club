@@ -27,6 +27,8 @@
     lastDurationMs: 0, lastBlob: null
   };
 
+  // 20270102r · 🌍 5개국어 — 저장 상태·토스트 문구는 i18n.js 사전(window.OC_I18N)에서 (없으면 키 그대로)
+  function T(k, v) { return (window.OC_I18N && window.OC_I18N.t) ? window.OC_I18N.t(k, v) : k; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function sleepMs(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function fmtT(s) { return s.toFixed(1); }
@@ -154,7 +156,7 @@
   function photo() {
     if (busy.photo || videoInfo.active) return;
     busy.photo = true;
-    PB.setSaveStatus('사진을 준비하는 중…');
+    PB.setSaveStatus(T('svPhotoPreparing'));
     PB.setProgress(-1, '');
     PB.whenSceneReady().then(function () {
       var c = document.createElement('canvas');
@@ -164,11 +166,11 @@
       c.toBlob(function (blob) {
         busy.photo = false;
         try { c.width = 0; c.height = 0; } catch (e) { /* noop */ }
-        if (!blob || !blob.size) { PB.setSaveStatus('사진 저장에 실패했어요. 한 번 더 눌러 주세요.', true); return; }
+        if (!blob || !blob.size) { PB.setSaveStatus(T('svPhotoFail'), true); return; }
         var name = 'oddling_card_' + PB.mainKey() + '.png';
         PB.downloadBlob(blob, name);
-        PB.setSaveStatus('저장 완료! ' + name + ' (' + Math.round(blob.size / 1024) + 'KB)');
-        PB.toast('사진 저장 완료! 📸');
+        PB.setSaveStatus(T('svSaved', { name: name, size: Math.round(blob.size / 1024) + 'KB' }));
+        PB.toast(T('svPhotoDone'));
       }, 'image/png');
     });
   }
@@ -296,10 +298,10 @@
     videoInfo.elapsed = Math.min(el, VIDEO_MS);
     var p = Math.min(1, el / VIDEO_MS);
     videoInfo.progress = p;
-    PB.setProgress(p, '영상 만드는 중… ' + fmtT(videoInfo.elapsed / 1000) + ' / ' + (VIDEO_MS / 1000).toFixed(1) + '초 (' + Math.round(p * 100) + '%)');
+    PB.setProgress(p, T('svVideoMaking', { t: fmtT(videoInfo.elapsed / 1000), tot: (VIDEO_MS / 1000).toFixed(1), p: Math.round(p * 100) }));
     if (el >= VIDEO_MS) {
       clearInterval(videoInfo.timer); videoInfo.timer = null;
-      PB.setProgress(1, '영상 마무리 중…');
+      PB.setProgress(1, T('svVideoFinishing'));
       try { videoInfo.rec.stop(); } catch (e) { finishVideoStop(); }
     }
   }
@@ -307,14 +309,14 @@
     p = clamp(p, 0, 1);
     videoInfo.progress = p;
     videoInfo.elapsed = VIDEO_MS * p;
-    PB.setProgress(p, '영상 만드는 중… ' + Math.round(p * 100) + '%');
+    PB.setProgress(p, T('svVideoMakingPct', { p: Math.round(p * 100) }));
   }
 
   function deliverVideoBlob(blob, ext, mime, engine) {
     PB.setVideoBusy(false);
     PB.setProgress(-1, '');
     if (!blob || !blob.size) {
-      PB.setSaveStatus('영상 저장에 실패했어요. 한 번 더 눌러 주세요.', true);
+      PB.setSaveStatus(T('svVideoFail'), true);
       return;
     }
     var name = 'oddling_card_' + PB.mainKey() + '.' + ext;
@@ -327,9 +329,9 @@
     videoInfo.lastEngine = engine || '';
     videoInfo.lastDurationMs = Math.round(performance.now() - videoInfo.startAt);
     PB.downloadBlob(blob, name);
-    if (ext === 'webm') PB.setSaveStatus('저장 완료! ' + name + ' (이 기기는 WebM 으로 저장돼요)', false);
-    else PB.setSaveStatus('저장 완료! ' + name + ' (' + (blob.size / 1048576).toFixed(2) + 'MB)');
-    PB.toast('동영상 저장 완료! 🎬');
+    if (ext === 'webm') PB.setSaveStatus(T('svSavedWebm', { name: name }), false);
+    else PB.setSaveStatus(T('svSaved', { name: name, size: (blob.size / 1048576).toFixed(2) + 'MB' }));
+    PB.toast(T('svVideoDone'));
   }
 
   function finishVideoStop() {
@@ -389,7 +391,7 @@
     videoInfo.recT0 = performance.now();
     videoInfo.elapsed = 0;
     videoInfo.progress = 0;
-    PB.setProgress(0, '영상 만드는 중… 0.0 / 7.0초 (0%)');
+    PB.setProgress(0, T('svVideoMaking', { t: '0.0', tot: (VIDEO_MS / 1000).toFixed(1), p: 0 }));
     PB.setSaveStatus('');
     PB.renderAt(recSurface.ctx, recSurface.w, recSurface.h, 0, { 'export': true });
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) videoInfo.chunks.push(ev.data); };
@@ -433,7 +435,7 @@
       videoInfo.startAt = performance.now();
       videoInfo.elapsed = 0;
       videoInfo.progress = 0;
-      PB.setProgress(0, '영상 만드는 중… 0%');
+      PB.setProgress(0, T('svVideoMakingPct', { p: 0 }));
       PB.setSaveStatus('');
 
       var encErr = null;
@@ -533,7 +535,7 @@
             if (encErr) throw encErr;
 
             wcProgress(0.99);
-            PB.setProgress(0.99, '영상 마무리 중…');
+            PB.setProgress(0.99, T('svVideoFinishing'));
             flushPending();
             muxer.finalize();
             var blob = new Blob([target.buffer], { type: 'video/mp4' });
@@ -575,18 +577,18 @@
   function startWebmFallback() {
     if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
       resetVideoBusy();
-      PB.setSaveStatus('이 기기에서는 동영상 저장이 안 돼요. 사진으로 저장해 주세요.', true);
+      PB.setSaveStatus(T('svVideoUnsupported'), true);
       return;
     }
     if (startRecVideo(pickWebmMime())) return;
     resetVideoBusy();
-    PB.setSaveStatus('이 기기에서는 동영상 저장이 안 돼요. 사진으로 저장해 주세요.', true);
+    PB.setSaveStatus(T('svVideoUnsupported'), true);
   }
   function beginWebCodecsVideo() {
     videoInfo.active = true;
     videoInfo.mode = 'detect';
     PB.setVideoBusy(true);
-    PB.setProgress(0, '영상 만드는 중… 0%');
+    PB.setProgress(0, T('svVideoMakingPct', { p: 0 }));
     PB.setSaveStatus('');
     detectWebCodecsMp4().then(function (cfg) {
       if (!cfg) { resetVideoBusy(); PB.setVideoBusy(true); startWebmFallback(); return; }
@@ -612,7 +614,7 @@
     videoInfo.mode = 'prepare';
     PB.setVideoBusy(true);
     PB.setSaveStatus('');
-    PB.setProgress(0, '영상 준비 중…');
+    PB.setProgress(0, T('svVideoPrepare'));
     PB.whenSceneReady().then(function () {
       videoInfo.active = false; videoInfo.mode = '';
       videoInfo.startAt = performance.now();
@@ -629,7 +631,7 @@
 
   function restoreStatus() {
     if (videoInfo.lastFileName) {
-      PB.setSaveStatus('저장 완료! ' + videoInfo.lastFileName, false);
+      PB.setSaveStatus(T('svSavedName', { name: videoInfo.lastFileName }), false);
     }
   }
 

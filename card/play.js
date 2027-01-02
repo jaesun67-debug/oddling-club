@@ -18,6 +18,10 @@
        · 타이핑마다 it.bubble 실시간 반영(캔버스 말풍선이 그대로 따라온다) · 편집 띠 #pb-bubble-in 과 양방향 동기화
        · Enter · 바깥 탭 · blur = 확정 닫힘 · Esc = 기존 6-B 로직으로 blur→닫힘 · 입력칸 안 Delete/Backspace 는 글자만 지운다(6-B 보호 유지)
        · 말풍선을 끌면(>6px) 주인 친구가 그대로 옮겨진다 · 모바일 키보드가 떠도 입력칸이 가려지지 않게 보정
+   — 20270102r: 🌍 5개국어(KO·EN·ES·JA·ZH) — i18n.js 사전(T)으로 버튼·시트·토스트·말풍선 글씨·동작·친구 이름·배경 이름·저장 상태까지 그 자리에서 전환 (구버전 /card/full/ 튕김 0 · 'oc-langchange' → relang)
+   — 20270102r: 📖 캔버스 맨 아래 2줄 설명(동화책) 알약을 직접 탭 → 그 자리 인라인 <textarea> (#pb-cap-float · 자막과 같은 크림 알약 · Enter/바깥 탭/blur 확정 · Esc 닫힘 · #pb-cap-1/2 와 양방향)
+   — 20270102r: 💾 캔버스 오른쪽 아래 1탭 저장 버튼(#pb-fast-save · DOM 오버레이 → PNG/MP4 저장에 안 찍힘 · 📌 장면에 저장과 같은 동작)
+   — 20270102r: 🔄 자동 임시저장 — 화면 지문이 바뀌면 0.5초 뒤 localStorage 'oddling_play_autosave_v1' 에 저장 → 다음 방문·새로고침 때 그대로 복원 (QuotaExceededError 방어 포함)
    — 20270102q: 📌 4컷 슬롯 바로 아래 1줄 컴팩트 알약 버튼 「📌 장면에 저장 / 📌 N번 칸에 저장」 — 1탭 즉시 저장·덮어쓰기(시트 열리면 슬롯과 함께 숨김)
    — 20270102q: 🖱️ PC 마우스 휠로 크기 조절 — 캔버스 위 휠: 선택된 아이템 → 없으면 커서 아래 아이템 · 위=확대(×1.08) · 아래=축소(÷1.08) · 대상 없으면 페이지 스크롤 그대로
    ============================================================ */
@@ -25,6 +29,19 @@
   'use strict';
   var D = window.PLAY_DATA;
   if (!D) { console.error('[play] PLAY_DATA missing'); return; }
+
+  // ---------- 20270102r · 🌍 5개국어 (KO·EN·ES·JA·ZH) — 사전은 i18n.js (window.OC_I18N) ----------
+  //   · 글씨·시트·토스트·안내는 전부 T('키') 로 — 없는 키는 영어 → 한국어 폴백 (i18n.js)
+  //   · 친구 이름 frNameOf · 배경 이름 bgNameOf (한국어는 playdata 이름 그대로)
+  //   · 언어가 바뀌면 'oc-langchange' 이벤트 → relang() 이 열린 시트·편집 띠·4컷·저장 버튼을 새 언어로 다시 그린다
+  var I18N = window.OC_I18N || null;
+  function T(k, v) { return I18N ? I18N.t(k, v) : k; }
+  function curLang() { return I18N ? I18N.lang() : 'ko'; }
+  function frNameOf(f) { return (I18N && f) ? I18N.frName(f) : (f ? f.name : ''); }
+  function bgNameOf(b) { return (I18N && b) ? I18N.bgName(b) : (b ? b.name : ''); }
+  function bubbleChipsNow() { return [T('bc_0'), T('bc_1'), T('bc_2')]; }
+  function tabLabelOf(t) { var s2 = T('tab_' + t.key); return s2 === ('tab_' + t.key) ? t.label : s2; }
+  function stabLabelOf(t) { var s2 = T('stab_' + t.key); return s2 === ('stab_' + t.key) ? t.label : s2; }
 
   var SW = 960, SH = 720;                 // 논리 무대 좌표 (4:3)
   var EXPORT_W = 1280, EXPORT_H = 960;
@@ -161,6 +178,7 @@
     stickerTab: 'deco',
     t0: performance.now()
   };
+  var autoLastSig = '';      // 20270102r — 🔄 자동 임시저장: 마지막으로 저장한 화면 지문 (루프에서 비교)
 
   function makeChar(key, x, y, scale, poseIdx) {
     var f = FRIEND_BY_KEY[key];
@@ -174,7 +192,7 @@
   function makeSticker(def, x, y) {
     return {
       id: S.nextId++, kind: 'sticker', key: def.id, cat: def.cat, img: def.img, ratio: def.ratio || 1,
-      name: '스티커', x: x, y: y, scale: 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE, phase: Math.random() * 6.283, zFront: 0,
+      name: T('stickerName'), x: x, y: y, scale: 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE, phase: Math.random() * 6.283, zFront: 0,
       rot: (Math.random() - 0.5) * 0.08
     };
   }
@@ -187,19 +205,26 @@
     var sc = clamp(258 / (PHOTO_W0 * r), 0.45, 1);
     return {
       id: S.nextId++, kind: 'photo', key: 'photo', img: src, ratio: r, hasAlpha: !!hasAlpha,
-      name: '내 사진', x: x, y: y, scale: sc, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE, phase: Math.random() * 6.283, zFront: 0,
+      name: T('photoName'), x: x, y: y, scale: sc, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE, phase: Math.random() * 6.283, zFront: 0,
       rot: (Math.random() - 0.5) * 0.06
     };
   }
 
   // 첫 화면 — 양모 정본 친구 2마리 + 말풍선 2개 (들어오자마자 노는 판)
+  // 20270102r — 기본 말풍선 2개도 지금 언어로 (한국어는 playdata 글씨 그대로)
+  var DEFAULT_BUBBLE_KEY = { '안녕! 같이 놀자!': 'def_b0', '메! 메! 퐁!': 'def_b1' };
+  function defaultBubbleOf(txt) {
+    if (!txt) return '';
+    var k = DEFAULT_BUBBLE_KEY[txt];
+    return k ? T(k) : txt;
+  }
   function initDefaultScene() {
     S.items = [];
     S.nextId = 1;
     D.defaultItems.forEach(function (d) {
       var it = makeChar(d.key, d.x, d.y, d.scale || 1, d.pose || 0);
       if (!it) return;
-      it.bubble = d.bubble || '';
+      it.bubble = defaultBubbleOf(d.bubble || '');
       S.items.push(it);
     });
   }
@@ -223,6 +248,12 @@
     renderAt(stageCtx, stageCv.width, stageCv.height, now - S.t0, { preview: true });
     syncAutoHighlight(now - S.t0);
     syncInlineBubblePos();          // 20270102q — 💬 인라인 말풍선 입력칸이 말풍선 자리를 실시간 따라간다
+    syncInlineCapPos();             // 20270102r — 📖 인라인 설명 입력칸이 자막 알약 자리를 실시간 따라간다 (글씨가 늘면 함께 커진다)
+    // 20270102r — 🔄 자동 임시저장: 화면 지문이 달라졌으면(드래그·크기·동작·말풍선·설명·배경·추가/삭제) 0.5초 뒤 조용히 저장
+    if (autoLastSig) {
+      var sg = liveSig();
+      if (sg !== autoLastSig) { autoLastSig = sg; scheduleAutosave(); }
+    }
     /* 20270102o — 4컷 슬롯 초록 테두리는 「지금 불러온(작업 중인) 칸」 표시로 고정 (무대가 바뀌어도 안 풀린다 → 다시 탭 = 덮어쓰기/비우기) */
     requestAnimationFrame(loop);
   }
@@ -607,7 +638,8 @@
       if (opts.preview && inlineEdit && b.id === inlineEdit.itemId) return;
       drawBubble(ctx, b);
     });
-    var cap = drawCaption(ctx);          // 20270102n — 📖 하단 2줄 설명(비면 null → 아무것도 안 그림)
+    // 20270102r — 📖 인라인으로 설명을 치는 중이면 캔버스 자막은 입력칸이 그 자리를 대신 그린다 (사진·영상 저장 렌더는 그대로)
+    var cap = (opts.preview && capEdit) ? null : drawCaption(ctx);          // 20270102n — 📖 하단 2줄 설명(비면 null → 아무것도 안 그림)
     ctx.restore();
     if (opts.preview) lastScene = { geom: geom, bubbles: bubbles, caption: cap };
     return { geom: geom, bubbles: bubbles, caption: cap };
@@ -678,6 +710,14 @@
       return;
     }
     if (pinch || ids.length > 1) return;      // 핀치 중 · 세 번째 손가락은 무시
+    // 20270102r — 📖 캔버스 맨 아래 2줄 설명 알약을 짧게 탭 → 그 자리에서 바로 설명 고치기 (자막이 가장 위에 그려지므로 먼저 본다)
+    var cb = lastScene.caption;
+    if (cb && p.x >= cb.x - 6 && p.x <= cb.x + cb.w + 6 && p.y >= cb.y - 6 && p.y <= cb.y + cb.h + 6) {
+      closeInlineBubble();
+      if (S.selId) deselect();
+      drag = { kind: 'caption', pointerId: e.pointerId, x0: p.x, y0: p.y, moved: false };
+      return;
+    }
     // 20270102q — 💬 이미 그려진 말풍선 박스(꼬리 포함)를 짧게 탭 → 그 자리에서 바로 글씨 편집 (끌면 주인 친구가 옮겨진다)
     var bb = hitBubbleAt(p);
     if (bb) {
@@ -726,6 +766,8 @@
     if (d.kind === 'empty' && !d.moved && pointerCount() === 0) deselect();
     // 20270102q — 💬 말풍선을 짧게 탭했으면(moved === false) 그 자리에서 바로 글씨 입력
     if (d.kind === 'bubble' && !d.moved && pointerCount() === 0 && S.items.indexOf(d.item) >= 0) openInlineBubble(d.item);
+    // 20270102r — 📖 설명 알약을 짧게 탭했으면 그 자리에서 바로 설명 입력
+    if (d.kind === 'caption' && !d.moved && pointerCount() === 0) openInlineCaption();
   }
   function endPointer(e) {
     var had = !!pointers[e.pointerId];
@@ -807,7 +849,7 @@
     it.bubbleFont = key;          // ★ 이 아이템(말풍선)만 바뀐다 — 다른 말풍선은 그대로
     refreshStyleChips();
     loadItemFont(it);
-    toast('글씨 ' + fontDefOf(key).label + '!');
+    toast(T('toastFont', { v: T('font_' + fontDefOf(key).key) }));
   }
   function setBubbleSize(i) {
     var it = selectedItem();
@@ -817,7 +859,7 @@
     it.bubbleSize = i;            // ★ 이 아이템(말풍선)만 바뀐다
     refreshStyleChips();
     loadItemFont(it);
-    toast('글씨 ' + sizeStepOf(i).label + '!');
+    toast(T('toastSize', { v: T('sz_' + sizeStepOf(i).key) }));
   }
   function buildStyleChips() {
     if (elFontChips) {
@@ -827,20 +869,26 @@
         b.type = 'button';
         b.className = 'pb-chip pb-fontchip';
         b.setAttribute('data-font', fd.key);
-        b.setAttribute('aria-label', '말풍선 글씨 ' + fd.label);
-        b.setAttribute('title', fd.label);
+        var fl = T('font_' + fd.key);
+        b.setAttribute('aria-label', T('ariaBubbleFont', { v: fl }));
+        b.setAttribute('title', fl);
         b.style.fontFamily = fd.stack;
         b.style.fontWeight = String(fd.weight);
-        b.textContent = fd.label;
+        b.textContent = fl;
         b.addEventListener('click', function () { setBubbleFont(fd.key); });
         elFontChips.appendChild(b);
       });
     }
-    if (elSizeChips) Array.prototype.forEach.call(elSizeChips.children, function (b) {
-      b.addEventListener('click', function () { setBubbleSize(parseInt(b.getAttribute('data-fsize'), 10)); });
-    });
+    // 20270102r — 크기 칩(A−/A/A＋) 클릭 연결은 딱 한 번만 (언어가 바뀌어 buildStyleChips 가 다시 불려도 리스너 중복 0)
+    if (elSizeChips && !styleChipsBound) {
+      styleChipsBound = true;
+      Array.prototype.forEach.call(elSizeChips.children, function (b) {
+        b.addEventListener('click', function () { setBubbleSize(parseInt(b.getAttribute('data-fsize'), 10)); });
+      });
+    }
     refreshStyleChips();
   }
+  var styleChipsBound = false;
 
   // PC 마우스 휠로도 칩 줄을 좌우로 넘길 수 있게 (가로로 넘칠 때만 · 세로 스크롤은 그대로)
   [elPoseChips, elBubbleChips].forEach(function (row) {
@@ -873,7 +921,7 @@
   function buildEditStrip() {
     var it = selectedItem();
     if (!it) return;
-    elEditName.textContent = it.kind === 'char' ? it.name : (it.kind === 'photo' ? '내 사진' : '스티커');
+    elEditName.textContent = it.kind === 'char' ? frNameOf(it) : (it.kind === 'photo' ? T('photoName') : T('stickerName'));
     var slim = scaleLimitsOf(it);
     elRange.min = slim[0];
     elRange.max = slim[1];
@@ -885,7 +933,7 @@
       poseChipIdx(it).forEach(function (pi) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'pb-chip'; b.setAttribute('data-pose', String(pi));
-        b.textContent = it.poses[pi].label;
+        b.textContent = (I18N && I18N.poseName) ? I18N.poseName(it.poses[pi].label) : it.poses[pi].label;   // 20270102r — 동작 이름도 지금 언어로
         b.setAttribute('aria-pressed', String(!it.auto && it.poseIdx === pi));
         b.addEventListener('click', function () {
           if (it.auto) { it.auto = false; it.poseIdx = pi; }
@@ -900,7 +948,7 @@
     }
     elBubbleIn.value = it.bubble || '';
     elBubbleChips.innerHTML = '';
-    D.bubbleChips.forEach(function (txt) {
+    bubbleChipsNow().forEach(function (txt) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pb-chip'; b.textContent = txt;
       b.addEventListener('click', function () {
@@ -988,7 +1036,7 @@
     var i = S.items.indexOf(it);
     if (i >= 0) S.items.splice(i, 1);
     deselect();
-    toast('지웠어요!');
+    toast(T('toastDeleted'));
     return true;
   }
   $('pb-del').addEventListener('click', function () { deleteSelectedItem(); });
@@ -1026,7 +1074,8 @@
     if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
       var lm = document.getElementById('lang-menu');
       if (lm && !lm.hidden) return;                      // 언어 메뉴가 열려 있으면 헤더 스크립트가 먼저 닫는다
-      if (!(S.sheet || S.selId || (elSlotBar && !elSlotBar.hidden))) return;
+      // 20270102r — 📖 설명 인라인 입력 중(capEdit)에도 Esc = blur→닫힘 (선택된 아이템이 없어도 닫힌다)
+      if (!(S.sheet || S.selId || capEdit || (elSlotBar && !elSlotBar.hidden))) return;
       if (typing && ae && ae.blur) { try { ae.blur(); } catch (err) { /* noop */ } }
       if (closeLayerByKey()) e.preventDefault();
       return;
@@ -1101,15 +1150,23 @@
     s.borderWidth = Math.max(2, 4 * k).toFixed(1) + 'px';
     inlineEdit.geom = { l: Math.round(g.l), t: Math.round(g.t), w: Math.round(g.w), h: Math.round(g.h) };
   }
-  // 모바일 키보드가 올라와도 입력칸이 가리지 않게 (보이는 화면 밖으로 밀렸을 때만 살짝 스크롤)
-  function ensureInlineVisible() {
-    if (!inlineEdit || !elInline || elInline.hidden) return;
-    var r = elInline.getBoundingClientRect();
+  // 모바일 키보드가 올라와도 입력칸이 가리지 않게 (보이는 화면 밖으로 밀렸을 때만 살짝 스크롤) — 말풍선·설명 공용
+  function ensureElVisible(el) {
+    if (!el || el.hidden) return;
+    var r = el.getBoundingClientRect();
     var vv = window.visualViewport;
     var topEdge = vv ? vv.offsetTop : 0;
     var botEdge = vv ? (vv.offsetTop + vv.height) : window.innerHeight;
     if (r.top < topEdge + 8) window.scrollBy(0, r.top - topEdge - 8);
     else if (r.bottom > botEdge - 8) window.scrollBy(0, Math.min(r.bottom - botEdge + 8, r.top - topEdge - 8));
+  }
+  function ensureInlineVisible() {
+    if (!inlineEdit || !elInline || elInline.hidden) return;
+    ensureElVisible(elInline);
+  }
+  function ensureInlineCapVisible() {
+    if (!capEdit || !elCapFloat || elCapFloat.hidden) return;
+    ensureElVisible(elCapFloat);
   }
   function openInlineBubble(item) {
     if (!elInline || !item || S.items.indexOf(item) < 0) return;
@@ -1152,7 +1209,93 @@
   }, true);
   if (window.visualViewport) {
     try { window.visualViewport.addEventListener('resize', ensureInlineVisible); } catch (e3) { /* noop */ }
+    try { window.visualViewport.addEventListener('resize', ensureInlineCapVisible); } catch (e4) { /* noop */ }
   }
+
+  // ---------- 6-D. 20270102r · 📖 캔버스 맨 아래 2줄 설명(동화책) 직접 탭 → 그 자리 인라인 입력 (0원) ----------
+  //   · 캔버스에 그려진 설명 알약(lastScene.caption)을 짧게 탭(moved === false) → 자막과 같은 자리·같은 크림 알약·같은 Jua 글씨의 <textarea> 가 떠서 즉시 포커스(커서 끝)
+  //   · 타이핑할 때마다 S.caption 실시간 반영 (캔버스 자막은 입력칸이 대신 그린다 · 사진·영상 저장은 그대로 자막 렌더)
+  //   · 줄당 28자 · 최대 2줄 (붙여넣기·오버플로 자동 정리) · 글씨가 길어지면 입력칸도 자막 알약처럼 함께 커진다
+  //   · Enter: 아직 한 줄이고 글씨가 있으면 줄바꿈 추가(둘째 줄로) · 이미 두 줄이면 확정 닫힘 · 바깥 탭 · blur = 확정 · Esc = 기존 6-B 로직으로 blur→닫힘
+  //   · [저장] 시트의 #pb-cap-1 / #pb-cap-2 와 실시간 양방향 동기화 · 입력칸 안 Delete/Backspace 는 글자만 지운다 (6-B 보호 그대로)
+  var elCapFloat = $('pb-cap-float');
+  var capEdit = null;             // { geom } — 설명 인라인 입력 중일 때만
+  function capSanitize(v) {
+    var lines = String(v == null ? '' : v).replace(/\r/g, '').split('\n').slice(0, 2).map(function (x) { return x.slice(0, CAP_MAX_LINE); });
+    return lines.join('\n');
+  }
+  // [저장] 시트의 두 입력칸(#pb-cap-1/2)과 맞추기 (시트가 아직 안 만들어졌으면 capIn1·capIn2 가 null → 아무것도 안 함)
+  function syncCapSheetInputs() {
+    var ln = captionLinesOf(S.caption);
+    if (capIn1) capIn1.value = ln[0] || '';
+    if (capIn2) capIn2.value = ln[1] || '';
+    if (typeof refreshCaptionCount === 'function') refreshCaptionCount();
+  }
+  function syncInlineCapPos() {
+    if (!capEdit || !elCapFloat || elCapFloat.hidden) return;
+    var c = layoutCaption(S.caption);
+    var cv = stageCv.getBoundingClientRect();
+    var wr = (stageWrap || stageCv).getBoundingClientRect();
+    var k = cv.width / SW;
+    if (!k) return;
+    var fs = c ? c.fs : CAP_SIZES[CAP_SIZES.length - 1];
+    var lineh = Math.round(fs * 1.24), padx = Math.round(fs * 0.82), pady = Math.round(fs * 0.42);
+    var w = c ? c.w : Math.round(fs * 0.82 * 2 + fs * 6), h = c ? c.h : (lineh + pady * 2);
+    var x = c ? c.x : Math.round((SW - w) / 2), y = c ? c.y : Math.round(SH - CAP_BOTTOM - h);
+    var s = elCapFloat.style;
+    s.left = ((cv.left - wr.left) + x * k).toFixed(1) + 'px';
+    s.top = ((cv.top - wr.top) + y * k).toFixed(1) + 'px';
+    s.width = (w * k).toFixed(1) + 'px';
+    s.height = (h * k).toFixed(1) + 'px';
+    s.fontSize = Math.max(11, fs * k).toFixed(1) + 'px';
+    s.lineHeight = (lineh * k).toFixed(1) + 'px';
+    s.borderRadius = (Math.min(28, h / 2) * k).toFixed(1) + 'px';
+    s.borderWidth = Math.max(2, 3.5 * k).toFixed(1) + 'px';
+    s.paddingLeft = s.paddingRight = Math.max(4, padx * k - Math.max(2, 3.5 * k)).toFixed(1) + 'px';
+    s.paddingTop = s.paddingBottom = Math.max(2, pady * k - Math.max(2, 3.5 * k)).toFixed(1) + 'px';
+    capEdit.geom = { l: Math.round(x), t: Math.round(y), w: Math.round(w), h: Math.round(h) };
+  }
+  function openInlineCaption() {
+    if (!elCapFloat) return;
+    closeInlineBubble();
+    closeInlineCaption();
+    capEdit = { geom: null };
+    elCapFloat.value = String(S.caption || '').replace(/\r/g, '');
+    elCapFloat.hidden = false;
+    syncInlineCapPos();
+    try { elCapFloat.focus({ preventScroll: true }); } catch (e0) { try { elCapFloat.focus(); } catch (e1) { /* noop */ } }
+    var n = elCapFloat.value.length;
+    try { elCapFloat.setSelectionRange(n, n); } catch (e2) { /* noop */ }
+    setTimeout(ensureInlineCapVisible, 80);
+  }
+  function closeInlineCaption() {
+    if (!capEdit) return;
+    capEdit = null;
+    if (elCapFloat) { elCapFloat.hidden = true; elCapFloat.value = ''; }
+    syncCapSheetInputs();
+  }
+  if (elCapFloat) {
+    elCapFloat.addEventListener('input', function () {
+      var v = capSanitize(elCapFloat.value);
+      if (v !== elCapFloat.value) elCapFloat.value = v;
+      if (S.caption !== v) { S.caption = v; loadCaptionFont(); }
+      syncCapSheetInputs();
+    });
+    elCapFloat.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229) return;             // 한글 조합 중 Enter 는 조합 확정용
+      if (e.key === 'Enter') {
+        var v = elCapFloat.value;
+        if (v.indexOf('\n') < 0 && v.trim()) return;              // 첫 줄 → 둘째 줄로 줄바꿈 (기본 동작)
+        e.preventDefault(); closeInlineCaption();                 // 둘째 줄에서 Enter = 확정 닫힘
+      }
+    });
+    elCapFloat.addEventListener('blur', function () { closeInlineCaption(); });   // blur·바깥 탭 = 확정 닫힘
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (!capEdit) return;
+    if (e.target === elCapFloat) return;
+    closeInlineCaption();
+  }, true);
 
   // ---------- 7. 아이템 추가 ----------
   var SLOTS = [[300, 658], [660, 662], [480, 700], [140, 700], [820, 700], [480, 545], [185, 560], [775, 560]];
@@ -1169,7 +1312,7 @@
     return [200 + Math.random() * 560, 560 + Math.random() * 120];
   }
   function addFriend(key) {
-    if (S.items.length >= MAX_ITEMS) { toast('친구가 너무 많아요! 하나 지우고 또 넣어요'); return; }
+    if (S.items.length >= MAX_ITEMS) { toast(T('toastFriendMax')); return; }
     var f = FRIEND_BY_KEY[key];
     if (!f) return;
     var slot = freeSlot();
@@ -1177,10 +1320,10 @@
     S.items.push(it);
     f.poses.forEach(function (p) { getImg(p.src); });
     selectItem(it.id);
-    toast(f.name + ' 왔어요!');
+    toast(T('toastFriendCame', { name: frNameOf(f) }));
   }
   function addSticker(def) {
-    if (S.items.length >= MAX_ITEMS) { toast('아이템이 너무 많아요! 하나 지우고 또 넣어요'); return; }
+    if (S.items.length >= MAX_ITEMS) { toast(T('toastItemMax')); return; }
     var n = S.items.length;
     var x = clamp(480 + ((n % 3) - 1) * 70 + (Math.random() - 0.5) * 30, 120, SW - 120);
     var y = clamp(360 + (n % 2 ? 40 : -30) + (Math.random() - 0.5) * 30, 150, SH - 120);
@@ -1188,7 +1331,7 @@
     S.items.push(it);
     getImg(it.img);
     selectItem(it.id);
-    toast('스티커 붙었어요!');
+    toast(T('toastStickerAdded'));
   }
 
   // 📷 친구를 골라요 시트의 「📷 사진 넣기」 — 기기 사진 한 장을 무대 위 사진 아이템으로
@@ -1207,8 +1350,8 @@
     } catch (e) { return false; }
   }
   function addPhotoFile(file) {
-    if (!file || !/^image\//.test(file.type || '')) { toast('사진 파일만 넣을 수 있어요'); return; }
-    if (S.items.length >= MAX_ITEMS) { toast('아이템이 너무 많아요! 하나 지우고 또 넣어요'); return; }
+    if (!file || !/^image\//.test(file.type || '')) { toast(T('toastPhotoOnly')); return; }
+    if (S.items.length >= MAX_ITEMS) { toast(T('toastItemMax')); return; }
     var url = URL.createObjectURL(file);
     var im = new Image();
     im.onload = function () {
@@ -1221,9 +1364,9 @@
       S.items.push(it);
       getImg(url);
       selectItem(it.id);
-      toast(hasAlpha ? '투명 이미지를 넣었어요! 📷' : '사진을 넣었어요! 📷');
+      toast(hasAlpha ? T('toastPhotoAlpha') : T('toastPhotoAdded'));
     };
-    im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } toast('사진을 열지 못했어요'); };
+    im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } toast(T('toastPhotoFail')); };
     im.src = url;
   }
   var photoItemInput = $('pb-photo-item-input');
@@ -1276,20 +1419,22 @@
   });
 
   function chipHtml(f, cls) {
-    return '<button type="button" class="pb-fchip ' + (cls || '') + '" data-fkey="' + esc(f.key) + '" aria-label="' + esc(f.name) + ' 붙이기">' +
+    var nm = frNameOf(f);
+    return '<button type="button" class="pb-fchip ' + (cls || '') + '" data-fkey="' + esc(f.key) + '" aria-label="' + esc(T('friendAddAria', { name: nm })) + '">' +
       '<span class="face"><img src="' + esc(f.face) + '" alt="" loading="lazy" decoding="async"></span>' +
-      '<span class="nm">' + esc(f.name) + '</span></button>';
+      '<span class="nm">' + esc(nm) + '</span></button>';
   }
 
   function buildBgSheet() {
-    elSheetTitle.textContent = '배경을 골라요';
+    elSheetTitle.textContent = T('sheetBgTitle');
     var html = '<div class="pb-bggrid">';
     D.backgrounds.forEach(function (b) {
       var on = (!S.customBg && b.key === S.bgKey) ? 'true' : 'false';
-      html += '<button type="button" class="pb-bgtile" data-bgkey="' + esc(b.key) + '" aria-pressed="' + on + '" aria-label="' + esc(b.name) + '">' +
+      var bn = bgNameOf(b);
+      html += '<button type="button" class="pb-bgtile" data-bgkey="' + esc(b.key) + '" aria-pressed="' + on + '" aria-label="' + esc(bn) + '">' +
         (b.isNew ? '<span class="new">NEW</span>' : '') +
         '<img src="' + esc(b.thumb) + '" alt="" loading="lazy" decoding="async">' +
-        '<span class="nm">' + esc(b.name) + '</span></button>';
+        '<span class="nm">' + esc(bn) + '</span></button>';
     });
     html += '</div>';
     /* 20270102f — 「 내 사진으로 배경」 버튼은 시트 헤더의 「📷 사진 넣기」로 이동 (중복 없음) */
@@ -1301,7 +1446,7 @@
         S.customBg = null;
         getImg(BG_BY_KEY[S.bgKey].bg);
         elSheetBody.querySelectorAll('.pb-bgtile').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        toast(BG_BY_KEY[S.bgKey].name + ' 배경!');
+        toast(T('toastBg', { name: bgNameOf(BG_BY_KEY[S.bgKey]) }));
       });
     });
   }
@@ -1315,22 +1460,22 @@
     im.onload = function () {
       S.customBg = im;
       closeSheet();
-      toast('내 사진이 배경이 됐어요!');
+      toast(T('toastBgCustom'));
     };
-    im.onerror = function () { toast('사진을 열지 못했어요'); };
+    im.onerror = function () { toast(T('toastPhotoFail')); };
     im.src = url;
   });
 
   function buildFriendSheet() {
-    elSheetTitle.textContent = '친구를 골라요';
+    elSheetTitle.textContent = T('sheetFriendTitle');
     /* 20270102e — 접기/아코디언 없이 분류 섹션을 위에서 아래로 전부 펼쳐 보여준다 (대표 친구 맨 위 → 분류별 소제목 + 그리드) */
-    var html = '<div class="pb-sec-lbl">대표 친구 — 양모 정본</div><div class="pb-frow">';
+    var html = '<div class="pb-sec-lbl">' + esc(T('featLbl')) + '</div><div class="pb-frow">';
     D.featured.forEach(function (k) { if (FRIEND_BY_KEY[k]) html += chipHtml(FRIEND_BY_KEY[k]); });
     html += '</div>';
     D.tabs.forEach(function (t) {
       var list = D.friends.filter(function (f) { return f.tab === t.key; });
       if (!list.length) return;
-      html += '<div class="pb-fsec"><div class="pb-tabhead">' + esc(t.label) + ' (' + list.length + ')</div><div class="pb-fgrid">';
+      html += '<div class="pb-fsec"><div class="pb-tabhead">' + esc(tabLabelOf(t)) + ' (' + list.length + ')</div><div class="pb-fgrid">';
       list.forEach(function (f) { html += chipHtml(f); });
       html += '</div></div>';
     });
@@ -1342,15 +1487,15 @@
   }
 
   function buildStickerSheet() {
-    elSheetTitle.textContent = '스티커를 붙여요';
+    elSheetTitle.textContent = T('sheetStickerTitle');
     var html = '<div class="pb-tabs" role="tablist">';
     D.stickerTabs.forEach(function (t) {
       html += '<button type="button" class="pb-tab" role="tab" data-stab="' + t.key + '" aria-selected="' + String(S.stickerTab === t.key) + '">' +
-        esc(t.label) + ' ' + D.stickers[t.key].length + '</button>';
+        esc(stabLabelOf(t)) + ' ' + D.stickers[t.key].length + '</button>';
     });
     html += '</div><div class="pb-stgrid">';
     D.stickers[S.stickerTab].forEach(function (st, i) {
-      html += '<button type="button" class="pb-stcell" data-stidx="' + i + '" aria-label="스티커 붙이기"><img src="' + esc(st.img) + '" alt="" loading="lazy" decoding="async"></button>';
+      html += '<button type="button" class="pb-stcell" data-stidx="' + i + '" aria-label="' + esc(T('stickerAddAria')) + '"><img src="' + esc(st.img) + '" alt="" loading="lazy" decoding="async"></button>';
     });
     html += '</div>';
     elSheetBody.innerHTML = html;
@@ -1385,7 +1530,10 @@
   }
   function applyCaptionInputs() {
     var next = captionTextOf(capIn1 ? capIn1.value : '', capIn2 ? capIn2.value : '');
-    if (next !== S.caption) { S.caption = next; loadCaptionFont(); }
+    if (next !== S.caption) {
+      S.caption = next; loadCaptionFont();
+      if (capEdit && elCapFloat && elCapFloat.value !== next) elCapFloat.value = next;   // 20270102r — 인라인 설명 입력칸과 양방향 동기화
+    }
     refreshCaptionCount();
   }
   // 붙여넣기 — 두 줄이면 두 칸에 나눠 담고 · 한 줄이 28자를 넘으면 둘째 줄로 넘긴다
@@ -1412,23 +1560,23 @@
   }
 
   function buildSaveSheet() {
-    elSheetTitle.textContent = '저장하기';
+    elSheetTitle.textContent = T('sheetSaveTitle');
     elSheetBody.innerHTML =
-      '<button type="button" class="pb-save-big" id="pb-save-photo"><span aria-hidden="true">📸</span><span>사진 저장</span></button>' +
-      '<button type="button" class="pb-save-sm" id="pb-save-video"><span aria-hidden="true">🎬</span><span>동영상 저장 (7초)</span></button>' +
+      '<button type="button" class="pb-save-big" id="pb-save-photo"><span aria-hidden="true">📸</span><span>' + esc(T('savePhoto')) + '</span></button>' +
+      '<button type="button" class="pb-save-sm" id="pb-save-video"><span aria-hidden="true">🎬</span><span>' + esc(T('saveVideo')) + '</span></button>' +
       /* 20270102i — 4컷 장면 저장 슬롯에 보관 (빈 칸 있으면 바로 그 칸 · 꽉 찼으면 번호 고르기 1~4) */
-      '<button type="button" class="pb-save-sm pb-save-slot" id="pb-save-slot"><span aria-hidden="true">📌</span><span>장면 1~4번에 보관</span></button>' +
+      '<button type="button" class="pb-save-sm pb-save-slot" id="pb-save-slot"><span aria-hidden="true">📌</span><span>' + esc(T('saveSlot')) + '</span></button>' +
       '<div class="pb-save-slotpick" id="pb-save-slotpick" hidden></div>' +
       /* 20270102n — 📖 아래 설명(동화책 나레이션 2줄): 비워 두면 캔버스 0px · 적은 만큼만 캔버스 맨 아래 자막 */
       '<div class="pb-cap" id="pb-cap">' +
-        '<div class="pb-cap-head"><span class="pb-cap-lbl"><span aria-hidden="true">📖</span> 아래 설명 <span class="pb-cap-sub">동화책 2줄</span></span><span class="pb-cap-count" id="pb-cap-count"></span></div>' +
-        '<input class="pb-cap-in" id="pb-cap-1" type="text" maxlength="28" placeholder="예: 별빛 기차역에서 친구를 기다려요!" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="아래 설명 첫째 줄">' +
-        '<input class="pb-cap-in" id="pb-cap-2" type="text" maxlength="28" placeholder="둘째 줄 (비워도 돼요)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="아래 설명 둘째 줄">' +
+        '<div class="pb-cap-head"><span class="pb-cap-lbl"><span aria-hidden="true">📖</span> ' + esc(T('capLbl')) + ' <span class="pb-cap-sub">' + esc(T('capSub')) + '</span></span><span class="pb-cap-count" id="pb-cap-count"></span></div>' +
+        '<input class="pb-cap-in" id="pb-cap-1" type="text" maxlength="28" placeholder="' + esc(T('capPh1')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="' + esc(T('capAria1')) + '">' +
+        '<input class="pb-cap-in" id="pb-cap-2" type="text" maxlength="28" placeholder="' + esc(T('capPh2')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="' + esc(T('capAria2')) + '">' +
       '</div>' +
       '<div class="pb-progress" id="pb-progress" hidden><i id="pb-progress-fill"></i></div>' +
       '<div class="pb-progress-txt" id="pb-progress-txt"></div>' +
       '<div class="pb-save-status" id="pb-save-status" role="status" aria-live="polite"></div>' +
-      '<p class="pb-save-note">사진은 1280×960 PNG · 동영상은 7초(720×540, 소리 포함)<br>전부 기기 안에서 만들어요 · 무료</p>';
+      '<p class="pb-save-note">' + T('saveNote') + '</p>';
     $('pb-save-photo').addEventListener('click', function () { if (window.PBSave) window.PBSave.photo(); });
     $('pb-save-video').addEventListener('click', function () { if (window.PBSave) window.PBSave.video(); });
     var bslot = $('pb-save-slot');
@@ -1615,22 +1763,17 @@
           var next = slots.slice(); next[idx] = e2;
           return shrinkAll(next, SLOT_LV[2]).then(function (shrunk) {
             if (persistSlots(shrunk)) { slots = shrunk; onSlotStored(idx); return true; }
-            toast('저장 공간이 부족해요 — 다른 칸을 지우고 다시 눌러 주세요');
+            toast(T('toastSlotSpace'));
             return false;
           });
         });
       });
-    }).catch(function () { toast('장면을 보관하지 못했어요'); return false; })
+    }).catch(function () { toast(T('toastSlotFail')); return false; })
       .then(function (ok) { slotBusy = false; return ok; });
   }
 
-  // 저장된 칸의 장면을 무대로 즉시 복원 (배경·아이템·포즈·말풍선·글씨체·크기·쌓임 순서 100%)
-  function restoreSlot(idx) {
-    var s = slots[idx];
-    if (!s || !s.scene) return false;
-    var sc = s.scene;
-    hideSlotBar();
-    closeSheet();
+  // 20270102r — 장면(scene) 하나를 무대 상태로 되돌린다 (4컷 슬롯 복원 · 🔄 자동 임시저장 복원 공용)
+  function applyScene(sc) {
     var items = [], zmax = 0;
     (sc.items || []).forEach(function (o) {
       if (!o || !o.kind) return;
@@ -1644,13 +1787,13 @@
         f.poses.forEach(function (p) { getImg(p.src); });
       } else if (o.kind === 'sticker') {
         if (!o.img) return;
-        it = { id: 0, kind: 'sticker', key: o.key, cat: o.cat || '', img: o.img, ratio: o.ratio || 1, name: o.name || '스티커',
+        it = { id: 0, kind: 'sticker', key: o.key, cat: o.cat || '', img: o.img, ratio: o.ratio || 1, name: o.name || T('stickerName'),
           x: o.x, y: o.y, scale: o.scale || 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE,
           phase: typeof o.phase === 'number' ? o.phase : 0, zFront: 0, rot: typeof o.rot === 'number' ? o.rot : 0 };
         getImg(it.img);
       } else if (o.kind === 'photo') {
         if (!o.img) return;
-        it = { id: 0, kind: 'photo', key: 'photo', img: o.img, ratio: o.ratio || 1, hasAlpha: !!o.hasAlpha, name: '내 사진',
+        it = { id: 0, kind: 'photo', key: 'photo', img: o.img, ratio: o.ratio || 1, hasAlpha: !!o.hasAlpha, name: T('photoName'),
           x: o.x, y: o.y, scale: o.scale || 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE,
           phase: typeof o.phase === 'number' ? o.phase : 0, zFront: 0, rot: typeof o.rot === 'number' ? o.rot : 0 };
         getImg(it.img);
@@ -1683,22 +1826,32 @@
     loadAllItemFonts();
     elEdit.hidden = true; elBtns.hidden = false; elHint.hidden = false;
     if (elSlots) elSlots.hidden = false;
+    return true;
+  }
+
+  // 저장된 칸의 장면을 무대로 즉시 복원 (배경·아이템·포즈·말풍선·글씨체·크기·쌓임 순서 100%)
+  function restoreSlot(idx) {
+    var s = slots[idx];
+    if (!s || !s.scene) return false;
+    hideSlotBar();
+    closeSheet();
+    if (!applyScene(s.scene)) return false;
     slotActive = idx;
     renderSlots();
     renderAt(stageCtx, stageCv.width, stageCv.height, performance.now() - S.t0, { preview: true });
-    toast((idx + 1) + '번 장면 불러왔어요!');
+    toast(T('toastSlotLoaded', { n: idx + 1 }));
     return true;
   }
 
   function deleteSlot(idx) {
     if (!slots[idx]) return false;
     var next = slots.slice(); next[idx] = null;
-    if (!persistSlots(next)) { toast('지우지 못했어요 — 잠시 뒤 다시 눌러 주세요'); return false; }
+    if (!persistSlots(next)) { toast(T('toastSlotDelFail')); return false; }
     slots = next;
     if (slotActive === idx) slotActive = null;
     hideSlotBar();
     renderSlots();
-    toast((idx + 1) + '번 칸을 비웠어요!');
+    toast(T('toastSlotCleared', { n: idx + 1 }));
     return true;
   }
 
@@ -1730,21 +1883,26 @@
     if (!elQuick) return;
     var activeIdx = (slotActive != null && slots[slotActive]) ? slotActive : -1;   // 지금 열린(작업 중) 칸
     var target = quickSaveTarget();
-    elQuick.textContent = activeIdx >= 0 ? ('📌 ' + (activeIdx + 1) + '번 칸에 저장') : '📌 장면에 저장';
-    elQuick.setAttribute('aria-label', activeIdx >= 0 ? ((activeIdx + 1) + '번 칸에 지금 장면을 저장') : (target >= 0 ? '지금 장면을 4컷 칸에 저장' : '4컷 칸이 다 찼어요 — 덮어쓸 칸을 먼저 눌러 주세요'));
+    elQuick.textContent = activeIdx >= 0 ? T('quickSaveN', { n: activeIdx + 1 }) : T('quickSave');
+    elQuick.setAttribute('aria-label', activeIdx >= 0 ? T('quickSaveAriaN', { n: activeIdx + 1 }) : (target >= 0 ? T('quickSaveAria') : T('quickSaveAriaFull')));
     elQuick.classList.toggle('is-over', activeIdx >= 0);
   }
-  if (elQuick) elQuick.addEventListener('click', function () {
-    if (slotBusy) { toast('잠깐만요 — 담고 있어요'); return; }
+  // 20270102r — 1탭 저장 동작 하나로: 📌 저장 알약(#pb-quicksave) 과 🖥️ 캔버스 오른쪽 아래 💾(#pb-fast-save) 가 같은 함수를 쓴다
+  //   · 열린 칸(초록 테두리)이 있으면 그 칸에 덮어쓰기 · 없으면 다음 빈 칸 · 4칸이 다 찼으면 「덮어쓸 칸을 먼저 눌러 주세요」 토스트
+  function quickSaveNow() {
+    if (slotBusy) { toast(T('toastSlotBusy')); return; }
     var idx = quickSaveTarget();
-    if (idx < 0) { toast('덮어쓸 칸(1~4)을 먼저 눌러 주세요!'); return; }
+    if (idx < 0) { toast(T('toastSlotPick')); return; }
     var overwrite = (slotActive === idx);
     hideSlotBar();
     storeSlot(idx).then(function (ok) {
       if (!ok) return;
-      toast(overwrite ? ((idx + 1) + '번 칸에 덮어썼어요!') : ((idx + 1) + '번 칸에 저장했어요!'));
+      toast(overwrite ? T('toastSlotOverwritten', { n: idx + 1 }) : T('toastSlotSaved', { n: idx + 1 }));
     });
-  });
+  }
+  if (elQuick) elQuick.addEventListener('click', quickSaveNow);
+  var elFast = $('pb-fast-save');       // 20270102r — 💾 캔버스 오른쪽 아래 1탭 저장 버튼 (DOM 오버레이 → 사진·영상 저장에 절대 안 찍힌다)
+  if (elFast) elFast.addEventListener('click', function (e) { e.preventDefault(); quickSaveNow(); });
 
   function renderSlots() {
     if (!elSlots) return;
@@ -1759,11 +1917,11 @@
       if (s) {
         if (thumb.getAttribute('src') !== s.thumb) thumb.src = s.thumb;
         thumb.hidden = false;
-        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 누르면 불러오고, 지금 불러온 칸이면 덮어쓰기·비우기');
+        if (hit) hit.setAttribute('aria-label', T('slotAriaFilled', { n: n }));
       } else {
         thumb.hidden = true;
         thumb.removeAttribute('src');
-        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 빈 칸, 누르면 지금 장면을 저장해요');
+        if (hit) hit.setAttribute('aria-label', T('slotAriaEmpty', { n: n }));
       }
     }
     paintActive();
@@ -1775,7 +1933,7 @@
     if (!elSlotBar) return;
     slotBarIdx = i;
     var t = $('pb-slotbar-t');
-    if (t) t.textContent = (i + 1) + '번 장면';
+    if (t) t.textContent = T('slotbarT', { n: i + 1 });
     elSlotBar.hidden = false;
     if (elApp) elApp.classList.add('slotbar-open');
     if (slotBarTimer) clearTimeout(slotBarTimer);
@@ -1789,11 +1947,11 @@
   }
 
   function onSlotTap(i) {
-    if (slotBusy) { toast('잠깐만요 — 담고 있어요'); return; }
+    if (slotBusy) { toast(T('toastSlotBusy')); return; }
     var s = slots[i];
     if (!s) {                                   // 빈 칸(＋) → 지금 장면을 이 칸에 즉시 저장
       hideSlotBar();
-      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 저장했어요!'); });
+      storeSlot(i).then(function (ok) { if (ok) toast(T('toastSlotSaved', { n: i + 1 })); });
       return;
     }
     if (slotActive === i) {                     // 지금 불러온(초록 테두리) 칸 → 다시 탭 = 덮어쓰기/비우기 바 (다시 탭하면 닫기)
@@ -1811,8 +1969,8 @@
     if (i >= 0) {
       storeSlot(i).then(function (ok) {
         if (!ok) return;
-        if (window.PB.setSaveStatus) window.PB.setSaveStatus((i + 1) + '번 칸에 장면을 보관했어요! 🎞️', false);
-        toast((i + 1) + '번 칸에 장면을 보관했어요! 🎞️');
+        if (window.PB.setSaveStatus) window.PB.setSaveStatus(T('toastSlotKept', { n: i + 1 }), false);
+        toast(T('toastSlotKept', { n: i + 1 }));
       });
       return;
     }
@@ -1829,14 +1987,14 @@
       })(k);
     }
     pick.hidden = false;
-    if (window.PB.setSaveStatus) window.PB.setSaveStatus('4칸이 다 찼어요 — 바꿀 번호를 골라요', false);
+    if (window.PB.setSaveStatus) window.PB.setSaveStatus(T('statusSlotFull'), false);
   }
   function overwriteFromSheet(n) {
     var pick = $('pb-save-slotpick'); if (pick) pick.hidden = true;
     storeSlot(n).then(function (ok) {
       if (!ok) return;
-      if (window.PB.setSaveStatus) window.PB.setSaveStatus((n + 1) + '번 칸의 장면을 바꿨어요! 🎞️', false);
-      toast((n + 1) + '번 장면을 바꿨어요!');
+      if (window.PB.setSaveStatus) window.PB.setSaveStatus(T('statusSlotChanged', { n: n + 1 }), false);
+      toast(T('toastSlotChanged', { n: n + 1 }));
     });
   }
 
@@ -1871,7 +2029,7 @@
     $('pb-slotbar-ov').addEventListener('click', function () {
       var i = slotBarIdx; hideSlotBar();
       if (i == null) return;
-      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 덮어썼어요!'); });
+      storeSlot(i).then(function (ok) { if (ok) toast(T('toastSlotOverwritten', { n: i + 1 })); });
     });
     $('pb-slotbar-del').addEventListener('click', function () { if (slotBarIdx != null) deleteSlot(slotBarIdx); });
   }
@@ -1883,6 +2041,56 @@
     if (slotBarIdx != null) { var ab = slotBoxEl(slotBarIdx); if (ab && ab.contains(t)) return; }
     hideSlotBar();
   }, true);
+
+  // ---------- 8-C. 20270102r · 🔄 자동 임시저장 (oddling_play_autosave_v1) ----------
+  //   · 배경·아이템·말풍선·글씨체·크기·하단 2줄 설명 — 화면 지문(liveSig)이 달라지면 0.5초 뒤 localStorage 에 조용히 저장 (드래그 중엔 계속 미뤄지고 손을 떼면 저장)
+  //   · 다음 방문·새로고침 때 마지막 작업 화면 그대로 자동 복원 (boot 에서 applyScene) · 4컷 슬롯(oddling_play_slots_v1)과 따로 논다
+  //   · 사진은 640px 로 낮춰 저장 · QuotaExceededError 나면 더 작게 다시 인코딩해 한 번 더 시도 → 그래도 안 되면 조용히 포기 (앱 동작엔 영향 0)
+  var AUTOSAVE_KEY = 'oddling_play_autosave_v1';
+  var AUTOSAVE_LV = { w: 240, h: 180, q: 0.72, photoW: 640, photoQ: 0.70, alphaW: 420, bgW: 1024, bgQ: 0.70 };
+  var AUTOSAVE_LV2 = { w: 120, h: 90, q: 0.45, photoW: 320, photoQ: 0.50, alphaW: 200, bgW: 640, bgQ: 0.50 };
+  var autoTimer = 0, autoBusy = false, autoPending = false, autoSavedAt = 0, autoState = 'idle';
+  function liveSig() {
+    var bgPart = S.customBg ? ('~bg:' + String(S.customBg.src || '').length + ':' + String(S.customBg.src || '').slice(-24)) : S.bgKey;
+    var parts = [bgPart, 'cap:' + (S.caption || '')];
+    S.items.forEach(function (it) { parts.push(sigLine(it) + (it.img ? '|' + String(it.img).length + ':' + String(it.img).slice(-24) : '')); });
+    return parts.join('\n');
+  }
+  function scheduleAutosave(ms) {
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = setTimeout(function () { autoTimer = 0; autosaveNow(); }, ms == null ? 500 : ms);
+  }
+  function autosaveNow() {
+    if (autoBusy) { autoPending = true; return; }
+    autoBusy = true; autoState = 'saving';
+    captureScene(AUTOSAVE_LV).then(function (scene) {
+      var payload = JSON.stringify({ v: 1, ts: Date.now(), scene: scene });
+      var ok = false;
+      try { localStorage.setItem(AUTOSAVE_KEY, payload); ok = true; } catch (e) { ok = false; }
+      if (ok) { autoSavedAt = Date.now(); autoState = 'saved'; return null; }
+      autoState = 'retry';
+      // QuotaExceededError 방어 — 사진·내 배경을 더 작게 다시 인코딩해 한 번 더 시도
+      return shrinkEntry({ scene: scene, thumb: '', ts: Date.now() }, AUTOSAVE_LV2).then(function (e2) {
+        try {
+          localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ v: 1, ts: Date.now(), scene: e2.scene }));
+          autoSavedAt = Date.now(); autoState = 'saved';
+        } catch (e3) { autoState = 'full'; /* 그래도 안 되면 조용히 포기 — 앱 동작엔 영향 0 */ }
+      });
+    }).catch(function () { autoState = 'fail'; }).then(function () {
+      autoBusy = false;
+      if (autoPending) { autoPending = false; scheduleAutosave(200); }
+    });
+  }
+  function loadAutosave() {
+    try {
+      var raw = null;
+      try { raw = localStorage.getItem(AUTOSAVE_KEY); } catch (e0) { raw = null; }
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.scene || !o.scene.items) return null;
+      return o.scene;
+    } catch (e) { return null; }
+  }
 
   // ---------- 9. 토스트 ----------
   var toastTimer = null;
@@ -2006,17 +2214,59 @@
             bubbleText: it ? it.bubble : null
           };
         })(),
+        // 20270102r — 📖 인라인 설명 입력칸 · 💾 1탭 저장 버튼 · 🔄 자동 임시저장 상태 (QA용)
+        inlineCaption: (function () {
+          var on = !!capEdit && !!elCapFloat && !elCapFloat.hidden;
+          var r = on ? elCapFloat.getBoundingClientRect() : null;
+          var cs = on ? getComputedStyle(elCapFloat) : null;
+          var cb = lastScene.caption;
+          return {
+            active: on, value: on ? elCapFloat.value : null,
+            focused: on ? (document.activeElement === elCapFloat) : false,
+            selStart: on ? elCapFloat.selectionStart : null, selEnd: on ? elCapFloat.selectionEnd : null,
+            geom: on ? capEdit.geom : null,
+            css: r ? { left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) } : null,
+            style: cs ? { bg: cs.backgroundColor, color: cs.color, borderColor: cs.borderTopColor, borderRadius: cs.borderTopLeftRadius, fontFamily: cs.fontFamily, fontSize: cs.fontSize, lineHeight: cs.lineHeight, textAlign: cs.textAlign } : null,
+            caption: S.caption || '',
+            captionBox: cb ? { x: Math.round(cb.x), y: Math.round(cb.y), w: Math.round(cb.w), h: Math.round(cb.h) } : null
+          };
+        })(),
+        fastSave: elFast ? { present: true, visible: elFast.offsetParent !== null, text: elFast.textContent } : { present: false },
+        autosave: { key: AUTOSAVE_KEY, state: autoState, savedAt: autoSavedAt,
+          stored: (function () { try { var r = localStorage.getItem(AUTOSAVE_KEY); return r ? r.length : 0; } catch (e) { return -1; } })(),
+          hasQueue: !!autoTimer },
         pointers: pointerCount(), pinching: !!pinch, pinchTarget: pinch ? pinch.target.id : null, pinchD0: pinch ? Math.round(pinch.d0) : null,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
     }
   };
 
+  // ---------- 10-B. 20270102r · 🌍 언어가 바뀌면 동적 UI 를 새 언어로 다시 그린다 ----------
+  //   · 헤더 언어 메뉴에서 KO·EN·ES·JA·ZH 를 고르면 i18n.js 가 'oc-langchange' 이벤트를 띄운다 (페이지 이동 0)
+  //   · 열려 있는 시트(배경·친구·스티커·저장) · 편집 띠(동작·말풍선 칩) · 4컷 슬롯 이름표 · 저장 알약 · 슬롯 2버튼 바 제목
+  function relang() {
+    buildStyleChips();          // 글씨 폰트 4칩 이름도 새 언어로 (크기 칩 리스너는 한 번만 연결됨)
+    if (S.sheet === 'bg') buildBgSheet();
+    else if (S.sheet === 'friend') buildFriendSheet();
+    else if (S.sheet === 'sticker') buildStickerSheet();
+    else if (S.sheet === 'save') buildSaveSheet();
+    if (S.selId) buildEditStrip();
+    renderSlots();
+    refreshQuickSave();
+    if (slotBarIdx != null && elSlotBar && !elSlotBar.hidden) { var st = $('pb-slotbar-t'); if (st) st.textContent = T('slotbarT', { n: slotBarIdx + 1 }); }
+    if (window.PB && window.PB.setSaveStatus) window.PB.setSaveStatus('');
+  }
+  document.addEventListener('oc-langchange', relang);
+
   // ---------- 11. 부팅 ----------
   function boot() {
     buildStyleChips();
     initDefaultScene();
     loadSlots();                 // 20270102i — localStorage 에서 4컷 슬롯(썸네일·장면) 복원
+    // 20270102r — 🔄 자동 임시저장(oddling_play_autosave_v1)이 있으면 마지막 작업 화면 그대로 복원 (첫 방문이면 기본 장면 그대로)
+    var autoSc = loadAutosave();
+    if (autoSc) { try { applyScene(autoSc); } catch (eA) { initDefaultScene(); } }
+    autoLastSig = liveSig();     // 지금 화면을 기준점으로 — 사용자가 뭔가 바꾸면 그때부터 0.5초 뒤 자동 저장
     renderSlots();
     resizeStage();
     window.addEventListener('resize', resizeStage);
