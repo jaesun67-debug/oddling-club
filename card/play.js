@@ -10,6 +10,9 @@
    — 20270102n: 📖 하단 2줄 설명란(동화책 나레이션) — 말풍선=캐릭터 대사 / 캔버스 맨 아래 2줄=엄마가 읽어 주는 상황 설명
        · 비워 두면 아무것도 안 그린다(기본 화면·캔버스 0px 변화 · 플레이스홀더 렌더 금지) · 적을 때만 캔버스 맨 아래 자막
        · 입력칸은 [저장] 시트 안에만(기본 화면 UI 변화 0px) · 사진·영상 저장·4컷 슬롯 썸네일/복원에 그대로 포함
+   — 20270102p: ⌨️ PC 키보드 단축키 — Delete/Backspace = 선택된 친구·스티커 삭제(입력칸 안에서는 절대 안 함) · Esc = 시트/편집 띠/슬롯 2버튼 바 닫기
+   — 20270102p: 📱 두 손가락 핀치 크기 조절 — 캔버스에 손가락 2개가 닿으면 선택된(없으면 첫 손가락이 잡은) 아이템의 scale 을
+       두 손가락 거리 비율에 맞춰 실시간 조절(슬라이더와 같은 최소~최대 범위 clamp) · 핀치 중 드래그 0 · 손가락 하나 떼면 drag 재동기화(튐 0)
    ============================================================ */
 (function () {
   'use strict';
@@ -622,17 +625,68 @@
     }
     return null;
   }
+  // ---------- 5-B. 20270102p · 📱 두 손가락 핀치 크기 조절 (모바일 · 0원) ----------
+  //   · 캔버스 위에 손가락(포인터) 2개가 닿으면: 지금 선택된 아이템 → 없으면 먼저 닿은 손가락이 잡은 아이템이 대상
+  //   · 두 손가락 사이 거리 비율(d_now / d_start)만큼 scale 을 실시간 조절
+  //     (크기를 바꿀 수 있는 범위는 편집 띠 크기 슬라이더와 같은 최소~최대 · 0.01 단위 · 손가락을 
+  //      아무리 벌리거나 오므려도 최소/최대에서 멈춘다)
+  //   · 핀치 중에는 한 손가락 드래그·페이지 스크롤이 절대 겹치지 않는다 (touch-action:none 은 #pb-stage 기존 그대로 + preventDefault)
+  //   · 손가락 하나가 떨어지면: 핀치 종료 → 남은 손가락 위치 기준으로 drag 를 다시 맞춰(재동기화)
+  //     아이템이 툭 튀지 않고 그 자리에서 이어 끌린다
+  var pointers = {};        // 지금 캔버스에 닿아 있는 손가락들 { pointerId: {x, y} } — 좌표는 논리 무대(960×720) 기준
+  var pinch = null;         // { target, d0, scale0 } — 핀치 중일 때만
+  function pointerCount() { return Object.keys(pointers).length; }
+  function pointerDist(idA, idB) {
+    var a = pointers[idA], b = pointers[idB];
+    if (!a || !b) return 0;
+    var dx = a.x - b.x, dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function syncScaleRange(it) {
+    if (it && S.selId === it.id && elRange) elRange.value = String(it.scale);
+  }
   stageCv.addEventListener('pointerdown', function (e) {
     e.preventDefault();
     try { stageCv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     var p = stagePos(e);
+    pointers[e.pointerId] = { x: p.x, y: p.y };
+    var ids = Object.keys(pointers);
+    // 두 손가락이 닿았다 → 핀치 시작 (대상: 선택된 아이템 · 없으면 첫 손가락이 잡은 아이템)
+    if (ids.length === 2 && !pinch) {
+      var target = selectedItem() || (drag && drag.kind === 'item' ? drag.item : null);
+      if (target) {
+        pinch = { target: target, d0: Math.max(1, pointerDist(ids[0], ids[1])), scale0: target.scale };
+        drag = null;                          // 한 손가락 드래그 · 빈 곳 탭(선택 해제)이 겹치지 않는다
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      // 핀치 대상이 없으면(선택도 없고 첫 손가락도 빈 곳) → 두 손가락은 아무것도 하지 않는다 (드래그·선택 해제 0)
+      drag = null;
+      return;
+    }
+    if (pinch || ids.length > 1) return;      // 핀치 중 · 세 번째 손가락은 무시
     var it = hitTest(p);
-    if (!it) { drag = { kind: 'empty', x0: p.x, y0: p.y, moved: false }; return; }
+    if (!it) { drag = { kind: 'empty', pointerId: e.pointerId, x0: p.x, y0: p.y, moved: false }; return; }
     selectItem(it.id);
-    drag = { kind: 'item', item: it, dx: it.x - p.x, dy: it.y - p.y, x0: p.x, y0: p.y, moved: false };
+    drag = { kind: 'item', item: it, pointerId: e.pointerId, dx: it.x - p.x, dy: it.y - p.y, x0: p.x, y0: p.y, moved: false };
   });
   stageCv.addEventListener('pointermove', function (e) {
-    if (!drag) return;
+    if (pointers[e.pointerId]) { var pp = stagePos(e); pointers[e.pointerId].x = pp.x; pointers[e.pointerId].y = pp.y; }
+    if (pinch) {                              // 핀치 중 — 두 손가락 거리 비율로 크기 조절 (한 손가락 드래그 0)
+      var pids = Object.keys(pointers);
+      if (pids.length >= 2) {
+        var tgt = pinch.target;
+        if (tgt && S.items.indexOf(tgt) >= 0) {
+          var lim = scaleLimitsOf(tgt);
+          var ns = pinch.scale0 * (pointerDist(pids[0], pids[1]) / pinch.d0);
+          tgt.scale = Math.round(clamp(ns, lim[0], lim[1]) * 100) / 100;
+          syncScaleRange(tgt);
+        }
+      }
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+    if (!drag || drag.pointerId !== e.pointerId) return;   // 드래그는 그 손가락만 (다른 손가락은 간섭 0)
     var p = stagePos(e);
     if (!drag.moved && Math.sqrt((p.x - drag.x0) * (p.x - drag.x0) + (p.y - drag.y0) * (p.y - drag.y0)) < 6) return;
     drag.moved = true;
@@ -645,10 +699,40 @@
   function endDrag(e) {
     if (!drag) return;
     var d = drag; drag = null;
-    if (d.kind === 'empty' && !d.moved) deselect();
+    if (d.kind === 'empty' && !d.moved && pointerCount() === 0) deselect();
   }
-  stageCv.addEventListener('pointerup', endDrag);
-  stageCv.addEventListener('pointercancel', function () { drag = null; });
+  function endPointer(e) {
+    var had = !!pointers[e.pointerId];
+    delete pointers[e.pointerId];
+    var n = pointerCount();
+    if (pinch) {
+      if (n >= 2) return;                     // 아직 두 손가락 이상 → 핀치 계속
+      var tgt = pinch.target; pinch = null; drag = null;
+      if (n === 1) {
+        // ★ 손가락 하나가 떨어졌을 때 툭 튀지 않게 — 남은 손가락 위치 기준으로 드래그를 다시 맞춘다
+        var restId = Number(Object.keys(pointers)[0]);
+        var rp = pointers[restId];
+        if (tgt && rp && S.items.indexOf(tgt) >= 0) {
+          drag = { kind: 'item', item: tgt, pointerId: restId, dx: tgt.x - rp.x, dy: tgt.y - rp.y, x0: rp.x, y0: rp.y, moved: true };
+        }
+      }
+      return;
+    }
+    if (!had) return;
+    if (drag && drag.pointerId === e.pointerId) endDrag(e);
+  }
+  stageCv.addEventListener('pointerup', endPointer);
+  stageCv.addEventListener('pointercancel', function (e) {
+    delete pointers[e.pointerId];
+    if (pinch) { if (pointerCount() < 2) { pinch = null; drag = null; } return; }
+    if (drag && drag.pointerId === e.pointerId) drag = null;
+  });
+  // 캡처가 예기치 않게 풀렸을 때(창 전환 등) 손가락 상태가 남지 않게 청소
+  stageCv.addEventListener('lostpointercapture', function (e) {
+    if (!pointers[e.pointerId]) return;
+    delete pointers[e.pointerId];
+    if (pinch && pointerCount() < 2) { pinch = null; drag = null; }
+  });
 
   // ---------- 6. 선택 · 편집 띠 ----------
   var elBtns = $('pb-btns'), elHint = $('pb-hint'), elEdit = $('pb-edit');
@@ -733,12 +817,20 @@
     return item.poses.map(function (_, i) { return i; });
   }
 
+  // 20270102p — 크기를 바꿀 수 있는 범위 한 곳에: 편집 띠 크기 슬라이더와 두 손가락 핀치가 같은 최소~최대를 쓴다
+  function scaleLimitsOf(it) {
+    if (!it) return [0.5, 2.5];
+    if (it.kind === 'char') return [0.5, 2.5];
+    if (it.kind === 'photo') return [0.3, 2.5];
+    return [0.4, 2.6];                      // sticker
+  }
   function buildEditStrip() {
     var it = selectedItem();
     if (!it) return;
     elEditName.textContent = it.kind === 'char' ? it.name : (it.kind === 'photo' ? '내 사진' : '스티커');
-    elRange.min = it.kind === 'char' ? 0.5 : (it.kind === 'photo' ? 0.3 : 0.4);
-    elRange.max = it.kind === 'char' ? 2.5 : (it.kind === 'photo' ? 2.5 : 2.6);
+    var slim = scaleLimitsOf(it);
+    elRange.min = slim[0];
+    elRange.max = slim[1];
     elRange.value = String(it.scale);
     // 동작 칩 — 포즈가 여러 개인 친구만
     elPoseChips.innerHTML = '';
@@ -839,13 +931,62 @@
     it.bubble = elBubbleIn.value;
     refreshBubbleChips();
   });
-  $('pb-del').addEventListener('click', function () {
-    var it = selectedItem(); if (!it) return;
+  // 🗑 지우기 — 편집 띠의 버튼과 PC 키보드 Delete/Backspace 가 같은 함수를 쓴다 (20270102p)
+  function deleteSelectedItem() {
+    var it = selectedItem(); if (!it) return false;
     var i = S.items.indexOf(it);
     if (i >= 0) S.items.splice(i, 1);
     deselect();
     toast('지웠어요!');
-  });
+    return true;
+  }
+  $('pb-del').addEventListener('click', function () { deleteSelectedItem(); });
+
+  // ---------- 6-B. 20270102p · ⌨️ PC 키보드 단축키 (Delete / Backspace 삭제 · Esc 닫기 · 0원) ----------
+  //   · input · textarea · select · contentEditable 안에 포커스가 있으면 Delete/Backspace 는 절대 듣지 않는다
+  //     → 말풍선 입력칸(pb-bubble-in) · 아래 설명 두 칸(pb-cap-1/2)에 글씨 고치다 Backspace 눌러도 글자만 지워지고 캐릭터는 그대로 (사고 100% 방지)
+  //   · Delete / Backspace = 지금 선택된 아이템(친구·스티커·내 사진)이 있을 때만 e.preventDefault() + 삭제 + 토스트 「지웠어요!」 · 선택이 없으면 아무 일도 안 함
+  //   · Escape = 열려 있는 것 하나를 깔끔하게 닫는다 — 시트 → 편집 띠 → 슬롯 2버튼 바(덮어쓰기·비우기)
+  //     (헤더의 언어 메뉴가 열려 있으면 그 Esc 는 언어 메뉴가 먼저 쓴다 · 입력칸 안에서 눌러도 닫히고 글씨는 그대로)
+  //   · Ctrl/⌘/Alt 조합키 · 한글 조합(IME) 중에는 동작하지 않는다
+  function isTypingTarget(t) {
+    if (!t) return false;
+    var el = (t.nodeType === 1) ? t : (t.parentElement || null);
+    while (el) {
+      if (el.isContentEditable) return true;
+      var tag = el.tagName ? el.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function closeLayerByKey() {
+    if (S.sheet) { closeSheet(); return true; }          // 열려 있는 시트(배경·친구·스티커·저장)
+    if (S.selId) { deselect(); return true; }            // 편집 띠
+    if (elSlotBar && !elSlotBar.hidden) { hideSlotBar(); return true; }   // 슬롯 2버튼 바
+    return false;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var ae = document.activeElement;
+    var typing = isTypingTarget(e.target) || isTypingTarget(ae);
+    // Esc — 닫기
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+      var lm = document.getElementById('lang-menu');
+      if (lm && !lm.hidden) return;                      // 언어 메뉴가 열려 있으면 헤더 스크립트가 먼저 닫는다
+      if (!(S.sheet || S.selId || (elSlotBar && !elSlotBar.hidden))) return;
+      if (typing && ae && ae.blur) { try { ae.blur(); } catch (err) { /* noop */ } }
+      if (closeLayerByKey()) e.preventDefault();
+      return;
+    }
+    // Delete / Backspace — 선택된 아이템 삭제
+    if (e.key === 'Delete' || e.key === 'Backspace' || e.keyCode === 46 || e.keyCode === 8) {
+      if (typing) return;                                // ★ 입력칸 안에서는 절대 삭제하지 않는다 (글자만 지워짐)
+      if (deleteSelectedItem()) e.preventDefault();
+      return;
+    }
+  }, true);                                              // capture — 헤더 언어 메뉴의 Esc 처리보다 먼저 상태를 본다
 
   // ---------- 7. 아이템 추가 ----------
   var SLOTS = [[300, 658], [660, 662], [480, 700], [140, 700], [820, 700], [480, 545], [185, 560], [775, 560]];
@@ -1648,6 +1789,7 @@
           };
         }),
         slotActive: slotActive, slotBar: slotBarIdx, slotBarHidden: elSlotBar ? !!elSlotBar.hidden : null, slotBusy: slotBusy,
+        pointers: pointerCount(), pinching: !!pinch, pinchTarget: pinch ? pinch.target.id : null, pinchD0: pinch ? Math.round(pinch.d0) : null,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
     }
