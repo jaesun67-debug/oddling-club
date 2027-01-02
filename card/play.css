@@ -98,7 +98,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 0; background: #F4EADF; color: #7A6858; width: 34px; height: 34px; border-radius: 50%;
   font-size: 16px; font-weight: 800; line-height: 1;
 }
-.pb-row { display: flex; align-items: center; gap: 8px; }
+.pb-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .pb-row-lbl { flex: 0 0 auto; width: 68px; font-size: 12.5px; font-weight: 800; color: #6B5A4C; white-space: nowrap; letter-spacing: -0.3px; }
 .pb-step {
   flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 0;
@@ -106,8 +106,22 @@ button { font-family: inherit; cursor: pointer; }
 }
 .pb-step:active { background: #E5D5C2; }
 .pb-slider { flex: 1 1 auto; accent-color: #3AA85B; height: 30px; }
-.pb-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-.pb-chips::-webkit-scrollbar { display: none; }
+/* 칩 줄 — PC·태블릿에서도 마우스로 100% 닿게: 기본은 줄바꿈(wrap)으로 전부 펼치고,
+   넘칠 때만 얇은 스크롤바가 보인다 (예전엔 nowrap + 스크롤바 숨김이라 PC에서 뒤쪽 동작 칩에 닿지 못했다) */
+.pb-chips {
+  display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 6px; padding-bottom: 2px;
+  scrollbar-width: thin; scrollbar-color: #D9C6B0 transparent;
+}
+.pb-chips::-webkit-scrollbar { width: 6px; height: 6px; display: block; }
+.pb-chips::-webkit-scrollbar-thumb { background: #D9C6B0; border-radius: 999px; }
+.pb-chips::-webkit-scrollbar-track { background: transparent; }
+/* 동작 칩 바 — 동작이 많은 친구(7~14개)도 한눈에 전부 (줄바꿈으로 펼침 · 스크롤 스트레스 0)
+   편집 띠가 화면을 너무 가리면 .pb-edit 의 max-height(46dvh) 안에서 세로 스크롤된다 */
+#pb-pose-row { align-items: flex-start; }
+#pb-pose-row .pb-row-lbl { padding-top: 7px; }
+#pb-pose-chips { flex-wrap: wrap; overflow: visible; }
+/* 말풍선 추천 문구는 한 줄 스와이프 유지 + 보이는 얇은 스크롤바 */
+#pb-bubble-chips { flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; }
 .pb-chip {
   flex: 0 0 auto; border: 1.5px solid #E3D3C0; background: #FFFDF8; color: #5B4A3C;
   font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; white-space: nowrap;

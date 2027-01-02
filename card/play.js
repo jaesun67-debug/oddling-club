@@ -2,7 +2,8 @@
    Oddling 4버튼 초간단 놀이판 엔진 (2단계 · 2027-01-02 · 0원)
    — 단일 통합 오브젝트 모델: 캔버스 위 어떤 아이템(친구·스티커)이든
      톡 누르면 크기(−/＋) · 동작(포즈 여러 개인 친구만) · 💬 말풍선(1개) · 🗑 지우기
-   — 말풍선은 머리 위 자동 배치 + 아이템/다른 말풍선/무대 밖 회피 (겹침 0)
+   — 말풍선은 자기 주인(친구·스티커) 머리 위 중앙에 1:1 로만 따라붙는다 (다른 아이템과 충돌·회피 계산 없음 · 절대 숨기거나 버리지 않고 100% 렌더 · 화면 경계 안쪽 clamp 만)
+   — 톡 누르거나 끄는 아이템은 맨 앞(z-order)으로 올라오고, 그 말풍선도 가장 위에 그려진다
    — 저장(사진 PNG 1280×960 · 동영상 7초 MP4/WebM)은 play-save.js 가 담당
    ============================================================ */
 (function () {
@@ -72,6 +73,7 @@
     items: [],
     selId: null,
     nextId: 1,
+    zSeq: 0,           // 톡 누른 순서 — 클수록 앞 레이어
     sheet: null,       // 'bg' | 'friend' | 'sticker' | 'save' | null
     stickerTab: 'basic',
     friendMore: false,
@@ -84,13 +86,13 @@
     return {
       id: S.nextId++, kind: 'char', key: key, name: f.name, face: f.face,
       poses: f.poses, poseIdx: poseIdx || 0, auto: true,
-      x: x, y: y, scale: scale || 1, bubble: '', phase: Math.random() * 6.283
+      x: x, y: y, scale: scale || 1, bubble: '', phase: Math.random() * 6.283, zFront: 0
     };
   }
   function makeSticker(def, x, y) {
     return {
       id: S.nextId++, kind: 'sticker', key: def.id, cat: def.cat, img: def.img, ratio: def.ratio || 1,
-      name: '스티커', x: x, y: y, scale: 1, bubble: '', phase: Math.random() * 6.283,
+      name: '스티커', x: x, y: y, scale: 1, bubble: '', phase: Math.random() * 6.283, zFront: 0,
       rot: (Math.random() - 0.5) * 0.08
     };
   }
@@ -239,61 +241,44 @@
     return { lines: lines, w: Math.ceil(maxW) + BUBBLE_PADX * 2, h: lines.length * BUBBLE_LINEH + BUBBLE_PADY * 2 };
   }
 
-  function rectsOverlap(a, b, gap) {
-    return a.l < b.r + gap && a.r > b.l - gap && a.t < b.b + gap && a.b > b.t - gap;
+  // 말풍선 기준점 — 주인의 머리 위 중앙. 포즈가 바뀌어도 흔들리지 않게
+  // 친구는 가진 포즈 중 가장 큰 높이(머리 끝) 기준, 스티커는 스티커 위쪽 중앙.
+  function bubbleAnchor(it) {
+    if (it.kind === 'char') {
+      var k = CHAR_SIZE0 * it.scale / 440;
+      var hh = 0;
+      for (var i = 0; i < it.poses.length; i++) {
+        var bb = it.poses[i].bbox;
+        if (bb[3] - bb[1] > hh) hh = bb[3] - bb[1];
+      }
+      return { cx: it.x, top: it.y - hh * k };
+    }
+    var size = STICKER_SIZE0 * it.scale;
+    var sh = size * (it.ratio || 1);
+    return { cx: it.x, top: it.y - sh / 2 };
   }
 
-  // 머리 위 자동 배치 + (다른 아이템 · 다른 말풍선 · 무대 밖) 회피 — 겹침 0
-  function layoutBubbles(items, geom) {
+  // 말풍선 — 남의 말풍선·다른 아이템과 서로 밀고 당기지 않는다.
+  // 각자 자기 주인 머리 위 중앙에 1:1 로만 붙고, 무대 경계 안쪽으로 clamp 만 한다.
+  // 숨김·건너뜀·화면 밖 배치는 없다 — 글씨가 있는 아이템은 개수와 상관없이 100% 렌더.
+  function layoutBubbles(items) {
     var placed = [];
-    var list = items.filter(function (it) { return String(it.bubble || '').trim() && geom[it.id]; });
-    list.sort(function (a, b) { return geom[a.id].top - geom[b.id].top; });
-    list.forEach(function (it) {
-      var m = wrapBubble(String(it.bubble).trim());
-      var g = geom[it.id];
-      var cx = clamp((g.left + g.right) / 2, m.w / 2 + 14, SW - m.w / 2 - 14);
-      var top = g.top - BUBBLE_TAIL - 8 - m.h;
-      var rect;
-      for (var iter = 0; iter < 30; iter++) {
-        rect = { l: cx - m.w / 2, r: cx + m.w / 2, t: top, b: top + m.h };
-        var moved = false;
-        for (var i = 0; i < items.length; i++) {
-          var o = items[i];
-          if (o.id === it.id) continue;
-          var og = geom[o.id];
-          if (!og) continue;
-          if (rectsOverlap(rect, og, 6)) { top = og.top - 10 - m.h; moved = true; break; }
-        }
-        if (moved) continue;
-        for (var j = 0; j < placed.length; j++) {
-          if (rectsOverlap(rect, placed[j], 8)) { top = placed[j].t - 8 - m.h; moved = true; break; }
-        }
-        if (moved) continue;
-        break;
-      }
-      // 무대 위로 너무 올라갔으면 아이템 옆(오른쪽 → 왼쪽)으로 비켜 본다
-      if (top < 12) {
-        var tryX = [g.right + 16 + m.w / 2, g.left - 16 - m.w / 2];
-        for (var k = 0; k < tryX.length; k++) {
-          var c2 = clamp(tryX[k], m.w / 2 + 14, SW - m.w / 2 - 14);
-          var t2 = Math.max(12, g.top - m.h * 0.35);
-          var r2 = { l: c2 - m.w / 2, r: c2 + m.w / 2, t: t2, b: t2 + m.h };
-          var bad = false;
-          for (var a = 0; a < items.length && !bad; a++) {
-            if (items[a].id === it.id) continue;
-            if (geom[items[a].id] && rectsOverlap(r2, geom[items[a].id], 6)) bad = true;
-          }
-          for (var b2 = 0; b2 < placed.length && !bad; b2++) if (rectsOverlap(r2, placed[b2], 8)) bad = true;
-          if (!bad) { cx = c2; top = t2; break; }
-        }
-      }
-      top = Math.max(10, top);
-      var box = {
+    items.forEach(function (it) {
+      var text = String(it.bubble || '').trim();
+      if (!text) return;
+      var m = wrapBubble(text);
+      var a = bubbleAnchor(it);
+      var cx = clamp(a.cx, m.w / 2 + 8, SW - m.w / 2 - 8);
+      var top = a.top - BUBBLE_TAIL - 8 - m.h;
+      if (top < 10) top = 10;
+      var l = cx - m.w / 2, r = cx + m.w / 2;
+      var rad = Math.min(24, m.h / 2);
+      placed.push({
         id: it.id, x: cx, y: top + m.h / 2, w: m.w, h: m.h,
-        l: cx - m.w / 2, r: cx + m.w / 2, t: top, b: top + m.h,
-        lines: m.lines, text: String(it.bubble).trim()
-      };
-      placed.push(box);
+        l: l, r: r, t: top, b: top + m.h,
+        tx: clamp(a.cx, l + rad + 8, r - rad - 8),
+        lines: m.lines, text: text
+      });
     });
     return placed;
   }
@@ -311,8 +296,8 @@
 
   function drawBubble(ctx, b) {
     var x = b.l, y = b.t, w = b.w, h = b.h, rad = Math.min(24, h / 2);
-    // 꼬리 (아래 중앙 → 아이템 머리 쪽)
-    var tx = clamp((b.x), b.l + rad + 6, b.r - rad - 6);
+    // 꼬리 (아래 → 주인 머리 쪽으로, 말풍선 안쪽으로 clamp)
+    var tx = clamp((b.tx == null ? b.x : b.tx), b.l + rad + 6, b.r - rad - 6);
     ctx.save();
     ctx.shadowColor = 'rgba(20,14,8,0.28)';
     ctx.shadowBlur = 9;
@@ -382,16 +367,14 @@
     ctx.setTransform(sx, 0, 0, sx, 0, 0);
     drawBackground(ctx, t);
 
-    var order = S.items.slice().sort(function (a, b) {
-      var ka = a.kind === 'sticker' ? 1 : 0, kb = b.kind === 'sticker' ? 1 : 0;
-      return (ka - kb) || (a.y - b.y);
-    });
+    var order = drawOrder();
     var geom = {};
     order.forEach(function (it) {
       geom[it.id] = it.kind === 'char' ? drawChar(ctx, it, t, tMs) : drawSticker(ctx, it, t);
     });
     if (opts.preview && S.selId && geom[S.selId]) drawSelection(ctx, geom[S.selId]);
-    var bubbles = layoutBubbles(S.items, geom);
+    // 말풍선도 같은 순서로 그린다 — 마지막에 그린(맨 앞으로 올라온) 아이템의 말풍선이 가장 위
+    var bubbles = layoutBubbles(order);
     bubbles.forEach(function (b) { drawBubble(ctx, b); });
     ctx.restore();
     if (opts.preview) lastScene = { geom: geom, bubbles: bubbles };
@@ -399,16 +382,23 @@
   }
 
   // ---------- 5. 터치 · 끌기 ----------
+  // 그리는 순서 = 겹침 순서. 톡 누른 순서(zFront)가 클수록 앞, 누른 적 없으면
+  // 스티커 → 친구 → 아래(y) 순 (기존 기본 순서 그대로).
+  function drawOrder() {
+    return S.items.slice().sort(function (a, b) {
+      var fa = a.zFront || 0, fb = b.zFront || 0;
+      if (fa !== fb) return fa - fb;
+      var ka = a.kind === 'sticker' ? 1 : 0, kb = b.kind === 'sticker' ? 1 : 0;
+      return (ka - kb) || (a.y - b.y);
+    });
+  }
   var drag = null;
   function stagePos(e) {
     var r = stageCv.getBoundingClientRect();
     return { x: (e.clientX - r.left) * SW / r.width, y: (e.clientY - r.top) * SH / r.height };
   }
   function hitTest(p) {
-    var order = S.items.slice().sort(function (a, b) {
-      var ka = a.kind === 'sticker' ? 1 : 0, kb = b.kind === 'sticker' ? 1 : 0;
-      return (ka - kb) || (a.y - b.y);
-    });
+    var order = drawOrder();
     for (var i = order.length - 1; i >= 0; i--) {
       var it = order[i], g = lastScene.geom[it.id];
       if (!g) continue;
@@ -451,15 +441,25 @@
   var elBubbleIn = $('pb-bubble-in'), elBubbleChips = $('pb-bubble-chips');
   var lastAutoHi = -2;
 
+  // PC 마우스 휠로도 칩 줄을 좌우로 넘길 수 있게 (가로로 넘칠 때만 · 세로 스크롤은 그대로)
+  [elPoseChips, elBubbleChips].forEach(function (row) {
+    row.addEventListener('wheel', function (e) {
+      if (row.scrollWidth <= row.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      row.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }, { passive: false });
+  });
+
   function selectedItem() {
     for (var i = 0; i < S.items.length; i++) if (S.items[i].id === S.selId) return S.items[i];
     return null;
   }
 
   function poseChipIdx(item) {
-    var n = item.poses.length;
-    if (n <= 6) return item.poses.map(function (_, i) { return i; });
-    return [0, 1, 2, 3, 4, n - 1];
+    // 동작이 많은 친구(보슬이 7 · 피노 12 · 로지 14 등)도 모든 동작을 고를 수 있게 전부 보여 준다.
+    // 칩 줄은 play.css 에서 줄바꿈(wrap)으로 펼쳐지고, 모바일만 두 줄 높이에서 스크롤된다.
+    return item.poses.map(function (_, i) { return i; });
   }
 
   function buildEditStrip() {
@@ -534,6 +534,10 @@
 
   function selectItem(id) {
     S.selId = id;
+    // 톡 누르거나 끄는 아이템(과 그 말풍선)을 맨 앞 레이어로
+    for (var i = 0; i < S.items.length; i++) {
+      if (S.items[i].id === id) { S.items[i].zFront = ++S.zSeq; break; }
+    }
     closeSheet();
     buildEditStrip();
   }
@@ -803,7 +807,7 @@
           var g = lastScene.geom[it.id] || {};
           return {
             id: it.id, kind: it.kind, key: it.key, name: it.name, x: Math.round(it.x), y: Math.round(it.y),
-            scale: Math.round(it.scale * 100) / 100, poseIdx: it.poseIdx, auto: it.auto,
+            scale: Math.round(it.scale * 100) / 100, poseIdx: it.poseIdx, auto: it.auto, zFront: it.zFront || 0,
             poseCount: it.poses ? it.poses.length : 1, bubble: it.bubble,
             geom: { left: Math.round(g.left || 0), right: Math.round(g.right || 0), top: Math.round(g.top || 0), bottom: Math.round(g.bottom || 0) }
           };
