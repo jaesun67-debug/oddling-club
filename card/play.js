@@ -13,7 +13,7 @@
 
   var SW = 960, SH = 720;                 // 논리 무대 좌표 (4:3)
   var EXPORT_W = 1280, EXPORT_H = 960;
-  var CHAR_SIZE0 = 318, STICKER_SIZE0 = 128;
+  var CHAR_SIZE0 = 318, STICKER_SIZE0 = 128, PHOTO_W0 = 208;
   var POSE_DWELL_MS = 1200;               // 자동 동작 바뀜 간격
   var MAX_ITEMS = 8;
   var FONT = '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,sans-serif';
@@ -93,6 +93,19 @@
       id: S.nextId++, kind: 'sticker', key: def.id, cat: def.cat, img: def.img, ratio: def.ratio || 1,
       name: '스티커', x: x, y: y, scale: 1, bubble: '', phase: Math.random() * 6.283, zFront: 0,
       rot: (Math.random() - 0.5) * 0.08
+    };
+  }
+  // 20270102f — 📷 사진 넣기: 기기 사진 한 장을 스티커와 같은 단일 통합 오브젝트 모델에 올린다
+  // (크기·드래그·말풍선·지우기·저장 전부 공용).
+  //   · 투명 PNG/WebP (hasAlpha) → 흰 배경·테두리 없이 투명 그대로
+  //   · 불투명 사진(JPG 등) → 둥근 모서리 + 얇은 흰 테두리 카드
+  function makePhoto(src, ratio, x, y, hasAlpha) {
+    var r = clamp(ratio || 1, 0.45, 2.4);
+    var sc = clamp(258 / (PHOTO_W0 * r), 0.45, 1);
+    return {
+      id: S.nextId++, kind: 'photo', key: 'photo', img: src, ratio: r, hasAlpha: !!hasAlpha,
+      name: '내 사진', x: x, y: y, scale: sc, bubble: '', phase: Math.random() * 6.283, zFront: 0,
+      rot: (Math.random() - 0.5) * 0.06
     };
   }
 
@@ -209,6 +222,51 @@
       l: item.x - size / 2, r: item.x + size / 2, t: item.y + bob - h / 2, b: item.y + bob + h / 2 };
   }
 
+  // 📷 내 사진 — 투명 이미지는 그대로, 불투명 사진은 흰 테두리 + 둥근 모서리 카드
+  function photoPad(size) { return Math.max(6, size * 0.045); }
+  function drawPhoto(ctx, item, t) {
+    var img = getImg(item.img);
+    var size = PHOTO_W0 * item.scale;
+    var h = size * (item.ratio || 1);
+    var bob = 2.4 * Math.sin(t * 2.2 + item.phase);
+    var wob = 0.012 * Math.sin(t * 1.7 + item.phase);
+    if (item.hasAlpha) {
+      // 투명 PNG/WebP — 프레임 없이 투명 그대로 (캐릭터·스티커처럼)
+      ctx.save();
+      ctx.translate(item.x, item.y + bob);
+      ctx.rotate(item.rot + wob);
+      if (img) ctx.drawImage(img, -size / 2, -h / 2, size, h);
+      ctx.restore();
+      return { left: item.x - size / 2, right: item.x + size / 2, top: item.y + bob - h / 2, bottom: item.y + bob + h / 2, w: size, h: h,
+        l: item.x - size / 2, r: item.x + size / 2, t: item.y + bob - h / 2, b: item.y + bob + h / 2 };
+    }
+    var pad = photoPad(size);
+    var W = size + pad * 2, H = h + pad * 2, rad = Math.min(18, size * 0.09);
+    ctx.save();
+    ctx.translate(item.x, item.y + bob);
+    ctx.rotate(item.rot + wob);
+    // 흰 카드 테두리 + 그림자
+    ctx.save();
+    ctx.shadowColor = 'rgba(20,14,8,0.30)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 5;
+    rr(ctx, -W / 2, -H / 2, W, H, rad);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.restore();
+    // 사진 — 둥근 모서리로 자르기
+    if (img) {
+      ctx.save();
+      rr(ctx, -size / 2, -h / 2, size, h, Math.max(4, rad - 3));
+      ctx.clip();
+      ctx.drawImage(img, -size / 2, -h / 2, size, h);
+      ctx.restore();
+    }
+    ctx.restore();
+    return { left: item.x - W / 2, right: item.x + W / 2, top: item.y + bob - H / 2, bottom: item.y + bob + H / 2, w: W, h: H,
+      l: item.x - W / 2, r: item.x + W / 2, t: item.y + bob - H / 2, b: item.y + bob + H / 2 };
+  }
+
   // ----- 말풍선 측정 · 배치 -----
   var mctx = document.createElement('canvas').getContext('2d');
   function wrapBubble(text) {
@@ -252,6 +310,10 @@
       }
       return { cx: it.x, top: it.y - hh * k };
     }
+    if (it.kind === 'photo') {
+      var ps = PHOTO_W0 * it.scale, pp = photoPad(ps);
+      return { cx: it.x, top: it.y - (ps * (it.ratio || 1) + (it.hasAlpha ? 0 : pp * 2)) / 2 };
+    }
     var size = STICKER_SIZE0 * it.scale;
     var sh = size * (it.ratio || 1);
     return { cx: it.x, top: it.y - sh / 2 };
@@ -275,7 +337,7 @@
       placed.push({
         id: it.id, x: cx, y: top + m.h / 2, w: m.w, h: m.h,
         l: l, r: r, t: top, b: top + m.h,
-        tx: clamp(a.cx, l + rad + 8, r - rad - 8),
+        tx: (l + rad + 12 <= r - rad - 12) ? clamp(a.cx, l + rad + 12, r - rad - 12) : cx,
         lines: m.lines, text: text
       });
     });
@@ -293,40 +355,48 @@
     ctx.closePath();
   }
 
+  // 말풍선 한 덩어리 경로 (20270102f) — 둥근 사각형 아래 변에 삼각형 꼬리를 이어 붙인 단일 path.
+  // 예전에는 사각형과 꼬리를 따로 fill/stroke 한 뒤 흰 사각형으로 이음새를 덮었는데, 모서리 호와
+  // 4px 외곽선이 겹치며 꼬리 위에 가느다란 갈색 줄이 남았다 → 이제 fill 한 번 · stroke 한 번.
+  function bubblePath(ctx, x, y, w, h, rad, tx, tail) {
+    var tw = 12;
+    var lo = x + rad + tw, hi = x + w - rad - tw;
+    if (lo > hi) { lo = hi = x + w / 2; }
+    tx = clamp(tx, lo, hi);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.lineTo(tx + tw, y + h);
+    ctx.lineTo(tx, y + h + tail);
+    ctx.lineTo(tx - tw, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+    return tx;
+  }
+
   function drawBubble(ctx, b) {
     var x = b.l, y = b.t, w = b.w, h = b.h, rad = Math.min(24, h / 2);
-    // 꼬리 (아래 → 주인 머리 쪽으로, 말풍선 안쪽으로 clamp)
-    var tx = clamp((b.tx == null ? b.x : b.tx), b.l + rad + 6, b.r - rad - 6);
+    // 꼬리 (아래 → 주인 머리 쪽으로, 말풍선 안쪽으로 clamp — bubblePath 안에서)
+    var tx = (b.tx == null ? b.x : b.tx);
+    // 한 덩어리 말풍선 — 그림자
     ctx.save();
     ctx.shadowColor = 'rgba(20,14,8,0.28)';
     ctx.shadowBlur = 9;
     ctx.shadowOffsetY = 4;
-    rr(ctx, x, y, w, h, rad);
+    bubblePath(ctx, x, y, w, h, rad, tx, BUBBLE_TAIL);
     ctx.fillStyle = '#FFFDF6';
     ctx.fill();
     ctx.restore();
-    // 꼬리 삼각형
-    ctx.beginPath();
-    ctx.moveTo(tx - 12, y + h - 2);
-    ctx.lineTo(tx + 1, y + h + BUBBLE_TAIL + 2);
-    ctx.lineTo(tx + 12, y + h - 2);
-    ctx.closePath();
-    ctx.fillStyle = '#FFFDF6';
-    ctx.fill();
-    // 외곽선
+    // 한 덩어리 외곽선 — 같은 path 를 그대로 한 번만 stroke (꼬리 이음새 0px)
+    bubblePath(ctx, x, y, w, h, rad, tx, BUBBLE_TAIL);
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#4A382C';
     ctx.lineJoin = 'round';
-    rr(ctx, x, y, w, h, rad);
+    ctx.lineCap = 'round';
     ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(tx - 12, y + h - 1.5);
-    ctx.lineTo(tx + 1, y + h + BUBBLE_TAIL + 2);
-    ctx.lineTo(tx + 12, y + h - 1.5);
-    ctx.stroke();
-    // 꼬리 이음새 가리기
-    ctx.fillStyle = '#FFFDF6';
-    ctx.fillRect(tx - 10, y + h - 5, 20, 5);
     // 글씨
     ctx.font = '800 ' + BUBBLE_FS + 'px ' + FONT;
     ctx.fillStyle = '#3A2A20';
@@ -369,7 +439,8 @@
     var order = drawOrder();
     var geom = {};
     order.forEach(function (it) {
-      geom[it.id] = it.kind === 'char' ? drawChar(ctx, it, t, tMs) : drawSticker(ctx, it, t);
+      geom[it.id] = it.kind === 'char' ? drawChar(ctx, it, t, tMs)
+        : (it.kind === 'photo' ? drawPhoto(ctx, it, t) : drawSticker(ctx, it, t));
     });
     if (opts.preview && S.selId && geom[S.selId]) drawSelection(ctx, geom[S.selId]);
     // 말풍선도 같은 순서로 그린다 — 마지막에 그린(맨 앞으로 올라온) 아이템의 말풍선이 가장 위
@@ -387,7 +458,7 @@
     return S.items.slice().sort(function (a, b) {
       var fa = a.zFront || 0, fb = b.zFront || 0;
       if (fa !== fb) return fa - fb;
-      var ka = a.kind === 'sticker' ? 1 : 0, kb = b.kind === 'sticker' ? 1 : 0;
+      var ka = a.kind === 'char' ? 0 : 1, kb = b.kind === 'char' ? 0 : 1;
       return (ka - kb) || (a.y - b.y);
     });
   }
@@ -464,9 +535,9 @@
   function buildEditStrip() {
     var it = selectedItem();
     if (!it) return;
-    elEditName.textContent = it.kind === 'char' ? it.name : '스티커';
-    elRange.min = it.kind === 'char' ? 0.5 : 0.4;
-    elRange.max = it.kind === 'char' ? 2.5 : 2.6;
+    elEditName.textContent = it.kind === 'char' ? it.name : (it.kind === 'photo' ? '내 사진' : '스티커');
+    elRange.min = it.kind === 'char' ? 0.5 : (it.kind === 'photo' ? 0.3 : 0.4);
+    elRange.max = it.kind === 'char' ? 2.5 : (it.kind === 'photo' ? 2.5 : 2.6);
     elRange.value = String(it.scale);
     // 동작 칩 — 포즈가 여러 개인 친구만
     elPoseChips.innerHTML = '';
@@ -608,8 +679,53 @@
     toast('스티커 붙었어요!');
   }
 
+  // 📷 친구를 골라요 시트의 「📷 사진 넣기」 — 기기 사진 한 장을 무대 위 사진 아이템으로
+  // 작은 오프스크린 캔버스에서 알파(<250)를 샘플링해 투명 PNG/WebP 인지 판정 (0원)
+  function detectAlpha(im) {
+    try {
+      var nw = im.naturalWidth || 1, nh = im.naturalHeight || 1;
+      var w = Math.max(1, Math.min(48, nw));
+      var hh = Math.max(1, Math.round(w * nh / nw));
+      var c = document.createElement('canvas'); c.width = w; c.height = hh;
+      var cx = c.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(im, 0, 0, w, hh);
+      var d = cx.getImageData(0, 0, w, hh).data;
+      for (var i = 3; i < d.length; i += 4) { if (d[i] < 250) return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+  function addPhotoFile(file) {
+    if (!file || !/^image\//.test(file.type || '')) { toast('사진 파일만 넣을 수 있어요'); return; }
+    if (S.items.length >= MAX_ITEMS) { toast('아이템이 너무 많아요! 하나 지우고 또 넣어요'); return; }
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () {
+      var ratio = (im.naturalWidth && im.naturalHeight) ? im.naturalHeight / im.naturalWidth : 1;
+      var hasAlpha = detectAlpha(im);
+      var n = S.items.length;
+      var x = clamp(480 + ((n % 3) - 1) * 64 + (Math.random() - 0.5) * 24, 150, SW - 150);
+      var y = clamp(350 + (n % 2 ? 36 : -24) + (Math.random() - 0.5) * 20, 150, SH - 150);
+      var it = makePhoto(url, ratio, x, y, hasAlpha);
+      S.items.push(it);
+      getImg(url);
+      selectItem(it.id);
+      toast(hasAlpha ? '투명 이미지를 넣었어요! 📷' : '사진을 넣었어요! 📷');
+    };
+    im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { /* noop */ } toast('사진을 열지 못했어요'); };
+    im.src = url;
+  }
+  var photoItemInput = $('pb-photo-item-input');
+  if (photoItemInput) {
+    photoItemInput.addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (file) addPhotoFile(file);
+    });
+  }
+
   // ---------- 8. 시트 (배경 · 친구 · 스티커 · 저장) ----------
   var elSheet = $('pb-sheet'), elSheetTitle = $('pb-sheet-title'), elSheetBody = $('pb-sheet-body');
+  var elSheetPhoto = $('pb-sheet-photo');
   var btnBySheet = { bg: $('btn-bg'), friend: $('btn-friend'), sticker: $('btn-sticker'), save: $('btn-save') };
 
   function openSheet(kind) {
@@ -617,6 +733,7 @@
     S.sheet = kind;
     if (S.selId) deselect();
     elSheet.hidden = false;
+    if (elSheetPhoto) elSheetPhoto.hidden = !(kind === 'friend' || kind === 'bg');
     Object.keys(btnBySheet).forEach(function (k) { btnBySheet[k].setAttribute('aria-expanded', String(k === kind)); });
     if (kind === 'bg') buildBgSheet();
     else if (kind === 'friend') buildFriendSheet();
@@ -632,6 +749,10 @@
     btnBySheet[k].addEventListener('click', function () { openSheet(k); });
   });
   $('pb-sheet-x').addEventListener('click', closeSheet);
+  if (elSheetPhoto) elSheetPhoto.addEventListener('click', function () {
+    if (S.sheet === 'bg') { $('pb-photo-input').click(); }
+    else if (photoItemInput) photoItemInput.click();
+  });
 
   function chipHtml(f, cls) {
     return '<button type="button" class="pb-fchip ' + (cls || '') + '" data-fkey="' + esc(f.key) + '" aria-label="' + esc(f.name) + ' 붙이기">' +
@@ -650,7 +771,7 @@
         '<span class="nm">' + esc(b.name) + '</span></button>';
     });
     html += '</div>';
-    html += '<button type="button" class="pb-photobtn" id="pb-photo-bg">📷 내 사진으로 배경</button>';
+    /* 20270102f — 「 내 사진으로 배경」 버튼은 시트 헤더의 「📷 사진 넣기」로 이동 (중복 없음) */
     elSheetBody.innerHTML = html;
     elSheetBody.scrollTop = 0;
     elSheetBody.querySelectorAll('.pb-bgtile').forEach(function (b) {
@@ -662,7 +783,6 @@
         toast(BG_BY_KEY[S.bgKey].name + ' 배경!');
       });
     });
-    elSheetBody.querySelector('#pb-photo-bg').addEventListener('click', function () { $('pb-photo-input').click(); });
   }
 
   $('pb-photo-input').addEventListener('change', function (e) {
@@ -803,7 +923,7 @@
           return {
             id: it.id, kind: it.kind, key: it.key, name: it.name, x: Math.round(it.x), y: Math.round(it.y),
             scale: Math.round(it.scale * 100) / 100, poseIdx: it.poseIdx, auto: it.auto, zFront: it.zFront || 0,
-            poseCount: it.poses ? it.poses.length : 1, bubble: it.bubble,
+            poseCount: it.poses ? it.poses.length : 1, bubble: it.bubble, ratio: it.ratio || null, hasAlpha: it.hasAlpha === true ? true : (it.kind === 'photo' ? false : null),
             geom: { left: Math.round(g.left || 0), right: Math.round(g.right || 0), top: Math.round(g.top || 0), bottom: Math.round(g.bottom || 0) }
           };
         }),
