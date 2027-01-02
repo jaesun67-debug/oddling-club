@@ -28,10 +28,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oddling">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102h">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102h">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102i">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102i">
 <link rel="manifest" href="manifest.json?v=20261230av">
-<link rel="stylesheet" href="play.css?v=20270102h">
+<link rel="stylesheet" href="play.css?v=20270102i">
 <!-- 20270102g — 💬 말풍선 글씨 폰트 4종 (무료 Google Fonts · OFL · 0원): 둥근고딕 Jua · 통통동글 Gaegu · 손글씨 Poor Story · 깔끔명조 Gowun Batang -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@
 <div class="pb-app">
   <header class="pb-top">
     <a class="pb-brand" href="../" aria-label="오드링클럽 홈으로">
-      <img src="assets/worlds/oddling/boya7_face.webp?v=20270102h" alt="" width="28" height="28">
+      <img src="assets/worlds/oddling/boya7_face.webp?v=20270102i" alt="" width="28" height="28">
       <span>Oddling Club</span>
     </a>
     <div class="pb-top-right">
@@ -66,6 +66,13 @@
     <div class="pb-stagewrap">
       <canvas id="pb-stage" aria-label="놀이판 — 친구나 스티커를 손가락으로 끌어 옮기고, 톡 누르면 크기·동작·말풍선을 바꿀 수 있어요."></canvas>
       <div class="pb-toast" id="pb-toast" role="status" aria-live="polite"></div>
+      <!-- 20270102i — 🎞️ 4컷 장면 저장 슬롯: 활성 칸(지금 무대와 똑같은 칸)을 다시 탭하거나 모서리 ✕ 를 누르면 뜨는 1줄 미니 토스트 「덮어쓰기 · 지우기」 -->
+      <div class="pb-slotbar" id="pb-slotbar" role="dialog" aria-label="장면 칸 바꾸기·지우기" hidden>
+        <span class="pb-slotbar-t" id="pb-slotbar-t">1번 장면</span>
+        <button type="button" class="pb-slotbar-btn ov" id="pb-slotbar-ov">덮어쓰기</button>
+        <button type="button" class="pb-slotbar-btn del" id="pb-slotbar-del">지우기</button>
+        <button type="button" class="pb-slotbar-x" id="pb-slotbar-x" aria-label="닫기">✕</button>
+      </div>
     </div>
 
     <div class="pb-side">
@@ -76,6 +83,28 @@
           <button class="pb-btn b-friend" type="button" id="btn-friend" data-sheet="friend" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.35" fill="currentColor"/><circle cx="15" cy="10" r="1.35" fill="currentColor"/><path d="M8.3 14.3c1 1.5 2.3 2.2 3.7 2.2s2.7-.7 3.7-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>친구</span></button>
           <button class="pb-btn b-sticker" type="button" id="btn-sticker" data-sheet="sticker" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3 6.3 20.4l1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg></span><span>스티커</span></button>
           <button class="pb-btn b-save" type="button" id="btn-save" data-sheet="save" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11.2m0 0l-4.3-4.3m4.3 4.3l4.3-4.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>저장</span></button>
+        </div>
+
+        <!-- 20270102i — 🎞️ 4컷 장면 저장 슬롯(1~4번) · 위 4버튼 바로 아래 한 줄 · 위 4버튼과 똑같은 4열 그리드·너비·높이(74px)·둥근 모서리(16px)
+             글씨 없이 아이콘만: 빈 칸 = ＋ 아이콘 + 좌상단 작은 번호(1~4) · 저장된 칸 = 실제 장면 썸네일 + 번호 배지 (+ 모서리 작은 ✕)
+             빈 칸 탭 = 지금 무대 장면을 그 칸에 보관 · 저장된 칸 탭 = 그 장면을 무대로 즉시 복원 (활성 칸 = 초록 테두리) -->
+        <div class="pb-slots" id="pb-slots" role="group" aria-label="4컷 장면 저장 1~4번">
+          <div class="pb-slot is-empty" data-slot="0">
+            <button type="button" class="pb-slot-hit" data-slot="0" aria-label="1번 장면 — 빈 칸, 지금 장면 보관하고 싶으면 누르세요"><span class="pb-slot-num" aria-hidden="true">1</span><span class="pb-slot-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><img class="pb-slot-thumb" alt="" hidden></button>
+            <button type="button" class="pb-slot-x" data-slot="0" aria-label="1번 장면 바꾸기·지우기" hidden>✕</button>
+          </div>
+          <div class="pb-slot is-empty" data-slot="1">
+            <button type="button" class="pb-slot-hit" data-slot="1" aria-label="2번 장면 — 빈 칸, 지금 장면 보관하고 싶으면 누르세요"><span class="pb-slot-num" aria-hidden="true">2</span><span class="pb-slot-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><img class="pb-slot-thumb" alt="" hidden></button>
+            <button type="button" class="pb-slot-x" data-slot="1" aria-label="2번 장면 바꾸기·지우기" hidden>✕</button>
+          </div>
+          <div class="pb-slot is-empty" data-slot="2">
+            <button type="button" class="pb-slot-hit" data-slot="2" aria-label="3번 장면 — 빈 칸, 지금 장면 보관하고 싶으면 누르세요"><span class="pb-slot-num" aria-hidden="true">3</span><span class="pb-slot-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><img class="pb-slot-thumb" alt="" hidden></button>
+            <button type="button" class="pb-slot-x" data-slot="2" aria-label="3번 장면 바꾸기·지우기" hidden>✕</button>
+          </div>
+          <div class="pb-slot is-empty" data-slot="3">
+            <button type="button" class="pb-slot-hit" data-slot="3" aria-label="4번 장면 — 빈 칸, 지금 장면 보관하고 싶으면 누르세요"><span class="pb-slot-num" aria-hidden="true">4</span><span class="pb-slot-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><img class="pb-slot-thumb" alt="" hidden></button>
+            <button type="button" class="pb-slot-x" data-slot="3" aria-label="4번 장면 바꾸기·지우기" hidden>✕</button>
+          </div>
         </div>
         <p class="pb-hint" id="pb-hint">딱 4개! 누르면 아래에서 띠가 쏙 올라와요</p>
 
@@ -138,10 +167,10 @@
 <input type="file" id="pb-photo-input" accept="image/*" hidden>
 <input type="file" id="pb-photo-item-input" accept="image/*" hidden>
 
-<script src="vendor/mp4-muxer.js?v=20270102h"></script>
-<script src="playdata.js?v=20270102h"></script>
-<script src="play.js?v=20270102h"></script>
-<script src="play-save.js?v=20270102h"></script>
+<script src="vendor/mp4-muxer.js?v=20270102i"></script>
+<script src="playdata.js?v=20270102i"></script>
+<script src="play.js?v=20270102i"></script>
+<script src="play-save.js?v=20270102i"></script>
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

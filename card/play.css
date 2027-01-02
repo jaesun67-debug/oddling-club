@@ -110,8 +110,59 @@ button { font-family: inherit; cursor: pointer; }
 .pb-btn.b-save { background: linear-gradient(180deg, #F4685F, #D63A32); }
 .pb-btn[aria-expanded="true"] { outline: 3px solid #FFE08A; outline-offset: 1px; }
 
+/* 20270102i — 🎞️ 4컷 장면 저장 슬롯(1~4번): 위 4버튼(.pb-btns) 바로 아래 한 줄
+   · 그리드·간격·높이·둥근 모서리 모두 위 4버튼과 똑같다: repeat(4,1fr) · gap 8px · height 74px · radius 16px
+   · 글씨 없이 아이콘만 — 빈 칸 = ＋ 아이콘 + 좌상단 번호 배지 · 저장된 칸 = 실제 장면 썸네일 + 번호 배지(+ 모서리 작은 ✕) */
+.pb-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.pb-slot { position: relative; height: 74px; border-radius: 16px; }
+.pb-slot-hit {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; display: block; overflow: hidden;
+  border: 0; border-radius: 16px; background: #FFFDF8; color: #C9AE93;
+  box-shadow: inset 0 0 0 2px #EADAC6, 0 4px 0 rgba(0, 0, 0, 0.05), 0 6px 12px rgba(60, 40, 20, 0.08);
+  transition: transform .06s ease, box-shadow .12s ease, filter .12s ease;
+}
+.pb-slot-hit:active { transform: translateY(2px) scale(0.985); filter: brightness(0.97); }
+.pb-slot-hit:focus-visible { outline: 3px solid #2FA455; outline-offset: 2px; }
+.pb-slot-plus { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.pb-slot-plus svg { width: 30px; height: 30px; display: block; }
+.pb-slot-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.pb-slot-num {
+  position: absolute; left: 5px; top: 5px; z-index: 2; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: 0;
+  background: #F1E1CC; color: #93755A; box-shadow: inset 0 0 0 1px rgba(150, 110, 70, 0.16);
+  pointer-events: none;
+}
+.pb-slot.is-filled .pb-slot-hit { background: #2A2233; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.10), 0 6px 12px rgba(60, 40, 20, 0.16); }
+.pb-slot.is-filled .pb-slot-plus { display: none; }
+.pb-slot.is-filled .pb-slot-num { background: rgba(32, 22, 14, 0.66); color: #FFF6E6; box-shadow: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+/* 활성 칸 = 지금 무대가 이 칸에 저장된 장면과 똑같음 → 초록 테두리로 강조 */
+.pb-slot.is-active .pb-slot-hit { box-shadow: 0 0 0 3px #2FA455, 0 0 0 5px #CDEFD9, 0 6px 12px rgba(60, 40, 20, 0.18); }
+.pb-slot-x {
+  position: absolute; right: -5px; top: -5px; z-index: 3; width: 21px; height: 21px; padding: 0; border: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-weight: 800; line-height: 1; background: #4A3A2E; color: #FFF6E6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #FFF7EC;
+}
+.pb-slot-x:active { background: #2E2219; }
+.pb-slot-x:focus-visible { outline: 2px solid #2FA455; outline-offset: 1px; }
+
+/* 20270102i — 활성 칸을 다시 탭하거나 모서리 ✕ 를 누르면 무대 아래쪽에 뜨는 1줄 미니 토스트: 「덮어쓰기 · 지우기」 */
+.pb-slotbar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 5px; max-width: calc(100% - 24px);
+  padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(34, 26, 20, 0.93); color: #FFF6E6;
+  box-shadow: 0 6px 18px rgba(20, 12, 6, 0.35); white-space: nowrap;
+}
+.pb-slotbar-t { font-size: 12px; font-weight: 800; letter-spacing: -0.2px; }
+.pb-slotbar-btn { border: 0; border-radius: 999px; height: 30px; padding: 0 10px; font-size: 12px; font-weight: 800; line-height: 1; }
+.pb-slotbar-btn.ov { background: #F9B043; color: #4A2D05; }
+.pb-slotbar-btn.del { background: #F4685F; color: #fff; }
+.pb-slotbar-btn:active { filter: brightness(0.93); transform: scale(0.97); }
+.pb-slotbar-x { border: 0; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #FFF6E6; font-size: 11px; font-weight: 800; line-height: 1; }
+
 /* 20270102d — 4버튼과 시트 사이 간격 확 줄임: 안내는 얇은 한 줄만 살짝(높이 16→12px), 시트는 바짝 붙게 */
-.pb-hint { text-align: center; font-size: 11px; line-height: 1.1; color: var(--pb-sub); margin: 2px 0 0; }
+.pb-hint { text-align: center; font-size: 11px; line-height: 1.1; color: var(--pb-sub); margin: 4px 0 0; }
 
 /* 편집 띠 (아이템을 톡 눌렀을 때) */
 .pb-edit {
@@ -275,9 +326,9 @@ button { font-family: inherit; cursor: pointer; }
 .pb-stcell:active { background: #FFEFD8; }
 .pb-stcell img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 
-/* 저장 시트 */
+/* 저장 시트 — 20270102i: 4컷 슬롯 줄이 생겨도 390×844 에서 안내까지 다 보이게 위아래 여백을 살짝 줄임 */
 .pb-save-big {
-  width: 100%; border: 0; border-radius: 18px; padding: 18px 14px; color: #fff;
+  width: 100%; border: 0; border-radius: 18px; padding: 15px 14px; color: #fff;
   background: linear-gradient(180deg, #4FC873, #2DA455); font-size: 21px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
@@ -285,17 +336,26 @@ button { font-family: inherit; cursor: pointer; }
 .pb-save-big:active { transform: translateY(2px); }
 .pb-save-big[disabled] { filter: grayscale(0.4) brightness(0.9); }
 .pb-save-sm {
-  width: 100%; margin-top: 10px; border: 0; border-radius: 14px; padding: 12px 12px;
+  width: 100%; margin-top: 8px; border: 0; border-radius: 14px; padding: 12px 12px;
   background: #FFF1E0; color: #7A4A1E; font-size: 14px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .pb-save-sm[disabled] { opacity: 0.55; }
+/* 20270102i — [저장] 시트 안 「📌 장면 1~4번에 보관」 버튼 + 4칸이 다 찼을 때만 뜨는 번호 고르기 (1~4) */
+.pb-save-slot { margin-top: 7px; background: #E6F4F0; color: #1E6A5D; }
+.pb-save-slotpick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 7px; }
+.pb-save-slotpick button {
+  height: 42px; border-radius: 12px; border: 1.5px solid #B9DED6; background: #F3FAF8; color: #1E6A5D;
+  font-size: 15px; font-weight: 800; line-height: 1;
+}
+.pb-save-slotpick button.has { background: #2FA455; border-color: #2FA455; color: #fff; }
+.pb-save-slotpick button:active { transform: scale(0.97); }
 .pb-progress { margin-top: 10px; height: 10px; border-radius: 999px; background: #F1E6D8; overflow: hidden; }
 .pb-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #F9B043, #E88A1A); transition: width .12s linear; }
-.pb-progress-txt { font-size: 12px; color: var(--pb-sub); margin-top: 5px; text-align: center; min-height: 16px; }
-.pb-save-status { margin-top: 10px; font-size: 13.5px; font-weight: 800; color: #2E7D4F; text-align: center; min-height: 18px; word-break: break-all; }
+.pb-progress-txt { font-size: 12px; color: var(--pb-sub); margin-top: 3px; text-align: center; min-height: 12px; }
+.pb-save-status { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #2E7D4F; text-align: center; min-height: 18px; word-break: break-all; }
 .pb-save-status.err { color: #C0392B; }
-.pb-save-note { margin: 8px 0 0; font-size: 11.5px; color: var(--pb-sub); text-align: center; line-height: 1.5; }
+.pb-save-note { margin: 6px 0 0; font-size: 11.5px; color: var(--pb-sub); text-align: center; line-height: 1.5; }
 
 /* 맨 아래 작은 안내 */
 .pb-foot { margin: auto 0 6px; padding-top: 4px; text-align: center; font-size: 11px; color: #B9A897; letter-spacing: -0.2px; }
@@ -315,8 +375,9 @@ button { font-family: inherit; cursor: pointer; }
   .pb-side { flex: 0 0 var(--pb-side-w); width: var(--pb-side-w); min-width: 0; display: flex; flex-direction: column; min-height: 0; }
   .pb-side .pb-dock { padding: 0 0 0; }
   /* 시트는 내용만큼만! (짧은 시트가 화면 끝까지 늘어나 빈 흰 상자가 되던 문제) —
-     길면 좌측 무대 바닥과 같은 높이(무대 높이 - 버튼·안내 92px)에서 내부 스크롤 */
-  .pb-side .pb-sheet { flex: 0 0 auto; margin: 4px 0 0; max-height: calc(var(--pb-stage-h) - 92px); }
+     길면 좌측 무대 바닥과 같은 높이(무대 높이 - 버튼·슬롯·안내 178px)에서 내부 스크롤
+     20270102i: 4컷 슬롯 줄(74+8px)이 도크에 생겨서 그만큼(92→178px) 빼 준다 */
+  .pb-side .pb-sheet { flex: 0 0 auto; margin: 4px 0 0; max-height: calc(var(--pb-stage-h) - 178px); }
   .pb-side .pb-foot { margin: 8px 0 0; }
   /* 20270102d — 「친구를 골라요」 대표 친구 줄: PC에서는 가로 스크롤 대신 4열 줄바꿈 그리드로
      → 6번째 친구가 우측 경계에 반쪽 잘려 나오지 않고 전원 온전히 보인다 */

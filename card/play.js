@@ -5,6 +5,7 @@
    — 말풍선은 자기 주인(친구·스티커) 머리 위 중앙에 1:1 로만 따라붙는다 (다른 아이템과 충돌·회피 계산 없음 · 절대 숨기거나 버리지 않고 100% 렌더 · 화면 경계 안쪽 clamp 만)
    — 톡 누르거나 끄는 아이템은 맨 앞(z-order)으로 올라오고, 그 말풍선도 가장 위에 그려진다
    — 저장(사진 PNG 1280×960 · 동영상 7초 MP4/WebM)은 play-save.js 가 담당
+   — 20270102i: 🎞️ 4컷 장면 저장 슬롯(1~4번 · localStorage 'oddling_play_slots_v1') — 아래 8-B
    ============================================================ */
 (function () {
   'use strict';
@@ -189,6 +190,7 @@
   function loop(now) {
     renderAt(stageCtx, stageCv.width, stageCv.height, now - S.t0, { preview: true });
     syncAutoHighlight(now - S.t0);
+    syncActiveSlot();            // 20270102i — 무대가 바뀌면 4컷 슬롯 활성 테두리 자동 해제
     requestAnimationFrame(loop);
   }
 
@@ -683,6 +685,8 @@
     refreshBubbleChips();
     refreshStyleChips();
     elBtns.hidden = true; elHint.hidden = true; elEdit.hidden = false;
+    if (elSlots) elSlots.hidden = true;   // 20270102i — 편집 띠가 뜨면 4컷 슬롯 줄은 잠시 접어 둔다 (버튼과 같은 자리)
+    hideSlotBar();
     lastAutoHi = -2;
   }
 
@@ -724,6 +728,7 @@
   function deselect() {
     S.selId = null;
     elEdit.hidden = true; elBtns.hidden = false; elHint.hidden = false;
+    if (elSlots) elSlots.hidden = false;
   }
 
   $('pb-edit-x').addEventListener('click', deselect);
@@ -842,6 +847,7 @@
     if (S.sheet === kind) { closeSheet(); return; }
     S.sheet = kind;
     if (S.selId) deselect();
+    hideSlotBar();
     elSheet.hidden = false;
     if (elSheetPhoto) elSheetPhoto.hidden = !(kind === 'friend' || kind === 'bg');
     Object.keys(btnBySheet).forEach(function (k) { btnBySheet[k].setAttribute('aria-expanded', String(k === kind)); });
@@ -961,13 +967,445 @@
     elSheetBody.innerHTML =
       '<button type="button" class="pb-save-big" id="pb-save-photo"><span aria-hidden="true">📸</span><span>사진 저장</span></button>' +
       '<button type="button" class="pb-save-sm" id="pb-save-video"><span aria-hidden="true">🎬</span><span>동영상 저장 (7초)</span></button>' +
+      /* 20270102i — 4컷 장면 저장 슬롯에 보관 (빈 칸 있으면 바로 그 칸 · 꽉 찼으면 번호 고르기 1~4) */
+      '<button type="button" class="pb-save-sm pb-save-slot" id="pb-save-slot"><span aria-hidden="true">📌</span><span>장면 1~4번에 보관</span></button>' +
+      '<div class="pb-save-slotpick" id="pb-save-slotpick" hidden></div>' +
       '<div class="pb-progress" id="pb-progress" hidden><i id="pb-progress-fill"></i></div>' +
       '<div class="pb-progress-txt" id="pb-progress-txt"></div>' +
       '<div class="pb-save-status" id="pb-save-status" role="status" aria-live="polite"></div>' +
       '<p class="pb-save-note">사진은 1280×960 PNG · 동영상은 7초(720×540, 소리 포함)<br>전부 기기 안에서 만들어요 · 무료</p>';
     $('pb-save-photo').addEventListener('click', function () { if (window.PBSave) window.PBSave.photo(); });
     $('pb-save-video').addEventListener('click', function () { if (window.PBSave) window.PBSave.video(); });
+    var bslot = $('pb-save-slot');
+    if (bslot) bslot.addEventListener('click', onSaveSheetStore);
     if (window.PBSave && window.PBSave.restoreStatus) window.PBSave.restoreStatus();
+  }
+
+  // ---------- 8-B. 20270102i · 🎞️ 4컷 장면 저장 슬롯(1~4번) ----------
+  //   · 위 4버튼 바로 아래 4칸 — 빈 칸 = ＋ 아이콘 + 번호(1~4) · 저장된 칸 = 실제 장면 썸네일(240×180 JPEG q=0.72) + 번호 배지
+  //   · 빈 칸 탭 = 지금 무대 장면 전체(배경·모든 아이템·말풍선 대사·폰트·크기·꼬리까지 100%)를 그 칸에 보관
+  //   · 저장된 칸 탭 = 그 장면을 무대로 즉시 복원 (지금 무대와 똑같은 칸 = 활성 칸 → 초록 테두리)
+  //   · 활성 칸을 다시 탭하거나 모서리 ✕ → 「덮어쓰기 / 지우기」 미니 토스트 1줄 (실수 방지)
+  //   · [저장] 시트 안 「📌 장면 1~4번에 보관」 버튼으로도 보관 · 새로고침해도 localStorage 에서 그대로 복원
+  //   · QuotaExceededError 방어: 썸네일·사진·내 배경을 더 작은 JPEG 로 조용히 다시 시도 → 그래도 안 되면 깔끔한 안내 1줄
+  var SLOT_KEY = 'oddling_play_slots_v1';
+  var SLOT_N = 4;
+  var SLOT_LV = [   // 0 hi(스펙 기본) → 1 low → 2 tiny (용량 초과 시 단계적으로 작게)
+    { w: 240, h: 180, q: 0.72, photoW: 480, photoQ: 0.75, alphaW: 360, bgW: 1024, bgQ: 0.72 },
+    { w: 180, h: 135, q: 0.60, photoW: 300, photoQ: 0.60, alphaW: 240, bgW: 720, bgQ: 0.60 },
+    { w: 128, h: 96, q: 0.50, photoW: 160, photoQ: 0.45, alphaW: 128, bgW: 420, bgQ: 0.45 }
+  ];
+  var slots = [null, null, null, null];
+  var slotActive = null;          // 지금 무대가 그 칸과 똑같을 때만 그 번호(0~3)
+  var slotBarIdx = null;          // 「덮어쓰기 / 지우기」 미니 토스트가 가리키는 칸
+  var slotBarTimer = 0;
+  var slotBusy = false;
+  var slotTickAt = 0;
+  var elSlots = $('pb-slots');
+  var elSlotBar = $('pb-slotbar');
+
+  function n1(v) { return Math.round((Number(v) || 0) * 10) / 10; }
+  function n3(v) { return Math.round((Number(v) || 0) * 1000) / 1000; }
+
+  // 장면 지문 — 저장된 장면과 지금 무대가 같은지 비교 (사진 이미지 내용 제외: 종류·비율·알파·위치·크기·포즈·말풍선·글씨·겹침순서)
+  function sigLine(it) {
+    return [
+      it.kind, it.key,
+      it.kind === 'photo' ? ((it.hasAlpha ? 'a' : 'o') + n3(it.ratio || 1)) : '',
+      n1(it.x), n1(it.y), n3(it.scale),
+      it.kind === 'char' ? ((it.auto !== false ? 'A' : 'P') + (it.poseIdx || 0)) : '',
+      (it.bubble || ''), (it.bubbleFont || DEFAULT_FONT), (it.bubbleSize == null ? DEFAULT_SIZE : it.bubbleSize),
+      n3(it.rot || 0), n3(it.zFront || 0)
+    ].join('|');
+  }
+  function sigOfScene(scene) {
+    var parts = [(scene && scene.customBg) ? '~bg' : ((scene && scene.bgKey) || D.defaultBg)];
+    ((scene && scene.items) || []).forEach(function (o) { parts.push(sigLine(o)); });
+    return parts.join('\n');
+  }
+  function liveSig() {
+    var parts = [S.customBg ? '~bg' : S.bgKey];
+    S.items.forEach(function (it) {
+      parts.push(sigLine({
+        kind: it.kind, key: it.key, hasAlpha: it.hasAlpha, ratio: it.ratio, x: it.x, y: it.y, scale: it.scale,
+        auto: it.auto, poseIdx: it.poseIdx, bubble: it.bubble, bubbleFont: itemFontKey(it), bubbleSize: itemSizeIdx(it),
+        rot: it.rot, zFront: it.zFront
+      }));
+    });
+    return parts.join('\n');
+  }
+
+  // 이미지(object URL · dataURL 모두) → 축소한 dataURL (alpha=true 면 투명 PNG 유지, 아니면 JPEG)
+  function imgToData(src, o) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var nw = im.naturalWidth || 0, nh = im.naturalHeight || 0;
+          if (!nw || !nh) return res(null);
+          var s = Math.min(1, (o.maxW || 480) / nw);
+          var w = Math.max(1, Math.round(nw * s)), h = Math.max(1, Math.round(nh * s));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var cx = c.getContext('2d');
+          if (!o.alpha) { cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, w, h); }
+          cx.drawImage(im, 0, 0, w, h);
+          res(o.alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', o.q || 0.72));
+        } catch (e) { res(null); }
+      };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+
+  // 지금 무대 장면 전체를 저장용 객체로 (배경 ID 또는 내 사진 dataURL · 모든 아이템 속성 그대로 · 내 사진/스티커 이미지도 dataURL 로)
+  function captureScene(lv) {
+    var scene = { v: 1, bgKey: S.customBg ? null : S.bgKey, customBg: null, items: [] };
+    var jobs = [];
+    if (S.customBg && S.customBg.src) {
+      jobs.push(imgToData(S.customBg.src, { maxW: lv.bgW, q: lv.bgQ }).then(function (d) { scene.customBg = d || null; }));
+    }
+    S.items.forEach(function (it) {
+      var o = {
+        kind: it.kind, key: it.key, name: it.name, x: it.x, y: it.y, scale: it.scale,
+        bubble: it.bubble || '', bubbleFont: itemFontKey(it), bubbleSize: itemSizeIdx(it),
+        phase: it.phase || 0, zFront: it.zFront || 0, rot: it.rot || 0
+      };
+      if (it.kind === 'char') {
+        o.poseIdx = it.poseIdx || 0; o.auto = it.auto !== false;
+      } else if (it.kind === 'sticker') {
+        o.cat = it.cat || ''; o.img = it.img; o.ratio = it.ratio || 1;
+      } else if (it.kind === 'photo') {
+        o.ratio = it.ratio || 1; o.hasAlpha = !!it.hasAlpha; o.img = '';
+        var src = it.img;
+        var opt = it.hasAlpha ? { maxW: lv.alphaW, alpha: true } : { maxW: lv.photoW, q: lv.photoQ };
+        (function (oo, ss, op) {
+          jobs.push(imgToData(ss, op).then(function (d) { oo.img = d || (/^data:/.test(ss || '') ? ss : ''); }));
+        })(o, src, opt);
+      }
+      scene.items.push(o);
+    });
+    return Promise.all(jobs).then(function () { return scene; });
+  }
+
+  // 작은 실제 썸네일 (미리보기와 같은 렌더러로 그대로 축소 → 배경·캐릭터·말풍선·글씨체까지 진짜 장면)
+  function makeThumb(lv) {
+    return whenSceneReady().then(function () {
+      var c = document.createElement('canvas'); c.width = lv.w; c.height = lv.h;
+      var cx = c.getContext('2d');
+      renderAt(cx, lv.w, lv.h, performance.now() - S.t0, { preview: false });
+      try { return c.toDataURL('image/jpeg', lv.q); } catch (e) { return ''; }
+    });
+  }
+
+  function buildEntry(li) {
+    var lv = SLOT_LV[li] || SLOT_LV[0];
+    return Promise.all([captureScene(lv), makeThumb(lv)]).then(function (a) {
+      var e = { scene: a[0], thumb: a[1] || '', ts: Date.now() };
+      e._sig = sigOfScene(e.scene);
+      return e;
+    });
+  }
+
+  function persistSlots(next) {
+    try {
+      localStorage.setItem(SLOT_KEY, JSON.stringify({ v: 1, slots: next }));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // 저장 칸 하나를 더 작게 다시 인코딩 (썸네일·내 사진·내 배경) — 용량 초과 방어용
+  function shrinkEntry(entry, o) {
+    if (!entry || !entry.scene) return Promise.resolve(entry);
+    var sc = entry.scene;
+    var out = { scene: { v: 1, bgKey: sc.bgKey, customBg: sc.customBg || null, items: sc.items.map(function (x) { return Object.assign({}, x); }) }, thumb: entry.thumb || '', ts: entry.ts || Date.now() };
+    var jobs = [];
+    if (sc.customBg) jobs.push(imgToData(sc.customBg, { maxW: o.bgW, q: o.bgQ }).then(function (d) { if (d) out.scene.customBg = d; }));
+    out.scene.items.forEach(function (it, i) {
+      if (it.kind === 'photo' && it.img && /^data:/.test(it.img)) {
+        var opt = it.hasAlpha ? { maxW: o.alphaW, alpha: true } : { maxW: o.photoW, q: o.photoQ };
+        jobs.push(imgToData(it.img, opt).then(function (d) { if (d) out.scene.items[i].img = d; }));
+      }
+    });
+    if (out.thumb) jobs.push(imgToData(out.thumb, { maxW: o.w, q: o.q }).then(function (d) { if (d) out.thumb = d; }));
+    return Promise.all(jobs).then(function () { out._sig = sigOfScene(out.scene); return out; });
+  }
+  function shrinkAll(list, o) {
+    return Promise.all(list.map(function (e) { return e ? shrinkEntry(e, o) : Promise.resolve(null); }));
+  }
+
+  function onSlotStored(idx) {
+    slotActive = idx;              // 방금 보관한 칸 = 지금 무대와 똑같다 → 활성
+    slotTickAt = 0;
+    hideSlotBar();
+    renderSlots();
+  }
+
+  function tryStore(idx, entry) {
+    var next = slots.slice(); next[idx] = entry;
+    if (!persistSlots(next)) return false;
+    slots = next; onSlotStored(idx); return true;
+  }
+
+  // 지금 장면을 idx 칸에 보관 (용량 초과 시 3단계로 조용히 줄여 재시도 → 그래도 안 되면 깔끔한 안내)
+  function storeSlot(idx) {
+    if (slotBusy) return Promise.resolve(false);
+    slotBusy = true;
+    return buildEntry(0).then(function (e0) {
+      if (tryStore(idx, e0)) return true;
+      return buildEntry(1).then(function (e1) {
+        if (tryStore(idx, e1)) return true;
+        return buildEntry(2).then(function (e2) {
+          if (tryStore(idx, e2)) return true;
+          var next = slots.slice(); next[idx] = e2;
+          return shrinkAll(next, SLOT_LV[2]).then(function (shrunk) {
+            if (persistSlots(shrunk)) { slots = shrunk; onSlotStored(idx); return true; }
+            toast('저장 공간이 부족해요 — 다른 칸을 지우고 다시 눌러 주세요');
+            return false;
+          });
+        });
+      });
+    }).catch(function () { toast('장면을 보관하지 못했어요'); return false; })
+      .then(function (ok) { slotBusy = false; return ok; });
+  }
+
+  // 저장된 칸의 장면을 무대로 즉시 복원 (배경·아이템·포즈·말풍선·글씨체·크기·쌓임 순서 100%)
+  function restoreSlot(idx) {
+    var s = slots[idx];
+    if (!s || !s.scene) return false;
+    var sc = s.scene;
+    hideSlotBar();
+    closeSheet();
+    var items = [], zmax = 0;
+    (sc.items || []).forEach(function (o) {
+      if (!o || !o.kind) return;
+      var it = null;
+      if (o.kind === 'char') {
+        var f = FRIEND_BY_KEY[o.key];
+        if (!f) return;
+        it = makeChar(o.key, o.x, o.y, o.scale || 1, o.poseIdx || 0);
+        if (!it) return;
+        it.auto = o.auto !== false;
+        f.poses.forEach(function (p) { getImg(p.src); });
+      } else if (o.kind === 'sticker') {
+        if (!o.img) return;
+        it = { id: 0, kind: 'sticker', key: o.key, cat: o.cat || '', img: o.img, ratio: o.ratio || 1, name: o.name || '스티커',
+          x: o.x, y: o.y, scale: o.scale || 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE,
+          phase: typeof o.phase === 'number' ? o.phase : 0, zFront: 0, rot: typeof o.rot === 'number' ? o.rot : 0 };
+        getImg(it.img);
+      } else if (o.kind === 'photo') {
+        if (!o.img) return;
+        it = { id: 0, kind: 'photo', key: 'photo', img: o.img, ratio: o.ratio || 1, hasAlpha: !!o.hasAlpha, name: '내 사진',
+          x: o.x, y: o.y, scale: o.scale || 1, bubble: '', bubbleFont: DEFAULT_FONT, bubbleSize: DEFAULT_SIZE,
+          phase: typeof o.phase === 'number' ? o.phase : 0, zFront: 0, rot: typeof o.rot === 'number' ? o.rot : 0 };
+        getImg(it.img);
+      } else { return; }
+      it.bubble = o.bubble || '';
+      it.bubbleFont = (o.bubbleFont && fontDefOf(o.bubbleFont).key === o.bubbleFont) ? o.bubbleFont : DEFAULT_FONT;
+      it.bubbleSize = (o.bubbleSize != null) ? clamp(parseInt(o.bubbleSize, 10) || 0, 0, BUBBLE_STEPS.length - 1) : DEFAULT_SIZE;
+      it.zFront = o.zFront || 0;
+      zmax = Math.max(zmax, it.zFront);
+      items.push(it);
+    });
+    items.forEach(function (it, i) { it.id = i + 1; });
+    S.items = items;
+    S.nextId = items.length + 1;
+    S.zSeq = zmax;
+    S.selId = null;
+    // 배경 — 기본 배경 ID 또는 내 사진(dataURL)
+    S.customBg = null;
+    S.bgKey = (sc.bgKey && BG_BY_KEY[sc.bgKey]) ? sc.bgKey : D.defaultBg;
+    if (sc.customBg) {
+      var im = new Image();
+      im.src = sc.customBg;                 // 다 그려지면 캔버스 루프가 바로 그린다
+      S.customBg = im;
+    } else {
+      getImg(BG_BY_KEY[S.bgKey].bg);
+    }
+    loadAllItemFonts();
+    elEdit.hidden = true; elBtns.hidden = false; elHint.hidden = false;
+    if (elSlots) elSlots.hidden = false;
+    slotActive = idx;
+    slotTickAt = 0;
+    renderSlots();
+    renderAt(stageCtx, stageCv.width, stageCv.height, performance.now() - S.t0, { preview: true });
+    toast((idx + 1) + '번 장면 불러왔어요!');
+    return true;
+  }
+
+  function deleteSlot(idx) {
+    if (!slots[idx]) return false;
+    var next = slots.slice(); next[idx] = null;
+    if (!persistSlots(next)) { toast('지우지 못했어요 — 잠시 뒤 다시 눌러 주세요'); return false; }
+    slots = next;
+    if (slotActive === idx) slotActive = null;
+    hideSlotBar();
+    renderSlots();
+    toast((idx + 1) + '번 장면을 지웠어요');
+    return true;
+  }
+
+  function slotBoxEl(i) { return elSlots ? elSlots.querySelector('.pb-slot[data-slot="' + i + '"]') : null; }
+
+  function paintActive() {
+    if (!elSlots) return;
+    for (var i = 0; i < SLOT_N; i++) {
+      var box = slotBoxEl(i);
+      if (!box) continue;
+      var on = !!slots[i] && slotActive === i;
+      box.classList.toggle('is-active', on);
+      var hit = box.querySelector('.pb-slot-hit');
+      if (hit) hit.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function renderSlots() {
+    if (!elSlots) return;
+    for (var i = 0; i < SLOT_N; i++) {
+      var box = slotBoxEl(i);
+      if (!box) continue;
+      var hit = box.querySelector('.pb-slot-hit');
+      var thumb = box.querySelector('.pb-slot-thumb');
+      var xb = box.querySelector('.pb-slot-x');
+      var s = slots[i], n = i + 1;
+      box.classList.toggle('is-filled', !!s);
+      box.classList.toggle('is-empty', !s);
+      if (s) {
+        if (thumb.getAttribute('src') !== s.thumb) thumb.src = s.thumb;
+        thumb.hidden = false;
+        if (xb) xb.hidden = false;
+        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 누르면 이 장면을 무대로 불러와요');
+      } else {
+        thumb.hidden = true;
+        thumb.removeAttribute('src');
+        if (xb) xb.hidden = true;
+        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 빈 칸, 누르면 지금 장면을 보관해요');
+      }
+    }
+    paintActive();
+  }
+
+  // 무대가 바뀌면(아이템 추가·이동·크기·말풍선·배경…) 활성 칸 테두리는 자동으로 풀린다 — 0.4초마다 지문 비교
+  function syncActiveSlot(force) {
+    var now = performance.now();
+    if (!force && now - slotTickAt < 400) return;
+    slotTickAt = now;
+    var sig = liveSig();
+    var a = slotActive;
+    if (a == null || !slots[a] || slots[a]._sig !== sig) {
+      a = null;
+      for (var i = 0; i < SLOT_N; i++) if (slots[i] && slots[i]._sig === sig) { a = i; break; }
+    }
+    if (a !== slotActive) { slotActive = a; paintActive(); }
+  }
+
+  function openSlotBar(i) {
+    if (!elSlotBar) return;
+    slotBarIdx = i;
+    var t = $('pb-slotbar-t');
+    if (t) t.textContent = (i + 1) + '번 장면 — 바꿀까요?';
+    elSlotBar.hidden = false;
+    if (slotBarTimer) clearTimeout(slotBarTimer);
+    slotBarTimer = setTimeout(hideSlotBar, 5200);
+  }
+  function hideSlotBar() {
+    slotBarIdx = null;
+    if (elSlotBar) elSlotBar.hidden = true;
+    if (slotBarTimer) { clearTimeout(slotBarTimer); slotBarTimer = 0; }
+  }
+
+  function onSlotTap(i) {
+    if (slotBusy) { toast('잠깐만요 — 담고 있어요'); return; }
+    hideSlotBar();
+    var s = slots[i];
+    if (!s) {                                   // 빈 칸(＋) → 지금 장면을 이 칸에 보관
+      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 장면을 보관했어요! 🎞️'); });
+      return;
+    }
+    if (s._sig === liveSig()) {                 // 지금 무대와 똑같은 활성 칸 → 다시 탭 = 바꾸기/지우기
+      slotActive = i; paintActive(); openSlotBar(i); return;
+    }
+    restoreSlot(i);                             // 저장된 칸 → 그 장면을 무대로 즉시 복원
+  }
+
+  // [저장] 시트 안 「📌 장면 1~4번에 보관」 — 빈 칸이 있으면 그 칸에, 꽉 찼으면 바꿀 번호(1~4)를 고르게
+  function firstEmptySlot() { for (var i = 0; i < SLOT_N; i++) if (!slots[i]) return i; return -1; }
+  function onSaveSheetStore() {
+    var i = firstEmptySlot();
+    if (i >= 0) {
+      storeSlot(i).then(function (ok) {
+        if (!ok) return;
+        if (window.PB.setSaveStatus) window.PB.setSaveStatus((i + 1) + '번 칸에 장면을 보관했어요! 🎞️', false);
+        toast((i + 1) + '번 칸에 장면을 보관했어요! 🎞️');
+      });
+      return;
+    }
+    var pick = $('pb-save-slotpick');
+    if (!pick) return;
+    pick.innerHTML = '';
+    for (var k = 0; k < SLOT_N; k++) {
+      (function (n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = String(n + 1); b.className = slots[n] ? 'has' : '';
+        b.setAttribute('data-slot', String(n));
+        b.addEventListener('click', function () { overwriteFromSheet(n); });
+        pick.appendChild(b);
+      })(k);
+    }
+    pick.hidden = false;
+    if (window.PB.setSaveStatus) window.PB.setSaveStatus('4칸이 다 찼어요 — 바꿀 번호를 골라요', false);
+  }
+  function overwriteFromSheet(n) {
+    var pick = $('pb-save-slotpick'); if (pick) pick.hidden = true;
+    storeSlot(n).then(function (ok) {
+      if (!ok) return;
+      if (window.PB.setSaveStatus) window.PB.setSaveStatus((n + 1) + '번 칸의 장면을 바꿨어요! 🎞️', false);
+      toast((n + 1) + '번 장면을 바꿨어요!');
+    });
+  }
+
+  function loadSlots() {
+    for (var i = 0; i < SLOT_N; i++) slots[i] = null;
+    try {
+      var raw = null;
+      try { raw = localStorage.getItem(SLOT_KEY); } catch (e0) { raw = null; }
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || !o.slots || !o.slots.length) return;
+      for (var k = 0; k < SLOT_N; k++) {
+        var s = o.slots[k];
+        if (s && s.scene && s.scene.items && s.thumb) {
+          slots[k] = { scene: s.scene, thumb: s.thumb, ts: s.ts || 0 };
+          slots[k]._sig = sigOfScene(s.scene);
+        }
+      }
+    } catch (e) { /* 깨진 저장값은 없는 것으로 */ }
+  }
+
+  if (elSlots) {
+    elSlots.addEventListener('click', function (e) {
+      var t = e.target;
+      var xb = t && t.closest ? t.closest('.pb-slot-x') : null;
+      if (xb) {
+        var xi = parseInt(xb.getAttribute('data-slot'), 10);
+        if (xi >= 0 && slots[xi]) { hideSlotBar(); openSlotBar(xi); }
+        return;
+      }
+      var hit = t && t.closest ? t.closest('.pb-slot-hit') : null;
+      if (hit) {
+        var hi = parseInt(hit.getAttribute('data-slot'), 10);
+        if (hi >= 0 && hi < SLOT_N) onSlotTap(hi);
+      }
+    });
+  }
+  if (elSlotBar) {
+    $('pb-slotbar-ov').addEventListener('click', function () {
+      var i = slotBarIdx; hideSlotBar();
+      if (i == null) return;
+      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 장면을 바꿨어요!'); });
+    });
+    $('pb-slotbar-del').addEventListener('click', function () { if (slotBarIdx != null) deleteSlot(slotBarIdx); });
+    $('pb-slotbar-x').addEventListener('click', hideSlotBar);
   }
 
   // ---------- 9. 토스트 ----------
@@ -1021,7 +1459,11 @@
     selectItem: selectItem,
     deselect: deselect,
     setBubbleFont: setBubbleFont,
-    setBubbleSize: setBubbleSize
+    setBubbleSize: setBubbleSize,
+    // 20270102i — 🎞️ 4컷 장면 슬롯 (QA·복구용)
+    slotStore: storeSlot,
+    slotRestore: restoreSlot,
+    slotDelete: deleteSlot
   };
 
   // QA·디버그용 상태 읽기
@@ -1053,6 +1495,18 @@
             fontLoaded: (document.fonts && document.fonts.check) ? (function () { try { return document.fonts.check(fd.weight + ' 30px "' + fd.fam + '"'); } catch (e) { return null; } })() : null };
         })(),
         lastDownload: window.PB.lastDownload || null,
+        slots: slots.map(function (s, i) {
+          return {
+            i: i, n: i + 1, filled: !!s, active: !!s && slotActive === i, ts: s ? s.ts : 0,
+            thumb: s ? String(s.thumb).slice(0, 30) : null, thumbChars: s ? String(s.thumb).length : 0,
+            bgKey: s ? s.scene.bgKey : null, customBg: !!(s && s.scene.customBg),
+            items: s ? s.scene.items.map(function (o) {
+              return { kind: o.kind, key: o.key, x: Math.round(o.x), y: Math.round(o.y), scale: o.scale, poseIdx: o.poseIdx, auto: o.auto,
+                bubble: o.bubble, bubbleFont: o.bubbleFont, bubbleSize: o.bubbleSize, zFront: o.zFront, hasImg: !!o.img };
+            }) : []
+          };
+        }),
+        slotActive: slotActive, slotBar: slotBarIdx, slotBarHidden: elSlotBar ? !!elSlotBar.hidden : null, slotBusy: slotBusy,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
     }
@@ -1062,6 +1516,8 @@
   function boot() {
     buildStyleChips();
     initDefaultScene();
+    loadSlots();                 // 20270102i — localStorage 에서 4컷 슬롯(썸네일·장면) 복원
+    renderSlots();
     resizeStage();
     window.addEventListener('resize', resizeStage);
     if (window.ResizeObserver) new ResizeObserver(resizeStage).observe(stageCv);
