@@ -46,36 +46,20 @@ body{
 /* ---------- 상단 바 ---------- */
 .topbar{background:#FFFCF6;border-bottom:2px solid #EDE3D3}
 .topbar-inner{max-width:1020px;margin:0 auto;padding:4px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:6px;min-width:0;text-decoration:none;color:inherit;border-radius:12px}
-.brand-home{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:999px;border:1.5px solid #ED91A5;background:var(--pink-soft);color:#8D3850;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 1px 0 rgba(220,150,165,.45)}
-.brand-mark{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover}
-.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.05}
-.brand-text strong{font-size:14.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
-.brand-text small{font-size:10px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
-.a2hs-btn{flex:none;display:inline-flex;align-items:center;gap:3px;height:36px;padding:0 13px;border-radius:999px;border:2px solid #8CCBE3;background:#E8F5FC;color:#1E6A8C;font-family:var(--font);font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 rgba(120,170,195,.4)}
-.a2hs-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(120,170,195,.4)}
-/* ---------- ✏️ 20261230ay: 꾸미기 — 전체 기능 카드(/card/)로 바로 가는 상단 알약 (버터골드 · a2hs 왼쪽) ---------- */
-.top-actions{flex:none;display:flex;align-items:center;gap:5px;min-width:0}
-.deco-btn{
-  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
-  height:36px;padding:0 11px;border-radius:999px;
-  border:2px solid #E3AE43;background:linear-gradient(180deg,#FFF0BF,#FFD978);
-  color:#5A3A06;font-family:var(--font);font-size:13px;font-weight:900;letter-spacing:-.3px;line-height:1;white-space:nowrap;
-  text-decoration:none;cursor:pointer;box-shadow:0 2px 0 rgba(190,140,40,.4);
-}
-.deco-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(190,140,40,.4)}
-.deco-ico{font-size:13px;line-height:1}
-@media (max-width:374px){
-  /* ✏️ 좁은 폰(360 카톡 인앱 등) — 헤더 한 줄에 [←홈+로고] [✏️ 꾸미기] [📲 홈 추가] 가 넘침 없이 들어가게 살짝 조임 */
-  .topbar-inner{gap:6px}
-  .deco-btn{padding:0 7px;font-size:11.5px;gap:2px}
-  .deco-ico{font-size:11.5px}
-  .a2hs-btn{height:32px;padding:0 9px;font-size:12px}
-  .brand{gap:4px}
-  .brand-mark{width:28px;height:28px}
-}
-@media (max-width:339px){ .deco-btn{padding:0 6px;font-size:11px} .top-actions{gap:4px} .brand-mark{display:none} .brand-text strong{font-size:13.5px} }
-
+/* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개(● ● ●): 화면 오른쪽 위 구석 같은 자리 · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
+   1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
+.od-dots{position:fixed;top:12px;right:14px;z-index:9999;display:flex;align-items:center;gap:6px}
+.od-dot{position:relative;display:block;width:28px;height:28px;border-radius:50%;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.od-dot::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--od,#FF8C42);opacity:.88;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.28);transition:transform .16s ease,opacity .16s ease,box-shadow .16s ease}
+.od-dot.od-home{--od:#FF8C42}
+.od-dot.od-play{--od:#26A69A}
+.od-dot.od-easy{--od:#EC4899}
+.od-dot:hover::before{opacity:1;transform:scale(1.1)}
+.od-dot:active::before{transform:scale(.92)}
+.od-dot.is-on::before{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--od),0 2px 8px rgba(0,0,0,.35)}
+.od-dot:focus-visible{outline:2px solid #EE8398;outline-offset:2px}
+/* 헤더 오른쪽에 점 3개(96px) 자리를 비워 둔다 → ✏️ 꾸미기 / 📲 홈 추가 알약과 겹침 0 */
+.topbar-inner{padding-right:114px}
 /* ---------- 본문 ---------- */
 .wrap{max-width:560px;margin:0 auto;padding:6px 14px calc(26px + env(safe-area-inset-bottom, 0px))}
 .hero{margin:0 0 6px}
@@ -213,7 +197,7 @@ body{
 
 /* ---------- 사진 결과 모달 ---------- */
 .photo-modal{
-  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:fixed;inset:0;z-index:10000;   /* 20270102h: 점 3개(z 9999) 위로 — 오버레이 ✕ 버튼을 점이 가리지 않는다 */display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:10px;padding:16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   background:#FBF5EA;overflow:auto;
 }
@@ -226,7 +210,7 @@ body{
 .pm-close{height:50px;border-radius:16px;border:2px solid #EADFCC;background:#FFFEFA;color:#5C4A3E;font-family:var(--font);font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #EADFCC}
 
 /* ---------- 홈 추가 / 크롬으로 열기 시트 ---------- */
-.sheet{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,32,20,.46)}
+.sheet{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,32,20,.46)}
 .sheet-card{
   position:relative;width:min(356px,100%);max-height:calc(100dvh - 32px);overflow:auto;
   background:#FFFDF8;border-radius:24px;padding:20px 16px 14px;text-align:center;
@@ -368,7 +352,7 @@ body{
 
 /* ---------- 🎬 영상 플레이어 오버레이 ---------- */
 .nv-overlay{
-  position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;
+  position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;
   padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));
   background:rgba(24,14,34,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
   overflow:hidden;
@@ -472,3 +456,55 @@ html.lang-en .pm-guide,html.lang-es .pm-guide,html.lang-jp .pm-guide,html.lang-c
 }
 /* 🇪🇸 20261231bv: ES ≤374px — 상단 바 브랜드 글씨 11.5px (기존 ≤374 규칙보다 뒤에 와서 이김) → 320px 잘림 0 */
 @media (max-width:374px){html.lang-es .brand-text strong{font-size:11px;letter-spacing:-.3px}}
+
+.brand{display:flex;align-items:center;gap:6px;min-width:0;text-decoration:none;color:inherit;border-radius:12px}
+.brand-home{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:999px;border:1.5px solid #ED91A5;background:var(--pink-soft);color:#8D3850;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 1px 0 rgba(220,150,165,.45)}
+.brand-mark{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover}
+.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.brand-text strong{font-size:14.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.brand-text small{font-size:10px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+/* 20270102h — 📲 홈 추가: 오른쪽 위 점 3개 자리 옆에 작게(라벨 「📲 추가」) — 점 3개와 겹침 0 */
+.a2hs-btn{flex:none;display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 9px;border-radius:999px;border:2px solid #8CCBE3;background:#E8F5FC;color:#1E6A8C;font-family:var(--font);font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 rgba(120,170,195,.4)}
+.a2hs-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(120,170,195,.4)}
+/* ---------- ✏️ 20261230ay: 꾸미기 — 전체 기능 카드(/card/)로 바로 가는 상단 알약 (버터골드 · a2hs 왼쪽) ---------- */
+.top-actions{flex:none;display:flex;align-items:center;gap:5px;min-width:0}
+.deco-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:36px;padding:0 11px;border-radius:999px;
+  border:2px solid #E3AE43;background:linear-gradient(180deg,#FFF0BF,#FFD978);
+  color:#5A3A06;font-family:var(--font);font-size:13px;font-weight:900;letter-spacing:-.3px;line-height:1;white-space:nowrap;
+  text-decoration:none;cursor:pointer;box-shadow:0 2px 0 rgba(190,140,40,.4);
+}
+.deco-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(190,140,40,.4)}
+.deco-ico{font-size:13px;line-height:1}
+@media (max-width:374px){
+  /* ✏️ 좁은 폰(360 카톡 인앱 등) — 헤더 한 줄에 [←홈+로고] [✏️ 꾸미기] [📲 홈 추가] 가 넘침 없이 들어가게 살짝 조임 */
+  .topbar-inner{gap:6px}
+  .deco-btn{padding:0 7px;font-size:11.5px;gap:2px}
+  .deco-ico{font-size:11.5px}
+  .a2hs-btn{height:32px;padding:0 9px;font-size:12px}
+  .brand{gap:4px}
+  .brand-mark{width:28px;height:28px}
+}
+@media (max-width:339px){ .deco-btn{padding:0 6px;font-size:11px} .top-actions{gap:4px} .brand-mark{display:none} .brand-text strong{font-size:13.5px} }
+
+/* ===== 20270102h — 상단 바 우측 점 3개 자리 확보(같은 파일 맨 끝 = 모든 기본 규칙보다 뒤라 이김) =====
+   ≤430px 폰: 오른쪽 위 점 3개(96px) 자리를 비우고도 [←홈][Oddling Club][✏️ 꾸미기][📲] 한 줄 · 겹침 0 */
+/* 20270102h — 폰 폭(≤430px): 오른쪽 위 점 3개 자리를 비우고도 [←홈][Oddling Club][✏️ 꾸미기][📲 홈 추가] 가 한 줄에 · 겹침 0
+   · 📲 홈 추가는 작은 아이콘 알약으로 (aria-label 그대로 '홈 화면에 추가 — 설치 방법 안내')
+   · 로고 얼굴은 잠시 숨겨 글자 자리를 살린다 */
+@media (max-width:430px){
+  .topbar-inner{gap:6px}
+  .brand-mark{display:none}
+  .brand-text strong{font-size:13px}
+  .deco-btn{height:34px;padding:0 9px;font-size:12px;gap:2px}
+  .a2hs-btn{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%;font-size:15px;gap:0}
+}
+@media (max-width:374px){
+  /* 360px 폰: ← 홈 알약 자리는 오른쪽 위 코랄 홈 점이 대신한다 → 한 줄에 넉넉히 */
+  .topbar-inner{padding-right:114px;gap:4px}
+  .brand-home{display:none}
+  .brand-text strong{font-size:12px}
+  .deco-btn{padding:0 5px;font-size:11.5px}
+  .a2hs-btn{width:28px;height:28px;font-size:13.5px}
+}

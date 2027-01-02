@@ -31,9 +31,17 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231icon">
 <link rel="manifest" href="manifest.json?v=20261231icon">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Jua-Regular.subset.woff2" crossorigin>
-<link rel="stylesheet" href="easy.css?v=20261231bw">
+<link rel="stylesheet" href="easy.css?v=20270102h">
 </head>
 <body>
+
+<!-- 🎨 20270102h — 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ● · 글씨 0 · 오른쪽 위 구석 같은 자리)
+     1) 코랄 = 홈 /   2) 민트 = 캐릭터 놀이판 /card/   3) 핑크 = 카드 보내기 /card/easy/ · 지금 이 페이지 점에만 활성 링 -->
+<nav class="od-dots" aria-label="페이지 이동">
+  <a class="od-dot od-home" href="/" aria-label="홈" title="홈"></a>
+  <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
+  <a class="od-dot od-easy is-on" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기" aria-current="page"></a>
+</nav>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -45,7 +53,7 @@
     <div class="top-actions">
       <!-- ✏️ 20261230ay: 꾸미기 — 새 캐릭터 놀이판(/card/)으로 바로 가는 상단 알약 · 20270102: ../full/ → ../ 통일 -->
       <a id="deco-btn" class="deco-btn" href="../" aria-label="꾸미기 — 전체 기능 카드 만들기로 이동"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
-      <button id="a2hs-btn" class="a2hs-btn" type="button" hidden aria-label="홈 화면에 추가 — 설치 방법 안내">📲 홈 추가</button>
+      <button id="a2hs-btn" class="a2hs-btn" type="button" hidden aria-label="홈 화면에 추가 — 설치 방법 안내">📲</button>
     </div>
   </div>
 </header>
@@ -222,6 +230,6 @@
 </div>
 
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="easy.js?v=20270102b"></script>
+<script src="easy.js?v=20270102h"></script>
 </body>
 </html>

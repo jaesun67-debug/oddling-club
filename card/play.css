@@ -39,6 +39,27 @@ button { font-family: inherit; cursor: pointer; }
   flex: 0 0 auto; height: 46px; padding: 0 12px;
   display: flex; align-items: center; justify-content: space-between;
 }
+/* 20270102h — 🎨 세 페이지 공통 고정 점 3개(● ● ●)가 설 자리(96px + 여백)를 헤더 오른쪽에 비워 둔다 → 「🏠 홈」 알약과 겹침 0 */
+.pb-top { padding-right: 116px; }
+
+/* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ●)
+   화면 오른쪽 위 구석 같은 자리(position:fixed; top:12px; right:14px) · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
+   1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
+.od-dots { position: fixed; top: 12px; right: 14px; z-index: 9999; display: flex; align-items: center; gap: 6px; }
+.od-dot { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.od-dot::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
+  background: var(--od, #FF8C42); opacity: .88;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 3px rgba(0, 0, 0, .28);
+  transition: transform .16s ease, opacity .16s ease, box-shadow .16s ease;
+}
+.od-dot.od-home { --od: #FF8C42; }
+.od-dot.od-play { --od: #26A69A; }
+.od-dot.od-easy { --od: #EC4899; }
+.od-dot:hover::before { opacity: 1; transform: scale(1.1); }
+.od-dot:active::before { transform: scale(.92); }
+.od-dot.is-on::before { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0, 0, 0, .35); }
+.od-dot:focus-visible { outline: 2px solid #2FA455; outline-offset: 2px; }
 .pb-brand {
   display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--pb-ink);
   font-weight: 800; font-size: 16px; letter-spacing: -0.3px;

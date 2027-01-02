@@ -307,29 +307,29 @@
     .feat-link{ font-size:12.5px; font-weight:600; color:var(--gold-b); text-decoration:none; opacity:.92; }
     .feat-link:hover{ text-decoration:underline; }
 
-    /* 20270102g — 🎨 세계 전환 점 3개 (● ● ●) — 큰 탭 3개 대신 색깔 점으로만 구분 (글씨 0 · 터치 타깃 28×28 · 가운데 점 13px)
-       1) 친구들 = 따뜻한 코랄/골드 #FF8C42  2) 삑삑이 = 민트/스카이블루 #26A69A  3) 동화 = 핑크/라벤더 #A855F7 */
-    .world-dots{ display:inline-flex; align-items:center; gap:0; margin-left:2px; flex:0 0 auto; }
-    .world-dot{
-      position:relative; width:28px; height:28px; padding:0; border:0; background:transparent;
-      display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-      -webkit-tap-highlight-color:transparent; border-radius:50%; flex:0 0 auto;
+    /* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ●)
+       화면 오른쪽 위 구석 같은 자리(position:fixed; top:12px; right:14px) · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
+       1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
+    .od-dots{ position:fixed; top:12px; right:14px; z-index:9999; display:flex; align-items:center; gap:6px; }
+    .od-dot{
+      position:relative; display:block; width:28px; height:28px; border-radius:50%; text-decoration:none;
+      -webkit-tap-highlight-color:transparent;
     }
-    .world-dot::before{
-      content:""; width:13px; height:13px; border-radius:50%; background:var(--dot, #FF8C42);
-      opacity:.62; transition:transform .18s ease, opacity .18s ease, box-shadow .18s ease;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.35);
+    .od-dot::before{
+      content:""; position:absolute; left:50%; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%;
+      background:var(--od, #FF8C42); opacity:.88;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28);
+      transition: transform .16s ease, opacity .16s ease, box-shadow .16s ease;
     }
-    .world-dot[data-world-tab="oddling"]{ --dot:#FF8C42; }
-    .world-dot[data-world-tab="bbik"]{ --dot:#26A69A; }
-    .world-dot[data-world-tab="fairy"]{ --dot:#A855F7; }
-    .world-dot:hover::before{ opacity:1; transform:scale(1.1); }
-    .world-dot:active::before{ transform:scale(.92); }
-    .world-dot[aria-selected="true"]::before{
-      opacity:1; transform:scale(1.12);
-      box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 0 0 3.5px var(--dot), 0 2px 8px rgba(0,0,0,.45);
-    }
-    .world-dot:focus-visible{ outline:2px solid var(--gold); outline-offset:1px; }
+    .od-dot.od-home{ --od:#FF8C42; }
+    .od-dot.od-play{ --od:#26A69A; }
+    .od-dot.od-easy{ --od:#EC4899; }
+    .od-dot:hover::before{ opacity:1; transform:scale(1.1); }
+    .od-dot:active::before{ transform:scale(.92); }
+    .od-dot.is-on::before{ opacity:1; transform:scale(1.06); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0,0,0,.35); }
+    .od-dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+    /* 헤더 오른쪽에 점 3개가 설 자리(96px)를 비워 둔다 → 언어 버튼과 겹침 0 (390px·PC 모두 한 줄) */
+    .top{ padding-right:calc(var(--pad) + 100px); }
 
     /* ---------------- Character dex ---------------- */
     .dex{ max-width:var(--maxw); margin:0 auto; padding:34px var(--pad) 0; }
@@ -764,6 +764,14 @@
 </head>
 <body id="top" data-world="oddling">
 
+<!-- 🎨 20270102h — 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ● · 글씨 0 · 오른쪽 위 구석 같은 자리)
+     1) 코랄 = 홈 /   2) 민트 = 캐릭터 놀이판 /card/   3) 핑크 = 카드 보내기 /card/easy/ · 지금 이 페이지 점에만 활성 링 -->
+<nav class="od-dots" aria-label="페이지 이동">
+  <a class="od-dot od-home is-on" href="/" aria-label="홈" title="홈" aria-current="page"></a>
+  <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
+  <a class="od-dot od-easy" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기"></a>
+</nav>
+
   <!-- world ambient background (friend / bbik / fairy — fixed, no external requests) -->
   <div class="world-bg" id="world-bg" aria-hidden="true"><i class="wb wb-bbik"></i><i class="wb wb-fairy"></i></div>
 
@@ -811,14 +819,6 @@
           <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
         </div>
       </div>
-      <!-- 20270102g — 🎨 세계 전환 점 3개 (● ● ●): 헤더 오른쪽 위 구석 고정 자리 · 글씨 0 · 색으로만 구분
-           1) 친구들 = 코랄/골드 #FF8C42  2) 삑삑이 = 민트/스카이블루 #26A69A  3) 동화 = 핑크/라벤더 #A855F7
-           누르면 아래 도감 그림만 바뀌고 위쪽(배경·색·타이틀·대표 6개 영상)은 언제나 똑같다 -->
-      <div class="world-dots" id="world-dots" role="tablist" aria-label="세계 고르기" data-i18n-aria="tabsAria">
-        <button class="world-dot" type="button" role="tab" id="tab-oddling" data-world-tab="oddling" aria-selected="true" aria-controls="grid" tabindex="0" aria-label="친구들" title="친구들"></button>
-        <button class="world-dot" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" aria-label="삑삑이" title="삑삑이"></button>
-        <button class="world-dot" type="button" role="tab" id="tab-fairy" data-world-tab="fairy" aria-selected="false" aria-controls="grid-fairy" tabindex="-1" aria-label="동화" title="동화"></button>
-      </div>
     </div>
   </header>
 
@@ -855,7 +855,13 @@
       <h2 class="sr-only" id="dex-title" data-i18n="dexTitle">친구들</h2>
       <div class="dex-head">
         <div class="dex-title dex-title-tabs">
-          <!-- 20270102g — 🎪 캐릭터 놀이판 → 버튼은 기존 크기·위치·색 그대로 보존 (색깔 점 3개는 헤더 오른쪽 위 구석으로 이동) -->
+          <!-- 20270102h — 3탭(친구들·삑삑이·동화) 원래 탭 UI 그대로 복원 (20270102g에서 점 3개로 바꿨던 것 되돌림).
+               단, 탭을 눌러도 위쪽(배경·색·타이틀·대표 6개 영상)은 「친구들」 기본 그대로 고정, 아래 도감 그림만 바뀐다. -->
+          <div class="world-tabs" role="tablist" aria-label="세계 고르기" data-i18n-aria="tabsAria">
+            <button class="world-tab" type="button" role="tab" id="tab-oddling" data-world-tab="oddling" aria-selected="true" aria-controls="grid" data-i18n="tabOddling">친구들</button>
+            <button class="world-tab" type="button" role="tab" id="tab-bbik" data-world-tab="bbik" aria-selected="false" aria-controls="grid-bbik" tabindex="-1" data-i18n="tabBbik">삑삑이</button>
+            <button class="world-tab" type="button" role="tab" id="tab-fairy" data-world-tab="fairy" aria-selected="false" aria-controls="grid-fairy" tabindex="-1" data-i18n="tabFairy">동화</button>
+          </div>
           <a class="dex-cta" id="dex-cta" href="./card/" data-i18n-aria="dexCtaAria"><span class="dex-cta-emo" aria-hidden="true">🎪</span><span data-i18n="dexCta">캐릭터 놀이판</span><span class="dex-cta-arrow" aria-hidden="true">→</span></a>
         </div>
         <span class="dex-hint" data-i18n="dexHint">카드를 눌러 자세히 보기</span>
@@ -2203,27 +2209,17 @@
     });
 
     /* =====================================================================
-       1-C. WORLD DOTS — 친구들(oddling) / 삑삑이(bbik) / 동화(fairy) — 20270102g 색깔 점 3개 스위처
-       · 점 클릭 → 아래 도감 그림(grid)만 교체 (body[data-world]·상단 대표 6영상·색은 항상 「친구들」 그대로)
+       1-C. WORLD TABS — 친구들(oddling) / 삑삑이(bbik) / 동화(fairy) — 20270102h 원래 탭 UI 복원
+       · 탭 클릭 → 아래 도감 그림(grid)만 교체 (body[data-world]·상단 대표 6영상·색은 항상 「친구들」 그대로 고정)
        · cast 카드 클릭 → 같은 모달에 그 세계 목록으로 열림
        ===================================================================== */
-    const worldTabs = $$('.world-dot');
+    const worldTabs = $$('.world-tab');
     const gridBbik = $('#grid-bbik');
     const gridFairy = $('#grid-fairy');
     const dexEnEl = $('#dex-en');
     const WORLD_LABEL = { oddling: 'worldOddling', bbik: 'worldBbik', fairy: 'worldFairy' };
     const DEX_EN_KEY = { oddling: 'dexEn', bbik: 'dexEnBbik', fairy: 'dexEnFairy' };
-    const WORLD_TAB_KEY = { oddling: 'tabOddling', bbik: 'tabBbik', fairy: 'tabFairy' };
     let curWorld = 'oddling';
-
-    /* 20270102g — 색깔 점 3개는 글씨가 안 보이니 aria-label·title 만 5개국어로 바꿔 준다 (말로만 읽히는 이름) */
-    function updateWorldDotLabels() {
-      worldTabs.forEach((tb) => {
-        const lab = t(WORLD_TAB_KEY[tb.dataset.worldTab] || 'tabOddling');
-        tb.setAttribute('aria-label', lab);
-        tb.setAttribute('title', lab);
-      });
-    }
 
     /* 세계 탭 접기 — 20261231bw: 접기 버튼 제거 · 친구들 → 삑삑이 → 동화 3탭 항상 펼침 */
     function castGridOf(world) {
@@ -3077,7 +3073,6 @@
         if (g && g.dataset.rendered === '1') renderCastGrid(w);
       });
       updateDexEn();
-      updateWorldDotLabels();
       flashSound(soundOn);
       if (curSlot >= 0 && slots.length) {
         renderChips();
