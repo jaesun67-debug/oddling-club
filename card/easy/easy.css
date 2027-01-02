@@ -43,23 +43,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 
-/* ---------- 상단 바 ---------- */
-.topbar{background:#FFFCF6;border-bottom:2px solid #EDE3D3}
-.topbar-inner{max-width:1020px;margin:0 auto;padding:4px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-/* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개(● ● ●): 화면 오른쪽 위 구석 같은 자리 · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
-   1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
-.od-dots{position:fixed;top:12px;right:14px;z-index:9999;display:flex;align-items:center;gap:6px}
-.od-dot{position:relative;display:block;width:28px;height:28px;border-radius:50%;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.od-dot::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--od,#FF8C42);opacity:.88;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.28);transition:transform .16s ease,opacity .16s ease,box-shadow .16s ease}
-.od-dot.od-home{--od:#FF8C42}
-.od-dot.od-play{--od:#26A69A}
-.od-dot.od-easy{--od:#EC4899}
-.od-dot:hover::before{opacity:1;transform:scale(1.1)}
-.od-dot:active::before{transform:scale(.92)}
-.od-dot.is-on::before{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--od),0 2px 8px rgba(0,0,0,.35)}
-.od-dot:focus-visible{outline:2px solid #EE8398;outline-offset:2px}
-/* 헤더 오른쪽에 점 3개(96px) 자리를 비워 둔다 → ✏️ 꾸미기 / 📲 홈 추가 알약과 겹침 0 */
-.topbar-inner{padding-right:114px}
+/* 20270102j — 상단 바는 세 페이지 통일 헤더 .oc-top (아래 맨 끝 블록) · 옛 .topbar/.od-dots 고정 규칙 제거 */
 /* ---------- 본문 ---------- */
 .wrap{max-width:560px;margin:0 auto;padding:6px 14px calc(26px + env(safe-area-inset-bottom, 0px))}
 .hero{margin:0 0 6px}
@@ -69,7 +53,7 @@ body{
 .cats{
   display:flex;gap:5px;overflow-x:auto;padding:2px 0 7px;margin:0;   /* 🎯 20261231bv: 좌우 끝선 = 아래 카드 그리드와 같은 선 */
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  position:sticky;top:0;z-index:20;background:var(--cream);
+  position:sticky;top:52px;z-index:20;background:var(--cream);   /* 20270102j: 통일 헤더(sticky 52px) 바로 아래에 붙는다 */
 }
 .cats::-webkit-scrollbar{display:none}
 .cat{
@@ -279,20 +263,7 @@ body{
 }
 /* 🎯 20261231bv: 6편 = 3 × 2 균등 — 5개 언어 모두 같은 순서·같은 크기(대표 1편 강조 없음) · gap = 아래 카드 그리드와 같은 9px */
 .ny-trio{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
-/* 🌍 20261231bl · 🎯 20261231bv: 5개국어 알약 — .ny-top 두 번째 줄 오른쪽 끝에 딱 고정 */
-.ny-lang{flex:none;align-self:flex-end;margin-left:auto;display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#FFFBF3;border:1.5px solid #F3C68C;box-shadow:0 1px 0 rgba(206,140,86,.25)}
-.ny-lang-btn{
-  appearance:none;-webkit-appearance:none;border:0;background:transparent;margin:0;
-  height:22px;padding:0 8px;border-radius:999px;cursor:pointer;
-  font-family:var(--font);font-size:11.5px;font-weight:900;letter-spacing:-.1px;line-height:1;color:#9A6A45;white-space:nowrap;
-  transition:background .12s ease,color .12s ease;
-}
-.ny-lang-btn .lg-mini{display:none}
-.ny-lang-btn.is-on{background:linear-gradient(180deg,#FF8E4F,#FF6B4A);color:#fff;box-shadow:0 1px 0 rgba(178,80,36,.45)}
-/* 🇪🇸 20261231bv: 5개국어 알약 — 좁은 화면에서 한 줄 넘침이 생기면 한 | EN | ES | 日 | 中 컴팩트로 */
-/* 🎯 20261231bv: 320px 에서도 [한글 | EN | ES | 日本語 | 中文] 풀 라벨이 한 줄에 들어간다(실측 166px ≤ 276px) → 컴팩트는 320px 미만에서만 */
-@media (max-width:319px){.ny-lang-btn .lg-full{display:none}.ny-lang-btn .lg-mini{display:inline}}
-.ny-lang-btn:focus-visible{outline:2px solid #FF7A59;outline-offset:1px}
+/* 20270102j — 5개국어 칩 행(.ny-lang) 제거 → 헤더 🌐 언어 선택기 하나로 통일 */
 .ny-card{
   grid-column:span 2;
   position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;
@@ -342,7 +313,6 @@ body{
   .ny-name{letter-spacing:-.45px}
   .ny-sub{height:33px;font-size:9.5px;letter-spacing:-.35px}
   .ny-play{width:34px;height:34px}
-  .ny-lang-btn{height:21px;padding:0 6px;font-size:10.5px}
 }
 /* 💰 20261231bo · 🎯 20261231bv: 넓은 화면(≥940 데스크톱)에서는 6편을 한 줄로 — 한 줄 6장 균등(언어별 대표 카드 없음) */
 @media (min-width: 940px){
@@ -421,14 +391,8 @@ body{
    · 상단 바 알약 글자 수가 늘어도 390px 한 줄 유지 · 칩·카드 이름·타이틀 넘침 0
    ========================================================= */
 html.lang-es body{font-family:"Pretendard","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-/* 🇪🇸 20261231bv: ES 'Personalizar' 가 길어 좁은 화면(≤430px)에서 상단 바 브랜드 얼굴 숨김 + ≤374px 글씨 살짝 조임 → "Oddling Clu" 잘림 0 */
-@media (max-width:430px){html.lang-es .brand-mark{display:none}html.lang-es .brand{gap:4px}}
 html.lang-es .hero-title,html.lang-es .more{letter-spacing:-.2px}
 html.lang-jp body, html.lang-cn body{font-family:"Pretendard","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-html.lang-en .brand-text strong,html.lang-es .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:13.5px;letter-spacing:-.1px}
-html.lang-en .brand-text small,html.lang-es .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:9.5px}
-html.lang-en .deco-btn,html.lang-es .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{font-size:12px;padding:0 8px;gap:2px;letter-spacing:-.2px}
-html.lang-en .a2hs-btn,html.lang-es .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{font-size:12px;padding:0 9px;gap:2px}
 html.lang-en .hero-title,html.lang-es .hero-title,html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:16px;letter-spacing:-.2px}
 html.lang-jp .hero-title,html.lang-cn .hero-title{font-size:15px}
 html.lang-en .cat,html.lang-es .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:14px;letter-spacing:-.2px;padding:0 7px}
@@ -443,29 +407,12 @@ html.lang-en .more,html.lang-es .more,html.lang-jp .more,html.lang-cn .more{font
 html.lang-en .foot-legal,html.lang-es .foot-legal,html.lang-jp .foot-legal,html.lang-cn .foot-legal{font-size:11.5px}
 html.lang-en .pm-guide,html.lang-es .pm-guide,html.lang-jp .pm-guide,html.lang-cn .pm-guide{font-size:16px}
 @media (max-width:374px){
-  html.lang-en .brand-mark,html.lang-es .brand-mark,html.lang-jp .brand-mark,html.lang-cn .brand-mark{display:none}
-  html.lang-en .deco-btn,html.lang-es .deco-btn,html.lang-jp .deco-btn,html.lang-cn .deco-btn{padding:0 6px;font-size:11px}
-  html.lang-en .a2hs-btn,html.lang-es .a2hs-btn,html.lang-jp .a2hs-btn,html.lang-cn .a2hs-btn{padding:0 7px;font-size:11px}
   html.lang-en .cat,html.lang-es .cat,html.lang-jp .cat,html.lang-cn .cat{font-size:12.5px;padding:0 5px}
-  html.lang-en .brand-text strong,html.lang-es .brand-text strong,html.lang-jp .brand-text strong,html.lang-cn .brand-text strong{font-size:12px}
-  html.lang-en .brand-text small,html.lang-es .brand-text small,html.lang-jp .brand-text small,html.lang-cn .brand-text small{font-size:8.5px}
-  html.lang-en .brand-home,html.lang-es .brand-home,html.lang-jp .brand-home,html.lang-cn .brand-home{font-size:10px;padding:0 6px}
-  html.lang-en .brand,html.lang-es .brand,html.lang-jp .brand,html.lang-cn .brand{gap:4px}
   html.lang-en .tpl-name,html.lang-es .tpl-name{font-size:11px}
   html.lang-jp .tpl-name,html.lang-cn .tpl-name{font-size:10.5px}
 }
-/* 🇪🇸 20261231bv: ES ≤374px — 상단 바 브랜드 글씨 11.5px (기존 ≤374 규칙보다 뒤에 와서 이김) → 320px 잘림 0 */
-@media (max-width:374px){html.lang-es .brand-text strong{font-size:11px;letter-spacing:-.3px}}
 
-.brand{display:flex;align-items:center;gap:6px;min-width:0;text-decoration:none;color:inherit;border-radius:12px}
-.brand-home{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:999px;border:1.5px solid #ED91A5;background:var(--pink-soft);color:#8D3850;font-size:11px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 1px 0 rgba(220,150,165,.45)}
-.brand-mark{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover}
-.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.05}
-.brand-text strong{font-size:14.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
-.brand-text small{font-size:10px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
-/* 20270102h — 📲 홈 추가: 오른쪽 위 점 3개 자리 옆에 작게(라벨 「📲 추가」) — 점 3개와 겹침 0 */
-.a2hs-btn{flex:none;display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 9px;border-radius:999px;border:2px solid #8CCBE3;background:#E8F5FC;color:#1E6A8C;font-family:var(--font);font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 rgba(120,170,195,.4)}
-.a2hs-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(120,170,195,.4)}
+/* 20270102j — .brand* · .a2hs-btn(헤더) · .top-actions 제거 → 통일 헤더 .oc-top + 푸터 .a2hs-foot */
 /* ---------- ✏️ 20261230ay: 꾸미기 — 전체 기능 카드(/card/)로 바로 가는 상단 알약 (버터골드 · a2hs 왼쪽) ---------- */
 .top-actions{flex:none;display:flex;align-items:center;gap:5px;min-width:0}
 .deco-btn{
@@ -477,34 +424,56 @@ html.lang-en .pm-guide,html.lang-es .pm-guide,html.lang-jp .pm-guide,html.lang-c
 }
 .deco-btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(190,140,40,.4)}
 .deco-ico{font-size:13px;line-height:1}
-@media (max-width:374px){
-  /* ✏️ 좁은 폰(360 카톡 인앱 등) — 헤더 한 줄에 [←홈+로고] [✏️ 꾸미기] [📲 홈 추가] 가 넘침 없이 들어가게 살짝 조임 */
-  .topbar-inner{gap:6px}
-  .deco-btn{padding:0 7px;font-size:11.5px;gap:2px}
-  .deco-ico{font-size:11.5px}
-  .a2hs-btn{height:32px;padding:0 9px;font-size:12px}
-  .brand{gap:4px}
-  .brand-mark{width:28px;height:28px}
-}
-@media (max-width:339px){ .deco-btn{padding:0 6px;font-size:11px} .top-actions{gap:4px} .brand-mark{display:none} .brand-text strong{font-size:13.5px} }
+/* 20270102j — 아래 맨 끝: 세 페이지 100% 통일 헤더(.oc-top) + 푸터 📲 홈 추가(.a2hs-foot) */
 
-/* ===== 20270102h — 상단 바 우측 점 3개 자리 확보(같은 파일 맨 끝 = 모든 기본 규칙보다 뒤라 이김) =====
-   ≤430px 폰: 오른쪽 위 점 3개(96px) 자리를 비우고도 [←홈][Oddling Club][✏️ 꾸미기][📲] 한 줄 · 겹침 0 */
-/* 20270102h — 폰 폭(≤430px): 오른쪽 위 점 3개 자리를 비우고도 [←홈][Oddling Club][✏️ 꾸미기][📲 홈 추가] 가 한 줄에 · 겹침 0
-   · 📲 홈 추가는 작은 아이콘 알약으로 (aria-label 그대로 '홈 화면에 추가 — 설치 방법 안내')
-   · 로고 얼굴은 잠시 숨겨 글자 자리를 살린다 */
-@media (max-width:430px){
-  .topbar-inner{gap:6px}
-  .brand-mark{display:none}
-  .brand-text strong{font-size:13px}
-  .deco-btn{height:34px;padding:0 9px;font-size:12px;gap:2px}
-  .a2hs-btn{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%;font-size:15px;gap:0}
+/* ============================================================
+   ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더 (.oc-top)
+   · 1줄 · 높이 52px · sticky top:0 · 안쪽 .oc-in(max-width 1204 · 좌우 clamp(16px,4vw,32px)) 3페이지 동일
+   · 왼쪽 = 로고(30px) + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) 알약 + 바로 옆 ● ● ● (홈/놀이판/간단카드)
+   · 페이지 색은 아래 --oc-* (기본 = 홈 다크 / play.css = 놀이판 크림 / easy.css = 간단카드 크림)
+   ============================================================ */
+.oc-top{ --oc-bg:rgba(10,18,13,.72); --oc-line:rgba(245,238,223,.14); --oc-fg:#f5eedf; --oc-pill-bg:rgba(10,18,13,.6); --oc-pill-line:rgba(245,238,223,.2); --oc-pill-fg:#f5eedf; --oc-menu-bg:#131f17; --oc-menu-fg:#f5eedf; --oc-hover:rgba(245,238,223,.08); --oc-on-bg:rgba(240,178,90,.16); --oc-on-fg:#f8cd85; --oc-focus:#f0b25a; position:sticky; top:0; z-index:40; display:block; width:100%; height:52px; margin:0; padding:0; box-sizing:border-box; background:var(--oc-bg); color:var(--oc-fg); -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px); box-shadow:inset 0 -1px 0 var(--oc-line); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; font-weight:400; line-height:1; letter-spacing:normal; text-align:left; }
+.oc-top *,.oc-top *::before,.oc-top *::after{ box-sizing:border-box; }
+.oc-top .oc-in{ width:100%; max-width:1204px; height:52px; margin:0 auto; padding:0 clamp(16px,4vw,32px); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.oc-top .oc-brand{ display:inline-flex; align-items:center; gap:9px; flex:none; height:40px; margin:0; padding:0; text-decoration:none; color:var(--oc-fg); border-radius:10px; -webkit-tap-highlight-color:transparent; }
+.oc-top .oc-logo{ width:30px; height:30px; border-radius:9px; object-fit:cover; display:block; flex:none; }
+.oc-top .oc-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap; color:inherit; }
+.oc-top .oc-right{ display:flex; align-items:center; gap:6px; flex:none; }
+.oc-top .lang-pick{ position:relative; flex:none; }
+.oc-top .lang-btn{ display:inline-flex; align-items:center; gap:3px; height:32px; padding:0 11px; margin:0; border-radius:999px; border:1px solid var(--oc-pill-line); background:var(--oc-pill-bg); color:var(--oc-pill-fg); font:inherit; font-size:12px; font-weight:800; line-height:1; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:border-color .18s ease, background-color .2s ease, transform .18s ease; }
+.oc-top .lang-btn:hover{ border-color:var(--oc-focus); }
+.oc-top .lang-btn:active{ transform:scale(.96); }
+.oc-top .lang-globe{ font-size:12px; line-height:1; }
+.oc-top #lang-code{ min-width:15px; font-size:12px; font-weight:800; letter-spacing:.02em; text-align:center; }
+.oc-top .lang-caret{ font-size:9px; opacity:.7; line-height:1; }
+.oc-top .lang-menu{ position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px; margin:0; background:var(--oc-menu-bg); border:1px solid var(--oc-pill-line); border-radius:14px; padding:4px; box-shadow:0 18px 40px -12px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:2px; }
+.oc-top .lang-menu[hidden]{ display:none; }
+.oc-top .lang-opt{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:8px 10px; margin:0; border:0; border-radius:10px; background:transparent; color:var(--oc-menu-fg); font:inherit; font-size:13px; font-weight:700; line-height:1.2; text-align:left; cursor:pointer; white-space:nowrap; }
+.oc-top .lang-opt:hover{ background:var(--oc-hover); }
+.oc-top .lang-opt[aria-checked="true"]{ background:var(--oc-on-bg); color:var(--oc-on-fg); }
+.oc-top .lang-opt[aria-checked="true"]::after{ content:"✓"; font-size:11px; }
+.oc-top .lang-btn:focus-visible,.oc-top .lang-opt:focus-visible,.oc-top .oc-brand:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+.oc-top .od-dots{ display:flex; align-items:center; gap:6px; flex:none; margin:0; padding:0; position:static; }
+.oc-top .od-dot{ position:relative; display:block; width:28px; height:28px; border-radius:50%; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.oc-top .od-dot::before{ content:""; position:absolute; left:50%; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:var(--od,#FF8C42); opacity:.88; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28); transition:transform .16s ease, opacity .16s ease, box-shadow .16s ease; }
+.oc-top .od-dot.od-home{ --od:#FF8C42; }
+.oc-top .od-dot.od-play{ --od:#26A69A; }
+.oc-top .od-dot.od-easy{ --od:#EC4899; }
+.oc-top .od-dot:hover::before{ opacity:1; transform:scale(1.1); }
+.oc-top .od-dot:active::before{ transform:scale(.92); }
+.oc-top .od-dot.is-on::before{ opacity:1; transform:scale(1.06); box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0,0,0,.35); }
+.oc-top .od-dot:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+@media (max-width:359px){
+  .oc-top .oc-in{ padding:0 12px; gap:6px; }
+  .oc-top .oc-brand{ gap:7px; }
+  .oc-top .oc-name{ font-size:15px; }
+  .oc-top .oc-right{ gap:4px; }
+  .oc-top .lang-btn{ padding:0 8px; }
 }
-@media (max-width:374px){
-  /* 360px 폰: ← 홈 알약 자리는 오른쪽 위 코랄 홈 점이 대신한다 → 한 줄에 넉넉히 */
-  .topbar-inner{padding-right:114px;gap:4px}
-  .brand-home{display:none}
-  .brand-text strong{font-size:12px}
-  .deco-btn{padding:0 5px;font-size:11.5px}
-  .a2hs-btn{width:28px;height:28px;font-size:13.5px}
-}
+/* 간단카드 색(크림) — 통일 헤더 팔레트 */
+.oc-top{ --oc-bg:#FFFCF6; --oc-line:#EDE3D3; --oc-fg:#493C36; --oc-pill-bg:#FFFFFF; --oc-pill-line:#EBD9C3; --oc-pill-fg:#493C36; --oc-menu-bg:#FFFFFF; --oc-menu-fg:#493C36; --oc-hover:#FFF3E2; --oc-on-bg:#FFE9EE; --oc-on-fg:#B03A5B; --oc-focus:#FF7A59; }
+
+/* 20270102j — 📲 홈 추가(헤더에서 내려온 조용한 1줄 버튼 · 맨 아래 푸터) */
+.a2hs-foot{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:10px auto 0;padding:6px 12px;border-radius:999px;border:1px dashed #D9CBBD;background:rgba(255,254,250,.6);color:#9A8878;font-family:var(--font);font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.a2hs-foot:active{background:#FFF7E8}
+[hidden].a2hs-foot{display:none!important}

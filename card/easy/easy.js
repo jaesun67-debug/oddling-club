@@ -259,7 +259,7 @@
       title: '초간단 무료 새해카드 — 고르고 이름만 쓰면 끝 | 오드링클럽 보슬이 · Oddling Club',
       home: '← 홈', brandAria: '오드링클럽 홈으로', brandSub: '초간단 카드',
       deco: '꾸미기', decoAria: '꾸미기 — 전체 기능 카드 만들기로 이동', decoNameAria: '꾸미기 — 지금 고른 카드로 전체 기능 카드 만들기',
-      a2hs: '📲', a2hsAria: '홈 화면에 추가 — 설치 방법 안내',
+      a2hs: '📲 홈 화면에 추가', a2hsAria: '홈 화면에 추가 — 설치 방법 안내',
       heroTitle: '✨ 고르고 · 이름만 쓰고 · 보내면 끝! ✨',
       catsAria: '어떤 인사인가요?', gridAria: '카드 고르기', stageAria: '카드 미리보기',
       loading: '카드를 준비하고 있어요…',
@@ -295,7 +295,7 @@
       title: 'Free Quick Cards — Pick a card, type a name, done! | Oddling Club',
       home: '← Home', brandAria: 'Back to Oddling Club home', brandSub: 'Simple Card',
       deco: 'Customize', decoAria: 'Customize — open the full card maker', decoNameAria: 'Customize — open this card in the full card maker',
-      a2hs: '📲', a2hsAria: 'Add to Home screen — how to install',
+      a2hs: '📲 Add to Home screen', a2hsAria: 'Add to Home screen — how to install',
       heroTitle: '✨ Pick · Type a name · Done! ✨',
       catsAria: 'What kind of greeting?', gridAria: 'Choose a card', stageAria: 'Card preview',
       loading: 'Getting your card ready…',
@@ -331,7 +331,7 @@
       title: 'かんたん無料カード — 選んで名前を書くだけ | Oddling Club ボスル',
       home: '← ホーム', brandAria: 'Oddling Club ホームへ', brandSub: 'かんたんカード',
       deco: 'カスタム', decoAria: 'カスタム — フル機能カードを作る', decoNameAria: 'カスタム — 選んだカードでフル機能カードを作る',
-      a2hs: '📲', a2hsAria: 'ホーム画面に追加 — インストール方法',
+      a2hs: '📲 ホーム画面に追加', a2hsAria: 'ホーム画面に追加 — インストール方法',
       heroTitle: '✨ 選んで・名前を書いて・送るだけ！ ✨',
       catsAria: 'どんなごあいさつ？', gridAria: 'カードを選ぶ', stageAria: 'カードのプレビュー',
       loading: 'カードを準備しています…',
@@ -367,7 +367,7 @@
       title: '极简免费卡片 — 选一选，写上名字就完成 | Oddling Club 波苏',
       home: '← 首页', brandAria: '返回 Oddling Club 首页', brandSub: '简易卡片',
       deco: '装饰', decoAria: '装饰 — 打开完整版卡片制作', decoNameAria: '装饰 — 用选好的卡片打开完整版制作',
-      a2hs: '📲', a2hsAria: '添加到主屏幕 — 安装方法',
+      a2hs: '📲 添加到主屏幕', a2hsAria: '添加到主屏幕 — 安装方法',
       heroTitle: '✨ 选一选 · 写上名字 · 一键发送！ ✨',
       catsAria: '想送什么祝福？', gridAria: '选择卡片', stageAria: '卡片预览',
       loading: '正在准备卡片…',
@@ -404,7 +404,7 @@
       title: 'Tarjetas fáciles gratis — ¡Elige, escribe un nombre y listo! | Oddling Club',
       home: '← Inicio', brandAria: 'Volver al inicio de Oddling Club', brandSub: 'Tarjeta fácil',
       deco: 'Personalizar', decoAria: 'Personalizar — abrir el creador de tarjetas completo', decoNameAria: 'Personalizar — abrir esta tarjeta en el creador completo',
-      a2hs: '📲', a2hsAria: 'Añadir a la pantalla de inicio — cómo instalar',
+      a2hs: '📲 Añadir a la pantalla de inicio', a2hsAria: 'Añadir a la pantalla de inicio — cómo instalar',
       heroTitle: '✨ Elige · Escribe un nombre · ¡Listo! ✨',
       catsAria: '¿Qué tipo de saludo?', gridAria: 'Elegir una tarjeta', stageAria: 'Vista previa de la tarjeta',
       loading: 'Preparando tu tarjeta…',
@@ -1559,6 +1559,9 @@
   var nvKakao = $('nv-kakao'), nvSave = $('nv-save'), nvPhoto = $('nv-photo'), nvStatus = $('nv-status');
   var nvNote = $('nv-note'), nvChrome = $('nv-chrome'), nvNoteTxt = $('nv-note-txt'), nvClose = $('nv-x');
   var nyLangWrap = $('ny-lang'), nyBadgeTxt = $('ny-badge-txt');
+  /* 20270102j — 🌐 세 페이지 통일 헤더 언어 선택기(5개) */
+  var ocLangPick = $('lang-pick'), ocLangBtn = $('lang-btn'), ocLangMenu = $('lang-menu'), ocLangCode = $('lang-code');
+  var NY_CODE = { ko: 'KO', en: 'EN', es: 'ES', jp: 'JA', cn: 'ZH' };
   var nyCur = null, nyIsOpen = false, nyBusy = false, nyStatusTimer = 0;
 
   function nyAbs(rel) { return NY_BASE + rel; }
@@ -1678,7 +1681,8 @@
   // 🌍 20261231br: 공유 딥링크 — en·jp·cn 은 ?v=bosul&lang=en|jp|cn (받는 사람도 그 언어로 바로 열림)
   function nyShareLink(c, lang) {
     var l = nyNormLang(lang || nyLang);
-    return NY_BASE + '?v=' + c.id + (l === 'ko' ? '' : '&lang=' + l);
+    var lc = ({ jp: 'ja', cn: 'zh' })[l] || l;   /* 20270102j — 헤더와 같은 ja·zh 코드 (nyLang jp/cn → ja/zh) */
+    return NY_BASE + '?v=' + c.id + (l === 'ko' ? '' : '&lang=' + lc);
   }
 
   function nyShareTemplate(c, lang) {
@@ -1891,15 +1895,14 @@
         var sb = b.querySelector('.ny-sub'); if (sb) sb.textContent = L.sub;
       }
     }
-    if (nyLangWrap) {
-      nyLangWrap.setAttribute('aria-label', t.langAria);
-      var lb = nyLangWrap.querySelectorAll('.ny-lang-btn');
-      for (var j = 0; j < lb.length; j++) {
-        var on = lb[j].dataset.lang === nyLang;
-        lb[j].classList.toggle('is-on', on);
-        lb[j].setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
+    /* 20270102j — 🌐 통일 헤더 언어 선택기 표시: 지금 언어 코드(KO·EN·ES·JA·ZH) + 체크 표시 */
+    var lb = ocLangMenu ? ocLangMenu.querySelectorAll('.lang-opt') : [];
+    for (var j = 0; j < lb.length; j++) {
+      var onCode = (lb[j].getAttribute('data-lang') || '') === ({ ko: 'ko', en: 'en', es: 'es', jp: 'ja', cn: 'zh' })[nyLang];
+      lb[j].setAttribute('aria-checked', onCode ? 'true' : 'false');
     }
+    if (ocLangCode) ocLangCode.textContent = NY_CODE[nyLang] || 'KO';
+    if (ocLangBtn) ocLangBtn.setAttribute('aria-label', t.langAria + ' · ' + NY_CODE[nyLang]);
     if (nvClose) nvClose.setAttribute('aria-label', t.closeAria);
     if (nvVideo && !nyIsOpen) nvVideo.setAttribute('aria-label', t.videoAria);
     if (nvKakao) nvKakao.textContent = t.kakao;
@@ -1926,7 +1929,9 @@
     if (opts.silent) return;
     try {
       var u = new URL(location.href);
-      if (nyLang !== 'ko') u.searchParams.set('lang', nyLang); else u.searchParams.delete('lang');
+      /* 20270102j — 주소창 언어 코드를 헤더와 같은 ja·zh 로 (en·es 그대로 · ko 생략) — 들어올 때는 ja|zh|jp|cn 모두 인식 */
+      var ucode = ({ jp: 'ja', cn: 'zh' })[nyLang] || nyLang;
+      if (nyLang !== 'ko') u.searchParams.set('lang', ucode); else u.searchParams.delete('lang');
       var qs = u.searchParams.toString();
       history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
     } catch (e) { /* noop */ }
@@ -1941,11 +1946,21 @@
     applyPageLang();
   }
 
-  if (nyLangWrap) nyLangWrap.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.ny-lang-btn') : null;
-    if (!b || !b.dataset.lang || b.dataset.lang === nyLang) return;
-    nySetLang(b.dataset.lang);
-  });
+  /* 20270102j — 🌐 통일 헤더 언어 선택기: 알약 탭 → 메뉴 열림 · 언어 탭 → nySetLang (ko·en·es·jp·cn) */
+  var OC_TO_NY = { ko: 'ko', en: 'en', es: 'es', ja: 'jp', zh: 'cn' };
+  function ocOpenLangMenu(o) { if (!ocLangMenu || !ocLangBtn) return; ocLangMenu.hidden = !o; ocLangBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  if (ocLangBtn && ocLangMenu) {
+    ocLangBtn.addEventListener('click', function (e) { e.stopPropagation(); ocOpenLangMenu(ocLangMenu.hidden); });
+    var ocOpts = ocLangMenu.querySelectorAll('.lang-opt');
+    for (var oci = 0; oci < ocOpts.length; oci++) ocOpts[oci].addEventListener('click', function (e) {
+      e.stopPropagation();
+      var l = OC_TO_NY[this.getAttribute('data-lang')] || 'ko';
+      ocOpenLangMenu(false); ocLangBtn.focus();
+      if (l !== nyLang) nySetLang(l);
+    });
+    document.addEventListener('click', function (e) { if (!ocLangMenu.hidden && ocLangPick && !ocLangPick.contains(e.target)) ocOpenLangMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ocLangMenu.hidden) { ocOpenLangMenu(false); ocLangBtn.focus(); } });
+  }
 
   // ?v=bosul|rozy|tongsil|geumbok|rozy_gold|tongsil_gold 딥링크 → 해당 캐릭터 영상이 맨 위에서 바로 선택·오픈·재생
   function nyInitDeepLink() {

@@ -28,10 +28,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oddling">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102i">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102i">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102j">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102j">
 <link rel="manifest" href="manifest.json?v=20261230av">
-<link rel="stylesheet" href="play.css?v=20270102i">
+<link rel="stylesheet" href="play.css?v=20270102j">
 <!-- 20270102g — 💬 말풍선 글씨 폰트 4종 (무료 Google Fonts · OFL · 0원): 둥근고딕 Jua · 통통동글 Gaegu · 손글씨 Poor Story · 깔끔명조 Gowun Batang -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,25 +43,37 @@
 </head>
 <body>
 
-<!-- 🎨 20270102h — 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ● · 글씨 0 · 오른쪽 위 구석 같은 자리)
-     1) 코랄 = 홈 /   2) 민트 = 캐릭터 놀이판 /card/   3) 핑크 = 카드 보내기 /card/easy/ · 지금 이 페이지 점에만 활성 링 -->
-<nav class="od-dots" aria-label="페이지 이동">
-  <a class="od-dot od-home" href="/" aria-label="홈" title="홈"></a>
-  <a class="od-dot od-play is-on" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판" aria-current="page"></a>
-  <a class="od-dot od-easy" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기"></a>
-</nav>
+<!-- ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더
+     왼쪽 = 로고 + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) + 바로 옆 ● ● ● (홈·놀이판·간단카드 · 지금 페이지 점만 활성 링) -->
+<header class="oc-top" id="oc-top">
+  <div class="oc-in">
+    <a class="oc-brand" href="/" aria-label="Oddling Club — 홈">
+      <img class="oc-logo" src="/assets/icon.jpg" width="30" height="30" alt="">
+      <span class="oc-name notranslate">Oddling Club</span>
+    </a>
+    <div class="oc-right">
+      <div class="lang-pick" id="lang-pick">
+        <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
+          <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="lang-menu" class="lang-menu" role="menu" hidden>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="true">한국어</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false">Español</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
+        </div>
+      </div>
+      <nav class="od-dots" aria-label="페이지 이동">
+        <a class="od-dot od-home" href="/" aria-label="홈" title="홈"></a>
+        <a class="od-dot od-play is-on" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판" aria-current="page"></a>
+        <a class="od-dot od-easy" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기"></a>
+      </nav>
+    </div>
+  </div>
+</header>
 
 <div class="pb-app">
-  <header class="pb-top">
-    <a class="pb-brand" href="../" aria-label="오드링클럽 홈으로">
-      <img src="assets/worlds/oddling/boya7_face.webp?v=20270102i" alt="" width="28" height="28">
-      <span>Oddling Club</span>
-    </a>
-    <div class="pb-top-right">
-      <a class="pb-home" href="../"><span aria-hidden="true">🏠</span> 홈</a>
-    </div>
-  </header>
-
   <main class="pb-main">
     <div class="pb-stagewrap">
       <canvas id="pb-stage" aria-label="놀이판 — 친구나 스티커를 손가락으로 끌어 옮기고, 톡 누르면 크기·동작·말풍선을 바꿀 수 있어요."></canvas>
@@ -167,10 +179,36 @@
 <input type="file" id="pb-photo-input" accept="image/*" hidden>
 <input type="file" id="pb-photo-item-input" accept="image/*" hidden>
 
-<script src="vendor/mp4-muxer.js?v=20270102i"></script>
-<script src="playdata.js?v=20270102i"></script>
-<script src="play.js?v=20270102i"></script>
-<script src="play-save.js?v=20270102i"></script>
+
+<script>
+/* 20270102j — 🌐 통일 헤더 언어 선택기 (5개):
+   한국어 = 이 4버튼 놀이판 그대로 · EN / ES / JA / ZH = 기존 5개국어 체인 그대로 (/card/?lang=… → head 스크립트가 /card/full/?lang=… 로 넘김) */
+(function () {
+  var pick = document.getElementById('lang-pick'), btn = document.getElementById('lang-btn'), menu = document.getElementById('lang-menu');
+  if (!btn || !menu) return;
+  function open(o) { menu.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); open(menu.hidden); });
+  var opts = menu.querySelectorAll('.lang-opt');
+  for (var i = 0; i < opts.length; i++) opts[i].addEventListener('click', function (e) {
+    e.stopPropagation();
+    var l = this.getAttribute('data-lang');
+    open(false); btn.focus();
+    if (l === 'ko') {
+      try { var u0 = new URL(location.href); if (u0.searchParams.get('lang')) { u0.searchParams.delete('lang'); history.replaceState(null, '', u0.pathname + (u0.search ? u0.search : '') + u0.hash); } } catch (err) {}
+      return;
+    }
+    try { var u = new URL(location.href); u.searchParams.set('lang', l); location.href = u.pathname + u.search + u.hash; }
+    catch (err2) { location.href = '?lang=' + l; }
+  });
+  document.addEventListener('click', function (e) { if (!menu.hidden && pick && !pick.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+})();
+</script>
+
+<script src="vendor/mp4-muxer.js?v=20270102j"></script>
+<script src="playdata.js?v=20270102j"></script>
+<script src="play.js?v=20270102j"></script>
+<script src="play-save.js?v=20270102j"></script>
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

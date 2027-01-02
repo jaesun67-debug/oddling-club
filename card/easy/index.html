@@ -31,29 +31,36 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231icon">
 <link rel="manifest" href="manifest.json?v=20261231icon">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Jua-Regular.subset.woff2" crossorigin>
-<link rel="stylesheet" href="easy.css?v=20270102h">
+<link rel="stylesheet" href="easy.css?v=20270102j">
 </head>
 <body>
 
-<!-- 🎨 20270102h — 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ● · 글씨 0 · 오른쪽 위 구석 같은 자리)
-     1) 코랄 = 홈 /   2) 민트 = 캐릭터 놀이판 /card/   3) 핑크 = 카드 보내기 /card/easy/ · 지금 이 페이지 점에만 활성 링 -->
-<nav class="od-dots" aria-label="페이지 이동">
-  <a class="od-dot od-home" href="/" aria-label="홈" title="홈"></a>
-  <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
-  <a class="od-dot od-easy is-on" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기" aria-current="page"></a>
-</nav>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="../../" aria-label="오드링클럽 홈으로">
-      <span class="brand-home" aria-hidden="true">← 홈</span>
-      <img class="brand-mark" src="../assets/poses/hongmi_face.webp?v=20261231bf" alt="" width="34" height="34">
-      <span class="brand-text"><strong>Oddling Club</strong><small>초간단 카드</small></span>
+<!-- ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더
+     왼쪽 = 로고 + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) + 바로 옆 ● ● ● (홈·놀이판·간단카드 · 지금 페이지 점만 활성 링) -->
+<header class="oc-top" id="oc-top">
+  <div class="oc-in">
+    <a class="oc-brand" href="/" aria-label="Oddling Club — 홈">
+      <img class="oc-logo" src="/assets/icon.jpg" width="30" height="30" alt="">
+      <span class="oc-name notranslate">Oddling Club</span>
     </a>
-    <div class="top-actions">
-      <!-- ✏️ 20261230ay: 꾸미기 — 새 캐릭터 놀이판(/card/)으로 바로 가는 상단 알약 · 20270102: ../full/ → ../ 통일 -->
-      <a id="deco-btn" class="deco-btn" href="../" aria-label="꾸미기 — 전체 기능 카드 만들기로 이동"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
-      <button id="a2hs-btn" class="a2hs-btn" type="button" hidden aria-label="홈 화면에 추가 — 설치 방법 안내">📲</button>
+    <div class="oc-right">
+      <div class="lang-pick" id="lang-pick">
+        <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
+          <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="lang-menu" class="lang-menu" role="menu" hidden>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="true">한국어</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false">Español</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+          <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
+        </div>
+      </div>
+      <nav class="od-dots" aria-label="페이지 이동">
+        <a class="od-dot od-home" href="/" aria-label="홈" title="홈"></a>
+        <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
+        <a class="od-dot od-easy is-on" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기" aria-current="page"></a>
+      </nav>
     </div>
   </div>
 </header>
@@ -64,14 +71,6 @@
   <section id="ny-hero" class="ny-hero" aria-label="2027 새해 인사 영상 — 보슬이, 로지, 통실이, 금복이 돈벼락, 로지 돈벼락, 통실이 돈벼락">
     <div class="ny-top">
       <p class="ny-badge"><span aria-hidden="true">🎬</span> <span id="ny-badge-txt">2027 새해 인사 영상 (카톡 1탭 공유)</span></p>
-      <!-- 🌍 20261231br~bv: 초깔끔 [한글 | EN | ES | 日本語 | 中文] 5개국어 토글 — 오른쪽 끝 고정 · 영상·플레이어·저장 버튼·공유 링크가 그 언어로 즉시 전환 (카드 순서·크기는 5개 언어 모두 고정 · JP=일본 금복이·CN=중국 통실이 원어 영상 · ES=영문 영상 그대로) -->
-      <div id="ny-lang" class="ny-lang" role="group" aria-label="언어 선택 — 한글 / EN / ES / 日本語 / 中文">
-        <button class="ny-lang-btn is-on" type="button" data-lang="ko" aria-pressed="true"><span class="lg-full">한글</span><span class="lg-mini">한</span></button>
-        <button class="ny-lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button class="ny-lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
-        <button class="ny-lang-btn" type="button" data-lang="jp" aria-pressed="false"><span class="lg-full">日本語</span><span class="lg-mini">日</span></button>
-        <button class="ny-lang-btn" type="button" data-lang="cn" aria-pressed="false"><span class="lg-full">中文</span><span class="lg-mini">中</span></button>
-      </div>
     </div>
     <div class="ny-trio" role="group" aria-label="새해 인사 영상 고르기">
       <button class="ny-card" type="button" data-v="bosul" aria-pressed="false" aria-label="보슬이 — 에취! 재채기 + 새해 인사 영상 보내기">
@@ -170,6 +169,8 @@
   <footer class="foot">
     <a class="more" href="../">더 꾸미고 싶으신가요? 전체 기능 카드 만들기 →</a>
     <p class="foot-legal"><a href="../../privacy.html">개인정보처리방침</a><span aria-hidden="true"> · </span><a href="../../terms.html">이용약관</a><span aria-hidden="true"> · </span><span>© RIO STUDIO</span></p>
+    <!-- 20270102j — 헤더에서 내려온 📲 홈 추가: 맨 아래 푸터의 조용하고 작은 1줄 버튼 (기능 그대로 · easy.js 가 hidden 해제·문구 5개국어) -->
+    <button id="a2hs-btn" class="a2hs-foot" type="button" hidden aria-label="홈 화면에 추가 — 설치 방법 안내">📲 홈 화면에 추가</button>
   </footer>
 
 </main>
@@ -230,6 +231,6 @@
 </div>
 
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="easy.js?v=20270102h"></script>
+<script src="easy.js?v=20270102j"></script>
 </body>
 </html>

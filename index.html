@@ -83,76 +83,49 @@
       overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
     }
 
-    /* ---------------- Header ---------------- */
-    .top{
-      position:sticky; top:0; z-index:40;
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      height:56px; padding:0 var(--pad);
-      background:rgba(10,18,13,.72);
-      -webkit-backdrop-filter:saturate(140%) blur(14px);
-      backdrop-filter:saturate(140%) blur(14px);
-      border-bottom:1px solid var(--line);
-      transition:background-color .45s ease, border-color .45s ease;
-    }
-    .brand{ display:flex; align-items:center; gap:9px; min-width:0; text-decoration:none; color:var(--cream); }
-    .brand img{ width:30px; height:30px; border-radius:9px; display:block; flex:none; }
-    .brand-text{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
-    .brand-text strong{
-      font-size:clamp(13.5px, 3.6vw, 17px); font-weight:800; letter-spacing:-.01em; white-space:nowrap;
-    }
-    .brand-text small{
-      font-size:9.5px; font-weight:600; letter-spacing:.2em; color:var(--muted); white-space:nowrap;
-    }
-    .top-cta{
-      flex:none; display:inline-flex; align-items:center; gap:4px;
-      padding:8px 13px; border-radius:999px;
-      background:linear-gradient(180deg, var(--gold-b), var(--gold-d));
-      color:#231607; font-size:clamp(11.5px, 3vw, 13px); font-weight:800; letter-spacing:-.01em;
-      text-decoration:none; white-space:nowrap;
-      box-shadow:0 4px 16px rgba(240,178,90,.22), inset 0 1px 0 rgba(255,255,255,.4);
-      transition:transform .18s ease, box-shadow .18s ease, background-color .45s ease, color .45s ease;
-    }
-    .top-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(240,178,90,.3), inset 0 1px 0 rgba(255,255,255,.4); }
-    .top-cta:active{ transform:scale(.97); }
-
-    /* 20261231cc: 첫 화면 큰 사진 찍기 CTA(네온 핑크→오렌지 그라디언트·글로우) 완전 제거 — 헤더 바로 아래 EP.01 16:9 영상이 즉시 꽉 차게 올라온다.
-       20270102f: 도감 탭 줄 옆 버튼은 🎪 캐릭터 놀이판 → (.dex-cta · 캔디 코랄-핑크)로 바뀌었다. */
-
-    /* ---------------- Language pill (🌐 KO ▾) ---------------- */
-    .top-right{ display:flex; align-items:center; gap:6px; flex:none; min-width:0; }
-    .lang-pick{ position:relative; flex:none; }
-    .lang-btn{
-      display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 9px;
-      border-radius:999px; border:1px solid var(--line-2); background:rgba(10,18,13,.6);
-      color:var(--cream); font:inherit; font-size:clamp(10.5px, 2.8vw, 12px); font-weight:700; line-height:1;
-      cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
-      transition:border-color .18s ease, background-color .45s ease, transform .18s ease;
-    }
-    .lang-btn:hover{ border-color:rgba(240,178,90,.7); }
-    .lang-btn:active{ transform:scale(.96); }
-    .lang-globe{ font-size:.95em; line-height:1; }
-    .lang-caret{ font-size:.8em; opacity:.7; }
-    .lang-menu{
-      position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px;
-      background:#131f17; border:1px solid var(--line-2); border-radius:14px; padding:4px;
-      box-shadow:0 18px 40px -12px rgba(0,0,0,.92); display:flex; flex-direction:column; gap:2px;
-      transition:background-color .45s ease, border-color .45s ease;
-    }
-    .lang-menu[hidden]{ display:none; }
-    .lang-opt{
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      width:100%; padding:8px 10px; border:0; border-radius:10px; background:transparent;
-      color:var(--cream); font:inherit; font-size:13px; font-weight:600; text-align:left; cursor:pointer; white-space:nowrap;
-      transition:background-color .3s ease, color .3s ease;
-    }
-    .lang-opt:hover{ background:rgba(245,238,223,.08); }
-    .lang-opt[aria-checked="true"]{ background:rgba(240,178,90,.16); color:var(--gold-b); }
-    .lang-opt[aria-checked="true"]::after{ content:"✓"; font-size:11px; }
-    .lang-btn:focus-visible, .lang-opt:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-    @media (max-width:600px){
-      /* 휴대폰: 상단 CTA는 📸 아이콘만 · 타이틀·🌐 언어 pill 공간 확보 (큰 CTA 버튼은 문구 그대로) */
-      .top-cta .cta-txt{ display:none; }
-      .top-cta{ padding:8px 10px; }
+    /* ============================================================
+       ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더 (.oc-top)
+       · 1줄 · 높이 52px · sticky top:0 · 안쪽 .oc-in(max-width 1204 · 좌우 clamp(16px,4vw,32px)) 3페이지 동일
+       · 왼쪽 = 로고(30px) + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) 알약 + 바로 옆 ● ● ● (홈/놀이판/간단카드)
+       · 페이지 색은 아래 --oc-* (기본 = 홈 다크 / play.css = 놀이판 크림 / easy.css = 간단카드 크림)
+       ============================================================ */
+    .oc-top{ --oc-bg:rgba(10,18,13,.72); --oc-line:rgba(245,238,223,.14); --oc-fg:#f5eedf; --oc-pill-bg:rgba(10,18,13,.6); --oc-pill-line:rgba(245,238,223,.2); --oc-pill-fg:#f5eedf; --oc-menu-bg:#131f17; --oc-menu-fg:#f5eedf; --oc-hover:rgba(245,238,223,.08); --oc-on-bg:rgba(240,178,90,.16); --oc-on-fg:#f8cd85; --oc-focus:#f0b25a; position:sticky; top:0; z-index:40; display:block; width:100%; height:52px; margin:0; padding:0; box-sizing:border-box; background:var(--oc-bg); color:var(--oc-fg); -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px); box-shadow:inset 0 -1px 0 var(--oc-line); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; font-weight:400; line-height:1; letter-spacing:normal; text-align:left; }
+    .oc-top *,.oc-top *::before,.oc-top *::after{ box-sizing:border-box; }
+    .oc-top .oc-in{ width:100%; max-width:1204px; height:52px; margin:0 auto; padding:0 clamp(16px,4vw,32px); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .oc-top .oc-brand{ display:inline-flex; align-items:center; gap:9px; flex:none; height:40px; margin:0; padding:0; text-decoration:none; color:var(--oc-fg); border-radius:10px; -webkit-tap-highlight-color:transparent; }
+    .oc-top .oc-logo{ width:30px; height:30px; border-radius:9px; object-fit:cover; display:block; flex:none; }
+    .oc-top .oc-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap; color:inherit; }
+    .oc-top .oc-right{ display:flex; align-items:center; gap:6px; flex:none; }
+    .oc-top .lang-pick{ position:relative; flex:none; }
+    .oc-top .lang-btn{ display:inline-flex; align-items:center; gap:3px; height:32px; padding:0 11px; margin:0; border-radius:999px; border:1px solid var(--oc-pill-line); background:var(--oc-pill-bg); color:var(--oc-pill-fg); font:inherit; font-size:12px; font-weight:800; line-height:1; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:border-color .18s ease, background-color .2s ease, transform .18s ease; }
+    .oc-top .lang-btn:hover{ border-color:var(--oc-focus); }
+    .oc-top .lang-btn:active{ transform:scale(.96); }
+    .oc-top .lang-globe{ font-size:12px; line-height:1; }
+    .oc-top #lang-code{ min-width:15px; font-size:12px; font-weight:800; letter-spacing:.02em; text-align:center; }
+    .oc-top .lang-caret{ font-size:9px; opacity:.7; line-height:1; }
+    .oc-top .lang-menu{ position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px; margin:0; background:var(--oc-menu-bg); border:1px solid var(--oc-pill-line); border-radius:14px; padding:4px; box-shadow:0 18px 40px -12px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:2px; }
+    .oc-top .lang-menu[hidden]{ display:none; }
+    .oc-top .lang-opt{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:8px 10px; margin:0; border:0; border-radius:10px; background:transparent; color:var(--oc-menu-fg); font:inherit; font-size:13px; font-weight:700; line-height:1.2; text-align:left; cursor:pointer; white-space:nowrap; }
+    .oc-top .lang-opt:hover{ background:var(--oc-hover); }
+    .oc-top .lang-opt[aria-checked="true"]{ background:var(--oc-on-bg); color:var(--oc-on-fg); }
+    .oc-top .lang-opt[aria-checked="true"]::after{ content:"✓"; font-size:11px; }
+    .oc-top .lang-btn:focus-visible,.oc-top .lang-opt:focus-visible,.oc-top .oc-brand:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+    .oc-top .od-dots{ display:flex; align-items:center; gap:6px; flex:none; margin:0; padding:0; position:static; }
+    .oc-top .od-dot{ position:relative; display:block; width:28px; height:28px; border-radius:50%; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+    .oc-top .od-dot::before{ content:""; position:absolute; left:50%; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:var(--od,#FF8C42); opacity:.88; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28); transition:transform .16s ease, opacity .16s ease, box-shadow .16s ease; }
+    .oc-top .od-dot.od-home{ --od:#FF8C42; }
+    .oc-top .od-dot.od-play{ --od:#26A69A; }
+    .oc-top .od-dot.od-easy{ --od:#EC4899; }
+    .oc-top .od-dot:hover::before{ opacity:1; transform:scale(1.1); }
+    .oc-top .od-dot:active::before{ transform:scale(.92); }
+    .oc-top .od-dot.is-on::before{ opacity:1; transform:scale(1.06); box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0,0,0,.35); }
+    .oc-top .od-dot:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+    @media (max-width:359px){
+      .oc-top .oc-in{ padding:0 12px; gap:6px; }
+      .oc-top .oc-brand{ gap:7px; }
+      .oc-top .oc-name{ font-size:15px; }
+      .oc-top .oc-right{ gap:4px; }
+      .oc-top .lang-btn{ padding:0 8px; }
     }
 
     /* ---------------- Featured video ---------------- */
@@ -306,30 +279,6 @@
     .feat-sep{ font-size:12px; color:var(--muted-2); line-height:1; }
     .feat-link{ font-size:12.5px; font-weight:600; color:var(--gold-b); text-decoration:none; opacity:.92; }
     .feat-link:hover{ text-decoration:underline; }
-
-    /* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ●)
-       화면 오른쪽 위 구석 같은 자리(position:fixed; top:12px; right:14px) · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
-       1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
-    .od-dots{ position:fixed; top:12px; right:14px; z-index:9999; display:flex; align-items:center; gap:6px; }
-    .od-dot{
-      position:relative; display:block; width:28px; height:28px; border-radius:50%; text-decoration:none;
-      -webkit-tap-highlight-color:transparent;
-    }
-    .od-dot::before{
-      content:""; position:absolute; left:50%; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%;
-      background:var(--od, #FF8C42); opacity:.88;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28);
-      transition: transform .16s ease, opacity .16s ease, box-shadow .16s ease;
-    }
-    .od-dot.od-home{ --od:#FF8C42; }
-    .od-dot.od-play{ --od:#26A69A; }
-    .od-dot.od-easy{ --od:#EC4899; }
-    .od-dot:hover::before{ opacity:1; transform:scale(1.1); }
-    .od-dot:active::before{ transform:scale(.92); }
-    .od-dot.is-on::before{ opacity:1; transform:scale(1.06); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0,0,0,.35); }
-    .od-dot:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-    /* 헤더 오른쪽에 점 3개가 설 자리(96px)를 비워 둔다 → 언어 버튼과 겹침 0 (390px·PC 모두 한 줄) */
-    .top{ padding-right:calc(var(--pad) + 100px); }
 
     /* ---------------- Character dex ---------------- */
     .dex{ max-width:var(--maxw); margin:0 auto; padding:34px var(--pad) 0; }
@@ -662,11 +611,6 @@
         radial-gradient(720px 460px at 100% 30%, rgba(46,205,176,.20), transparent 70%),
         var(--bg);
     }
-    body[data-world="bbik"] .top{ background:rgba(233,249,244,.80); }
-    body[data-world="bbik"] .lang-btn{ background:rgba(255,255,255,.72); }
-    body[data-world="bbik"] .lang-menu{ background:#ffffff; box-shadow:0 18px 40px -12px rgba(15,48,56,.28); }
-    body[data-world="bbik"] .lang-opt:hover{ background:rgba(15,48,56,.06); }
-    body[data-world="bbik"] .lang-opt[aria-checked="true"]{ background:rgba(255,93,108,.12); color:#b3293f; }
     body[data-world="bbik"] .stage{ background:#0b2a2e; }
     body[data-world="bbik"] .chip{ background:#cfeee6; }
     body[data-world="bbik"] .card{ box-shadow:0 14px 30px -22px rgba(15,48,56,.35); }
@@ -716,11 +660,6 @@
         radial-gradient(720px 460px at 100% 30%, rgba(240,196,120,.20), transparent 70%),
         var(--bg);
     }
-    body[data-world="fairy"] .top{ background:rgba(250,244,234,.82); }
-    body[data-world="fairy"] .lang-btn{ background:rgba(255,255,255,.74); }
-    body[data-world="fairy"] .lang-menu{ background:#fffdf8; box-shadow:0 18px 40px -12px rgba(58,44,85,.28); }
-    body[data-world="fairy"] .lang-opt:hover{ background:rgba(58,44,85,.06); }
-    body[data-world="fairy"] .lang-opt[aria-checked="true"]{ background:rgba(154,107,26,.12); color:#7c5510; }
     body[data-world="fairy"] .stage{
       background:#efe4d2; border-color:rgba(154,107,26,.24);
       box-shadow:0 28px 70px -28px rgba(74,52,110,.42), 0 0 0 1px rgba(154,107,26,.10);
@@ -764,14 +703,6 @@
 </head>
 <body id="top" data-world="oddling">
 
-<!-- 🎨 20270102h — 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ● · 글씨 0 · 오른쪽 위 구석 같은 자리)
-     1) 코랄 = 홈 /   2) 민트 = 캐릭터 놀이판 /card/   3) 핑크 = 카드 보내기 /card/easy/ · 지금 이 페이지 점에만 활성 링 -->
-<nav class="od-dots" aria-label="페이지 이동">
-  <a class="od-dot od-home is-on" href="/" aria-label="홈" title="홈" aria-current="page"></a>
-  <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
-  <a class="od-dot od-easy" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기"></a>
-</nav>
-
   <!-- world ambient background (friend / bbik / fairy — fixed, no external requests) -->
   <div class="world-bg" id="world-bg" aria-hidden="true"><i class="wb wb-bbik"></i><i class="wb wb-fairy"></i></div>
 
@@ -797,16 +728,15 @@
     </symbol>
   </svg>
 
-  <!-- ============ Header ============ -->
-  <header class="top">
-    <a class="brand" href="#top" aria-label="이상한 나라의 친구들 — 맨 위로" data-i18n-aria="brandAria">
-      <img src="assets/icon.jpg" width="30" height="30" alt="">
-      <span class="brand-text">
-        <strong data-i18n="brandTitle">이상한 나라의 친구들</strong>
-        <small>ODDLING CLUB</small>
-      </span>
+<!-- ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더
+     왼쪽 = 로고 + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) + 바로 옆 ● ● ● (홈·놀이판·간단카드 · 지금 페이지 점만 활성 링) -->
+<header class="oc-top" id="oc-top">
+  <div class="oc-in">
+    <a class="oc-brand" href="/" aria-label="Oddling Club — 홈">
+      <img class="oc-logo" src="/assets/icon.jpg" width="30" height="30" alt="">
+      <span class="oc-name notranslate">Oddling Club</span>
     </a>
-    <div class="top-right">
+    <div class="oc-right">
       <div class="lang-pick" id="lang-pick">
         <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
           <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
@@ -819,8 +749,14 @@
           <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
         </div>
       </div>
+      <nav class="od-dots" aria-label="페이지 이동">
+        <a class="od-dot od-home is-on" href="/" aria-label="홈" title="홈" aria-current="page"></a>
+        <a class="od-dot od-play" href="/card/" aria-label="캐릭터 놀이판" title="캐릭터 놀이판"></a>
+        <a class="od-dot od-easy" href="/card/easy/" aria-label="카드 보내기" title="카드 보내기"></a>
+      </nav>
     </div>
-  </header>
+  </div>
+</header>
 
   <main>
     <h1 class="sr-only" data-i18n="h1">이상한 나라의 친구들 — Oddling Club</h1>

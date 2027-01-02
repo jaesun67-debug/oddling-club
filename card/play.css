@@ -28,48 +28,60 @@ html, body {
 button { font-family: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
+/* 20270102j — ✨ 통일 헤더(.oc-top)가 .pb-app 밖(body 첫 자식)으로 나왔다 → body 세로 flex · .pb-app 이 남은 높이를 꽉 채운다 */
+body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 .pb-app {
-  max-width: 520px; margin: 0 auto; height: 100vh; height: 100dvh;
+  max-width: 520px; margin: 0 auto; width: 100%; flex: 1 1 auto; min-height: 0;
   display: flex; flex-direction: column; overflow: hidden;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* 상단 바 — 로고 + 홈 (최소) */
-.pb-top {
-  flex: 0 0 auto; height: 46px; padding: 0 12px;
-  display: flex; align-items: center; justify-content: space-between;
+/* ============================================================
+   ✨ 20270102j — 세 페이지(홈 · /card/ · /card/easy/) 100% 통일 헤더 (.oc-top)
+   · 1줄 · 높이 52px · sticky top:0 · 안쪽 .oc-in(max-width 1204 · 좌우 clamp(16px,4vw,32px)) 3페이지 동일
+   · 왼쪽 = 로고(30px) + Oddling Club 하나만 (→ /) · 오른쪽 = 🌐 언어 5개(KO·EN·ES·JA·ZH) 알약 + 바로 옆 ● ● ● (홈/놀이판/간단카드)
+   · 페이지 색은 아래 --oc-* (기본 = 홈 다크 / play.css = 놀이판 크림 / easy.css = 간단카드 크림)
+   ============================================================ */
+.oc-top{ --oc-bg:rgba(10,18,13,.72); --oc-line:rgba(245,238,223,.14); --oc-fg:#f5eedf; --oc-pill-bg:rgba(10,18,13,.6); --oc-pill-line:rgba(245,238,223,.2); --oc-pill-fg:#f5eedf; --oc-menu-bg:#131f17; --oc-menu-fg:#f5eedf; --oc-hover:rgba(245,238,223,.08); --oc-on-bg:rgba(240,178,90,.16); --oc-on-fg:#f8cd85; --oc-focus:#f0b25a; position:sticky; top:0; z-index:40; display:block; width:100%; height:52px; margin:0; padding:0; box-sizing:border-box; background:var(--oc-bg); color:var(--oc-fg); -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px); box-shadow:inset 0 -1px 0 var(--oc-line); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; font-weight:400; line-height:1; letter-spacing:normal; text-align:left; }
+.oc-top *,.oc-top *::before,.oc-top *::after{ box-sizing:border-box; }
+.oc-top .oc-in{ width:100%; max-width:1204px; height:52px; margin:0 auto; padding:0 clamp(16px,4vw,32px); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.oc-top .oc-brand{ display:inline-flex; align-items:center; gap:9px; flex:none; height:40px; margin:0; padding:0; text-decoration:none; color:var(--oc-fg); border-radius:10px; -webkit-tap-highlight-color:transparent; }
+.oc-top .oc-logo{ width:30px; height:30px; border-radius:9px; object-fit:cover; display:block; flex:none; }
+.oc-top .oc-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap; color:inherit; }
+.oc-top .oc-right{ display:flex; align-items:center; gap:6px; flex:none; }
+.oc-top .lang-pick{ position:relative; flex:none; }
+.oc-top .lang-btn{ display:inline-flex; align-items:center; gap:3px; height:32px; padding:0 11px; margin:0; border-radius:999px; border:1px solid var(--oc-pill-line); background:var(--oc-pill-bg); color:var(--oc-pill-fg); font:inherit; font-size:12px; font-weight:800; line-height:1; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:border-color .18s ease, background-color .2s ease, transform .18s ease; }
+.oc-top .lang-btn:hover{ border-color:var(--oc-focus); }
+.oc-top .lang-btn:active{ transform:scale(.96); }
+.oc-top .lang-globe{ font-size:12px; line-height:1; }
+.oc-top #lang-code{ min-width:15px; font-size:12px; font-weight:800; letter-spacing:.02em; text-align:center; }
+.oc-top .lang-caret{ font-size:9px; opacity:.7; line-height:1; }
+.oc-top .lang-menu{ position:absolute; top:calc(100% + 6px); right:0; z-index:70; min-width:112px; margin:0; background:var(--oc-menu-bg); border:1px solid var(--oc-pill-line); border-radius:14px; padding:4px; box-shadow:0 18px 40px -12px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:2px; }
+.oc-top .lang-menu[hidden]{ display:none; }
+.oc-top .lang-opt{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:8px 10px; margin:0; border:0; border-radius:10px; background:transparent; color:var(--oc-menu-fg); font:inherit; font-size:13px; font-weight:700; line-height:1.2; text-align:left; cursor:pointer; white-space:nowrap; }
+.oc-top .lang-opt:hover{ background:var(--oc-hover); }
+.oc-top .lang-opt[aria-checked="true"]{ background:var(--oc-on-bg); color:var(--oc-on-fg); }
+.oc-top .lang-opt[aria-checked="true"]::after{ content:"✓"; font-size:11px; }
+.oc-top .lang-btn:focus-visible,.oc-top .lang-opt:focus-visible,.oc-top .oc-brand:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+.oc-top .od-dots{ display:flex; align-items:center; gap:6px; flex:none; margin:0; padding:0; position:static; }
+.oc-top .od-dot{ position:relative; display:block; width:28px; height:28px; border-radius:50%; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.oc-top .od-dot::before{ content:""; position:absolute; left:50%; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:var(--od,#FF8C42); opacity:.88; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28); transition:transform .16s ease, opacity .16s ease, box-shadow .16s ease; }
+.oc-top .od-dot.od-home{ --od:#FF8C42; }
+.oc-top .od-dot.od-play{ --od:#26A69A; }
+.oc-top .od-dot.od-easy{ --od:#EC4899; }
+.oc-top .od-dot:hover::before{ opacity:1; transform:scale(1.1); }
+.oc-top .od-dot:active::before{ transform:scale(.92); }
+.oc-top .od-dot.is-on::before{ opacity:1; transform:scale(1.06); box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0,0,0,.35); }
+.oc-top .od-dot:focus-visible{ outline:2px solid var(--oc-focus); outline-offset:2px; }
+@media (max-width:359px){
+  .oc-top .oc-in{ padding:0 12px; gap:6px; }
+  .oc-top .oc-brand{ gap:7px; }
+  .oc-top .oc-name{ font-size:15px; }
+  .oc-top .oc-right{ gap:4px; }
+  .oc-top .lang-btn{ padding:0 8px; }
 }
-/* 20270102h — 🎨 세 페이지 공통 고정 점 3개(● ● ●)가 설 자리(96px + 여백)를 헤더 오른쪽에 비워 둔다 → 「🏠 홈」 알약과 겹침 0 */
-.pb-top { padding-right: 116px; }
-
-/* 20270102h — 🎨 세 페이지(홈 / 놀이판 / 간단카드) 공통 고정 점 3개 (● ● ●)
-   화면 오른쪽 위 구석 같은 자리(position:fixed; top:12px; right:14px) · 글씨 0 · 색으로만 구분 · 간격 6px 딱딱딱
-   1) 홈 / = 코랄 #FF8C42  2) 캐릭터 놀이판 /card/ = 민트 #26A69A  3) 카드 보내기 /card/easy/ = 핑크 #EC4899 */
-.od-dots { position: fixed; top: 12px; right: 14px; z-index: 9999; display: flex; align-items: center; gap: 6px; }
-.od-dot { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.od-dot::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
-  background: var(--od, #FF8C42); opacity: .88;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 3px rgba(0, 0, 0, .28);
-  transition: transform .16s ease, opacity .16s ease, box-shadow .16s ease;
-}
-.od-dot.od-home { --od: #FF8C42; }
-.od-dot.od-play { --od: #26A69A; }
-.od-dot.od-easy { --od: #EC4899; }
-.od-dot:hover::before { opacity: 1; transform: scale(1.1); }
-.od-dot:active::before { transform: scale(.92); }
-.od-dot.is-on::before { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--od), 0 2px 8px rgba(0, 0, 0, .35); }
-.od-dot:focus-visible { outline: 2px solid #2FA455; outline-offset: 2px; }
-.pb-brand {
-  display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--pb-ink);
-  font-weight: 800; font-size: 16px; letter-spacing: -0.3px;
-}
-.pb-brand img { width: 28px; height: 28px; border-radius: 50%; background: #FFE9C9; object-fit: contain; }
-.pb-top-right { display: flex; align-items: center; gap: 8px; }
-.pb-home {
-  display: inline-flex; align-items: center; gap: 3px; text-decoration: none; color: var(--pb-sub);
-  font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #FFF0DC;
-}
+/* 놀이판 색(크림) — 통일 헤더 팔레트 */
+.oc-top{ --oc-bg:#FFF7EC; --oc-line:#ECDCC8; --oc-fg:#3B2C24; --oc-pill-bg:#FFFFFF; --oc-pill-line:#EBD9C3; --oc-pill-fg:#3B2C24; --oc-menu-bg:#FFFFFF; --oc-menu-fg:#3B2C24; --oc-hover:#FFF3E2; --oc-on-bg:#FFE8C8; --oc-on-fg:#A85B12; --oc-focus:#2FA455; }
 
 .pb-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
