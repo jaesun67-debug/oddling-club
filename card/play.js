@@ -17,12 +17,61 @@
   var POSE_DWELL_MS = 1200;               // 자동 동작 바뀜 간격
   var MAX_ITEMS = 8;
   var FONT = '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,sans-serif';
-  var BUBBLE_FS = 30, BUBBLE_LINEH = 38, BUBBLE_PADX = 22, BUBBLE_PADY = 12, BUBBLE_TAIL = 13, BUBBLE_MAXW = 380;
+  // 20270102g — 💬 말풍선 글씨 폰트 4종(무료 Google Fonts · OFL) + 크기 3단(작게 A− · 보통 A · 크게 A＋)
+  //   · 폰트·크기는 판 전체 말풍선에 한 번에 적용(전체 글씨 설정) · 기기에 저장(localStorage) · 사진/영상 저장에도 그대로
+  //   · vs = 글꼴마다 실제로 보이는 글씨 크기가 달라서 맞춰 주는 시각 배율 (Gaegu·Poor Story 는 글자가 작게 나옴)
+  var BUBBLE_BASE = 30;               // 「보통」 기준 글자 크기 (논리 무대 960×720 기준 px)
+  var BUBBLE_MAXW = 380;              // 말풍선 최대 글줄 폭
+  var BUBBLE_STEPS = [
+    { key: 's', mark: 'A−', label: '작게', f: 0.80 },
+    { key: 'm', mark: 'A', label: '보통', f: 1.00 },
+    { key: 'l', mark: 'A＋', label: '크게', f: 1.24 }
+  ];
+  var BUBBLE_FONTS = [
+    { key: 'round', label: '둥근고딕', fam: 'Jua', weight: 400, vs: 1.00, stack: '"Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif' },
+    { key: 'chubby', label: '통통동글', fam: 'Gaegu', weight: 700, vs: 1.20, stack: '"Gaegu","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif' },
+    { key: 'hand', label: '손글씨', fam: 'Poor Story', weight: 400, vs: 1.10, stack: '"Poor Story","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif' },
+    { key: 'serif', label: '깔끔명조', fam: 'Gowun Batang', weight: 700, vs: 1.00, stack: '"Gowun Batang","Noto Serif KR","Apple SD Gothic Neo",serif' }
+  ];
+  var PREF_KEY = 'oddling_pb_bubble_style';
 
   // ---------- helpers ----------
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  // ---------- 20270102g · 말풍선 글씨(폰트 4종 · 크기 3단) ----------
+  function fontDef() {
+    for (var i = 0; i < BUBBLE_FONTS.length; i++) if (BUBBLE_FONTS[i].key === S.font) return BUBBLE_FONTS[i];
+    return BUBBLE_FONTS[0];
+  }
+  function sizeStep() { return BUBBLE_STEPS[clamp(parseInt(S.fsize, 10) || 0, 0, BUBBLE_STEPS.length - 1)]; }
+  // 지금 폰트·크기로 그릴 말풍선 글씨의 측정값 한 벌 (wrapBubble · drawBubble 이 같은 값을 쓴다)
+  function bubbleType() {
+    var fd = fontDef(), st = sizeStep(), f = st.f;
+    var fs = Math.max(14, Math.round(BUBBLE_BASE * f * fd.vs));
+    return {
+      font: fd.weight + ' ' + fs + 'px ' + fd.stack,
+      fs: fs,
+      lineh: Math.round(fs * 1.24),
+      padx: Math.round(22 * f),
+      pady: Math.round(12 * f),
+      tail: Math.max(10, Math.round(13 * f))
+    };
+  }
+  // 지금 고른 폰트를 실제로 불러온다 (Google Fonts · 실패해도 앱은 그대로 진행)
+  function loadBubbleFont(sample) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var fd = fontDef();
+    try {
+      return document.fonts.load(fd.weight + ' 30px "' + fd.fam + '"', sample || '안녕 가나다').catch(function () { return null; });
+    } catch (e) { return Promise.resolve(); }
+  }
+  function bubbleTexts() {
+    var t = '';
+    S.items.forEach(function (it) { if (it.bubble) t += ' ' + it.bubble; });
+    return (t + ' 안녕 가나다 0123').trim();
+  }
 
   var FRIEND_BY_KEY = {};
   D.friends.forEach(function (f) { FRIEND_BY_KEY[f.key] = f; });
@@ -63,7 +112,8 @@
     return list.filter(Boolean);
   }
   function whenSceneReady() {
-    return Promise.all(sceneSrcs().map(whenImg));
+    // 사진·영상 저장 전에는 지금 말풍선 글씨 폰트가 다 불러와질 때까지 기다린다 (다른 글꼴로 저장되는 일 0)
+    return Promise.all(sceneSrcs().map(whenImg).concat([loadBubbleFont(bubbleTexts())]));
   }
 
   // ---------- 2. 상태 ----------
@@ -76,6 +126,8 @@
     zSeq: 0,           // 톡 누른 순서 — 클수록 앞 레이어
     sheet: null,       // 'bg' | 'friend' | 'sticker' | 'save' | null
     stickerTab: 'deco',
+    font: BUBBLE_FONTS[0].key,   // 20270102g — 말풍선 글씨 폰트(4종)
+    fsize: 1,                    // 말풍선 글씨 크기 단계 (0 작게 · 1 보통 · 2 크게)
     t0: performance.now()
   };
 
@@ -270,7 +322,8 @@
   // ----- 말풍선 측정 · 배치 -----
   var mctx = document.createElement('canvas').getContext('2d');
   function wrapBubble(text) {
-    mctx.font = '800 ' + BUBBLE_FS + 'px ' + FONT;
+    var ty = bubbleType();
+    mctx.font = ty.font;
     var lines = [];
     String(text).split(/\r?\n/).forEach(function (para) {
       para = para.trim();
@@ -295,7 +348,7 @@
     if (!lines.length) lines = [String(text)];
     var maxW = 0;
     lines.forEach(function (l) { maxW = Math.max(maxW, mctx.measureText(l).width); });
-    return { lines: lines, w: Math.ceil(maxW) + BUBBLE_PADX * 2, h: lines.length * BUBBLE_LINEH + BUBBLE_PADY * 2 };
+    return { lines: lines, w: Math.ceil(maxW) + ty.padx * 2, h: lines.length * ty.lineh + ty.pady * 2, ty: ty };
   }
 
   // 말풍선 기준점 — 주인의 머리 위 중앙. 포즈가 바뀌어도 흔들리지 않게
@@ -328,9 +381,10 @@
       var text = String(it.bubble || '').trim();
       if (!text) return;
       var m = wrapBubble(text);
+      var ty = m.ty;
       var a = bubbleAnchor(it);
       var cx = clamp(a.cx, m.w / 2 + 8, SW - m.w / 2 - 8);
-      var top = a.top - BUBBLE_TAIL - 8 - m.h;
+      var top = a.top - ty.tail - 8 - m.h;
       if (top < 10) top = 10;
       var l = cx - m.w / 2, r = cx + m.w / 2;
       var rad = Math.min(24, m.h / 2);
@@ -338,7 +392,7 @@
         id: it.id, x: cx, y: top + m.h / 2, w: m.w, h: m.h,
         l: l, r: r, t: top, b: top + m.h,
         tx: (l + rad + 12 <= r - rad - 12) ? clamp(a.cx, l + rad + 12, r - rad - 12) : cx,
-        lines: m.lines, text: text
+        lines: m.lines, text: text, ty: ty
       });
     });
     return placed;
@@ -379,6 +433,7 @@
 
   function drawBubble(ctx, b) {
     var x = b.l, y = b.t, w = b.w, h = b.h, rad = Math.min(24, h / 2);
+    var ty = b.ty || bubbleType();
     // 꼬리 (아래 → 주인 머리 쪽으로, 말풍선 안쪽으로 clamp — bubblePath 안에서)
     var tx = (b.tx == null ? b.x : b.tx);
     // 한 덩어리 말풍선 — 그림자
@@ -386,24 +441,24 @@
     ctx.shadowColor = 'rgba(20,14,8,0.28)';
     ctx.shadowBlur = 9;
     ctx.shadowOffsetY = 4;
-    bubblePath(ctx, x, y, w, h, rad, tx, BUBBLE_TAIL);
+    bubblePath(ctx, x, y, w, h, rad, tx, ty.tail);
     ctx.fillStyle = '#FFFDF6';
     ctx.fill();
     ctx.restore();
     // 한 덩어리 외곽선 — 같은 path 를 그대로 한 번만 stroke (꼬리 이음새 0px)
-    bubblePath(ctx, x, y, w, h, rad, tx, BUBBLE_TAIL);
+    bubblePath(ctx, x, y, w, h, rad, tx, ty.tail);
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#4A382C';
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.stroke();
-    // 글씨
-    ctx.font = '800 ' + BUBBLE_FS + 'px ' + FONT;
+    // 글씨 — 지금 고른 폰트(4종) · 크기(A−/A/A＋)
+    ctx.font = ty.font;
     ctx.fillStyle = '#3A2A20';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     b.lines.forEach(function (line, i) {
-      ctx.fillText(line, b.x, y + BUBBLE_PADY + BUBBLE_LINEH * (i + 0.5) + 1);
+      ctx.fillText(line, b.x, y + ty.pady + ty.lineh * (i + 0.5) + 1);
     });
     ctx.textAlign = 'start';
     ctx.textBaseline = 'alphabetic';
@@ -509,7 +564,69 @@
   var elEditName = $('pb-edit-name'), elRange = $('pb-size-range');
   var elPoseRow = $('pb-pose-row'), elPoseChips = $('pb-pose-chips');
   var elBubbleIn = $('pb-bubble-in'), elBubbleChips = $('pb-bubble-chips');
+  var elFontChips = $('pb-font-chips'), elSizeChips = $('pb-size-chips');
   var lastAutoHi = -2;
+
+  // ---------- 20270102g · 말풍선 글씨 컨트롤 (폰트 4칩 · 크기 A− / A / A＋) ----------
+  function saveBubblePref() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ font: S.font, size: S.fsize })); } catch (e) { /* noop */ }
+  }
+  function loadBubblePref() {
+    try {
+      var o = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+      if (!o) return;
+      if (BUBBLE_FONTS.some(function (f) { return f.key === o.font; })) S.font = o.font;
+      var sz = parseInt(o.size, 10);
+      if (sz >= 0 && sz < BUBBLE_STEPS.length) S.fsize = sz;
+    } catch (e) { /* noop */ }
+  }
+  function refreshStyleChips() {
+    if (elFontChips) Array.prototype.forEach.call(elFontChips.children, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-font') === fontDef().key));
+    });
+    if (elSizeChips) Array.prototype.forEach.call(elSizeChips.children, function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-fsize'), 10) === S.fsize));
+    });
+  }
+  function setBubbleFont(key) {
+    if (!BUBBLE_FONTS.some(function (f) { return f.key === key; })) return;
+    S.font = key;
+    saveBubblePref();
+    refreshStyleChips();
+    loadBubbleFont(bubbleTexts());
+    toast('글씨 ' + fontDef().label + '!');
+  }
+  function setBubbleSize(i) {
+    i = clamp(parseInt(i, 10) || 0, 0, BUBBLE_STEPS.length - 1);
+    if (i === S.fsize) return;
+    S.fsize = i;
+    saveBubblePref();
+    refreshStyleChips();
+    loadBubbleFont(bubbleTexts());
+    toast('글씨 ' + sizeStep().label + '!');
+  }
+  function buildStyleChips() {
+    if (elFontChips) {
+      elFontChips.innerHTML = '';
+      BUBBLE_FONTS.forEach(function (fd) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pb-chip pb-fontchip';
+        b.setAttribute('data-font', fd.key);
+        b.setAttribute('aria-label', '말풍선 글씨 ' + fd.label);
+        b.setAttribute('title', fd.label);
+        b.style.fontFamily = fd.stack;
+        b.style.fontWeight = String(fd.weight);
+        b.textContent = fd.label;
+        b.addEventListener('click', function () { setBubbleFont(fd.key); });
+        elFontChips.appendChild(b);
+      });
+    }
+    if (elSizeChips) Array.prototype.forEach.call(elSizeChips.children, function (b) {
+      b.addEventListener('click', function () { setBubbleSize(parseInt(b.getAttribute('data-fsize'), 10)); });
+    });
+    refreshStyleChips();
+  }
 
   // PC 마우스 휠로도 칩 줄을 좌우로 넘길 수 있게 (가로로 넘칠 때만 · 세로 스크롤은 그대로)
   [elPoseChips, elBubbleChips].forEach(function (row) {
@@ -572,6 +689,7 @@
       elBubbleChips.appendChild(b);
     });
     refreshBubbleChips();
+    refreshStyleChips();
     elBtns.hidden = true; elHint.hidden = true; elEdit.hidden = false;
     lastAutoHi = -2;
   }
@@ -909,7 +1027,9 @@
       return window.PB.lastDownload;
     },
     selectItem: selectItem,
-    deselect: deselect
+    deselect: deselect,
+    setBubbleFont: setBubbleFont,
+    setBubbleSize: setBubbleSize
   };
 
   // QA·디버그용 상태 읽기
@@ -927,7 +1047,12 @@
             geom: { left: Math.round(g.left || 0), right: Math.round(g.right || 0), top: Math.round(g.top || 0), bottom: Math.round(g.bottom || 0) }
           };
         }),
-        bubbles: lastScene.bubbles.map(function (b) { return { id: b.id, text: b.text, l: Math.round(b.l), r: Math.round(b.r), t: Math.round(b.t), b: Math.round(b.b) }; }),
+        bubbles: lastScene.bubbles.map(function (b) { return { id: b.id, text: b.text, l: Math.round(b.l), r: Math.round(b.r), t: Math.round(b.t), b: Math.round(b.b), px: b.ty ? b.ty.fs : null, font: b.ty ? b.ty.font : null }; }),
+        bubbleStyle: {
+          font: fontDef().key, fontLabel: fontDef().label, size: S.fsize, sizeLabel: sizeStep().label,
+          px: bubbleType().fs, lineh: bubbleType().lineh,
+          fontLoaded: (document.fonts && document.fonts.check) ? (function () { try { return document.fonts.check(fontDef().weight + ' 30px "' + fontDef().fam + '"'); } catch (e) { return null; } })() : null
+        },
         lastDownload: window.PB.lastDownload || null,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
@@ -936,6 +1061,8 @@
 
   // ---------- 11. 부팅 ----------
   function boot() {
+    loadBubblePref();          // 20270102g — 말풍선 글씨 폰트·크기는 기기에 저장된 값을 그대로 이어 받는다
+    buildStyleChips();
     initDefaultScene();
     resizeStage();
     window.addEventListener('resize', resizeStage);
@@ -943,6 +1070,7 @@
     // 첫 화면에 필요한 이미지 먼저 데운다
     sceneSrcs().forEach(getImg);
     D.featured.forEach(function (k) { if (FRIEND_BY_KEY[k]) getImg(FRIEND_BY_KEY[k].face); });
+    loadBubbleFont(bubbleTexts());
     requestAnimationFrame(function () {
       resizeStage();
       renderAt(stageCtx, stageCv.width, stageCv.height, 0, { preview: true });
