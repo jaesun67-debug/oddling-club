@@ -280,6 +280,51 @@
     .feat-link{ font-size:12.5px; font-weight:600; color:var(--gold-b); text-decoration:none; opacity:.92; }
     .feat-link:hover{ text-decoration:underline; }
 
+    /* ---------------- 🎬 20270102 — 우리 아이 4컷 동화 → 양모 애니 공모 배너 (대표 영상 아래 · 친구들 탭 바로 위) ----------------
+       상시 모집 · 다크/골드 톤 · 모바일 390px 가로 넘침 0 · 버튼 = ./card/ (localizeCardLinks 가 ?lang= 를 실어 보낸다) */
+    .invite{ max-width:var(--maxw); margin:0 auto; padding:26px var(--pad) 0; }
+    .invite-card{
+      position:relative; overflow:hidden;
+      display:flex; align-items:center; justify-content:space-between; gap:16px 28px; flex-wrap:wrap;
+      padding:clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 30px);
+      border-radius:22px;
+      background:
+        radial-gradient(420px 200px at 0% 0%, rgba(240,178,90,.15), transparent 70%),
+        radial-gradient(360px 220px at 100% 100%, rgba(255,143,82,.09), transparent 70%),
+        linear-gradient(145deg, #16241a 0%, #101b14 60%, #0d1711 100%);
+      border:1px solid rgba(240,178,90,.32);
+      box-shadow:0 22px 48px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,224,168,.12);
+    }
+    .invite-copy{ flex:1 1 330px; min-width:0; display:flex; flex-direction:column; gap:7px; }
+    .invite-title{ margin:0; font-size:clamp(18px, 2.3vw, 24px); font-weight:800; letter-spacing:-.01em; line-height:1.32; color:var(--cream); word-break:keep-all; }
+    .invite-desc{ margin:0; font-size:clamp(13px, 1.5vw, 14.5px); line-height:1.65; color:#c9d2c4; word-break:keep-all; }
+    .invite-action{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:9px; }
+    .invite-btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      height:50px; padding:0 24px; border-radius:999px;
+      background:linear-gradient(180deg, var(--gold-b), var(--gold-d));
+      border:1px solid rgba(255,232,188,.75);
+      color:#231607; text-decoration:none; white-space:nowrap;
+      font-size:clamp(14px, 3.6vw, 15.5px); font-weight:800; letter-spacing:-.01em; line-height:1;
+      box-shadow:0 12px 24px -12px rgba(240,178,90,.75), inset 0 1px 0 rgba(255,255,255,.5);
+      -webkit-tap-highlight-color:transparent;
+      transition:filter .2s ease, transform .16s ease;
+    }
+    .invite-btn:hover{ filter:brightness(1.06); }
+    .invite-btn:active{ transform:scale(.97); }
+    .invite-btn:focus-visible{ outline:2px solid var(--cream); outline-offset:2px; }
+    .invite-btn-arrow{ font-size:1.08em; font-weight:900; line-height:1; }
+    .invite-note{ margin:0; font-size:11.5px; line-height:1.55; color:var(--muted-2); text-align:center; word-break:keep-all; }
+    .invite-note a{ color:#c9d2c4; text-decoration:none; border-bottom:1px solid rgba(245,238,223,.2); }
+    .invite-note a:hover{ color:var(--gold-b); border-color:rgba(240,178,90,.6); }
+    @media (max-width:640px){
+      .invite{ padding:20px var(--pad) 0; }
+      .invite-card{ flex-direction:column; align-items:stretch; gap:14px; border-radius:18px; }
+      .invite-copy{ flex:0 0 auto; }
+      .invite-action{ align-items:stretch; }
+      .invite-btn{ width:100%; }
+    }
+
     /* ---------------- Character dex ---------------- */
     .dex{ max-width:var(--maxw); margin:0 auto; padding:34px var(--pad) 0; }
     .dex-head{
@@ -783,6 +828,20 @@
         </div>
         <div class="feat-sub" id="feat-sub" hidden></div>
         <div class="feat-links" id="feat-links"></div>
+      </div>
+    </section>
+
+    <!-- ============ 1-B. 4컷 동화 공모 배너 (20270102 · 상시 모집 · 광고 티 0% · 5개국어 data-i18n) ============ -->
+    <section class="invite" id="story-invite" aria-label="우리 아이 4컷 동화 공모 — 양모 애니메이션 제작" data-i18n-aria="inviteAria">
+      <div class="invite-card">
+        <div class="invite-copy">
+          <h2 class="invite-title" data-i18n="inviteTitle">🎬 우리 아이 4컷 동화 → 진짜 양모 애니로!</h2>
+          <p class="invite-desc" data-i18n="inviteDesc">캐릭터 놀이판에서 4장 만들어 보내주시면, 선정된 이야기를 《보슬이와 친구들》 진짜 애니메이션으로 만들어 드려요. (상시 모집 · 엔딩 크레딧 원작 표기)</p>
+        </div>
+        <div class="invite-action">
+          <a class="invite-btn" id="invite-btn" href="./card/" data-i18n-aria="inviteBtnAria"><span data-i18n="inviteBtn">4컷 만들러 가기</span><span class="invite-btn-arrow" aria-hidden="true">→</span></a>
+          <p class="invite-note"><span data-i18n="inviteNoteLead">📮 응모·문의</span> <a href="https://www.instagram.com/__bosul__friends/" target="_blank" rel="noopener noreferrer">IG @__bosul__friends</a> · <a href="mailto:nadlemarket@gmail.com">nadlemarket@gmail.com</a></p>
+        </div>
       </div>
     </section>
 
@@ -1772,6 +1831,11 @@
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 자세히 보기', close: '닫기', prev: '이전 친구', next: '다음 친구', mCta: '이 친구와 사진 찍기',
         footerInquiry: '고화질·맞춤 제작 문의:',
+        inviteAria: '우리 아이 4컷 동화 공모 — 양모 애니메이션 제작',
+        inviteTitle: '🎬 우리 아이 4컷 동화 → 진짜 양모 애니로!',
+        inviteDesc: '캐릭터 놀이판에서 4장 만들어 보내주시면, 선정된 이야기를 《보슬이와 친구들》 진짜 애니메이션으로 만들어 드려요. (상시 모집 · 엔딩 크레딧 원작 표기)',
+        inviteBtn: '4컷 만들러 가기', inviteBtnAria: '4컷 만들러 가기 — 캐릭터 놀이판으로 이동',
+        inviteNoteLead: '📮 응모·문의',
         soonLabel: '곧 공개', soonSub: '새 영상이 준비 중이에요',
         chipAriaSoon: '{n}번 — {name} 곧 공개', chipAriaLive: '{n}번 — {title}',
         linkMore: '유튜브에 더 많은 영상이 있어요 → @OddlingClub', linkWatch: '유튜브에 더 많은 영상이 있어요 → @OddlingClub',
@@ -1800,6 +1864,11 @@
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — view details', close: 'Close', prev: 'Previous friend', next: 'Next friend', mCta: 'Take a photo with this friend',
         footerInquiry: 'HD & custom requests:',
+        inviteAria: '4-panel story contest — turn your story into a wool-felt animation',
+        inviteTitle: '🎬 Your child\'s 4-panel story → a real wool-felt animation!',
+        inviteDesc: 'Make 4 panels on the Play Board and send them to us — selected stories become a real animation in Bosul & Friends. (Open year-round · original story credited in the end credits)',
+        inviteBtn: 'Make a 4-panel story', inviteBtnAria: 'Make a 4-panel story — go to the Play Board',
+        inviteNoteLead: '📮 Submit / contact',
         soonLabel: 'Coming soon', soonSub: 'A new video is on the way',
         chipAriaSoon: '{n} — {name} coming soon', chipAriaLive: '{n} — {title}',
         linkMore: 'More videos on YouTube → @OddlingClub', linkWatch: 'More videos on YouTube → @OddlingClub',
@@ -1828,6 +1897,11 @@
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'N.º {n} {name} — ver detalles', close: 'Cerrar', prev: 'Amigo anterior', next: 'Siguiente amigo', mCta: 'Foto con este amigo',
         footerInquiry: 'Consultas de alta calidad y pedidos a medida:',
+        inviteAria: 'Concurso de cuentos de 4 viñetas — tu cuento en una animación de fieltro de lana',
+        inviteTitle: '🎬 ¡El cuento de 4 viñetas de tu hijo → una auténtica animación de fieltro de lana!',
+        inviteDesc: 'Crea 4 viñetas en el Tablero y envíanoslas: las historias seleccionadas se convertirán en una animación real de Bosul y sus amigos. (Convocatoria abierta · crédito al autor en los créditos finales)',
+        inviteBtn: 'Hacer mis 4 viñetas', inviteBtnAria: 'Hacer mis 4 viñetas — ir al Tablero',
+        inviteNoteLead: '📮 Envío / contacto',
         soonLabel: 'Próximamente', soonSub: 'Un video nuevo está en camino',
         chipAriaSoon: '{n} — {name} próximamente', chipAriaLive: '{n} — {title}',
         linkMore: 'Más videos en YouTube → @OddlingClub', linkWatch: 'Más videos en YouTube → @OddlingClub',
@@ -1856,6 +1930,11 @@
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 詳しく見る', close: '閉じる', prev: '前の友だち', next: '次の友だち', mCta: 'この友だちと写真を撮る',
         footerInquiry: '高画質・オーダーメイドのご相談：',
+        inviteAria: '4コマ童話コンテスト — 羊毛フェルトアニメーション制作',
+        inviteTitle: '🎬 うちの子の4コマ童話 → 本物の羊毛フェルトアニメに！',
+        inviteDesc: 'あそび場で4枚作って送ってくれたら、選ばれたお話を『ボスルとなかまたち』の本物のアニメーションにします。（いつでも募集中・エンドクレジットに原作表記）',
+        inviteBtn: '4コマを作りに行く', inviteBtnAria: '4コマを作りに行く — キャラあそび場へ',
+        inviteNoteLead: '📮 応募・お問い合わせ',
         soonLabel: '近日公開', soonSub: '新しい動画を準備中です',
         chipAriaSoon: '{n}番 — {name} 近日公開', chipAriaLive: '{n}番 — {title}',
         linkMore: 'YouTubeにもっと動画があります → @OddlingClub', linkWatch: 'YouTubeにもっと動画があります → @OddlingClub',
@@ -1884,6 +1963,11 @@
         linkYt: 'YouTube', linkIg: 'Instagram',
         cardAria: 'No.{n} {name} — 查看详情', close: '关闭', prev: '上一位朋友', next: '下一位朋友', mCta: '和这位朋友合影',
         footerInquiry: '高清·定制咨询：',
+        inviteAria: '4格童话征集 — 制作羊毛毡动画',
+        inviteTitle: '🎬 我家孩子的4格童话 → 变成真正的羊毛毡动画！',
+        inviteDesc: '在游乐板做好4格发给我们，入选的故事会被制作成《波苏和朋友们》的真正动画。（长期征集 · 片尾字幕注明原作）',
+        inviteBtn: '去制作4格', inviteBtnAria: '去制作4格 — 前往角色游乐板',
+        inviteNoteLead: '📮 投稿·咨询',
         soonLabel: '即将上线', soonSub: '新视频正在准备中',
         chipAriaSoon: '第 {n} 个 — {name} 即将上线', chipAriaLive: '第 {n} 个 — {title}',
         linkMore: 'YouTube 上有更多视频 → @OddlingClub', linkWatch: 'YouTube 上有更多视频 → @OddlingClub',
