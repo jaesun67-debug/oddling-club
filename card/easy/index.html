@@ -43,8 +43,8 @@
       <span class="brand-text"><strong>Oddling Club</strong><small>초간단 카드</small></span>
     </a>
     <div class="top-actions">
-      <!-- ✏️ 20261230ay: 꾸미기 — 전체 기능 카드 만들기(/card/)로 바로 가는 상단 알약 -->
-      <a id="deco-btn" class="deco-btn" href="../full/" aria-label="꾸미기 — 전체 기능 카드 만들기로 이동"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
+      <!-- ✏️ 20261230ay: 꾸미기 — 새 캐릭터 놀이판(/card/)으로 바로 가는 상단 알약 · 20270102: ../full/ → ../ 통일 -->
+      <a id="deco-btn" class="deco-btn" href="../" aria-label="꾸미기 — 전체 기능 카드 만들기로 이동"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
       <button id="a2hs-btn" class="a2hs-btn" type="button" hidden aria-label="홈 화면에 추가 — 설치 방법 안내">📲 홈 추가</button>
     </div>
   </div>
@@ -146,8 +146,8 @@
     <section class="namebox">
       <div class="name-top">
         <label for="name-input" class="name-label">받는 사람 이름 <span class="name-opt">(안 써도 돼요)</span></label>
-        <!-- ✏️ 20261230az: 이름칸 바로 위 오른쪽 — 지금 고른 카드(캐릭터·배경·이름·문구)를 그대로 들고 전체 기능 카드(/card/)로 (easy.js syncDecoLink 가 href 갱신) -->
-        <a id="deco-btn-name" class="deco-btn name-row-btn" href="../full/" aria-label="꾸미기 — 지금 고른 카드로 전체 기능 카드 만들기"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
+        <!-- ✏️ 20261230az: 이름칸 바로 위 오른쪽 — 지금 고른 카드(캐릭터·배경·문구)를 그대로 들고 캐릭터 놀이판(/card/)으로 (easy.js syncDecoLink 가 href 갱신 · 20270102 ../ 통일) -->
+        <a id="deco-btn-name" class="deco-btn name-row-btn" href="../" aria-label="꾸미기 — 지금 고른 카드로 전체 기능 카드 만들기"><span class="deco-ico" aria-hidden="true">✏️</span> 꾸미기</a>
       </div>
       <input id="name-input" class="name-input" type="text" maxlength="16" placeholder="예: 사랑이, 엄마, 민수" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
     </section>
@@ -160,7 +160,7 @@
   </div>
 
   <footer class="foot">
-    <a class="more" href="../full/">더 꾸미고 싶으신가요? 전체 기능 카드 만들기 →</a>
+    <a class="more" href="../">더 꾸미고 싶으신가요? 전체 기능 카드 만들기 →</a>
     <p class="foot-legal"><a href="../../privacy.html">개인정보처리방침</a><span aria-hidden="true"> · </span><a href="../../terms.html">이용약관</a><span aria-hidden="true"> · </span><span>© RIO STUDIO</span></p>
   </footer>
 
@@ -222,6 +222,6 @@
 </div>
 
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="easy.js?v=20261231bw"></script>
+<script src="easy.js?v=20270102a"></script>
 </body>
 </html>

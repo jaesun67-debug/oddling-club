@@ -865,9 +865,10 @@
   nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); } });
 
   // ============================================================
-  // 5-B. ✏️ 꾸미기 → /card/ 전체 편집기 (20261230ay · 이름칸 위 버튼 20261230az · 0원)
-  //   고른 카드(캐릭터·배경·받는 사람 이름·문구)를 그대로 들고
-  //   2단계(2027-01-02): /card/ 첫 화면은 4버튼 놀이판 → 꾸미기는 보존된 전체 편집기 ../full/?from=easy&… 로 이동 (card/app.js applyEasyQuery 가 복원)
+  // 5-B. ✏️ 꾸미기 → /card/ 4버튼 놀이판 (20261230ay · 이름칸 위 버튼 20261230az · 0원)
+  //   고른 카드(캐릭터·배경·문구)를 그대로 들고
+  //   20270102: 꾸미기 링크 4곳 모두 새 캐릭터 놀이판(../)으로 통일 — 놀이판이 읽는 ?char=·?bg=·?msg= 만 싣는다
+  //   (?lang=en|es|ja|zh 는 /card/ index.html 이 5개국어 전체 편집기 full/ 로 그대로 넘김 · from=easy 는 생략)
   // ============================================================
   var CARD_CHAR = { hongmi: 'hongmi', rex: 'rex', boya: 'boya7', geumbok: 'geumbok', bokdwaji: 'bokdwaji',
     chonky: 'chonky', naeiljjin: 'naeiljjin', pista: 'pista', mashu: 'mashu', tiger: 'tiger', panda: 'panda', babyember: 'babyember' };
@@ -878,19 +879,15 @@
   function decoHref() {
     var tpl = byId(state.tplId);
     var lc = decoLangCode();   // 🌍 20261231bs: jp→ja · cn→zh · en→en · ko=생략 (/card/app.js applyLang 이 ?lang= 를 읽는다)
-    if (!tpl) return '../full/' + (lc ? '?lang=' + lc : '');
-    var q = ['from=easy'];
+    if (!tpl) return '../' + (lc ? '?lang=' + lc : '');
+    var q = [];
     var keys = tpl.chars.map(function (c) { return cardCharOf(c.k); }).filter(function (k) { return !!k; });
     if (keys[0]) q.push('char=' + encodeURIComponent(keys[0]));
-    if (keys[1] && keys[1] !== keys[0]) q.push('left=' + encodeURIComponent(keys[1]));
     q.push('bg=' + encodeURIComponent(cardBgOf(tpl.bg)));
-    var nm = String(state.name || '').trim();
-    if (nm) q.push('to=' + encodeURIComponent(nm));
     var msg = String(tplMsg(tpl) || '').trim();   // 🌍 20261231bs: 지금 고른 언어의 리본 문구를 그대로 /card/ 로
     if (msg) q.push('msg=' + encodeURIComponent(msg));
-    q.push('tpl=' + encodeURIComponent(tpl.id));
     if (lc) q.push('lang=' + encodeURIComponent(lc));
-    return '../full/?' + q.join('&');
+    return '../' + (q.length ? '?' + q.join('&') : '');
   }
   var decoBtn = $('deco-btn'), decoBtnName = $('deco-btn-name'), moreLink = document.querySelector('.foot .more');
   function syncDecoLink() {
