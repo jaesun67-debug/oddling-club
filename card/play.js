@@ -75,8 +75,7 @@
     nextId: 1,
     zSeq: 0,           // 톡 누른 순서 — 클수록 앞 레이어
     sheet: null,       // 'bg' | 'friend' | 'sticker' | 'save' | null
-    stickerTab: 'basic',
-    friendMore: false,
+    stickerTab: 'deco',
     t0: performance.now()
   };
 
@@ -683,25 +682,21 @@
 
   function buildFriendSheet() {
     elSheetTitle.textContent = '친구를 골라요';
+    /* 20270102e — 접기/아코디언 없이 분류 섹션을 위에서 아래로 전부 펼쳐 보여준다 (대표 친구 맨 위 → 분류별 소제목 + 그리드) */
     var html = '<div class="pb-sec-lbl">대표 친구 — 양모 정본</div><div class="pb-frow">';
     D.featured.forEach(function (k) { if (FRIEND_BY_KEY[k]) html += chipHtml(FRIEND_BY_KEY[k]); });
     html += '</div>';
-    html += '<button type="button" class="pb-more" id="pb-fmore">' + (S.friendMore ? '접기 ▴' : '더 많은 친구 67마리 모두 보기 ▾') + '</button>';
-    if (S.friendMore) {
-      D.tabs.forEach(function (t) {
-        html += '<div class="pb-tabhead">' + esc(t.label) + ' (' + t.count + ')</div><div class="pb-fgrid">';
-        D.friends.forEach(function (f) { if (f.tab === t.key) html += chipHtml(f); });
-        html += '</div>';
-      });
-    }
+    D.tabs.forEach(function (t) {
+      var list = D.friends.filter(function (f) { return f.tab === t.key; });
+      if (!list.length) return;
+      html += '<div class="pb-fsec"><div class="pb-tabhead">' + esc(t.label) + ' (' + list.length + ')</div><div class="pb-fgrid">';
+      list.forEach(function (f) { html += chipHtml(f); });
+      html += '</div></div>';
+    });
     elSheetBody.innerHTML = html;
     elSheetBody.scrollTop = 0;
     elSheetBody.querySelectorAll('.pb-fchip').forEach(function (b) {
       b.addEventListener('click', function () { addFriend(b.getAttribute('data-fkey')); });
-    });
-    elSheetBody.querySelector('#pb-fmore').addEventListener('click', function () {
-      S.friendMore = !S.friendMore;
-      buildFriendSheet();
     });
   }
 
