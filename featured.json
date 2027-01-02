@@ -1,5 +1,5 @@
 {
-  "version": "20270101f",
+  "version": "20270102a",
   "type": "mp4",
   "src": "assets/featured_demo.mp4",
   "webm": "assets/featured_demo.webm",
@@ -13,6 +13,28 @@
   "linkLabel": "More on @OddlingClub",
 
   "videos": [
+    {
+      "id": "bosul_ep04",
+      "status": "live",
+      "type": "youtube",
+      "series": "bosul",
+      "ep": 4,
+      "aspect": "16:9",
+      "youtube": "ORjOQL7ZVF0",
+      "poster": "assets/ep04_bosul_thumb.webp",
+      "thumb": "assets/ep04_bosul_chip.webp",
+      "link": "https://www.youtube.com/watch?v=ORjOQL7ZVF0",
+      "badge": "EP.04",
+      "title": "《보슬이와 친구들》 EP.04 — 써니 레인보우 파크!",
+      "subtitle": "양모펠트 스톱모션 · 64초",
+      "loc": {
+        "ko": { "badge": "EP.04", "title": "보슬이와 친구들 — 써니 레인보우 파크!", "subtitle": "양모펠트 스톱모션 · 64초", "linkLabel": "YouTube에서 보기" },
+        "en": { "badge": "EP.04", "title": "Bosul & Friends — Sunny Rainbow Park!", "subtitle": "Wool felt stop-motion · 64s", "linkLabel": "Watch on YouTube" },
+        "es": { "badge": "EP.04", "title": "Bosul y sus amigos — ¡Parque Arcoíris Soleado!", "subtitle": "Stop-motion de fieltro de lana · 64 s", "linkLabel": "Ver en YouTube" },
+        "ja": { "badge": "EP.04", "title": "ボスルとなかまたち — サニー・レインボーパーク！", "subtitle": "羊毛フェルトのストップモーション・64秒", "linkLabel": "YouTubeで見る" },
+        "zh": { "badge": "EP.04", "title": "波苏和朋友们 — 阳光彩虹乐园！", "subtitle": "羊毛毡定格动画 · 64 秒", "linkLabel": "在 YouTube 观看" }
+      }
+    },
     {
       "id": "bosul_ep03",
       "status": "live",
@@ -112,6 +134,7 @@
     {
       "id": "duo_rain_ember",
       "status": "live",
+      "hidden": true,
       "type": "mp4",
       "aspect": "9:16",
       "src": "assets/videos/03_duo_rain_ember.mp4",

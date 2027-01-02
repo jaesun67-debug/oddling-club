@@ -2356,7 +2356,7 @@
        ===================================================================== */
     /* featured.json 을 못 불러올 때(file:// · 오프라인) 쓰는 기본값 — featured.json 과 같은 구조(featured.json 과 함께 갱신) */
     const FEATURED_FALLBACK = {
-      "version": "20270101f",
+      "version": "20270102a",
       "type": "mp4",
       "src": "assets/featured_demo.mp4",
       "webm": "assets/featured_demo.webm",
@@ -2369,6 +2369,53 @@
       "link": "https://www.youtube.com/channel/UCBu5fu33LDCP-v6metCyOow",
       "linkLabel": "More on @OddlingClub",
       "videos": [
+        {
+          "id": "bosul_ep04",
+          "status": "live",
+          "type": "youtube",
+          "series": "bosul",
+          "ep": 4,
+          "aspect": "16:9",
+          "youtube": "ORjOQL7ZVF0",
+          "poster": "assets/ep04_bosul_thumb.webp",
+          "thumb": "assets/ep04_bosul_chip.webp",
+          "link": "https://www.youtube.com/watch?v=ORjOQL7ZVF0",
+          "badge": "EP.04",
+          "title": "《보슬이와 친구들》 EP.04 — 써니 레인보우 파크!",
+          "subtitle": "양모펠트 스톱모션 · 64초",
+          "loc": {
+            "ko": {
+              "badge": "EP.04",
+              "title": "보슬이와 친구들 — 써니 레인보우 파크!",
+              "subtitle": "양모펠트 스톱모션 · 64초",
+              "linkLabel": "YouTube에서 보기"
+            },
+            "en": {
+              "badge": "EP.04",
+              "title": "Bosul & Friends — Sunny Rainbow Park!",
+              "subtitle": "Wool felt stop-motion · 64s",
+              "linkLabel": "Watch on YouTube"
+            },
+            "es": {
+              "badge": "EP.04",
+              "title": "Bosul y sus amigos — ¡Parque Arcoíris Soleado!",
+              "subtitle": "Stop-motion de fieltro de lana · 64 s",
+              "linkLabel": "Ver en YouTube"
+            },
+            "ja": {
+              "badge": "EP.04",
+              "title": "ボスルとなかまたち — サニー・レインボーパーク！",
+              "subtitle": "羊毛フェルトのストップモーション・64秒",
+              "linkLabel": "YouTubeで見る"
+            },
+            "zh": {
+              "badge": "EP.04",
+              "title": "波苏和朋友们 — 阳光彩虹乐园！",
+              "subtitle": "羊毛毡定格动画 · 64 秒",
+              "linkLabel": "在 YouTube 观看"
+            }
+          }
+        },
         {
           "id": "bosul_ep03",
           "status": "live",
@@ -2543,6 +2590,7 @@
         {
           "id": "duo_rain_ember",
           "status": "live",
+          "hidden": true,
           "type": "mp4",
           "aspect": "9:16",
           "src": "assets/videos/03_duo_rain_ember.mp4",
@@ -2639,7 +2687,8 @@
        · 20261231bz: 슬롯 번호(0,4) 대신 고정 id로 찾는다 — EP.01이 맨 앞에 들어와도 동화 탭은 그대로
        · 20270101a: 피노의 태엽 왈츠(pino_waltz)는 featured.json에서 hidden(6개 유지) → 동화 탭은 ember_spark 1편
        · 20270101b: 1번 = EP.02(기본 선택) · 2번 = EP.01 로 맞바꿈(순서만) — 동화 탭은 고정 id(ember_spark)라 그대로
-       · 20270101f: 1번 = EP.03(b9IMuiDaAN0) · 2번 = EP.02 · 3번 = EP.01 · 6개 유지(hongmi_2027 hidden) — 동화 탭은 고정 id(ember_spark)라 그대로 */
+       · 20270101f: 1번 = EP.03(b9IMuiDaAN0) · 2번 = EP.02 · 3번 = EP.01 · 6개 유지(hongmi_2027 hidden) — 동화 탭은 고정 id(ember_spark)라 그대로
+       · 20270102a: 1번 = EP.04(ORjOQL7ZVF0) · 2번 = EP.03 · 3번 = EP.02 · 4번 = EP.01 · 6개 유지(duo_rain_ember hidden) — 동화 탭은 고정 id(ember_spark)라 그대로 */
     const FAIRY_FROM_ODDLING = ['ember_spark'];
     const FAIRY_FROM_ODDLING_LEGACY = [1, 4];   /* id가 없는 예전 featured.json용(예전 1번·5번 = 인덱스 0·4) */
 
