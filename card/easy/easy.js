@@ -44,7 +44,7 @@
     boya_happy:  ['worlds/oddling/boya7_happy.webp', [55, 8, 384, 432]],
     boya_thanks: ['worlds/oddling/boya7_thanks.webp', [55, 8, 384, 432]],
     boya_candy:  ['worlds/oddling/boya7_candy.webp', [130, 23, 309, 431]],
-    // 금복이 · 통실이(구 복돼지 · 파일키 bokdwaji 유지)
+    // 금복이 · 통실이(구 통실이 · 파일키 bokdwaji 유지)
     geumbok_sebae: ['worlds/oddling/geumbok_sebae.webp', [27, 37, 412, 407]],
     geumbok_cheer: ['worlds/oddling/geumbok_cheer.webp', [60, 27, 384, 413]],
     geumbok_wave:  ['worlds/oddling/geumbok_wave.webp', [82, 24, 360, 415]],
@@ -867,7 +867,7 @@
   // ============================================================
   // 5-B. ✏️ 꾸미기 → /card/ 전체 편집기 (20261230ay · 이름칸 위 버튼 20261230az · 0원)
   //   고른 카드(캐릭터·배경·받는 사람 이름·문구)를 그대로 들고
-  //   ../?from=easy&char=…&bg=…&to=…&msg=…&tpl=… 로 이동한다 (card/app.js applyEasyQuery 가 복원)
+  //   2단계(2027-01-02): /card/ 첫 화면은 4버튼 놀이판 → 꾸미기는 보존된 전체 편집기 ../full/?from=easy&… 로 이동 (card/app.js applyEasyQuery 가 복원)
   // ============================================================
   var CARD_CHAR = { hongmi: 'hongmi', rex: 'rex', boya: 'boya7', geumbok: 'geumbok', bokdwaji: 'bokdwaji',
     chonky: 'chonky', naeiljjin: 'naeiljjin', pista: 'pista', mashu: 'mashu', tiger: 'tiger', panda: 'panda', babyember: 'babyember' };
@@ -878,7 +878,7 @@
   function decoHref() {
     var tpl = byId(state.tplId);
     var lc = decoLangCode();   // 🌍 20261231bs: jp→ja · cn→zh · en→en · ko=생략 (/card/app.js applyLang 이 ?lang= 를 읽는다)
-    if (!tpl) return '../' + (lc ? '?lang=' + lc : '');
+    if (!tpl) return '../full/' + (lc ? '?lang=' + lc : '');
     var q = ['from=easy'];
     var keys = tpl.chars.map(function (c) { return cardCharOf(c.k); }).filter(function (k) { return !!k; });
     if (keys[0]) q.push('char=' + encodeURIComponent(keys[0]));
@@ -890,7 +890,7 @@
     if (msg) q.push('msg=' + encodeURIComponent(msg));
     q.push('tpl=' + encodeURIComponent(tpl.id));
     if (lc) q.push('lang=' + encodeURIComponent(lc));
-    return '../?' + q.join('&');
+    return '../full/?' + q.join('&');
   }
   var decoBtn = $('deco-btn'), decoBtnName = $('deco-btn-name'), moreLink = document.querySelector('.foot .more');
   function syncDecoLink() {
@@ -1360,7 +1360,7 @@
       cn: { name: '罗西 金运', sub: '2027 红羊年 大吉！', video: 'ny/rozy_gold_2027_en.mp4', thumb: 'ny/rozy_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027_en.jpg', file: '罗西_金运_2027.mp4', photoFile: '罗西_金运_2027_图片.jpg' },
       es: { name: 'Rozy Gold', sub: '¡Suerte en 2027, cabra roja!', video: 'ny/rozy_gold_2027_en.mp4', thumb: 'ny/rozy_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/rozy_gold_2027_en.jpg', file: 'Rozy_Gold_2027_Feliz_Ano_Nuevo.mp4', photoFile: 'Rozy_Gold_2027_Feliz_Ano_Nuevo_foto.jpg' } },
     tongsil_gold: { id: 'tongsil_gold', w: 720, h: 1280,
-      ko: { name: '통실이 돈벼락', sub: '대박! 복돼지 돈비', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: '통실이_돈벼락_2027.mp4', photoFile: '통실이_돈벼락_2027_사진.jpg' },
+      ko: { name: '통실이 돈벼락', sub: '대박! 통실이 돈벼락', video: 'ny/tongsil_gold_2027.mp4', thumb: 'ny/tongsil_gold_2027_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027.jpg', file: '통실이_돈벼락_2027.mp4', photoFile: '통실이_돈벼락_2027_사진.jpg' },
       en: { name: 'Tongsil Gold', sub: 'Lucky pig gold rain', video: 'ny/tongsil_gold_2027_en.mp4', thumb: 'ny/tongsil_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_en.jpg', file: 'Tongsil_Gold_2027_Happy_New_Year.mp4', photoFile: 'Tongsil_Gold_2027_Happy_New_Year_photo.jpg' },
       jp: { name: 'トンシル 金運', sub: '2027年 大吉！ 福ぶたの金運', video: 'ny/tongsil_gold_2027_en.mp4', thumb: 'ny/tongsil_gold_2027_en_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_en.jpg', file: 'トンシル_金運_2027.mp4', photoFile: 'トンシル_金運_2027_写真.jpg' },
       cn: { name: '恭喜发财！ 金猪', sub: '2027 暴富！ 金猪送财', video: 'ny/tongsil_gold_2027_cn.mp4', thumb: 'ny/tongsil_gold_2027_cn_thumb.webp?v=' + V, photo: 'ny/tongsil_gold_2027_cn.jpg', file: '恭喜发财_金猪_2027.mp4', photoFile: '恭喜发财_金猪_2027_图片.jpg' },
@@ -1389,7 +1389,7 @@
       cardAria_tongsil: '통실이 — 폴짝! 새해 인사 영상 보내기',
       cardAria_geumbok: '금복이 돈벼락 — 대박! 복고양이 돈비 영상 보내기',
       cardAria_rozy_gold: '로지 돈벼락 — 2027 붉은 양띠 대박! 영상 보내기',
-      cardAria_tongsil_gold: '통실이 돈벼락 — 대박! 복돼지 돈비 영상 보내기',
+      cardAria_tongsil_gold: '통실이 돈벼락 — 대박! 통실이 돈벼락 영상 보내기',
       alt_bosul: '보슬이 2027 새해 인사', alt_rozy: '로지 2027 새해 인사', alt_tongsil: '통실이 2027 새해 인사',
       alt_geumbok: '금복이 2027 돈벼락', alt_rozy_gold: '로지 2027 돈벼락', alt_tongsil_gold: '통실이 2027 돈벼락',
       videoAria: '2027 새해 인사 영상',

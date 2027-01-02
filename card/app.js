@@ -141,13 +141,13 @@
       a2hsKakao1: '오른쪽 아래 ⋮ 를 누르기', a2hsKakao2: "'다른 브라우저로 열기'를 고르기", a2hsKakao3: "열린 브라우저에서 '홈 화면에 추가'를 누르기",
       a2hsGen1: '오른쪽 위 ⋮ 를 누르기', a2hsGen2: "'홈 화면에 추가' (앱 설치)를 고르기", a2hsGen3: "'추가'를 누르기",
       bgCustom: '내 배경',
-      name_hongmi: '홍미', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
+      name_hongmi: '로지', name_pino: '피노', name_ember: '뉴엠버', name_nimbo: '님보', name_sealo: '씰로', name_lumo: '루모',
       name_rex: '렉스', name_tri: '트리', name_brachi: '브라키', name_stego: '스테고', name_ptera: '프테라', name_cuby: '큐비', name_aura: '아우라', name_bumper: '범퍼',
-      name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '뽀야', name_parksajang: '박사장', name_jinsang: '진상 아저씨', name_truckbot: '트럭 로봇',
+      name_bbik: '삑삑이', name_obok: '오복이', name_cheolkeok: '철컥이', name_boya: '보슬이', name_parksajang: '박사장', name_jinsang: '진상 아저씨', name_truckbot: '트럭 로봇',
       name_rio: '리오', name_roy: '로이', name_ember_v1: '엠버 v1.0', name_ash: '애쉬',
       name_alice: '앨리스', name_rabbit: '흰토끼', name_red: '빨간모자', name_pinocchio: '피노키오',
       name_dokkaebi: '꼬마 도깨비', name_jara: '별주부 자라', name_daltokki: '달토끼', name_littleprince: '어린 왕자', name_mermaid: '인어공주', name_kinto: '킨토', name_tori: '토리', name_tiko: '티코',
-      name_bokdwaji: '복돼지', name_geumbok: '금복이',
+      name_bokdwaji: '통실이', name_geumbok: '금복이',
       name_maltese: '말티즈', name_panda: '판다', name_tiger: '복호랑이', name_penguin: '펭귄',
       name_otter: '수달', name_capybara: '카피바라', name_quokka: '쿼카', name_fennec: '사막여우',
       ps_bbik: '삑! 어서 오세요!',
@@ -162,7 +162,7 @@
       modalClose: '✕ 닫기', modalCloseAria: '사진 창 닫기',
       modalShare: '📤 카톡·친구에게 보내기',
       modalKakao: '💬 이 카드를 카톡으로 보내기', kakaoCardAria: '이 카드를 카카오톡으로 보내기',
-      kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 홍미 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
+      kakaoCardUploading: '💬 카톡으로 보내는 중…', kakaoCardFallback: '카드를 카톡에 올리지 못해 로지 기본 인사 카드로 보내요.', kakaoCardBlocked: '팝업이 차단됐어요. 팝업 차단을 풀고 다시 눌러 주세요.',
       modalLine: '💚 LINE으로 보내기', lineAria: 'LINE으로 보내기', modalWa: '💬 WhatsApp으로 보내기', waAria: 'WhatsApp으로 보내기',
       shareLineMsg: '사진을 저장한 뒤 톡에 보내 보세요! 너도 무료로 새해 카드를 만들어 봐 🎍', shareWaMsg: '사진을 저장한 뒤 톡에 보내 보세요! 너도 무료로 새해 카드를 만들어 봐 🎍',
       presetAria: '자주 쓰는 문구', preset_0: '새해 복 많이 받으세요!', preset_1: '생일 축하해!', preset_2: '오늘도 화이팅!', preset_3: '항상 고마워요!',
@@ -220,12 +220,12 @@
       errPhotoOpen: '사진을 열지 못했어요. 갤러리에서 골라 보세요!',
       shareBtnPhoto: '📤 사진 카톡·친구 보내기', shareBtnVideo: '📤 영상 카톡·친구 보내기',
       shareAriaPhoto: '방금 만든 사진을 카톡·친구에게 보내기', shareAriaVideo: '방금 만든 영상을 카톡·친구에게 보내기', shareAria: '방금 만든 카드를 카톡·친구에게 보내기',
-      tag_hongmi: '홍미', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
+      tag_hongmi: '로지', tag_pino: '피노', tag_ember: '엠버', tag_nimbo: '님보', tag_sealo: '씰로', tag_lumo: '루모',
       tag_rex: '렉스', tag_tri: '트리', tag_brachi: '브라키', tag_stego: '스테고', tag_ptera: '프테라', tag_cuby: '큐비', tag_aura: '아우라', tag_bumper: '범퍼',
-      tag_bbik: '삑삑이', tag_obok: '오복이', tag_cheolkeok: '철컥이', tag_boya: '뽀야', tag_parksajang: '박사장', tag_jinsang: '진상 아저씨', tag_truckbot: '트럭 로봇',
+      tag_bbik: '삑삑이', tag_obok: '오복이', tag_cheolkeok: '철컥이', tag_boya: '보슬이', tag_parksajang: '박사장', tag_jinsang: '진상 아저씨', tag_truckbot: '트럭 로봇',
       tag_rio: '리오', tag_roy: '로이', tag_ember_v1: '엠버', tag_ash: '애쉬',
       tag_alice: '앨리스', tag_rabbit: '흰토끼', tag_red: '빨간모자', tag_pinocchio: '피노키오',
-      tag_bokdwaji: '복돼지', tag_geumbok: '금복이',
+      tag_bokdwaji: '통실이', tag_geumbok: '금복이',
       tag_maltese: '말티즈', tag_panda: '판다', tag_tiger: '복호랑이', tag_penguin: '펭귄',
       tag_otter: '수달', tag_capybara: '카피바라', tag_quokka: '쿼카', tag_fennec: '사막여우',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
@@ -235,7 +235,7 @@
       shareFileBlocked: '이 화면에선 파일 직접 공유가 막혀 있어요. 우측 ⋮ → 다른 브라우저(크롬)로 열거나, 저장된 사진·영상을 갤러리에서 카톡으로 보내 주세요!',
       topShare: '📤 공유', topCopied: '✓ 복사됨', topShareAria: '축하 카드 페이지 링크 공유하기',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: '아이 사진과 2027 붉은 양 홍미로 새해 축하 카드 만들어 보세요! 🐑✨',
+      topShareText: '아이 사진과 2027 붉은 양 로지로 새해 축하 카드 만들어 보세요! 🐑✨',
       resetTitle: '처음으로', resetAria: '처음으로 — 저장본을 지우고 새 카드로 시작하기',
       resetConfirm: '지금까지 만든 카드를 지우고 처음부터 새로 만들까요?', resetDone: '↺ 처음 화면으로 돌아왔어요.',
       pl_flower: '꽃받침', pl_v: '브이', pl_cheek: '볼콕', pl_clap: '박수', pl_hooray: '만세', pl_jump: '점프', pl_dance: '댄스', pl_dance_turn: '댄스 턴', pl_giggle: '웃음', pl_smile: '활짝', pl_stand: '서기', pl_front: '정면', pl_side: '옆모습', pl_curl: '웅크림', pl_back: '뒷모습', pl_tilt: '비스듬', pl_sebae: '세배', pl_greet: '인사', pl_heart: '하트', pl_pouch: '복주머니', pl_kiss: '손키스', pl_belly: '함박웃음', pl_nap: '낮잠', pl_soar: '활공', pl_flip: '공중제비', pl_cloudnap: '구름낮잠',
@@ -244,7 +244,7 @@
       ps_bokdwaji: '올해 부자 되세요! 대박!', ps_geumbok: '복 다 끌어와요! 대박!',
       ps_maltese: '올해도 행복만 가득!', ps_panda: '복주머니 받아 가세요!', ps_tiger: '어흥! 2027 대박 나세요!', ps_penguin: '아장아장 좋은 일만!',
       ps_otter: '복 조개 받아 가세요!', ps_capybara: '올해도 맘 편히 힐링!', ps_quokka: '행복만 가득하세요!', ps_fennec: '반짝반짝 빛나는 한 해!',
-      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 보슬이 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
       charBarAria: '캐릭터 편집',
       charSizeAria: '캐릭터 크기',
       charRotAria: '캐릭터 회전',
@@ -379,9 +379,9 @@
       name_feltrex: '렉스', tag_feltrex: '렉스',
       pl_rx_hi: '안녕', pl_rx_smile: '활짝 웃음', pl_rx_freeze: '얼음!',
       ps_rx_hi: '안녕! 만나서 반가워!', ps_rx_smile: '히히! 같이 놀자!', ps_rx_freeze: '얼음! 깜짝이야!',
-      name_boya7: '뽀야',
+      name_boya7: '보슬이',
       name_babyember: '아기 엠버',
-      tag_boya7: '뽀야',
+      tag_boya7: '보슬이',
       tag_babyember: '아기 엠버',
       pl_boya_hi: '안녕!',
       pl_boya_happy: '쩌돈!',
@@ -535,13 +535,13 @@
       a2hsKakao1: 'Tap ⋮ at the bottom right', a2hsKakao2: 'Choose "Open in another browser"', a2hsKakao3: 'In the browser, tap "Add to Home Screen"',
       a2hsGen1: 'Tap ⋮ at the top right', a2hsGen2: 'Choose "Add to Home Screen" (Install app)', a2hsGen3: 'Tap "Add"',
       bgCustom: 'My BG',
-      name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_hongmi: 'ROZY', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
-      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG', name_truckbot: 'TRUCK BOT',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOSUL', name_parksajang: 'MR. PARK', name_jinsang: 'MR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICE', name_rabbit: 'WHITE RABBIT', name_red: 'LITTLE RED', name_pinocchio: 'PINOCCHIO',
       name_dokkaebi: 'LITTLE DOKKAEBI', name_jara: 'JARA', name_daltokki: 'DALTOKKI', name_littleprince: 'LITTLE PRINCE', name_mermaid: 'MERMAID', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
-      name_bokdwaji: 'Bokdwaji', name_geumbok: 'Geumbok',
+      name_bokdwaji: 'Tongsil', name_geumbok: 'Geumbok',
       name_maltese: 'Maltese', name_panda: 'Panda', name_tiger: 'Lucky Tiger', name_penguin: 'Penguin',
       name_otter: 'Otter', name_capybara: 'Capybara', name_quokka: 'Quokka', name_fennec: 'Fennec Fox',
       ps_bbik: 'Beep! Welcome!',
@@ -556,7 +556,7 @@
       modalClose: '✕ Close', modalCloseAria: 'Close photo window',
       modalShare: '📤 Share',
       modalKakao: '💬 Share this card in a chat', kakaoCardAria: 'Share this card in a chat',
-      kakaoCardUploading: '💬 Sharing…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Hongmi default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
+      kakaoCardUploading: '💬 Sharing…', kakaoCardFallback: 'Couldn\'t upload your card — sending the Rozy default greeting card instead.', kakaoCardBlocked: 'The pop-up was blocked. Allow pop-ups for this site and tap again.',
       modalLine: '💚 Share on LINE', lineAria: 'Share on LINE', modalWa: '💬 Share on WhatsApp', waAria: 'Share on WhatsApp',
       shareLineMsg: 'Save the photo, then attach it in your chat! Make your own free New Year card too 🎍', shareWaMsg: 'Save the photo, then attach it in your chat! Make your own free New Year card too 🎍',
       presetAria: 'Quick phrases', preset_0: 'Happy New Year!', preset_1: 'Happy Birthday!', preset_2: 'You got this!', preset_3: 'Thank you always!',
@@ -613,12 +613,12 @@
       errPhotoOpen: 'Couldn\'t open this photo. Please pick one from your gallery!',
       shareBtnPhoto: '📤 Send Photo · WhatsApp', shareBtnVideo: '📤 Send Video · WhatsApp',
       shareAriaPhoto: 'Send the photo you just made to WhatsApp or friends', shareAriaVideo: 'Send the video you just made to WhatsApp or friends', shareAria: 'Send the card you just made to WhatsApp or friends',
-      tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_hongmi: 'ROZY', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
-      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG', tag_truckbot: 'TRUCK BOT',
+      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOSUL', tag_parksajang: 'MR. PARK', tag_jinsang: 'MR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICE', tag_rabbit: 'WHITE RABBIT', tag_red: 'LITTLE RED', tag_pinocchio: 'PINOCCHIO',
-      tag_bokdwaji: 'BOKDWAJI', tag_geumbok: 'GEUMBOK',
+      tag_bokdwaji: 'TONGSIL', tag_geumbok: 'GEUMBOK',
       tag_maltese: 'MALTESE', tag_panda: 'PANDA', tag_tiger: 'LUCKY TIGER', tag_penguin: 'PENGUIN',
       tag_otter: 'OTTER', tag_capybara: 'CAPYBARA', tag_quokka: 'QUOKKA', tag_fennec: 'FENNEC',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
@@ -628,7 +628,7 @@
       shareFileBlocked: 'Direct file sharing is blocked on this screen. Open in another browser (Chrome) from the ⋮ menu, or send the saved photo/video from your Gallery on WhatsApp!',
       topShare: '📤 Share', topCopied: '✓ Copied!', topShareAria: 'Share the card page link',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Hongmi the red sheep! 🐑✨',
+      topShareText: 'Make a 2027 New Year celebration card with your kid’s photo and Rozy the red sheep! 🐑✨',
       resetTitle: 'Reset', resetAria: 'Reset — clear the saved draft and start a new card',
       resetConfirm: 'Clear everything you\'ve made and start a new card?', resetDone: '↺ Back to the start.',
       pl_flower: 'Flower', pl_v: 'V sign', pl_cheek: 'Cheek poke', pl_clap: 'Clap', pl_hooray: 'Hooray', pl_jump: 'Jump', pl_dance: 'Dance', pl_dance_turn: 'Dance spin', pl_giggle: 'Giggle', pl_smile: 'Big smile', pl_stand: 'Stand', pl_front: 'Front', pl_side: 'Side', pl_curl: 'Curl up', pl_back: 'Back', pl_tilt: 'Tilt', pl_sebae: 'Bow', pl_greet: 'Hello', pl_heart: 'Heart', pl_pouch: 'Lucky pouch', pl_kiss: 'Blow kiss', pl_belly: 'Belly laugh', pl_nap: 'Nap', pl_soar: 'Soar', pl_flip: 'Flip', pl_cloudnap: 'Cloud nap',
@@ -637,7 +637,7 @@
       ps_bokdwaji: 'Get rich & lucky in 2027!', ps_geumbok: 'Calling all luck to you!',
       ps_maltese: 'All smiles & joy in 2027!', ps_panda: 'Here\'s a lucky pouch!', ps_tiger: 'Roar! Crush it in 2027!', ps_penguin: 'Waddling into good luck!',
       ps_otter: 'Catch a lucky shell!', ps_capybara: 'Stay chill in 2027!', ps_quokka: 'Nothing but big smiles!', ps_fennec: 'Sparkle bright in 2027!',
-      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 보슬이 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
       charBarAria: 'Character edit',
       charSizeAria: 'Character size',
       charRotAria: 'Character rotation',
@@ -769,9 +769,9 @@
       name_feltrex: 'Rex', tag_feltrex: 'Rex',
       pl_rx_hi: 'Hello', pl_rx_smile: 'Big smile', pl_rx_freeze: 'Freeze!',
       ps_rx_hi: 'Hi! Nice to meet you!', ps_rx_smile: 'Hee hee! Let\'s play!', ps_rx_freeze: 'F-freeze! You startled me!',
-      name_boya7: 'BOYA',
+      name_boya7: 'BOSUL',
       name_babyember: 'Baby Ember',
-      tag_boya7: 'BOYA',
+      tag_boya7: 'BOSUL',
       tag_babyember: 'Baby Ember',
       pl_boya_hi: 'Hi!',
       pl_boya_happy: 'Yay!',
@@ -925,13 +925,13 @@
       a2hsKakao1: 'Toca ⋮ abajo a la derecha', a2hsKakao2: 'Elige "Abrir en otro navegador"', a2hsKakao3: 'En el navegador, toca "Añadir a pantalla de inicio"',
       a2hsGen1: 'Toca ⋮ arriba a la derecha', a2hsGen2: 'Elige "Añadir a pantalla de inicio" (Instalar app)', a2hsGen3: 'Toca "Añadir"',
       bgCustom: 'Mi fondo',
-      name_hongmi: 'HONGMI', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
+      name_hongmi: 'ROZY', name_pino: 'Pino', name_ember: 'Ember', name_nimbo: 'Nimbo', name_sealo: 'Sealo', name_lumo: 'Lumo',
       name_rex: 'REX', name_tri: 'TRI', name_brachi: 'BRACHI', name_stego: 'STEGO', name_ptera: 'PTERA', name_cuby: 'CUBY', name_aura: 'AURA', name_bumper: 'BUMPER',
-      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG', name_truckbot: 'TRUCK BOT',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOSUL', name_parksajang: 'SR. PARK', name_jinsang: 'SR. JINSANG', name_truckbot: 'TRUCK BOT',
       name_rio: 'RIO', name_roy: 'ROY', name_ember_v1: 'EMBER v1.0', name_ash: 'ASH',
       name_alice: 'ALICIA', name_rabbit: 'CONEJO BLANCO', name_red: 'CAPERUCITA', name_pinocchio: 'PINOCHO',
       name_dokkaebi: 'PEQUEÑO DOKKAEBI', name_jara: 'JARA', name_daltokki: 'CONEJO DE LA LUNA', name_littleprince: 'PRINCIPITO', name_mermaid: 'SIRENITA', name_kinto: 'KINTO', name_tori: 'TORI', name_tiko: 'TIKO',
-      name_bokdwaji: 'Bokdwaji', name_geumbok: 'Geumbok',
+      name_bokdwaji: 'Tongsil', name_geumbok: 'Geumbok',
       name_maltese: 'Maltés', name_panda: 'Panda', name_tiger: 'Tigre de la suerte', name_penguin: 'Pingüino',
       name_otter: 'Nutria', name_capybara: 'Capibara', name_quokka: 'Quokka', name_fennec: 'Zorro fénec',
       ps_bbik: '¡Bip! ¡Bienvenido!',
@@ -946,7 +946,7 @@
       modalClose: '✕ Cerrar', modalCloseAria: 'Cerrar la ventana de la foto',
       modalShare: '📤 Compartir',
       modalKakao: '💬 Compartir esta tarjeta en un chat', kakaoCardAria: 'Compartir esta tarjeta en un chat',
-      kakaoCardUploading: '💬 Compartiendo…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Hongmi.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
+      kakaoCardUploading: '💬 Compartiendo…', kakaoCardFallback: 'No se pudo subir tu tarjeta; enviaremos la tarjeta de saludo predeterminada de Rozy.', kakaoCardBlocked: 'Se bloqueó la ventana emergente. Permite las ventanas emergentes de este sitio y vuelve a tocar.',
       modalLine: '💚 Compartir por LINE', lineAria: 'Compartir por LINE', modalWa: '💬 Compartir por WhatsApp', waAria: 'Compartir por WhatsApp',
       shareLineMsg: '¡Guarda la foto y adjúntala en tu chat! ¡Crea tu propia tarjeta de Año Nuevo gratis! 🎍', shareWaMsg: '¡Guarda la foto y adjúntala en tu chat! ¡Crea tu propia tarjeta de Año Nuevo gratis! 🎍',
       presetAria: 'Frases rápidas', preset_0: '¡Feliz Año Nuevo!', preset_1: '¡Feliz cumpleaños!', preset_2: '¡Tú puedes!', preset_3: '¡Gracias siempre!',
@@ -1003,12 +1003,12 @@
       errPhotoOpen: 'No se pudo abrir esta foto. ¡Elige una desde tu galería!',
       shareBtnPhoto: '📤 Enviar foto · WhatsApp', shareBtnVideo: '📤 Enviar vídeo · WhatsApp',
       shareAriaPhoto: 'Enviar la foto que acabas de crear a WhatsApp o amigos', shareAriaVideo: 'Enviar el vídeo que acabas de crear a WhatsApp o amigos', shareAria: 'Enviar la tarjeta que acabas de crear a WhatsApp o amigos',
-      tag_hongmi: 'HONGMI', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
+      tag_hongmi: 'ROZY', tag_pino: 'PINO', tag_ember: 'EMBER', tag_nimbo: 'NIMBO', tag_sealo: 'SEALO', tag_lumo: 'LUMO',
       tag_rex: 'REX', tag_tri: 'TRI', tag_brachi: 'BRACHI', tag_stego: 'STEGO', tag_ptera: 'PTERA', tag_cuby: 'CUBY', tag_aura: 'AURA', tag_bumper: 'BUMPER',
-      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG', tag_truckbot: 'TRUCK BOT',
+      tag_bbik: 'BBIK-BBIK-I', tag_obok: 'OBOK-I', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOSUL', tag_parksajang: 'SR. PARK', tag_jinsang: 'SR. JINSANG', tag_truckbot: 'TRUCK BOT',
       tag_rio: 'RIO', tag_roy: 'ROY', tag_ember_v1: 'EMBER', tag_ash: 'ASH',
       tag_alice: 'ALICIA', tag_rabbit: 'CONEJO BLANCO', tag_red: 'CAPERUCITA', tag_pinocchio: 'PINOCHO',
-      tag_bokdwaji: 'BOKDWAJI', tag_geumbok: 'GEUMBOK',
+      tag_bokdwaji: 'TONGSIL', tag_geumbok: 'GEUMBOK',
       tag_maltese: 'MALTESE', tag_panda: 'PANDA', tag_tiger: 'TIGRE DE LA SUERTE', tag_penguin: 'PINGÜINO',
       tag_otter: 'NUTRIA', tag_capybara: 'CAPIBARA', tag_quokka: 'QUOKKA', tag_fennec: 'FENEC',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
@@ -1018,7 +1018,7 @@
       shareFileBlocked: 'En esta pantalla no se puede compartir el archivo directamente. Abre en otro navegador (Chrome) desde el menú ⋮ o envía la foto o el vídeo guardado desde la Galería por WhatsApp.',
       topShare: '📤 Compartir', topCopied: '✓ ¡Copiado!', topShareAria: 'Compartir el enlace de la página de la tarjeta',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Hongmi, la oveja roja! 🐑✨',
+      topShareText: '¡Crea una tarjeta de Año Nuevo 2027 con la foto de tu peque y Rozy, la oveja roja! 🐑✨',
       resetTitle: 'Reiniciar', resetAria: 'Reiniciar — borrar el borrador guardado y empezar una tarjeta nueva',
       resetConfirm: '¿Borrar todo lo que has hecho y empezar una tarjeta nueva?', resetDone: '↺ De vuelta al inicio.',
       pl_flower: 'Flor', pl_v: 'V', pl_cheek: 'Cachete', pl_clap: 'Aplauso', pl_hooray: 'Viva', pl_jump: 'Salto', pl_dance: 'Baile', pl_dance_turn: 'Giro', pl_giggle: 'Risa', pl_smile: 'Sonrisa', pl_stand: 'De pie', pl_front: 'Frente', pl_side: 'Perfil', pl_curl: 'Ovillo', pl_back: 'Espalda', pl_tilt: 'Inclinado', pl_sebae: 'Saludo', pl_greet: 'Hola', pl_heart: 'Corazón', pl_pouch: 'Bolsa de suerte', pl_kiss: 'Beso', pl_belly: 'Carcajada', pl_nap: 'Siesta', pl_soar: 'Planeo', pl_flip: 'Voltereta', pl_cloudnap: 'Siesta en nube',
@@ -1027,7 +1027,7 @@
       ps_bokdwaji: '¡Éxito y fortuna en 2027!', ps_geumbok: '¡Trayendo toda la suerte!',
       ps_maltese: '¡Alegría y sonrisas en 2027!', ps_panda: '¡Te regalo mucha suerte!', ps_tiger: '¡Grr! ¡Gran éxito en 2027!', ps_penguin: '¡Pasito a pasito con suerte!',
       ps_otter: '¡Una concha de la suerte!', ps_capybara: '¡Pura calma en 2027!', ps_quokka: '¡Solo sonrisas en 2027!', ps_fennec: '¡Brilla mucho en 2027!',
-      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 보슬이 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
       charBarAria: 'Editar personaje',
       charSizeAria: 'Tamaño del personaje',
       charRotAria: 'Rotación del personaje',
@@ -1159,9 +1159,9 @@
       name_feltrex: 'Rex', tag_feltrex: 'Rex',
       pl_rx_hi: 'Hola', pl_rx_smile: 'Sonrisa enorme', pl_rx_freeze: '¡Congelado!',
       ps_rx_hi: '¡Hola! ¡Encantado de conocerte!', ps_rx_smile: '¡Ji, ji! ¡Vamos a jugar!', ps_rx_freeze: '¡Q-quieto! ¡Qué susto!',
-      name_boya7: 'BOYA',
+      name_boya7: 'BOSUL',
       name_babyember: 'Bebé Ember',
-      tag_boya7: 'BOYA',
+      tag_boya7: 'BOSUL',
       tag_babyember: 'Bebé Ember',
       pl_boya_hi: '¡Hola!',
       pl_boya_happy: '¡Yupi!',
@@ -1315,13 +1315,13 @@
       a2hsKakao1: '右下の ⋮ をタップ', a2hsKakao2: '「別のブラウザで開く」を選ぶ', a2hsKakao3: '開いたブラウザで「ホーム画面に追加」をタップ',
       a2hsGen1: '右上の ⋮ をタップ', a2hsGen2: '「ホーム画面に追加」（アプリをインストール）を選ぶ', a2hsGen3: '「追加」をタップ',
       bgCustom: '背景写真',
-      name_hongmi: 'ホンミ', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
+      name_hongmi: 'ロージー', name_pino: 'ピノ', name_ember: 'エンバー', name_nimbo: 'ニンボ', name_sealo: 'シーロ', name_lumo: 'ルモ',
       name_rex: 'レックス', name_tri: 'トリ', name_brachi: 'ブラキ', name_stego: 'ステゴ', name_ptera: 'プテラ', name_cuby: 'キュビ', name_aura: 'アウラ', name_bumper: 'バンパー',
-      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん', name_truckbot: 'トラックロボ',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOSUL', name_parksajang: 'パク店長', name_jinsang: 'クレーマーおじさん', name_truckbot: 'トラックロボ',
       name_rio: 'リオ', name_roy: 'ロイ', name_ember_v1: 'エンバー v1.0', name_ash: 'アッシュ',
       name_alice: 'アリス', name_rabbit: '白うさぎ', name_red: '赤ずきん', name_pinocchio: 'ピノキオ',
       name_dokkaebi: 'ちびドッケビ', name_jara: '別注部のスッポン', name_daltokki: '月うさぎ', name_littleprince: '小さな王子さま', name_mermaid: '人魚姫', name_kinto: 'キント', name_tori: 'トリ', name_tiko: 'ティコ',
-      name_bokdwaji: 'ポクテジ', name_geumbok: 'クムボギ',
+      name_bokdwaji: 'トンシル', name_geumbok: 'クムボギ',
       name_maltese: 'マルチーズ', name_panda: 'パンダ', name_tiger: '福とら', name_penguin: 'ペンギン',
       name_otter: 'カワウソ', name_capybara: 'カピバラ', name_quokka: 'クオッカ', name_fennec: 'フェネック',
       ps_bbik: 'ピッ！いらっしゃいませ！',
@@ -1336,7 +1336,7 @@
       modalClose: '✕ 閉じる', modalCloseAria: '写真ウィンドウを閉じる',
       modalShare: '📤 シェア',
       modalKakao: '💬 このカードをトークで送る', kakaoCardAria: 'このカードをトークで送る',
-      kakaoCardUploading: '💬 送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ホンミの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
+      kakaoCardUploading: '💬 送信中…', kakaoCardFallback: 'カードをアップロードできなかったため、ロージーの基本挨拶カードで送ります。', kakaoCardBlocked: 'ポップアップがブロックされました。このサイトのポップアップを許可して、もう一度タップしてください。',
       modalLine: '💚 LINEで送る', lineAria: 'LINEで送る', modalWa: '💬 WhatsAppで送る', waAria: 'WhatsAppで送る',
       shareLineMsg: '写真を保存して、LINEのトークに添付してね！あなたも無料で年賀状を作ってみてね 🎍', shareWaMsg: '写真を保存して、トークに添付してね！あなたも無料で年賀状を作ってみてね 🎍',
       presetAria: 'よく使う文句', preset_0: 'あけましておめでとう！', preset_1: 'お誕生日おめでとう！', preset_2: '今日もファイト！', preset_3: 'いつもありがとう！',
@@ -1393,12 +1393,12 @@
       errPhotoOpen: '写真を開けませんでした。ギャラリーから選んでみてください！',
       shareBtnPhoto: '📤 写真をシェア · LINE/友だち', shareBtnVideo: '📤 動画をシェア · LINE/友だち',
       shareAriaPhoto: '作ったばかりの写真をLINEや友だちに送る', shareAriaVideo: '作ったばかりの動画をLINEや友だちに送る', shareAria: '作ったばかりのカードをLINEや友だちに送る',
-      tag_hongmi: 'ホンミ', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
+      tag_hongmi: 'ロージー', tag_pino: 'ピノ', tag_ember: 'エンバー', tag_nimbo: 'ニンボ', tag_sealo: 'シーロ', tag_lumo: 'ルモ',
       tag_rex: 'レックス', tag_tri: 'トリ', tag_brachi: 'ブラキ', tag_stego: 'ステゴ', tag_ptera: 'プテラ', tag_cuby: 'キュビ', tag_aura: 'アウラ', tag_bumper: 'バンパー',
-      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー', tag_truckbot: 'トラックロボ',
+      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOSUL', tag_parksajang: 'パク店長', tag_jinsang: 'クレーマー', tag_truckbot: 'トラックロボ',
       tag_rio: 'リオ', tag_roy: 'ロイ', tag_ember_v1: 'エンバー', tag_ash: 'アッシュ',
       tag_alice: 'アリス', tag_rabbit: '白うさぎ', tag_red: '赤ずきん', tag_pinocchio: 'ピノキオ',
-      tag_bokdwaji: 'ポクテジ', tag_geumbok: 'クムボギ',
+      tag_bokdwaji: 'トンシル', tag_geumbok: 'クムボギ',
       tag_maltese: 'マルチーズ', tag_panda: 'パンダ', tag_tiger: '福とら', tag_penguin: 'ペンギン',
       tag_otter: 'カワウソ', tag_capybara: 'カピバラ', tag_quokka: 'クオッカ', tag_fennec: 'フェネック',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
@@ -1408,7 +1408,7 @@
       shareFileBlocked: 'この画面ではファイルを直接共有できません。右上の ⋮ → 別のブラウザ（Chrome）で開くか、保存した写真・動画をギャラリーからLINEで送ってください！',
       topShare: '📤 共有', topCopied: '✓ コピー済', topShareAria: 'カードページのリンクを共有',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: 'お子さまの写真と2027年の赤い羊ホンミで、新年のお祝いカードを作ってみてね！🐑✨',
+      topShareText: 'お子さまの写真と2027年の赤い羊ロージーで、新年のお祝いカードを作ってみてね！🐑✨',
       resetTitle: '最初から', resetAria: '最初から — 保存した下書きを消して新しいカードを作る',
       resetConfirm: 'これまでに作ったカードを消して、最初から作り直しますか？', resetDone: '↺ 最初の画面に戻りました。',
       pl_flower: 'お花', pl_v: 'ピース', pl_cheek: 'ほっぺ', pl_clap: '拍手', pl_hooray: 'バンザイ', pl_jump: 'ジャンプ', pl_dance: 'ダンス', pl_dance_turn: 'ターン', pl_giggle: 'わらい', pl_smile: 'にっこり', pl_stand: 'たつ', pl_front: '正面', pl_side: 'よこ顔', pl_curl: 'まるまり', pl_back: 'うしろ姿', pl_tilt: 'ななめ', pl_sebae: 'お辞儀', pl_greet: 'あいさつ', pl_heart: 'ハート', pl_pouch: '福袋', pl_kiss: '投げキス', pl_belly: '大笑い', pl_nap: 'お昼寝', pl_soar: '滑空', pl_flip: '宙返り', pl_cloudnap: '雲の上でお昼寝',
@@ -1417,7 +1417,7 @@
       ps_bokdwaji: '今年はお金持ち！大当たり！', ps_geumbok: '福ぜんぶ呼び込みます！',
       ps_maltese: '今年も幸せいっぱい！', ps_panda: '福ぶくろをどうぞ！', ps_tiger: 'ガオー！2027大当たり！', ps_penguin: 'よちよち良いことばかり！',
       ps_otter: '福の貝をどうぞ！', ps_capybara: '今年もゆるっと癒やし！', ps_quokka: '笑顔あふれる一年に！', ps_fennec: 'キラキラ輝く一年に！',
-      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 보슬이 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
       charBarAria: 'キャラクター編集',
       charSizeAria: 'キャラクターの大きさ',
       charRotAria: 'キャラクターの回転',
@@ -1549,9 +1549,9 @@
       name_feltrex: 'レックス', tag_feltrex: 'レックス',
       pl_rx_hi: 'こんにちは', pl_rx_smile: 'にっこり', pl_rx_freeze: 'こおり！',
       ps_rx_hi: 'こんにちは！あえてうれしい！', ps_rx_smile: 'えへへ！いっしょにあそぼ！', ps_rx_freeze: 'こ、こおり！びっくりした！',
-      name_boya7: 'ボヤ',
+      name_boya7: 'ボスル',
       name_babyember: 'ベビーエンバー',
-      tag_boya7: 'BOYA',
+      tag_boya7: 'BOSUL',
       tag_babyember: 'Baby Ember',
       pl_boya_hi: 'はーい！',
       pl_boya_happy: 'やったー！',
@@ -1705,13 +1705,13 @@
       a2hsKakao1: '点右下角的 ⋮', a2hsKakao2: '选择「在其他浏览器中打开」', a2hsKakao3: '在浏览器中点「添加到主屏幕」',
       a2hsGen1: '点右上角的 ⋮', a2hsGen2: '选择「添加到主屏幕」（安装应用）', a2hsGen3: '点「添加」',
       bgCustom: '自选背景',
-      name_hongmi: '红米', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
+      name_hongmi: '罗西', name_pino: '皮诺', name_ember: '恩柏', name_nimbo: '宁博', name_sealo: '希洛', name_lumo: '露莫',
       name_rex: '雷克斯', name_tri: '特里', name_brachi: '布拉奇', name_stego: '斯特戈', name_ptera: '普特拉', name_cuby: '库比', name_aura: '奥拉', name_bumper: '邦珀',
-      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOYA', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
+      name_bbik: 'BBik-bbik-i', name_obok: 'Obok-i', name_cheolkeok: 'CHEOLKEOK', name_boya: 'BOSUL', name_parksajang: '朴社长', name_jinsang: '找茬大叔', name_truckbot: '卡车机器人',
       name_rio: '里奥', name_roy: '罗伊', name_ember_v1: '恩伯 v1.0', name_ash: '阿什',
       name_alice: '爱丽丝', name_rabbit: '白兔', name_red: '小红帽', name_pinocchio: '匹诺曹',
       name_dokkaebi: '小妖怪', name_jara: '鳖丞相', name_daltokki: '月兔', name_littleprince: '小王子', name_mermaid: '人鱼公主', name_kinto: '金托', name_tori: '托里', name_tiko: '蒂科',
-      name_bokdwaji: '福猪仔', name_geumbok: '金福',
+      name_bokdwaji: '通实', name_geumbok: '金福',
       name_maltese: '马尔济斯', name_panda: '熊猫', name_tiger: '福虎', name_penguin: '企鹅',
       name_otter: '水獭', name_capybara: '水豚', name_quokka: '短尾矮袋鼠', name_fennec: '耳廓狐',
       ps_bbik: '哔！欢迎光临！',
@@ -1726,7 +1726,7 @@
       modalClose: '✕ 关闭', modalCloseAria: '关闭照片窗口',
       modalShare: '📤 分享',
       modalKakao: '💬 在聊天中分享这张卡', kakaoCardAria: '在聊天中分享这张卡',
-      kakaoCardUploading: '💬 正在分享…', kakaoCardFallback: '卡片上传失败，将改用红米默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
+      kakaoCardUploading: '💬 正在分享…', kakaoCardFallback: '卡片上传失败，将改用罗西默认问候卡发送。', kakaoCardBlocked: '弹窗被拦截了。请允许此网站的弹窗后再点一次。',
       modalLine: '💚 用 LINE 分享', lineAria: '用 LINE 分享', modalWa: '💬 用 WhatsApp 分享', waAria: '用 WhatsApp 分享',
       shareLineMsg: '先保存照片，再在聊天里发送吧！你也可以免费做一张新年祝福卡 🎍', shareWaMsg: '先保存照片，再在聊天里发送吧！你也可以免费做一张新年祝福卡 🎍',
       presetAria: '常用语', preset_0: '新年快乐！', preset_1: '生日快乐！', preset_2: '今天也加油！', preset_3: '一直谢谢你！',
@@ -1783,12 +1783,12 @@
       errPhotoOpen: '无法打开这张照片。请从相册中选择吧！',
       shareBtnPhoto: '📤 分享照片 · WhatsApp', shareBtnVideo: '📤 分享视频 · WhatsApp',
       shareAriaPhoto: '把刚做好的照片发给 WhatsApp 或朋友', shareAriaVideo: '把刚做好的视频发给 WhatsApp 或朋友', shareAria: '把刚做好的卡片发给 WhatsApp 或朋友',
-      tag_hongmi: '红米', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
+      tag_hongmi: '罗西', tag_pino: '皮诺', tag_ember: '恩柏', tag_nimbo: '宁博', tag_sealo: '希洛', tag_lumo: '露莫',
       tag_rex: '雷克斯', tag_tri: '特里', tag_brachi: '布拉奇', tag_stego: '斯特戈', tag_ptera: '普特拉', tag_cuby: '库比', tag_aura: '奥拉', tag_bumper: '邦珀',
-      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOYA', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔', tag_truckbot: '卡车机器人',
+      tag_bbik: 'BBik-bbik-i', tag_obok: 'Obok-i', tag_cheolkeok: 'CHEOLKEOK', tag_boya: 'BOSUL', tag_parksajang: '朴社长', tag_jinsang: '找茬大叔', tag_truckbot: '卡车机器人',
       tag_rio: '里奥', tag_roy: '罗伊', tag_ember_v1: '恩伯', tag_ash: '阿什',
       tag_alice: '爱丽丝', tag_rabbit: '白兔', tag_red: '小红帽', tag_pinocchio: '匹诺曹',
-      tag_bokdwaji: '福猪仔', tag_geumbok: '金福',
+      tag_bokdwaji: '通实', tag_geumbok: '金福',
       tag_maltese: '马尔济斯', tag_panda: '熊猫', tag_tiger: '福虎', tag_penguin: '企鹅',
       tag_otter: '水獭', tag_capybara: '水豚', tag_quokka: '短尾矮袋鼠', tag_fennec: '耳廓狐',
       shareTitle: 'Oddling Club — Snap & Say Hi!',
@@ -1798,7 +1798,7 @@
       shareFileBlocked: '此画面无法直接共享文件。请点右上角 ⋮ → 用其他浏览器（Chrome）打开，或从相册把保存好的照片·视频发到 WhatsApp！',
       topShare: '📤 分享', topCopied: '✓ 已复制', topShareAria: '分享卡片页面链接',
       topShareTitle: 'Oddling Club — Snap & Say Hi!',
-      topShareText: '用孩子的照片和 2027 年的幸运小羊红米，做一张新年祝福卡吧！🐑✨',
+      topShareText: '用孩子的照片和 2027 年的幸运小羊罗西，做一张新年祝福卡吧！🐑✨',
       resetTitle: '重置', resetAria: '重置 — 清除已保存的草稿，重新做一张卡片',
       resetConfirm: '要清除目前做好的卡片，重新开始吗？', resetDone: '↺ 已回到初始画面。',
       pl_flower: '花朵', pl_v: '剪刀手', pl_cheek: '戳脸', pl_clap: '拍手', pl_hooray: '万岁', pl_jump: '跳跃', pl_dance: '跳舞', pl_dance_turn: '转圈', pl_giggle: '大笑', pl_smile: '开心', pl_stand: '站立', pl_front: '正面', pl_side: '侧面', pl_curl: '蜷缩', pl_back: '背影', pl_tilt: '歪头', pl_sebae: '拜年', pl_greet: '问好', pl_heart: '爱心', pl_pouch: '福袋', pl_kiss: '飞吻', pl_belly: '哈哈笑', pl_nap: '午睡', pl_soar: '滑翔', pl_flip: '翻筋斗', pl_cloudnap: '云上打盹',
@@ -1807,7 +1807,7 @@
       ps_bokdwaji: '2027发大财！大发！', ps_geumbok: '把好运全都招来！',
       ps_maltese: '2027幸福满满！', ps_panda: '送你一个好运福袋！', ps_tiger: '嗷呜！2027发大财！', ps_penguin: '摇摇摆摆好运来！',
       ps_otter: '接住好运小贝壳！', ps_capybara: '2027悠闲治愈每一天！', ps_quokka: '天天开心笑哈哈！', ps_fennec: '2027闪闪发光！',
-      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 뽀야 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
+      // ===== 20261229ag: 캐릭터 편집 바 · 배경 11종(신규 5종) · 보슬이 7포즈 · 아기 엠버 6포즈 (5개 국어) =====
       charBarAria: '编辑角色',
       charSizeAria: '角色大小',
       charRotAria: '角色旋转',
@@ -1939,9 +1939,9 @@
       name_feltrex: '雷克斯', tag_feltrex: '雷克斯',
       pl_rx_hi: '你好', pl_rx_smile: '笑开花', pl_rx_freeze: '冰冻！',
       ps_rx_hi: '你好！很高兴见到你！', ps_rx_smile: '嘿嘿！一起玩吧！', ps_rx_freeze: '冰、冰冻！吓我一跳！',
-      name_boya7: '波雅',
+      name_boya7: '波苏',
       name_babyember: '艾伯宝宝',
-      tag_boya7: 'BOYA',
+      tag_boya7: 'BOSUL',
       tag_babyember: '艾伯宝宝',
       pl_boya_hi: '你好!',
       pl_boya_happy: '好耶!',
@@ -2060,7 +2060,7 @@
 
   // 포즈 × 캐릭터 (bbox = 440px 스프라이트 기준 실측값)
   //   · 목표 2027 새해: 모든 캐릭터의 맨 앞 두 칸 = 한복 '세배'(SEBAE) · '인사'(POLITE)
-  //   · 홍미(2027 정미년 붉은 아기 양 · #1 기본 주인공): 12포즈 + 20261230at 댄스 2동작(스텝·턴) — 첫 칸이 02_SEBAE(큰절 세배, 기본 첫 포즈)
+  //   · 로지(2027 정미년 붉은 아기 양 · #1 기본 주인공): 12포즈 + 20261230at 댄스 2동작(스텝·턴) — 첫 칸이 02_SEBAE(큰절 세배, 기본 첫 포즈)
   // labelKey / sayKey → I18N[lang]['pl_'+labelKey] · I18N[lang]['ps_'+sayKey] (5개 국어)
   const POSES = {
     hongmi: [
@@ -2137,8 +2137,8 @@
     ],
   };
 
-  // ✨ 자동 모드 포즈 순서 — 4시점 캐릭터(님보·씰로·루모)와 홍미(12포즈 + 댄스 2동작)는 전체 포즈를 목록 순서대로
-  //   (맨 앞 = 새해 한복 세배·인사 → 홍미 첫 화면은 02_SEBAE 세배로 시작 · 끝에 댄스 스텝→댄스 턴으로 흥겹게 마무리)
+  // ✨ 자동 모드 포즈 순서 — 4시점 캐릭터(님보·씰로·루모)와 로지(12포즈 + 댄스 2동작)는 전체 포즈를 목록 순서대로
+  //   (맨 앞 = 새해 한복 세배·인사 → 로지 첫 화면은 02_SEBAE 세배로 시작 · 끝에 댄스 스텝→댄스 턴으로 흥겹게 마무리)
   //   피노·뉴엠버는 테마별 poses 순서(THEMES[theme].poses)를 쓴다.
   const AUTO_SEQ = {
     hongmi: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],   // 12·13 = 댄스·댄스 턴 (아직 안 받은 lazy 포즈는 autoSeqOf 가 빼고 돈다 — 받아지면 다음 틱부터 합류)
@@ -2172,7 +2172,7 @@
         tiger: 'assets/worlds/oddling/tiger_face.webp?v=' + CARD_VER, penguin: 'assets/worlds/oddling/penguin_face.webp?v=' + CARD_VER,
         otter: 'assets/worlds/oddling/otter_face.webp?v=' + CARD_VER, capybara: 'assets/worlds/oddling/capybara_face.webp?v=' + CARD_VER,
         quokka: 'assets/worlds/oddling/quokka_face.webp?v=' + CARD_VER, fennec: 'assets/worlds/oddling/fennec_face.webp?v=' + CARD_VER,
-        // 2026-12-29 ag: 뽀야 7포즈(#029) · 아기 엠버 6포즈(v1.0) — 친구들 탭 승격 (lazy · PACKS)
+        // 2026-12-29 ag: 보슬이 7포즈(#029) · 아기 엠버 6포즈(v1.0) — 친구들 탭 승격 (lazy · PACKS)
         boya7: 'assets/worlds/oddling/boya7_face.webp?v=' + CARD_VER, babyember: 'assets/worlds/oddling/babyember_face.webp?v=' + CARD_VER,
         // 🦖 20261231bb: 양모 아기 티라노 렉스 (feltrex) — 《보슬이와 친구들》 EP.03 새 친구 · 공룡 탭 'rex' 와 다른 새 키
         feltrex: 'assets/worlds/oddling/feltrex_face.webp?v=' + CARD_VER,
@@ -2199,7 +2199,7 @@
         bbik:       { bbox: [106, 20, 333, 432] },
         obok:       { bbox: [80, 20, 359, 432] },
         cheolkeok:  { bbox: [144, 20, 296, 432], say: 'cheolkeok' },
-        // 2026-12-29 ai (사장님 #155417): 삑삑이 탭의 중복 1포즈 'boya'(뽀야)는 뺐다 — ?char=boya · 옛 임시저장 · 홈 카드 링크는 전부 복·인기 탭 boya7(7포즈)로 자동 연결 (CHAR_ALIAS)
+        // 2026-12-29 ai (사장님 #155417): 삑삑이 탭의 중복 1포즈 'boya'(보슬이)는 뺐다 — ?char=boya · 옛 임시저장 · 홈 카드 링크는 전부 복·인기 탭 boya7(7포즈)로 자동 연결 (CHAR_ALIAS)
         parksajang: { bbox: [143, 20, 297, 432] },
         jinsang:    { bbox: [86, 20, 354, 432], say: 'jinsang' },
         truckbot:   { bbox: [68, 20, 372, 432] },
@@ -2243,7 +2243,7 @@
     tori:  { bbox: [13, 20, 426, 432] },
     tiko:  { bbox: [63, 20, 376, 432] },
     // 🐶🐼🐯🐧 전 세대 4총사 (#021~#024 · 2026-12-29) — 각 1포즈 정본 누끼 (440×440 RGBA WebP · card/assets/worlds/oddling/{key}.webp)
-    //   · maltese 말티즈 · panda 판다 · tiger 복호랑이 · penguin 펭귄 (홍미와 같은 손찢음 크림 테두리)
+    //   · maltese 말티즈 · panda 판다 · tiger 복호랑이 · penguin 펭귄 (로지와 같은 손찢음 크림 테두리)
     maltese: { bbox: [66, 25, 372, 414] },
     penguin: { bbox: [67, 25, 370, 414] },
     // 🦦 카피바라 · 쿼카 · 사막여우 · 수달 — 취향 저격 4총사 (#025~#028 · 2026-12-29 · 각 1포즈 정본 누끼 · card/assets/worlds/oddling/{key}.webp · 440×440 RGBA WebP ≤60KB)
@@ -2329,12 +2329,12 @@
   });
 
   // ============================================================
-  // 🐷 복돼지(BOKDWAJI #019) · 🐱 금복이(GEUMBOK #020) — 친구들(oddling) 세계 · 각 2포즈 (440×440 RGBA WebP ≤60KB · card/assets/worlds/oddling/)
-  //   · 복돼지: POUCH(복주머니 · 기본) → COINS(금화 만세) / 금복이: WAVE(대박 초대 · 기본) → BOW(꾸벅 인사)
-  //   · 홍미와 같은 손찢음 크림 테두리(tear_paper 720 → 440) · bbox = 440px 스프라이트 알파 실측값
+  // 🐷 통실이(BOKDWAJI #019) · 🐱 금복이(GEUMBOK #020) — 친구들(oddling) 세계 · 각 2포즈 (440×440 RGBA WebP ≤60KB · card/assets/worlds/oddling/)
+  //   · 통실이: POUCH(복주머니 · 기본) → COINS(금화 만세) / 금복이: WAVE(대박 초대 · 기본) → BOW(꾸벅 인사)
+  //   · 로지와 같은 손찢음 크림 테두리(tear_paper 720 → 440) · bbox = 440px 스프라이트 알파 실측값
   //   · 첫 화면(preload)에는 안 불러온다 — 친구들 탭에서 이 칩을 누르거나 ?world=oddling&char=bokdwaji|geumbok 딥링크일 때만 lazy load
   // ============================================================
-  //   · 2026-12-29 ah: 💰 신년 올스타 4종(복돼지·금복이·복호랑이·판다)에 **세배(SEBAE) + 축하(CHEER)** 포즈 추가 (각 기존 포즈 + 세배 + 축하)
+  //   · 2026-12-29 ah: 💰 신년 올스타 4종(통실이·금복이·복호랑이·판다)에 **세배(SEBAE) + 축하(CHEER)** 포즈 추가 (각 기존 포즈 + 세배 + 축하)
   //   · 복호랑이(tiger)·판다(panda)는 CUTOUTS(1포즈) → LUCKY(기존 CUT + 세배 + 축하)로 편입 (tiger.webp · panda.webp 그대로)
   const LUCKY = {
     bokdwaji: [
@@ -2368,9 +2368,9 @@
   });
 
   // ============================================================
-  // 🐶 뽀야 7포즈 (친구들 탭 · 2026-12-29 ag) — 안녕!·쩌돈!·응?·삐짐!·졸림·고마워!·사탕
+  // 🐶 보슬이 7포즈 (친구들 탭 · 2026-12-29 ag) — 안녕!·쩌돈!·응?·삐짐!·졸림·고마워!·사탕
   //   · 표정 스티커 6종(downloads/boya_stickers_6pack_0won) + 사탕(downloads/boya_bonus_lollipop_lick_0won) → 440×440 RGBA WebP (card/assets/worlds/oddling/boya7_*.webp)
-  //   · 원본 삑삑이 탭의 뽀야(1포즈 assets/worlds/bbik/boya.webp)는 그대로 — 친구들 탭 전용 키 'boya7'
+  //   · 원본 삑삑이 탭의 보슬이(1포즈 assets/worlds/bbik/boya.webp)는 그대로 — 친구들 탭 전용 키 'boya7'
   // 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 · 2026-12-29 ag) — OK·ㅋㅋ·깜짝·흥!·졸림·응원! (오리지널 Ember v1.0)
   //   · 생존 탭의 엠버 v1.0(1포즈 assets/worlds/saengjon/ember_v1.webp)은 그대로 — 친구들 탭 전용 키 'babyember' (뉴엠버 v2 와 이름 구분: '아기 엠버')
   //   · 둘 다 첫 화면(preload)엔 0 — 친구들 탭에서 이 칩을 누르거나 ?world=oddling&char= 딥링크일 때만 lazy load
@@ -2564,7 +2564,7 @@
 
   // ============================================================
   // 🗂️ 캐릭터 카테고리 탭 (2026-12-29 ah) — 7개 탭 · 기본 진입 = 복·인기 · 생존 탭 제거
-  //   · 복·인기: 홍미 · 금복이 · 복돼지 · 복호랑이 · 판다 · 뽀야(7포즈) · 아기 엠버(6포즈)  — 아기 엠버 v1.0 6포즈는 babyember 로 안전 유지
+  //   · 복·인기: 로지 · 금복이 · 통실이 · 복호랑이 · 판다 · 보슬이(7포즈) · 아기 엠버(6포즈)  — 아기 엠버 v1.0 6포즈는 babyember 로 안전 유지
   //   · 코믹: 뚱냥이 · 울보 병아리 · 선글라스 시바 · 근육 햄스터 / 힐링 동물: 말티즈·펭귄·수달·카피바라·쿼카·사막여우
   //   · 오드링: 피노·뉴엠버·님보·씰로·루모 + 킨토·토리·티코 / 공룡 5 / 동화 9 / 삑삑이 10
   //   · 모든 기존 캐릭터 키 보존 — ?char=... 딥링크는 그 캐릭터가 속한 새 탭으로 자동 활성화
@@ -2578,8 +2578,8 @@
     { key: 'fairy', chars: ['alice', 'rabbit', 'red', 'pinocchio', 'dokkaebi', 'jara', 'daltokki', 'littleprince', 'mermaid'] },
     { key: 'bbik', chars: ['bbik', 'obok', 'cheolkeok', 'parksajang', 'jinsang', 'truckbot', 'cuby', 'aura', 'bumper'] },
   ];
-  // 🐾 2026-12-29 ai (사장님 #155417): 옛 1포즈 '뽀야'(삑삑이 탭 boya) → 7포즈 '뽀야'(복·인기 탭 boya7)로 통일
-  //   · 어디로 들어오든(?char=boya 딥링크 · 옛 임시저장 mascot:'boya' · 홈의 삑삑이 뽀야 카드 링크) 항상 7포즈 뽀야가 열린다
+  // 🐾 2026-12-29 ai (사장님 #155417): 옛 1포즈 '보슬이'(삑삑이 탭 boya) → 7포즈 '보슬이'(복·인기 탭 boya7)로 통일
+  //   · 어디로 들어오든(?char=boya 딥링크 · 옛 임시저장 mascot:'boya' · 홈의 삑삑이 보슬이 카드 링크) 항상 7포즈 보슬이가 열린다
   const CHAR_ALIAS = { boya: 'boya7' };
   function canonChar(k) { return (k && CHAR_ALIAS[k]) ? CHAR_ALIAS[k] : k; }
   const TAB_BY_KEY = {};
@@ -3199,7 +3199,7 @@
   // 2. 상태
   // ============================================================
   const state = {
-    mascot: 'hongmi',      // #1 기본 주인공 — 2027 정미년 붉은 아기 양 '홍미'
+    mascot: 'hongmi',      // #1 기본 주인공 — 2027 정미년 붉은 아기 양 '로지'
     world: 'popular',      // 캐릭터 탭: popular(복·인기) | comic(코믹) | healing(힐링 동물) | oddling(오드링) | dino(공룡) | fairy(동화) | bbik(삑삑이)
     worldChar: {},         // 탭별 마지막으로 고른 캐릭터 (탭을 오갈 때 기억 · 없으면 그 탭 첫 캐릭터)
     theme: 'newyear',      // 기본 첫 화면 = 2027 새해 해돋이·불꽃
@@ -3307,7 +3307,7 @@
     })).then(function () { dinoLoaded[key] = true; afterSpriteLoaded(); });
     return dinoLoading[key];
   }
-  // 🐷 복돼지 · 🐱 금복이 (친구들 탭 2포즈) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
+  // 🐷 통실이 · 🐱 금복이 (친구들 탭 2포즈) 도 그 칩·딥링크 때만 lazy load — 첫 화면 용량 그대로
   const luckyLoaded = {};
   const luckyLoading = {};
   function ensureLuckyLoaded(key) {
@@ -3316,12 +3316,12 @@
     luckyLoading[key] = Promise.all(LUCKY[key].map(function (p) {
       return loadImage(p.src).then(function (im) {
         if (im) { images.poses[key + '_' + p.code] = im; afterSpriteLoaded(); }
-        else console.warn('[card] 복돼지·금복이 스프라이트 로드 실패:', p.src);
+        else console.warn('[card] 통실이·금복이 스프라이트 로드 실패:', p.src);
       });
     })).then(function () { luckyLoaded[key] = true; afterSpriteLoaded(); });
     return luckyLoading[key];
   }
-  // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 PACKS) — 칩·딥링크 때만 lazy load (첫 화면 0)
+  // 🐶 보슬이 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 (친구들 탭 PACKS) — 칩·딥링크 때만 lazy load (첫 화면 0)
   const packLoaded = {};
   const packLoading = {};
   function ensurePackLoaded(key) {
@@ -3379,7 +3379,7 @@
     return themeLoading[key];
   }
 
-  // 💃 2026-12-30 at: lazy 댄스 포즈 로더 — POSES[who] 안의 `lazy: true` 포즈(홍미 dance_1·dance_2)만 그때그때 받는다
+  // 💃 2026-12-30 at: lazy 댄스 포즈 로더 — POSES[who] 안의 `lazy: true` 포즈(로지 dance_1·dance_2)만 그때그때 받는다
   //   · 첫 화면 preload 제외 · AUTO_SEQ 자동 순환에서는 아직 안 받은 lazy 포즈를 빼고 돌다가, 한 바퀴 다 돌면(autoSeqOf) 그때 받아 다음 바퀴부터 합류
   //   · 댄스 동작 칩을 누를 때(selectPose) · 왼쪽 친구(투샷)로 고를 때(ensureLeftCharLoaded) · 복원된 선택이 댄스일 때 · 사진/영상/GIF 출력 전(exportPng · exportVideo · buildCardGif)에 받는다
   const lazyPoseLoading = {};
@@ -3417,9 +3417,9 @@
     const jobs = [];
     // 2026-12-29 ag: 배경 이미지는 preload 하지 않는다 (lazy) — 기본 테마 newyear 는 프로시저럴 0KB
     WORLDS.oddling.chars.forEach(function (who) {
-      if (DINO[who] || CUTOUTS[who] || LUCKY[who] || PACKS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 복돼지·🐱 금복이 · 🐶 뽀야7·🐈‍⬛ 아기엠버 는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 lazy load
+      if (DINO[who] || CUTOUTS[who] || LUCKY[who] || PACKS[who]) return;   // 🦕 공룡 5종 · 🐾 킨토·토리·티코 · 🐷 통실이·🐱 금복이 · 🐶 보슬이7·🐈‍⬛ 아기엠버 는 첫 화면에서 안 불러온다 — 칩 클릭/?char= 딥링크 때 lazy load
       POSES[who].forEach(function (p) {
-        if (p.lazy) return;   // 💃 2026-12-30 at: 홍미 댄스 2동작은 첫 화면에서 안 받는다 — 칩 선택·자동 첫 바퀴 뒤·출력 전 그때 lazy load (첫 화면 0KB · 요청 0건)
+        if (p.lazy) return;   // 💃 2026-12-30 at: 로지 댄스 2동작은 첫 화면에서 안 받는다 — 칩 선택·자동 첫 바퀴 뒤·출력 전 그때 lazy load (첫 화면 0KB · 요청 0건)
         const src = 'assets/poses/' + who + '_' + p.code.toLowerCase() + '.webp?v=' + CARD_VER;
         jobs.push(loadImage(src).then(function (im) { images.poses[who + '_' + p.code] = im; }));
       });
@@ -4054,9 +4054,19 @@
       const lineH = Math.round(tagFs * 1.18);
       const w = Math.round(tw + size * (tgShape === 'shout' ? 0.20 : 0.13) * nsc), h = Math.round(size * 0.14 * nsc) + (nmLines.length - 1) * lineH;
       const rad = Math.min(h * 0.42, size * 0.068 * nsc + 4);
+      // 20270102 (2단계 · BUG-01 수정): 하단 리본과 겹치면 말풍선을 리본 윗변 위로 올린다 — 사진 이름표·왼쪽 친구 말풍선 공용
+      let tgRibbonLift = 0;
+      if (lastRL && state.ribbonDock !== 'top' && !state.legacyLayout) {
+        const csR = Math.cos(o.rot || 0);
+        const stageCy = o.cy + tgx * Math.sin(o.rot || 0) + tgy * csR;
+        const rTop = lastRL.baseY - lastRL.h / 2;
+        const over = (stageCy + h / 2) - (rTop - 8);
+        if (over > 0) tgRibbonLift = over / Math.max(0.35, Math.abs(csR));
+      }
       const tail = photoTagTailGeo(w, h, size, nsc, gtagR, tgShape);
       const tgLW = Math.max(2.6, size * 0.0088);
       // 말풍선 + 꼬리(점) 한 덩어리 — 은은한 그림자
+      if (tgRibbonLift) ctx.translate(0, -tgRibbonLift);
       ctx.save();
       ctx.shadowColor = 'rgba(60,35,15,0.30)'; ctx.shadowBlur = Math.max(6, size * 0.026); ctx.shadowOffsetY = Math.max(3, size * 0.013);
       comicBubblePath(ctx, w, h, rad, tail, tick, 613, tgShape); ctx.fillStyle = '#FFFCF5'; ctx.fill();
@@ -4077,7 +4087,7 @@
         if (ptBold) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(0.8, tagFs * 0.022); ctx.strokeStyle = ptInk; ctx.strokeText(nmLines[i], 0, ly); ctx.restore(); }
       }
       ctx.restore();
-      const bb = photoTagBBox(tgx, tgy, tgrot, o, w, h, tail);
+      const bb = photoTagBBox(tgx, tgy - tgRibbonLift, tgrot, o, w, h, tail);
       lastPhotoTag = { x: bb.x, y: bb.y, w: bb.w, h: bb.h, cx: bb.cx, cy: bb.cy, tagW: w, tagH: h, fs: tagFs, bubble: true, tail: tail, shape: tgShape, rot: tgrot };
     } else if (o.nameHint) {
       // 🏷️ 빈 사진 말풍선 자리 — 2026-12-29: 이름을 쓰지 않으면 말풍선 배경을 아예 그리지 않는다(사진 얼굴·옷 가림 0).
@@ -5284,7 +5294,7 @@
       seq = state.rec.seq; tt = Math.max(0, tick - state.rec.startTick);
     } else if (state.auto) {
       if (AUTO_SEQ[state.mascot]) {
-        // 홍미(12포즈 + 댄스 2동작 · 첫 칸 02_SEBAE 세배) 와 4시점 캐릭터(님보·쉴로·루모 + 세배·인사) · 공룡(렉스는 댄스까지 6포즈)은 목록 순서대로
+        // 로지(12포즈 + 댄스 2동작 · 첫 칸 02_SEBAE 세배) 와 4시점 캐릭터(님보·쉴로·루모 + 세배·인사) · 공룡(렉스는 댄스까지 6포즈)은 목록 순서대로
         seq = autoSeqOf(state.mascot, list, tick);   // 💃 아직 안 받은 lazy 댄스 포즈는 빼고 돈다 — 받으면 다음 틱부터 합류 (빈 캐릭터 프레임 0)
       } else {
         seq = THEMES[state.theme].poses.filter(function (i) { return i < list.length; });
@@ -5856,7 +5866,7 @@
     const m = drawMascot(ctx, tick, wig);
     // v2026-12-29: 캐릭터(drawMascot) 뒤(맨 앞 레이어)에 말풍선 → 리본 순서로 그린다
     //   · 리본 문구가 캐릭터 머리·말풍선에 절대 가려지지 않는다(실폰 버그) · 말풍선은 리본의 드래그 위치를 따라가지 않는다
-    //   · 20261229ao: 오른쪽 캐릭터 발밑 자동 이름표(홍미·사막여우 등)는 그리지 않는다 — 하단 리본이 엽서처럼 깔끔
+    //   · 20261229ao: 오른쪽 캐릭터 발밑 자동 이름표(로지·사막여우 등)는 그리지 않는다 — 하단 리본이 엽서처럼 깔끔
     drawBubble(ctx, tick, m);
     drawRibbon(ctx, tick, theme);
     if (!(opts && opts.stamp)) updateAutoLift(m);   // 미리보기에서만 — 다음 프레임에 맞춰 수렴(사진 출력·영상은 확정된 값 그대로)
@@ -7594,7 +7604,7 @@
     if (W && W.order && !images.poses[key + '_CUT']) {
       return loadImage(W.poses[key].src).then(function (im) { if (im) { images.poses[key + '_CUT'] = im; afterSpriteLoaded(); } });
     }
-    if (lazyPosesPending(key)) return ensureLazyPosesLoaded(key);   // 💃 2026-12-30 at: 홍미를 왼쪽 친구(투샷)로 고르면 댄스 2동작도 그때 받는다
+    if (lazyPosesPending(key)) return ensureLazyPosesLoaded(key);   // 💃 2026-12-30 at: 로지를 왼쪽 친구(투샷)로 고르면 댄스 2동작도 그때 받는다
     return Promise.resolve();
   }
   function setLeftCharKey(key) {
@@ -9694,7 +9704,7 @@
     title: '캐릭터로 인사하기',
     description: '귀여운 캐릭터로 신년 인사하세요!',
     imageUrl: 'https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg',
-    imageWidth: 854, imageHeight: 480,   // 홍미 새해 표지 원본 16:9 — 카톡이 1:1로 자르지 않게 비율 명시
+    imageWidth: 854, imageHeight: 480,   // 로지 새해 표지 원본 16:9 — 카톡이 1:1로 자르지 않게 비율 명시
     button: '나도 만들기 →',
     // 20261231ba: 카톡 카드·[나도 만들기 →] 버튼을 누르면 초간단 모드(/card/easy/)로 바로 도착
     url: 'https://oddlingclub.com/card/easy/'
@@ -9748,7 +9758,7 @@
       }]
     };
   }
-  // 홍미 기본 표지(854×480)로 카톡 피드 보내기 — uploadImage 미지원·실패 시 폴백
+  // 로지 기본 표지(854×480)로 카톡 피드 보내기 — uploadImage 미지원·실패 시 폴백
   function sendKakaoDefaultPoster() {
     return window.Kakao.Share.sendDefault(kakaoFeedTemplate(KAKAO_SHARE.imageUrl, KAKAO_SHARE.imageWidth, KAKAO_SHARE.imageHeight));
   }
@@ -9758,7 +9768,7 @@
   //   ② sendDefault 피드: 그 URL · imageWidth 1280 · imageHeight 960 (4:3) · 제목/설명 · [나도 만들기 →]
   //   · 카카오 이미지 업로드 한도: 5MB 이하 · 최대 100일 보관 후 자동 삭제 (공식 문서) · 우리 서버 저장 0
   //   · PC(팝업 방식)는 클릭 즉시 빈 창('sharer')을 미리 잡아 둬 await 뒤 팝업 차단을 피한다
-  //   · SDK 미지원·업로드 실패 → 홍미 기본 표지(854×480)로 폴백 + 정직한 안내 · SDK 자체가 없으면 링크 복사
+  //   · SDK 미지원·업로드 실패 → 로지 기본 표지(854×480)로 폴백 + 정직한 안내 · SDK 자체가 없으면 링크 복사
   let kakaoCardBusy = false;
   const kakaoCardInfo = { lastUrl: '', lastW: 0, lastH: 0, fallback: false, error: '' };
   function modalKakaoCardFile() {
@@ -9800,7 +9810,7 @@
       if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
     }
 
-    if (typeof window.Kakao.Share.uploadImage !== 'function') {   // uploadImage 미지원 → 홍미 기본 표지로 폴백
+    if (typeof window.Kakao.Share.uploadImage !== 'function') {   // uploadImage 미지원 → 로지 기본 표지로 폴백
       let ok = true, ret;
       try { ret = sendKakaoDefaultPoster(); } catch (e) { ok = false; ret = null; }
       if (desktopPopup && !ret) ok = false;
@@ -9837,7 +9847,7 @@
       }
       setModalStatus('');
     }).catch(function (err) {
-      console.warn('[card] 카톡 이미지 업로드 실패 — 홍미 기본 표지로 폴백', err && (err.name || err.code || err.message || err));
+      console.warn('[card] 카톡 이미지 업로드 실패 — 로지 기본 표지로 폴백', err && (err.name || err.code || err.message || err));
       kakaoCardInfo.fallback = true; kakaoCardInfo.error = String((err && (err.code || err.message)) || err || '');
       let ret = null;
       try { ret = sendKakaoDefaultPoster(); } catch (e3) { ret = null; }
@@ -9886,7 +9896,7 @@
   }
   // 현재 카드 그대로 480×360 · 25프레임(2.5초 · 10fps) 애니메이션 GIF Blob 을 만든다 (무음 · 서버 전송 0)
   function buildCardGif() {
-    // 💃 2026-12-30 at: lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 GIF 생성 (빈 캐릭터 프레임 방지)
+    // 💃 2026-12-30 at: lazy 댄스 포즈(로지)가 아직 안 왔으면 먼저 받은 뒤 GIF 생성 (빈 캐릭터 프레임 방지)
     if (lazyPosesPending(state.mascot)) return ensureLazyPosesLoaded(state.mascot).then(buildCardGif);
     return new Promise(function (resolve, reject) {
       const G = window.GifEnc;
@@ -10437,7 +10447,7 @@
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportPng(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지(겨울·스포츠·캐릭터)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 스티커로 찍히지 않게)
     if (stickersPending()) { stickersLoadAll().then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
-    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 캐릭터로 찍히지 않게)
+    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(로지)가 아직 안 왔으면 먼저 받은 뒤 출력 (빈 캐릭터로 찍히지 않게)
     if (lazyPosesPending(state.mascot)) { ensureLazyPosesLoaded(state.mascot).then(function () { if (!pngBusy && !videoInfo.active) exportPng(); }); return; }
     pngBusy = true;
     clearShare();   // 사진 출력은 공유 버튼(#btn-share)을 쓰지 않는다 — 이전 파일의 공유 버튼도 내린다
@@ -11020,7 +11030,7 @@
     if (THEMES[state.theme] && THEMES[state.theme].bg && !images.bg[state.theme]) { ensureThemeLoaded(state.theme).then(function () { exportVideo(); }); return; }
     // ✨ 20261230as: lazy 스티커 이미지가 아직 안 왔으면 먼저 받은 뒤 녹화 시작
     if (stickersPending()) { stickersLoadAll().then(function () { if (!videoInfo.active) exportVideo(); }); return; }
-    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(홍미)가 아직 안 왔으면 먼저 받은 뒤 녹화 시작 (빈 캐릭터 프레임 방지)
+    // 💃 2026-12-30 at: 지금 캐릭터의 lazy 댄스 포즈(로지)가 아직 안 왔으면 먼저 받은 뒤 녹화 시작 (빈 캐릭터 프레임 방지)
     if (lazyPosesPending(state.mascot)) { ensureLazyPosesLoaded(state.mascot).then(function () { if (!videoInfo.active) exportVideo(); }); return; }
     clearShare();   // 새로 저장하는 영상의 공유 버튼이 되도록 이전 파일은 내린다
     hideGifKakaoButton();   // 새 영상이 끝나면 다시 노출
@@ -11082,7 +11092,7 @@
     });
     strip.scrollLeft = 0;
     refreshStripScrolls();
-    centerChipIntoView(state.mascot);   /* 기본 진입(딥링크 없음): 지금 주인공(홍미) 칩이 섞인 자리에서도 가로 스트립에 보이게 */
+    centerChipIntoView(state.mascot);   /* 기본 진입(딥링크 없음): 지금 주인공(로지) 칩이 섞인 자리에서도 가로 스트립에 보이게 */
   }
   // 탭을 바꾼다 — 탭 표시 + 그 탭 칩 + (딥링크 캐릭터 || 기억한 캐릭터 || 첫 캐릭터) + 스프라이트 lazy load
   function centerTabIntoView(world) {
@@ -11119,8 +11129,8 @@
     const worldP = ensureWorldLoaded(world);
     if (DINO[pick]) return worldP.then(function () { return ensureDinoLoaded(pick); });   // 🦕 공룡 딥링크·칩 진입: 4포즈 스프라이트 로드까지 기다린다
     if (CUTOUTS[pick]) return Promise.all([worldP, ensureCutLoaded(pick)]).then(function () { return undefined; });   // 🐾 1포즈 누끼 딥링크: 로드까지 기다린다
-    if (LUCKY[pick]) return worldP.then(function () { return ensureLuckyLoaded(pick); });   // 💰 복돼지·금복이·복호랑이·판다 딥링크: 스프라이트 로드까지 기다린다
-    if (PACKS[pick]) return worldP.then(function () { return ensurePackLoaded(pick); });   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 딥링크: 포즈팩 로드까지 기다린다
+    if (LUCKY[pick]) return worldP.then(function () { return ensureLuckyLoaded(pick); });   // 💰 통실이·금복이·복호랑이·판다 딥링크: 스프라이트 로드까지 기다린다
+    if (PACKS[pick]) return worldP.then(function () { return ensurePackLoaded(pick); });   // 🐶 보슬이 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 딥링크: 포즈팩 로드까지 기다린다
     return worldP;
   }
   // ?world=comic&char=chonky · 예전 ?world=oddling&char=hongmi 딥링크 — 캐릭터가 속한 새 탭으로 자동 활성화
@@ -11131,7 +11141,7 @@
       world = q.get('world'); char = q.get('char');
     } catch (e) { /* noop */ }
     if (char) {
-      char = canonChar(char);   // 2026-12-29 ai: ?char=boya → boya7 (복·인기 7포즈 뽀야)
+      char = canonChar(char);   // 2026-12-29 ai: ?char=boya → boya7 (복·인기 7포즈 보슬이)
       const ct = WORLD_OF[char];
       if (ct) world = ct;           // 캐릭터가 속한 탭을 따른다
       else char = null;             // /card/ 에서 빠진 옛 키(생존 리오·로이 등) → 캐릭터 무시
@@ -11217,8 +11227,8 @@
     clampChar();
     if (DINO[who]) ensureDinoLoaded(who);   // 🦕 공룡 칩을 누르면 그때 4포즈 스프라이트를 lazy load
     if (CUTOUTS[who]) ensureCutLoaded(who);   // 🐾 킨토·토리·티코 칩을 누르면 그때 1포즈 누끼를 lazy load
-    if (LUCKY[who]) ensureLuckyLoaded(who);   // 🐷 복돼지·🐱 금복이 칩을 누르면 그때 2포즈 스프라이트를 lazy load
-    if (PACKS[who]) ensurePackLoaded(who);   // 🐶 뽀야 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 칩을 누르면 그때 포즈팩을 lazy load
+    if (LUCKY[who]) ensureLuckyLoaded(who);   // 🐷 통실이·🐱 금복이 칩을 누르면 그때 2포즈 스프라이트를 lazy load
+    if (PACKS[who]) ensurePackLoaded(who);   // 🐶 보슬이 7포즈 · 🐈‍⬛ 아기 엠버 6포즈 칩을 누르면 그때 포즈팩을 lazy load
     dirty = true;
   }
   // 고른 배경 타일이 세로 스크롤 그리드 안에 보이게 위아래로 (20261231bw: 가로 알약 → 라운드 썸네일 그리드)
@@ -11546,7 +11556,7 @@
       if (chip) {
         setMascot(chip.getAttribute('data-mascot'));
         nudgeChar('mascot');   // 20261231bw: 캐릭터를 새로 고르면 가볍게 한 번 까딱
-        ensureLazyPosesLoaded(state.mascot);   // 💃 홍미 칩을 다시 누를 때도 댄스 2동작을 미리 받아 둔다 (첫 화면은 그대로 0건)
+        ensureLazyPosesLoaded(state.mascot);   // 💃 로지 칩을 다시 누를 때도 댄스 2동작을 미리 받아 둔다 (첫 화면은 그대로 0건)
       }
     });
     // 캐릭터 탭 (복·인기 · 코믹 · 힐링 동물 · 오드링 · 공룡 · 동화 · 삑삑이 — 풀폭 1줄 가로 스크롤)
@@ -12076,7 +12086,7 @@
     setWorld(world, mascot);
     state.poseIdx = clamp(wantPose, 0, Math.max(0, (POSES[state.mascot] || [1]).length - 1));
     state.auto = auto;
-    // 💃 2026-12-30 at: 저장본이 댄스 동작(홍미 dance_1·dance_2)에 고정돼 있으면 그 스프라이트만 복원 때 받는다 (기본 화면은 0건 그대로)
+    // 💃 2026-12-30 at: 저장본이 댄스 동작(로지 dance_1·dance_2)에 고정돼 있으면 그 스프라이트만 복원 때 받는다 (기본 화면은 0건 그대로)
     if (!state.auto && POSES[state.mascot] && POSES[state.mascot][state.poseIdx] && POSES[state.mascot][state.poseIdx].lazy) ensureLazyPosesLoaded(state.mascot);
     syncPoseChips();
     setTheme(state.theme);
@@ -12142,7 +12152,7 @@
     });
   }
 
-  // ---- ↺ 처음으로 (초기화) — 저장본 삭제 후 홍미 + 2027 새해 해돋이 + 빈 사진 칸 ----
+  // ---- ↺ 처음으로 (초기화) — 저장본 삭제 후 로지 + 2027 새해 해돋이 + 빈 사진 칸 ----
   function onResetClick() {
     let ok = false;
     try { ok = window.confirm(t('resetConfirm')); } catch (e) { ok = false; }
@@ -12196,7 +12206,7 @@
     state.bubbleShape = 'round'; state.bubbleRotSteps = 0; state.photoTagShape = 'round'; state.photoTagRotSteps = 0;   // 🗨️ 말풍선 모양·회전 기본값
     state.stickers = []; selectedStickerId = null;   // ✨ 미니 스티커도 깨끗이 비운다
     state.auto = true; state.poseIdx = 0;
-    // 5) UI 되돌리기 (홍미 · 새해 · 사진 틀 찢은 종이 · 빈 사진 칸)
+    // 5) UI 되돌리기 (로지 · 새해 · 사진 틀 찢은 종이 · 빈 사진 칸)
     setWorld('popular', 'hongmi');
     state.poseIdx = 0; state.auto = true; syncPoseChips();
     setTheme('newyear');
@@ -12243,7 +12253,7 @@
     // 🌍 ?lang=ko|en|es|ja|zh URL 파라미터가 localStorage 보다 최우선 — 공유 링크로 받은 사람도 같은 언어로 첫 화면
     const qLang = langFromQuery();
     applyLang(qLang || loadSavedLang(), !!qLang);
-    // 2026-12-29: 기본 이름표 제거 — 첫 진입 state.name 은 빈칸('')이라 사진을 올려도 '뽀야' 이름표가 따라오지 않는다.
+    // 2026-12-29: 기본 이름표 제거 — 첫 진입 state.name 은 빈칸('')이라 사진을 올려도 '보슬이' 이름표가 따라오지 않는다.
     //   · 사진을 올리면 사진 왼쪽 아래에 얇은 점선 '이름' 자리(미리보기 전용)가 뜨고, 톡! 누르면 그 자리 인라인 편집(최대 4줄·60자)으로 직접 쓸 수 있다.
     //   · 이름을 쓰지 않으면 저장 사진·영상에는 이름표 배경이 아예 그려지지 않는다.
     if (!state.name) state.name = t('nameDefault').slice(0, 10);
@@ -12256,7 +12266,7 @@
       // 💾 자동 임시저장 복원 — 그냥 /card/ 로 열면 저장본을 100% 그대로 되돌린다 (실패해도 조용히 기본 화면)
       return restoreDraftFromStorage().catch(function () { draftRestoring = false; return false; });
     }).then(function () {
-      // 첫 진입 기본값 = 빈 안내 액자(사진 없음) — 뽀야 샘플 사진은 넣지 않는다. 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다.
+      // 첫 진입 기본값 = 빈 안내 액자(사진 없음) — 보슬이 샘플 사진은 넣지 않는다. 빈 액자를 탭하면 사진 업로드(#photo-input)가 열린다.
       resizeStage();
       syncStripHint();
       t0 = performance.now(); tickBase = 0; lastTick = -1; dirty = true;   // ↺ 초기화 — 다음 프레임은 정지 tick(0)으로 한 장 그린다

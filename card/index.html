@@ -5,12 +5,12 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>캐릭터로 인사하기 · 무료 새해카드 — 오드링클럽 보슬이 | Oddling Club</title>
-<meta name="description" content="오드링클럽(오들링클럽, Oddling Club)의 보슬이·로지와 내 사진 한 장을 넣어 캐릭터로 인사하기 — 무료 새해카드를 30초 만에 만들어요. 양모펠트 배경도 고를 수 있고, 사진은 기기 안에서만 처리됩니다.">
-<meta name="keywords" content="오드링클럽, 오들링클럽, Oddling Club, 보슬이, 보슬이 카드, 캐릭터로 인사하기, 무료 새해카드, 양모펠트, 로지, 새해 인사 카드">
+<title>오드링클럽 놀이판 — 보슬이·로지와 노는 4버튼 카드 | Oddling Club</title>
+<meta name="description" content="오드링클럽(Oddling Club) 4버튼 놀이판 — 배경 고르고, 친구 붙이고, 스티커 붙이고, 저장! 양모펠트 친구들 67마리와 함께 사진·7초 영상으로 저장해요. 전부 기기 안에서 무료.">
+<meta name="keywords" content="오드링클럽, 오들링클럽, Oddling Club, 보슬이, 로지, 통실이, 양모펠트, 놀이판, 무료 새해카드, 캐릭터 카드">
 <link rel="canonical" href="https://oddlingclub.com/card/">
-<meta property="og:title" content="캐릭터로 인사하기 — 보슬이·로지와 무료 새해카드 | 오드링클럽 Oddling Club">
-<meta property="og:description" content="보슬이·로지와 내 사진으로 30초 만에 무료 새해 인사 카드 만들기! 양모펠트 배경도 있어요. 오드링클럽(오들링클럽) Oddling Club">
+<meta property="og:title" content="오드링클럽 놀이판 — 보슬이·로지와 노는 4버튼 카드 | Oddling Club">
+<meta property="og:description" content="배경 고르고 · 친구 붙이고 · 스티커 붙이고 · 저장! 양모펠트 친구들과 노는 4버튼 놀이판">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oddlingclub.com/card/">
 <meta property="og:site_name" content="Oddling Club">
@@ -19,570 +19,103 @@
 <meta property="og:image:height" content="480">
 <meta property="og:image:alt" content="한복 입고 인사하는 로지와 2027 새해 해돋이">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="캐릭터로 인사하기 — 보슬이·로지와 무료 새해카드 | 오드링클럽 Oddling Club">
-<meta name="twitter:description" content="보슬이·로지와 내 사진으로 30초 만에 무료 새해 인사 카드 만들기! 양모펠트 배경도 있어요. 오드링클럽(오들링클럽) Oddling Club">
+<meta name="twitter:title" content="오드링클럽 놀이판 — 보슬이·로지와 노는 4버튼 카드 | Oddling Club">
+<meta name="twitter:description" content="배경 고르고 · 친구 붙이고 · 스티커 붙이고 · 저장! 양모펠트 친구들과 노는 4버튼 놀이판">
 <meta name="twitter:image" content="https://oddlingclub.com/assets/posters/06_hongmi_2027_newyear.jpg">
-<meta name="theme-color" content="#FFFCF6">
+<meta name="theme-color" content="#FFF7EC">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oddling">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230av">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230av">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102b">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102b">
 <link rel="manifest" href="manifest.json?v=20261230av">
-<link rel="stylesheet" href="styles.css?v=20261231cd">
+<link rel="stylesheet" href="play.css?v=20270102b">
+<script>
+/* 5개국어 체인 보존(20270102b): ?lang=en|es|ja|zh 로 들어오면 5개국어 전체 편집기(/card/full/)로 넘긴다. 기본(한국어·파라미터 없음)은 이 4버튼 놀이판. */
+(function () { try { var q = new URLSearchParams(location.search); var l = (q.get('lang') || '').toLowerCase(); if (l && l !== 'ko' && ['en', 'es', 'ja', 'zh'].indexOf(l) >= 0) { location.replace('full/' + location.search + location.hash); } } catch (e) {} })();
+</script>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="../" data-i18n-aria="homeAria">
-      <span class="brand-home"><span class="brand-home-arrow" aria-hidden="true">←</span><span data-i18n="homeLink">홈</span></span>
-      <img class="brand-mark" src="assets/poses/hongmi_face.webp?v=20261231bk" alt="" width="34" height="34">
-      <span class="brand-text"><strong>Oddling Club</strong><small>《Visit Your Story》</small></span>
+<div class="pb-app">
+  <header class="pb-top">
+    <a class="pb-brand" href="../" aria-label="오드링클럽 홈으로">
+      <img src="assets/worlds/oddling/boya7_face.webp?v=20270102b" alt="" width="28" height="28">
+      <span>Oddling Club</span>
     </a>
-    <button id="a2hs-btn" class="a2hs-btn" type="button" hidden data-i18n-aria="a2hsAria" data-i18n-title="a2hsTitle" aria-label="홈 화면에 추가" title="📲 홈 화면에 추가">
-      <span class="a2hs-ico" aria-hidden="true">📲</span>
-      <span class="a2hs-lbl" data-i18n="a2hsBtn">홈 추가</span>
-    </button>
-    <div class="top-right">
-      <!-- ⚡ 20261230ay: 초간단 카드(/card/easy/) — [📲 홈 추가] 와 [↺ 리셋] 사이 상단 알약 (5개 국어) -->
-      <a id="top-easy-btn" class="top-easy-btn" href="./easy/" aria-label="초간단 카드 — 고르고 이름만 쓰면 3초 완성" data-i18n-aria="easyAria"><span class="top-easy-ico" aria-hidden="true">⚡</span><span data-i18n="easyBtn">초간단</span></a>
-      <button id="top-reset-btn" class="top-reset-btn" type="button" title="처음으로" aria-label="처음으로 — 저장본을 지우고 새 카드로 시작하기" data-i18n-title="resetTitle" data-i18n-aria="resetAria">↺</button>
-      <button id="top-share-btn" class="top-share-btn" type="button" aria-label="축하 카드 페이지 링크 공유하기">
-        <span id="top-share-label">📤 공유</span>
-      </button>
-      <div class="lang-pick" id="lang-pick">
-        <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="언어 선택">
-          <span class="lang-globe" aria-hidden="true">🌐</span><span id="lang-code">KO</span><span class="lang-caret" aria-hidden="true">▾</span>
-        </button>
-        <div id="lang-menu" class="lang-menu" role="menu" hidden>
-          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="true">한국어</button>
-          <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
-          <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false">Español</button>
-          <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
-          <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="false">中文</button>
-        </div>
-      </div>
+    <div class="pb-top-right">
+      <a class="pb-home" href="../"><span aria-hidden="true">🏠</span> 홈</a>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="app">
+  <main class="pb-main">
+    <div class="pb-stagewrap">
+      <canvas id="pb-stage" aria-label="놀이판 — 친구나 스티커를 손가락으로 끌어 옮기고, 톡 누르면 크기·동작·말풍선을 바꿀 수 있어요."></canvas>
+      <div class="pb-toast" id="pb-toast" role="status" aria-live="polite"></div>
+    </div>
 
-  <!-- ============ 1. 큰 라이브 카드 캔버스 (4:3) ============ -->
-  <section class="stage-col" aria-label="축하 카드 미리보기" data-i18n-aria="stageSecAria">
-    <div class="stage-wrap">
-      <canvas id="stage" width="960" height="720" aria-label="축하 카드 미리보기. 사진이나 캐릭터를 끌어서 옮기고, 두 손가락이나 휠로 크기를 조절할 수 있어요." data-i18n-aria="stageAria"></canvas>
-      <!-- 리본·이름표·말풍선을 톡 누를 때만 열리는 인라인 글씨 편집 (+ 글씨 크기 －/＋) · 리본은 ✥ 손잡이로 끌어 옮기기 -->
-      <div id="inline-edit" class="inline-edit" hidden>
-        <button id="inline-grip" class="inline-grip" type="button" tabindex="-1" aria-label="리본 옮기기 손잡이" data-i18n-aria="ribbonGripAria" title="끌어서 리본 옮기기" data-i18n-title="ribbonGripTitle">✥</button>
-        <textarea id="inline-input" class="inline-input" rows="1" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="카드 글씨 고치기" data-i18n-aria="inlineInputAria"></textarea>
-        <span class="inline-size" role="group" aria-label="글씨 크기" data-i18n-aria="inlineSizeAria">
-          <button id="inline-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 작게" data-i18n-aria="inlineSmallerAria">－</button>
-          <button id="inline-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="글씨 크게" data-i18n-aria="inlineBiggerAria">＋</button>
-        </span>
-        <!-- ✨ 리본 인라인 편집이 열렸을 때만(포즈 ribbon) 바 위에 보이는 프리셋 칩 4개 — 탭하면 리본 입력칸에 채워지고 커서로 바로 수정 -->
-        <div id="inline-presets" class="inline-presets" role="group" aria-label="자주 쓰는 문구" data-i18n-aria="presetAria">
-          <button class="inline-preset" type="button" tabindex="-1" data-preset="0" data-i18n="preset_0">새해 복 많이 받으세요!</button>
-          <button class="inline-preset" type="button" tabindex="-1" data-preset="1" data-i18n="preset_1">생일 축하해!</button>
-          <button class="inline-preset" type="button" tabindex="-1" data-preset="2" data-i18n="preset_2">오늘도 화이팅!</button>
-          <button class="inline-preset" type="button" tabindex="-1" data-preset="3" data-i18n="preset_3">항상 고마워요!</button>
+    <div class="pb-side">
+      <div class="pb-dock">
+        <!-- 4버튼 (기본) -->
+        <div class="pb-btns" id="pb-btns">
+          <button class="pb-btn b-bg" type="button" id="btn-bg" data-sheet="bg" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.2l4.8-4.8 3.4 3.4 3.1-3.1 3.7 3.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>배경</span></button>
+          <button class="pb-btn b-friend" type="button" id="btn-friend" data-sheet="friend" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.35" fill="currentColor"/><circle cx="15" cy="10" r="1.35" fill="currentColor"/><path d="M8.3 14.3c1 1.5 2.3 2.2 3.7 2.2s2.7-.7 3.7-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>친구</span></button>
+          <button class="pb-btn b-sticker" type="button" id="btn-sticker" data-sheet="sticker" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3 6.3 20.4l1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg></span><span>스티커</span></button>
+          <button class="pb-btn b-save" type="button" id="btn-save" data-sheet="save" aria-expanded="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11.2m0 0l-4.3-4.3m4.3 4.3l4.3-4.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>저장</span></button>
         </div>
-        <!-- 🎨 글씨체 칩 — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보임 · 평소 0px · 누르면 그 폰트 1파일만 FontFace.load() 로 불러와 미리보기·사진·영상 모두 적용 -->
-        <div id="inline-fonts" class="inline-fonts" role="group" aria-label="글씨체" data-i18n-aria="fontAria">
-          <button class="inline-font" type="button" tabindex="-1" data-font="" aria-pressed="true" data-i18n="font_default">기본</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="jua" aria-pressed="false" data-i18n="font_jua">주아</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="gaegu" aria-pressed="false" data-i18n="font_gaegu">개구</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="dongle" aria-pressed="false" data-i18n="font_dongle">동글</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="gamja" aria-pressed="false" data-i18n="font_gamja">감자꽃</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="songmyung" aria-pressed="false" data-i18n="font_songmyung">송명</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="yeonsung" aria-pressed="false" data-i18n="font_yeonsung">연성</button>
-          <button class="inline-font" type="button" tabindex="-1" data-font="blackhansans" aria-pressed="false" data-i18n="font_blackhansans">블랙한산스</button>
-        </div>
-        <!-- 🎀 리본 모양 6종 + 🎨 글씨 색깔 5종 — 리본(for-ribbon)·말풍선(for-bubble) 인라인 편집이 열렸을 때만 보임 · 평소 0px -->
-        <div id="inline-stylebar" class="inline-stylebar">
-          <div id="inline-shapes" class="inline-shapes" role="radiogroup" aria-label="리본 모양" data-i18n-aria="rshapeAria">
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="glass" aria-label="유리" data-i18n-aria="rshape_glass" title="유리" data-i18n-title="rshape_glass"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.7" y="4.3" width="12.6" height="7.4" rx="3.7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.2 6.4c1.4-.6 3-.7 4.4-.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg><span data-i18n="rshape_glass">유리</span></button>
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="cinema" aria-label="영화자막" data-i18n-aria="rshape_cinema" title="영화자막" data-i18n-title="rshape_cinema"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.6" y="4.6" width="12.8" height="6.8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.2 8h7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="rshape_cinema">영화자막</span></button>
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="editorial" aria-label="골드선" data-i18n-aria="rshape_editorial" title="골드선" data-i18n-title="rshape_editorial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 3.6h10.8M2.6 12.4h10.8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M5 6.6h6M5 9.4h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></svg><span data-i18n="rshape_editorial">골드선</span></button>
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="neon" aria-label="네온" data-i18n-aria="rshape_neon" title="네온" data-i18n-title="rshape_neon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9l1.55 4.05 4.05 1.55-4.05 1.55L8 13.1l-1.55-4.05L2.4 7.5l4.05-1.55z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><circle cx="12.7" cy="3.3" r=".85" fill="currentColor"/></svg><span data-i18n="rshape_neon">네온</span></button>
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="false" data-shape="sunset" aria-label="선셋" data-i18n-aria="rshape_sunset" title="선셋" data-i18n-title="rshape_sunset"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.7" y="4.4" width="12.6" height="7.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9.9" r="1.7" fill="currentColor"/><path d="M4.4 6.8h2.6M9 6.8h2.6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".7"/></svg><span data-i18n="rshape_sunset">선셋</span></button>
-            <button class="inline-shape" type="button" role="radio" tabindex="-1" aria-checked="true" data-shape="none" aria-label="없음" data-i18n-aria="rshape_none" title="없음" data-i18n-title="rshape_none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.2h10M3 8h10M4.5 10.8h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="rshape_none">없음</span></button>
+        <p class="pb-hint" id="pb-hint">딱 4개! 누르면 아래에서 띠가 쏙 올라와요</p>
+
+        <!-- 아이템을 톡 눌렀을 때 — 초간단 편집 띠 -->
+        <div class="pb-edit" id="pb-edit" hidden>
+          <div class="pb-edit-head">
+            <span class="pb-edit-title"><i class="dot" aria-hidden="true"></i><span id="pb-edit-name">친구</span></span>
+            <button class="pb-edit-x" id="pb-edit-x" type="button" aria-label="편집 닫기">✕</button>
           </div>
-          <!-- 🗨️ 말풍선 모양 3종(둥근 타원 · 몽글 구름 · 반짝 외침) + ↺/↻ 회전(±10°) — 캐릭터 말풍선 · 내 사진 만화 말풍선(for-bubble · for-name)에서만 보임 -->
-          <div id="bubble-shapes" class="inline-shapes bubble-shapes" role="radiogroup" aria-label="말풍선 모양" data-i18n-aria="bshapeAria">
-            <button class="inline-bshape" type="button" role="radio" tabindex="-1" aria-checked="true" data-bshape="round" aria-label="둥근 타원" data-i18n-aria="bshape_round" title="둥근 타원" data-i18n-title="bshape_round"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="7" rx="6.2" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.4 11.1l-.7 2.7 2.9-2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="bshape_round">둥근 타원</span></button>
-            <button class="inline-bshape" type="button" role="radio" tabindex="-1" aria-checked="false" data-bshape="cloud" aria-label="몽글 구름" data-i18n-aria="bshape_cloud" title="몽글 구름" data-i18n-title="bshape_cloud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 10.6h6.6a2.2 2.2 0 0 0 .3-4.35 2.9 2.9 0 0 0-5.5-.9A2.4 2.4 0 0 0 4.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="5.1" cy="12.9" r="1" fill="currentColor"/><circle cx="8" cy="14" r=".65" fill="currentColor"/></svg><span data-i18n="bshape_cloud">몽글 구름</span></button>
-            <button class="inline-bshape" type="button" role="radio" tabindex="-1" aria-checked="false" data-bshape="shout" aria-label="반짝 외침" data-i18n-aria="bshape_shout" title="반짝 외침" data-i18n-title="bshape_shout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.5 2.9 3.2-.9-.9 3.2 2.9 1.5-2.9 1.5.9 3.2-3.2-.9L8 15l-1.5-2.9-3.2.9.9-3.2L1.3 8.3l2.9-1.5-.9-3.2 3.2.9z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg><span data-i18n="bshape_shout">반짝 외침</span></button>
+
+          <div class="pb-row">
+            <span class="pb-row-lbl">크기</span>
+            <button class="pb-step" id="pb-size-minus" type="button" aria-label="작게">−</button>
+            <input class="pb-slider" id="pb-size-range" type="range" min="0.5" max="2.5" step="0.05" value="1" aria-label="크기">
+            <button class="pb-step" id="pb-size-plus" type="button" aria-label="크게">＋</button>
           </div>
-          <span class="bar-sep bubble-sep" aria-hidden="true"></span>
-          <span class="inline-size bubble-rot" role="group" aria-label="말풍선 회전" data-i18n-aria="bubbleRotAria">
-            <button id="bubble-rot-l" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="말풍선 왼쪽으로 10도 회전" data-i18n-aria="bubbleRotLeftAria" title="왼쪽으로 10°" data-i18n-title="bubbleRotLeftTitle">↺</button>
-            <button id="bubble-rot-r" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="말풍선 오른쪽으로 10도 회전" data-i18n-aria="bubbleRotRightAria" title="오른쪽으로 10°" data-i18n-title="bubbleRotRightTitle">↻</button>
-          </span>
-          <span class="inline-style-sep" aria-hidden="true"></span>
-          <div id="inline-colors" class="inline-colors" role="radiogroup" aria-label="글씨 색깔" data-i18n-aria="textColorAria">
-            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#4a2c1c" aria-label="기본 브라운" data-i18n-aria="color_brown" title="기본 브라운" data-i18n-title="color_brown" style="--sw:#4a2c1c"></button>
-            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#1a1a1a" aria-label="검정" data-i18n-aria="color_black" title="검정" data-i18n-title="color_black" style="--sw:#1a1a1a"></button>
-            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#c93838" aria-label="새해 빨강" data-i18n-aria="color_red" title="새해 빨강" data-i18n-title="color_red" style="--sw:#c93838"></button>
-            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="true" data-color="#ffffff" aria-label="흰색" data-i18n-aria="color_white" title="흰색" data-i18n-title="color_white" style="--sw:#ffffff"></button>
-            <button class="inline-color" type="button" role="radio" tabindex="-1" aria-checked="false" data-color="#d49a1a" aria-label="골드" data-i18n-aria="color_gold" title="골드" data-i18n-title="color_gold" style="--sw:#d49a1a"></button>
+          <p class="pb-poshint">콕 집어 끌면 그대로 옮겨져요</p>
+
+          <div class="pb-row" id="pb-pose-row">
+            <span class="pb-row-lbl">동작</span>
+            <div class="pb-chips" id="pb-pose-chips" role="group" aria-label="동작 고르기"></div>
           </div>
-        </div>
-        <!-- 📱 모바일 키보드 위 편집 바의 ✓ 완료 버튼 (데스크톱 인라인 편집에서는 숨김 · CSS .inline-edit.is-dock 에서만 표시) -->
-        <button id="inline-done" class="inline-done" type="button" tabindex="-1" data-i18n="editDone">✓ 완료</button>
-      </div>
-      <!-- 사진 틀(액자)을 톡! 누를 때만 보이는 작은 크림 종이 플로팅 바 — 크기(－/＋) · 회전(↺/↻) · 모양 5종 — 평소 hidden -->
-      <div id="frame-size" class="frame-size" hidden>
-        <span class="frame-size-label" data-i18n="frameSizeLabel" aria-hidden="true">사진 틀</span>
-        <span class="inline-size" role="group" aria-label="사진 틀 크기" data-i18n-aria="frameSizeAria">
-          <button id="frame-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="사진 틀 작게" data-i18n-aria="frameMinusAria">－</button>
-          <button id="frame-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="사진 틀 크게" data-i18n-aria="framePlusAria">＋</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <span class="inline-size frame-rot" role="group" aria-label="사진 틀 회전" data-i18n-aria="frameRotAria">
-          <button id="frame-rot-l" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="사진 틀 왼쪽으로 10도 회전" data-i18n-aria="frameRotLeftAria" title="왼쪽으로 10°" data-i18n-title="frameRotLeftTitle">↺</button>
-          <button id="frame-rot-r" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="사진 틀 오른쪽으로 10도 회전" data-i18n-aria="frameRotRightAria" title="오른쪽으로 10°" data-i18n-title="frameRotRightTitle">↻</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <span class="frame-shapes" role="radiogroup" aria-label="사진 틀 모양" data-i18n-aria="frameShapesAria">
-          <button class="shape-btn" type="button" role="radio" aria-checked="true" data-shape="torn" aria-label="찢은 종이" data-i18n-aria="shape_torn" title="찢은 종이" data-i18n-title="shape_torn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.3l1.7-.9 1.4 1 1.6-.9 1.6.9 1.6-.9 1.4.9 1.6-.7-.2 2.3.7 1.8-.8 1.8.6 1.8-.4 2.5-1.7.4-1.6-.9-1.6.9-1.6-.9-1.6.9-1.4-.8-1.2.6.3-2.3-.7-1.8.7-1.8-.7-1.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="circle" aria-label="동그라미" data-i18n-aria="shape_circle" title="동그라미" data-i18n-title="shape_circle"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="heart" aria-label="하트" data-i18n-aria="shape_heart" title="하트" data-i18n-title="shape_heart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.3S2.5 10.2 2.5 6.3A2.9 2.9 0 0 1 8 4.9a2.9 2.9 0 0 1 5.5 1.4c0 3.9-5.5 7-5.5 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="star" aria-label="별" data-i18n-aria="shape_star" title="별" data-i18n-title="shape_star"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.6l-3.8 2 .7-4.2-3-3 4.2-.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="polaroid" aria-label="폴라로이드" data-i18n-aria="shape_polaroid" title="폴라로이드" data-i18n-title="shape_polaroid"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.6" y="1.8" width="10.8" height="12.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="3.7" width="7" height="6" rx=".4" fill="currentColor" opacity=".35"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="gold" aria-label="금테 액자" data-i18n-aria="shape_gold" title="금테 액자" data-i18n-title="shape_gold"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.9" y="4.9" width="6.2" height="6.2" rx=".5" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="3.5" cy="3.5" r=".85" fill="currentColor"/><circle cx="12.5" cy="3.5" r=".85" fill="currentColor"/><circle cx="3.5" cy="12.5" r=".85" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".85" fill="currentColor"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="wood" aria-label="나무 액자" data-i18n-aria="shape_wood" title="나무 액자" data-i18n-title="shape_wood"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.9" y="4.9" width="6.2" height="6.2" rx=".5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.2 5.4c1.4.8 2.8-.7 4.2.1 1 .5 2.2.5 3.4-.1M5.2 12.6c1.1-.7 2.3.2 3.4-.2.9-.3 1.7-.3 2.6 0" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".8"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="stamp" aria-label="우표 테두리" data-i18n-aria="shape_stamp" title="우표 테두리" data-i18n-title="shape_stamp"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.3 1.15" stroke-linecap="round"/><rect x="5.1" y="5.1" width="5.8" height="5.8" rx=".5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="film" aria-label="필름 스트립" data-i18n-aria="shape_film" title="필름 스트립" data-i18n-title="shape_film"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.6" y="1.8" width="10.8" height="12.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5.2" y="4.2" width="5.6" height="7.6" rx=".5" fill="currentColor" opacity=".28"/><circle cx="4.05" cy="3.7" r=".62" fill="currentColor"/><circle cx="4.05" cy="6.1" r=".62" fill="currentColor"/><circle cx="4.05" cy="8.5" r=".62" fill="currentColor"/><circle cx="4.05" cy="10.9" r=".62" fill="currentColor"/><circle cx="11.95" cy="3.7" r=".62" fill="currentColor"/><circle cx="11.95" cy="6.1" r=".62" fill="currentColor"/><circle cx="11.95" cy="8.5" r=".62" fill="currentColor"/><circle cx="11.95" cy="10.9" r=".62" fill="currentColor"/></svg></button>
-          <button class="shape-btn" type="button" role="radio" aria-checked="false" data-shape="cloud" aria-label="뭉게구름" data-i18n-aria="shape_cloud" title="뭉게구름" data-i18n-title="shape_cloud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 12.4h7a2.5 2.5 0 0 0 .4-4.95 3.2 3.2 0 0 0-6.2-.95A2.7 2.7 0 0 0 4.5 12.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
-        </span>
-      </div>
-      <!-- 캐릭터를 톡! 누를 때만 보이는 크림 종이 플로팅 바 — 크기(－/＋) · 회전(↺/↻) · 좌우반전(↔) · ✓ 완료 — 평소 hidden (하단 고정 바 없음!) -->
-      <div id="char-bar" class="char-bar" role="group" aria-label="캐릭터 편집" data-i18n-aria="charBarAria" hidden>
-        <span class="char-bar-label" data-i18n="charLabel" aria-hidden="true">캐릭터</span>
-        <span class="inline-size" role="group" aria-label="캐릭터 크기" data-i18n-aria="charSizeAria">
-          <button id="char-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="캐릭터 작게" data-i18n-aria="charSmaller">－</button>
-          <button id="char-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="캐릭터 크게" data-i18n-aria="charBigger">＋</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <span class="inline-size" role="group" aria-label="캐릭터 회전" data-i18n-aria="charRotAria">
-          <button id="char-rot-l" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="캐릭터 왼쪽으로 10도 회전" data-i18n-aria="charRotLeftAria" title="왼쪽으로 10°" data-i18n-title="charRotLeftTitle">↺</button>
-          <button id="char-rot-r" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="캐릭터 오른쪽으로 10도 회전" data-i18n-aria="charRotRightAria" title="오른쪽으로 10°" data-i18n-title="charRotRightTitle">↻</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <button id="char-flip" class="inline-size-btn flip" type="button" tabindex="-1" aria-pressed="false" aria-label="캐릭터 좌우 뒤집기" data-i18n-aria="flipAria" title="캐릭터 좌우 뒤집기" data-i18n-title="flipAria" data-i18n="flip">↔</button>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <button id="char-done" class="char-done" type="button" tabindex="-1" aria-label="캐릭터 편집 끝내기" data-i18n-aria="charDoneAria" data-i18n="editDone">✓ 완료</button>
-      </div>
-      <!-- 🐾 왼쪽 친구(투샷 모드)를 톡! 누를 때만 보이는 크림 종이 플로팅 바 — －/＋ 크기 · ↺/↻ 회전 ±10° · ↔ 좌우반전 · ⇄ 캐릭터 변경 · ✕ 사진으로 돌아가기 · ✓ 완료 — 평소 hidden -->
-      <div id="left-bar" class="left-bar" role="group" aria-label="왼쪽 친구 편집" data-i18n-aria="leftBarAria" hidden>
-        <span class="left-bar-label" data-i18n="leftLabel" aria-hidden="true">친구</span>
-        <span class="inline-size" role="group" aria-label="친구 크기" data-i18n-aria="leftSizeAria">
-          <button id="left-minus" class="inline-size-btn" type="button" tabindex="-1" aria-label="친구 작게" data-i18n-aria="leftSmaller">－</button>
-          <button id="left-plus" class="inline-size-btn" type="button" tabindex="-1" aria-label="친구 크게" data-i18n-aria="leftBigger">＋</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <span class="inline-size" role="group" aria-label="친구 회전" data-i18n-aria="leftRotAria">
-          <button id="left-rot-l" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="친구 왼쪽으로 10도 회전" data-i18n-aria="leftRotLeftAria" title="왼쪽으로 10°" data-i18n-title="charRotLeftTitle">↺</button>
-          <button id="left-rot-r" class="inline-size-btn rot" type="button" tabindex="-1" aria-label="친구 오른쪽으로 10도 회전" data-i18n-aria="leftRotRightAria" title="오른쪽으로 10°" data-i18n-title="charRotRightTitle">↻</button>
-        </span>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <button id="left-flip" class="inline-size-btn flip" type="button" tabindex="-1" aria-pressed="false" aria-label="캐릭터 좌우 뒤집기" data-i18n-aria="flipAria" title="캐릭터 좌우 뒤집기" data-i18n-title="flipAria">↔</button>
-        <span class="bar-sep" aria-hidden="true"></span>
-        <button id="left-change" class="left-txt-btn" type="button" tabindex="-1" aria-label="왼쪽 친구 바꾸기 — 캐릭터 고르기" data-i18n-aria="leftChangeAria" data-i18n="leftChange">⇄ 캐릭터 변경</button>
-        <button id="left-tophoto" class="left-txt-btn" type="button" tabindex="-1" aria-label="사진 모드로 돌아가기 — 내 사진 액자로" data-i18n-aria="leftToPhotoAria" data-i18n="leftToPhoto">✕ 사진으로 돌아가기</button>
-        <button id="left-done" class="char-done" type="button" tabindex="-1" aria-label="왼쪽 친구 편집 끝내기" data-i18n-aria="leftDoneAria" data-i18n="editDone">✓ 완료</button>
-      </div>
-      <!-- 빈 사진 액자를 톡! 누르면 나오는 선택 카드 — [📷 내 사진 올리기] | [🐾 캐릭터 넣기] -->
-      <div id="left-choice" class="left-choice" role="group" aria-label="왼쪽 자리에 무엇을 넣을까요?" data-i18n-aria="leftChoiceAria" hidden>
-        <button id="left-choice-photo" class="left-choice-btn photo" type="button" data-i18n="choicePhoto">📷 내 사진 올리기</button>
-        <button id="left-choice-char" class="left-choice-btn char" type="button" data-i18n="choiceChar">🐾 캐릭터 넣기</button>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ 2. 바로 밑 — 한 덩어리 조작판 ============ -->
-  <section class="panel" aria-label="카드 만들기" data-i18n-aria="panelAria">
-
-    <!-- ① 캔버스 바로 아래 첫 줄 — [📷 내 사진] | [🖼️ 배경 사진] 50:50 반반 알약 2개 (메시지 입력칸은 삭제 · 리본·말풍선·이름표를 카드에서 톡! 편집) -->
-    <div class="row row-input">
-      <label class="btn photo-btn" for="photo-input"><span data-i18n="photoBtn">📷 내 사진</span>
-        <input id="photo-input" class="sr-file-input" type="file" accept="image/*" tabindex="-1">
-      </label>
-      <button id="bg-photo-btn" class="btn photo-btn bg-photo-btn" type="button" data-i18n="bgPhotoBtn" data-i18n-aria="bgPhotoAria" aria-label="배경 사진 고르기">🖼️ 배경 사진</button>
-      <input id="bg-input" class="sr-file-input" type="file" accept="image/*" tabindex="-1" aria-label="내 배경 사진 고르기" data-i18n-aria="bgCustom">
-      <!-- 🐾 2026-12-29 ai: 왼쪽 자리 2모드 전환 — 사진 액자 ↔ 친구 투샷(투명 누끼 · 액자 0px) -->
-      <button id="left-toggle" class="left-toggle" type="button" aria-pressed="false" aria-label="왼쪽에 친구 넣기 — 사진 대신 캐릭터를 나란히 세워요" data-i18n-aria="leftToggleAria" title="왼쪽에 친구 넣기" data-i18n-title="leftToggleAria"><span data-i18n="leftToggle">🐾 친구</span></button>
-    </div>
-
-    <!-- ①-2. 캐릭터 카테고리 탭 — 풀폭 1줄 가로 스크롤 (복·인기 · 코믹 · 힐링 동물 · 오드링 · 공룡 · 동화 · 삑삑이)
-         · 더 보기 없음 · 탭을 누를 때 그 탭의 캐릭터 칩만 다시 그리고 그 캐릭터만 lazy load -->
-    <div class="tabs-row" id="tabs-row">
-      <div id="world-tabs" class="world-tabs" role="tablist" aria-label="캐릭터 탭 고르기" data-i18n-aria="worldTabsAria">
-        <button class="world-tab" type="button" role="tab" aria-selected="true" data-world="popular" tabindex="0" data-i18n="world_popular">복·인기</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="comic" tabindex="-1" data-i18n="world_comic">코믹</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="healing" tabindex="-1" data-i18n="world_healing">힐링 동물</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="oddling" tabindex="-1" data-i18n="world_oddling">오드링</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="dino" tabindex="-1" data-i18n="world_dino">공룡</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="fairy" tabindex="-1" data-i18n="world_fairy">동화</button>
-        <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="bbik" tabindex="-1" data-i18n="world_bbik">삑삑이</button>
-      </div>
-    </div>
-
-    <!-- ② 캐릭터 얼굴 칩 — 옆으로 밀어서 고르기 (오드링 6마리 · #1 홍미 → 피노 → 뉴엠버 → 님보 → 씰로 → 루모) -->
-    <div id="mascot-wrap" class="mascot-wrap">
-      <div id="mascot-strip" class="mascot-strip" role="radiogroup" aria-label="캐릭터 고르기 — 옆으로 밀어서 고르세요" data-i18n-aria="mascotStripAria">
-        <button class="mascot-chip" type="button" role="radio" aria-checked="true" data-mascot="hongmi" data-name="홍미">
-          <span class="face face-hongmi"><img src="assets/poses/hongmi_face.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">홍미</span>
-        </button>
-        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="pino" data-name="피노">
-          <span class="face face-pino"><img src="assets/poses/pino_p23.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">피노</span>
-        </button>
-        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="ember" data-name="뉴엠버">
-          <span class="face face-ember"><img src="assets/poses/ember_e23.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">뉴엠버</span>
-        </button>
-        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="nimbo" data-name="님보">
-          <span class="face face-nimbo"><img src="assets/poses/nimbo_face.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">님보</span>
-        </button>
-        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="sealo" data-name="씰로">
-          <span class="face face-sealo"><img src="assets/poses/sealo_face.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">씰로</span>
-        </button>
-        <button class="mascot-chip" type="button" role="radio" aria-checked="false" data-mascot="lumo" data-name="루모">
-          <span class="face face-lumo"><img src="assets/poses/lumo_face.webp?v=20261231bk" alt="" width="28" height="28"></span>
-          <span class="nm">루모</span>
-        </button>
-      </div>
-      <button id="mascot-prev" class="strip-nav prev" type="button" aria-label="이전 캐릭터" data-i18n-aria="mascotPrevAria" hidden>‹</button>
-      <button id="mascot-next" class="strip-nav next" type="button" aria-label="다음 캐릭터" data-i18n-aria="mascotNextAria" hidden>›</button>
-    </div>
-
-    <!-- ③ 동작 포즈 가로 1줄 (누르면 그 포즈로 고정 · ✨ 자동은 다시 움직임) + 오른쪽 끝 ✨ 스티커 알약 (배경 줄 바로 위) -->
-    <div class="row row-pose">
-      <div id="pose-wrap" class="pose-wrap">
-        <div id="pose-strip" class="pose-strip" role="radiogroup" aria-label="동작 포즈" data-i18n-aria="poseStripAria">
-          <button id="pose-auto" class="pose-chip auto" type="button" role="radio" aria-checked="true" data-pose="auto" data-i18n="auto">✨ 자동</button>
-        </div>
-        <button id="pose-prev" class="strip-nav prev" type="button" aria-label="이전 포즈" data-i18n-aria="posePrevAria" hidden>‹</button>
-        <button id="pose-next" class="strip-nav next" type="button" aria-label="다음 포즈" data-i18n-aria="poseNextAria" hidden>›</button>
-      </div>
-      <button id="sticker-toggle" class="sticker-toggle" type="button" aria-pressed="false" aria-controls="sticker-drawer" aria-label="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-aria="stickerToggleAria" title="스티커 — 카드에 귀여운 미니 스티커 붙이기" data-i18n-title="stickerToggleAria"><span class="sticker-toggle-ico" aria-hidden="true">✨</span><span data-i18n="stickerToggle">스티커</span></button>
-    </div>
-
-    <!-- ④ 🖼️ 배경 썸네일 그리드 — 44종 (20261231cd: 글로벌 양모 무대 1·2·3탄 18종 맨 앞 · 라운드 사각형 사진 타일 6열 × 3줄 세로 스크롤 · 글씨 없는 타일 · title/aria-label 5개국어) -->
-    <div class="row row-bgs">
-      <div id="bg-wrap" class="bg-wrap">
-        <div id="bg-strip" class="bg-strip" role="radiogroup" aria-label="배경" data-i18n-aria="bgAria">
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolmeadow" title="꽃밭 나무다리" aria-label="배경: 꽃밭 나무다리" data-i18n-title="theme_woolmeadow" data-i18n-aria="bgWoolmeadowAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_meadow.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolpine" title="소나무 숲길" aria-label="배경: 소나무 숲길" data-i18n-title="theme_woolpine" data-i18n-aria="bgWoolpineAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_pine.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="wooltrain" title="별밤 털실 기차" aria-label="배경: 별밤 털실 기차" data-i18n-title="theme_wooltrain" data-i18n-aria="bgWooltrainAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_train.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolcloud" title="무지개 구름 마을" aria-label="배경: 무지개 구름 마을" data-i18n-title="theme_woolcloud" data-i18n-aria="bgWoolcloudAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_cloud.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolbeach" title="노을 양모 해변" aria-label="배경: 노을 양모 해변" data-i18n-title="theme_woolbeach" data-i18n-aria="bgWoolbeachAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_beach.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolbakery" title="동화 빵집" aria-label="배경: 동화 빵집" data-i18n-title="theme_woolbakery" data-i18n-aria="bgWoolbakeryAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_bakery.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolsnow" title="눈꽃 얼음 성" aria-label="배경: 눈꽃 얼음 성" data-i18n-title="theme_woolsnow" data-i18n-aria="bgWoolsnowAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_snow.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="wooldesert" title="사막 오아시스" aria-label="배경: 사막 오아시스" data-i18n-title="theme_wooldesert" data-i18n-aria="bgWooldesertAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_desert.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolcoral" title="바닷속 산호초" aria-label="배경: 바닷속 산호초" data-i18n-title="theme_woolcoral" data-i18n-aria="bgWoolcoralAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_coral.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolautumn" title="단풍 폭포" aria-label="배경: 단풍 폭포" data-i18n-title="theme_woolautumn" data-i18n-aria="bgWoolautumnAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_autumn.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woollotus" title="연꽃 연못" aria-label="배경: 연꽃 연못" data-i18n-title="theme_woollotus" data-i18n-aria="bgWoollotusAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_lotus.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolspace" title="우주 행성 놀이터" aria-label="배경: 우주 행성 놀이터" data-i18n-title="theme_woolspace" data-i18n-aria="bgWoolspaceAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_space.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolcandy" title="사탕 마카롱 성" aria-label="배경: 사탕 마카롱 성" data-i18n-title="theme_woolcandy" data-i18n-aria="bgWoolcandyAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_candy.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolmushroom" title="거대 버섯 마을" aria-label="배경: 거대 버섯 마을" data-i18n-title="theme_woolmushroom" data-i18n-aria="bgWoolmushroomAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_mushroom.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="wooldino" title="무지개 공룡 정글" aria-label="배경: 무지개 공룡 정글" data-i18n-title="theme_wooldino" data-i18n-aria="bgWooldinoAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_dino.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolballoon" title="솜사탕 열기구" aria-label="배경: 솜사탕 열기구" data-i18n-title="theme_woolballoon" data-i18n-aria="bgWoolballoonAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_balloon.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolblock" title="나무 블록 도시" aria-label="배경: 나무 블록 도시" data-i18n-title="theme_woolblock" data-i18n-aria="bgWoolblockAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_block.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="woolbook" title="별빛 동화책 도서관" aria-label="배경: 별빛 동화책 도서관" data-i18n-title="theme_woolbook" data-i18n-aria="bgWoolbookAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_wool_book.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="felthanok" title="털실 한옥" aria-label="배경: 털실 한옥" data-i18n-title="theme_felthanok" data-i18n-aria="bgFelthanokAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_felt_hanok.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltsnow" title="니트 눈마을" aria-label="배경: 니트 눈마을" data-i18n-title="theme_feltsnow" data-i18n-aria="bgFeltsnowAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_felt_snowvillage.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltcafe" title="펠트 카페" aria-label="배경: 펠트 카페" data-i18n-title="theme_feltcafe" data-i18n-aria="bgFeltcafeAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_felt_cafe.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="felthearth" title="아궁이 부엌" aria-label="배경: 아궁이 부엌" data-i18n-title="theme_felthearth" data-i18n-aria="bgFelthearthAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_felt_hearth.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="feltmoonbed" title="별밤 아랫목" aria-label="배경: 별밤 아랫목" data-i18n-title="theme_feltmoonbed" data-i18n-aria="bgFeltmoonbedAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_felt_moonbed.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="hanok" title="신년 한옥" aria-label="배경: 신년 한옥" data-i18n-title="theme_hanok" data-i18n-aria="bgHanokAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_hanok.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="ocean" title="해돋이" aria-label="배경: 해돋이" data-i18n-title="theme_ocean" data-i18n-aria="bgOceanAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_ocean.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="golden" title="골든 야경" aria-label="배경: 골든 야경" data-i18n-title="theme_golden" data-i18n-aria="bgGoldenAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_golden.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cafe" title="아늑한 카페" aria-label="배경: 아늑한 카페" data-i18n-title="theme_cafe" data-i18n-aria="bgCafeAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_cafe.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="party" title="불꽃 파티" aria-label="배경: 불꽃 파티" data-i18n-title="theme_party" data-i18n-aria="bgPartyAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_party.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cloudtrain" title="구름 기차" aria-label="배경: 구름 기차" data-i18n-title="theme_cloudtrain" data-i18n-aria="bgCloudtrainAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_cloudtrain.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="moon" title="달나라" aria-label="배경: 달나라" data-i18n-title="theme_moon" data-i18n-aria="bgMoonAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_moon.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cake" title="케이크성" aria-label="배경: 케이크성" data-i18n-title="theme_cake" data-i18n-aria="bgCakeAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_cake.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="onsen" title="눈밭 온천" aria-label="배경: 눈밭 온천" data-i18n-title="theme_onsen" data-i18n-aria="bgOnsenAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_onsen.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="arcade" title="오락실" aria-label="배경: 오락실" data-i18n-title="theme_arcade" data-i18n-aria="bgArcadeAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_arcade.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="themepark" title="놀이공원" aria-label="배경: 놀이공원" data-i18n-title="theme_themepark" data-i18n-aria="bgThemeparkAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_themepark.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="spacestation" title="우주정거장" aria-label="배경: 우주정거장" data-i18n-title="theme_spacestation" data-i18n-aria="bgSpacestationAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_spacestation.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="library" title="마법 도서관" aria-label="배경: 마법 도서관" data-i18n-title="theme_library" data-i18n-aria="bgLibraryAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_library.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="catcafe" title="고양이 카페" aria-label="배경: 고양이 카페" data-i18n-title="theme_catcafe" data-i18n-aria="bgCatcafeAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_catcafe.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="strawberry" title="딸기 농장" aria-label="배경: 딸기 농장" data-i18n-title="theme_strawberry" data-i18n-aria="bgStrawberryAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_strawberry.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="true" data-theme="newyear" title="새해" aria-label="배경: 새해" data-i18n-title="theme_newyear" data-i18n-aria="bgNewyearAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_newyear.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="winter" title="눈꽃마을" aria-label="배경: 눈꽃마을" data-i18n-title="theme_winter" data-i18n-aria="bgWinterAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_winter.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="spring" title="벚꽃" aria-label="배경: 벚꽃" data-i18n-title="theme_spring" data-i18n-aria="bgSpringAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_spring.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="cheer" title="무지개 마을" aria-label="배경: 무지개 마을" data-i18n-title="theme_cheer" data-i18n-aria="bgCheerAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_cheer.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="birthday" title="버섯 궁전" aria-label="배경: 버섯 궁전" data-i18n-title="theme_birthday" data-i18n-aria="bgBirthdayAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_birthday.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
-        <button class="bg-chip" type="button" role="radio" aria-checked="false" data-theme="praise" title="마법의 숲" aria-label="배경: 마법의 숲" data-i18n-title="theme_praise" data-i18n-aria="bgPraiseAria">
-          <img class="bg-th" src="assets/bg/thumbs/bg_praise.webp?v=20261231cd" alt="" width="192" height="144" loading="lazy" decoding="async">
-        </button>
+          <div class="pb-row">
+            <span class="pb-row-lbl">💬 말풍선</span>
+            <div class="pb-bubble-row" style="flex:1 1 auto; min-width:0;">
+              <input class="pb-bubble-in" id="pb-bubble-in" type="text" maxlength="20" placeholder="말풍선에 쓸 말 (20자)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="말풍선 대사">
+              <button class="pb-del" id="pb-del" type="button" aria-label="지우기">🗑 지우기</button>
+            </div>
+          </div>
+          <div class="pb-chips" id="pb-bubble-chips" role="group" aria-label="말풍선 추천 문구"></div>
         </div>
       </div>
+
+      <!-- 시트 (배경 · 친구 · 스티커 · 저장) -->
+      <section class="pb-sheet" id="pb-sheet" hidden aria-label="고르기 판">
+        <div class="pb-sheet-head">
+          <strong id="pb-sheet-title"></strong>
+          <button class="pb-sheet-x" id="pb-sheet-x" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="pb-sheet-body" id="pb-sheet-body"></div>
+      </section>
+      <p class="pb-foot">모든 재료는 무료 · 사진·영상은 기기 안에서만 만들어요</p>
     </div>
-
-    <!-- ⑤ 출력 버튼 딱 2개 -->
-    <div class="row outputs">
-      <button id="btn-png" class="export png" type="button" data-i18n="pngBtn">📷 사진 출력</button>
-      <button id="btn-video" class="export video" type="button" data-i18n="vidBtn">🎬 영상 저장</button>
-    </div>
-
-    <!-- 20261230ar: 진행률·상태 슬롯 — 두 겹을 같은 칸에 겹쳐 두고 2줄 높이를 늘 예약한다 → 상태가 1~2줄 떠도 조작판 높이·헤더·푸터가 1px도 안 움직인다 -->
-    <div id="export-slot" class="export-slot">
-      <!-- 영상 녹화 진행률 -->
-      <div id="progress" class="progress" hidden>
-        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-        <span id="progress-text" class="progress-text"></span>
-      </div>
-
-      <!-- 상태 줄 + 저장 직후 나타나는 공유 pill (영상은 저장 전용 — 공유 버튼·카톡 버튼 없음) -->
-      <div class="status-row">
-        <p id="export-status" class="export-status" aria-live="polite"></p>
-        <button id="btn-share" class="share-btn" type="button" hidden aria-label="방금 만든 카드 공유하기">
-          <span id="share-btn-label">📤 공유하기</span>
-        </button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ============ ✨ 미니 스티커 서랍 — ✨ 스티커 알약을 누르면 하단 .panel 자리를 통째로 덮는다 (캡컷식 텍스트 편집 패널과 같은 패턴) ============ -->
-<div id="sticker-drawer" class="sticker-drawer" role="dialog" aria-label="스티커 서랍" data-i18n-aria="stickerDrawerAria" hidden>
-  <div class="sticker-head">
-    <span class="sticker-title"><span aria-hidden="true">✨</span> <span data-i18n="stickerToggle">스티커</span></span>
-    <span id="sticker-count" class="sticker-count">0 / 15</span>
-    <button id="sticker-close" class="sticker-close" type="button" aria-label="스티커 서랍 닫기" data-i18n-aria="stickerCloseAria" title="스티커 서랍 닫기" data-i18n-title="stickerCloseAria">✕</button>
-  </div>
-  <!-- 20261231bx: 스티커 분류 4탭 — 기본(벡터 20 · 0KB) · 겨울·새해(양모 22) · 스포츠(양모 8) · 캐릭터(투명 캐릭터 18 · 글씨 없이 그림만) · 이미지는 탭을 누를 때만 받는다 (lazy) -->
-  <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="스티커 분류" data-i18n-aria="stickerTabsAria">
-    <button class="sticker-tab" type="button" role="tab" data-stab="basic" aria-selected="true" data-i18n="stab_basic">기본</button>
-    <button class="sticker-tab" type="button" role="tab" data-stab="winter" aria-selected="false" tabindex="-1" data-i18n="stab_winter">겨울·새해</button>
-    <button class="sticker-tab" type="button" role="tab" data-stab="sports" aria-selected="false" tabindex="-1" data-i18n="stab_sports">스포츠</button>
-    <button class="sticker-tab" type="button" role="tab" data-stab="chars" aria-selected="false" tabindex="-1" data-i18n="stab_chars">캐릭터</button>
-  </div>
-  <!-- 20261229an: 정적 2줄 안내 숨김 → 스크롤 창 = 3줄(12개) + 4번째 줄 살짝(peek) · 선택/최대일 때만 안내 한 줄 표시 -->
-  <div id="sticker-scroll" class="sticker-scroll">
-  <div id="sticker-chips" class="sticker-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria">
-    <button class="sticker-chip" type="button" data-sticker="crown"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="crown" aria-hidden="true"></canvas><span data-i18n="st_crown">왕관</span></button>
-    <button class="sticker-chip" type="button" data-sticker="shades"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="shades" aria-hidden="true"></canvas><span data-i18n="st_shades">선글라스</span></button>
-    <button class="sticker-chip" type="button" data-sticker="heart"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="heart" aria-hidden="true"></canvas><span data-i18n="st_heart">하트</span></button>
-    <button class="sticker-chip" type="button" data-sticker="star"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="star" aria-hidden="true"></canvas><span data-i18n="st_star">별</span></button>
-    <button class="sticker-chip" type="button" data-sticker="bok"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="bok" aria-hidden="true"></canvas><span data-i18n="st_bok">복</span></button>
-    <button class="sticker-chip" type="button" data-sticker="flower"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="flower" aria-hidden="true"></canvas><span data-i18n="st_flower">꽃</span></button>
-    <button class="sticker-chip" type="button" data-sticker="bow"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="bow" aria-hidden="true"></canvas><span data-i18n="st_bow">리본</span></button>
-    <button class="sticker-chip" type="button" data-sticker="sparkle"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="sparkle" aria-hidden="true"></canvas><span data-i18n="st_sparkle">반짝이</span></button>
-    <button class="sticker-chip" type="button" data-sticker="party"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="party" aria-hidden="true"></canvas><span data-i18n="st_party">폭죽</span></button>
-    <button class="sticker-chip" type="button" data-sticker="clover"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="clover" aria-hidden="true"></canvas><span data-i18n="st_clover">네잎클로버</span></button>
-    <button class="sticker-chip" type="button" data-sticker="cake"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="cake" aria-hidden="true"></canvas><span data-i18n="st_cake">케이크</span></button>
-    <button class="sticker-chip" type="button" data-sticker="gift"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="gift" aria-hidden="true"></canvas><span data-i18n="st_gift">선물</span></button>
-    <button class="sticker-chip" type="button" data-sticker="money"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="money" aria-hidden="true"></canvas><span data-i18n="st_money">돈주머니</span></button>
-    <button class="sticker-chip" type="button" data-sticker="fire"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="fire" aria-hidden="true"></canvas><span data-i18n="st_fire">불꽃</span></button>
-    <button class="sticker-chip" type="button" data-sticker="thumb"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="thumb" aria-hidden="true"></canvas><span data-i18n="st_thumb">엄지척</span></button>
-    <button class="sticker-chip" type="button" data-sticker="kiss"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="kiss" aria-hidden="true"></canvas><span data-i18n="st_kiss">뽀뽀</span></button>
-      <button class="sticker-chip" type="button" data-sticker="party_popper"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="party_popper" aria-hidden="true"></canvas><span data-i18n="st_party_popper">팡파레</span></button>
-    <button class="sticker-chip" type="button" data-sticker="trumpet"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="trumpet" aria-hidden="true"></canvas><span data-i18n="st_trumpet">트럼펫</span></button>
-    <button class="sticker-chip" type="button" data-sticker="balloon"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="balloon" aria-hidden="true"></canvas><span data-i18n="st_balloon">풍선</span></button>
-    <button class="sticker-chip" type="button" data-sticker="trophy"><canvas class="sticker-prev" width="128" height="128" data-sticker-prev="trophy" aria-hidden="true"></canvas><span data-i18n="st_trophy">트로피</span></button>
-  </div>
-  <!-- 20261230as: 나머지 3탭 칸 — 비어 있다가 그 탭을 처음 누를 때 JS 가 칩(이미지 src)을 채운다 → 첫 화면 요청 0건 -->
-  <div id="sticker-pane-winter" class="sticker-chips sticker-pane" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
-  <div id="sticker-pane-sports" class="sticker-chips sticker-pane" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
-  <div id="sticker-pane-chars" class="sticker-chips sticker-pane char-chips" role="group" aria-label="스티커 고르기" data-i18n-aria="stickerChipsAria" hidden></div>
-  </div>
-  <p id="sticker-hint" class="sticker-hint" hidden>스티커를 톡 누르면 카드 가운데에 붙어요! 손가락으로 끌어 어디든 옮기세요 (최대 15개)</p>
-  <div id="sticker-ctrls" class="sticker-ctrls is-empty">
-    <span class="sticker-group" role="group" aria-label="스티커 크기" data-i18n-aria="stickerSizeAria">
-      <button id="sticker-minus" class="sticker-cbtn" type="button" aria-label="스티커 작게" data-i18n-aria="stickerMinusAria">－</button>
-      <button id="sticker-plus" class="sticker-cbtn" type="button" aria-label="스티커 크게" data-i18n-aria="stickerPlusAria">＋</button>
-    </span>
-    <span class="sticker-group" role="group" aria-label="스티커 회전" data-i18n-aria="stickerRotAria">
-      <button id="sticker-rot-l" class="sticker-cbtn rot" type="button" aria-label="스티커 왼쪽으로 10도 회전" data-i18n-aria="stickerRotLeftAria" title="왼쪽으로 10°" data-i18n-title="frameRotLeftTitle">↺</button>
-      <button id="sticker-rot-r" class="sticker-cbtn rot" type="button" aria-label="스티커 오른쪽으로 10도 회전" data-i18n-aria="stickerRotRightAria" title="오른쪽으로 10°" data-i18n-title="frameRotRightTitle">↻</button>
-    </span>
-    <button id="sticker-del" class="sticker-cbtn del" type="button" aria-label="선택한 스티커 삭제" data-i18n-aria="stickerDeleteAria"><span data-i18n="stickerDelete">🗑️ 삭제</span></button>
-    <button id="sticker-done" class="sticker-done" type="button" aria-label="스티커 붙이기 끝내고 조작판으로 돌아가기" data-i18n-aria="stickerDoneAria"><span data-i18n="stickerDone">✓ 완료</span></button>
-  </div>
+  </main>
 </div>
 
-<footer class="card-foot">
-  <a href="../privacy.html" data-i18n="privacyPolicy">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../terms.html" data-i18n="termsOfUse">이용약관</a><span aria-hidden="true">·</span><span>© RIO STUDIO</span>
-</footer>
+<input type="file" id="pb-photo-input" accept="image/*" hidden>
 
-<!-- ============ 🐾 왼쪽 친구 고르기 서랍 — ⇄ 캐릭터 변경을 누르면 .panel 자리를 덮는다 (스티커 서랍과 같은 패턴 · 칩은 열 때 JS 가 그림 → 첫 로딩 0KB) ============ -->
-<div id="left-picker" class="left-picker" role="dialog" aria-label="왼쪽 친구 고르기" data-i18n-aria="pickerAria" hidden>
-  <div class="left-picker-head">
-    <span class="left-picker-title" data-i18n="pickerTitle">🐾 왼쪽 친구 고르기</span>
-    <button id="left-picker-done" class="left-picker-done" type="button" aria-label="왼쪽 친구 고르기 끝내기" data-i18n-aria="leftDoneAria" data-i18n="editDone">✓ 완료</button>
-    <button id="left-picker-close" class="left-picker-close" type="button" aria-label="닫기" data-i18n-aria="pickerCloseAria" title="닫기" data-i18n-title="pickerCloseAria">✕</button>
-  </div>
-  <div id="left-picker-tabs" class="left-picker-tabs" role="tablist" aria-label="캐릭터 탭 고르기" data-i18n-aria="worldTabsAria"></div>
-  <div id="left-picker-grid" class="left-picker-grid" role="radiogroup" aria-label="왼쪽 친구 고르기" data-i18n-aria="pickerAria"></div>
-</div>
-
-<!-- ============ 📷 사진 출력 결과 모달 — 실제 <img>(data:image/png;base64) 를 전체 화면 크림 종이 위에 ============ -->
-<!-- 인앱 WebView(카톡·네이버·인스타·페이스북) 에서는 blob: 다운로드가 막히므로, 사진을 꾹 눌러 저장·공유하는 길을 바로 보여 준다 -->
-<div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-guide" hidden>
-  <button id="photo-modal-x" class="photo-modal-x" type="button" aria-label="사진 창 닫기" data-i18n-aria="modalCloseAria">✕</button>
-  <p id="photo-modal-guide" class="photo-modal-guide" data-i18n="modalGuide">👇 사진을 꾹~ 눌러 갤러리에 저장하세요!</p>
-  <div class="photo-modal-imgwrap">
-    <img id="photo-modal-img" class="photo-modal-img" alt="방금 만든 축하 카드 사진" data-i18n-alt="modalImgAlt" draggable="false">
-  </div>
-  <p id="photo-modal-status" class="photo-modal-status" hidden></p>
-  <div class="photo-modal-actions">
-    <!-- 📤 카톡·친구에게 보내기 — navigator.canShare({files}) 지원 스마트폰에서만 표시 (PC·미지원 인앱 자동 숨김 · JS 가 hidden 해제) -->
-    <button id="photo-modal-share" class="photo-modal-share" type="button" hidden data-i18n="modalShare">📤 카톡·친구에게 보내기</button>
-    <!-- 💬 이 카드를 카톡으로 보내기 — Kakao.Share.uploadImage 1탭(내가 만든 진짜 카드 + [나도 만들기 →]) · 실패 시 홍미 기본 표지 폴백 -->
-    <button id="photo-modal-kakao" class="photo-modal-share photo-modal-kakao" type="button" data-i18n="modalKakao" data-i18n-aria="kakaoCardAria" aria-label="이 카드를 카카오톡으로 보내기">💬 이 카드를 카톡으로 보내기</button>
-    <!-- 💚 20261229aq: 일본어 — 초록 LINE 공유 버튼 (사진 저장 안내 + ?lang=ja 링크 1탭 · 한국어 화면에서는 숨김) -->
-    <a id="photo-modal-line" class="photo-modal-share photo-modal-line" href="#" target="_blank" rel="noopener" hidden data-i18n="modalLine" data-i18n-aria="lineAria" aria-label="LINEで送る">💚 LINEで送る</a>
-    <!-- 💬 20261229aq: en·es·zh — 초록 WhatsApp 공유 버튼 (사진 저장 안내 + ?lang=en|es|zh 링크 1탭 · 한국어 화면에서는 숨김) -->
-    <a id="photo-modal-wa" class="photo-modal-share photo-modal-wa" href="#" target="_blank" rel="noopener" hidden data-i18n="modalWa" data-i18n-aria="waAria" aria-label="Share on WhatsApp">💬 Share on WhatsApp</a>
-    <button id="photo-modal-close" class="photo-modal-close" type="button" data-i18n="modalClose">✕ 닫기</button>
-  </div>
-</div>
-
-<!-- 📲 20261230ar: 홈 화면에 추가 3단계 안내 미니 팝업 (iOS Safari · 카톡 인앱 · 기타 브라우저) — OS·브라우저 자동 분기 · 외부 요청 0 -->
-<div id="a2hs-sheet" class="a2hs-sheet" role="dialog" aria-modal="true" aria-labelledby="a2hs-title" hidden>
-  <div class="a2hs-card">
-    <button id="a2hs-x" class="a2hs-x" type="button" aria-label="안내 닫기" data-i18n-aria="a2hsCloseAria">✕</button>
-    <div class="a2hs-head">
-      <img id="a2hs-icon" class="a2hs-icon" alt="" width="54" height="54" data-src="icons/icon-192.png?v=20261230av">
-      <div class="a2hs-head-t">
-        <strong id="a2hs-title" data-i18n="a2hsTitle">📲 홈 화면에 추가</strong>
-        <span data-i18n="a2hsSub">3단계면 끝나요!</span>
-      </div>
-    </div>
-    <ol class="a2hs-steps">
-      <li><span class="a2hs-num" aria-hidden="true">1</span><span id="a2hs-s1"></span></li>
-      <li><span class="a2hs-num" aria-hidden="true">2</span><span id="a2hs-s2"></span></li>
-      <li><span class="a2hs-num" aria-hidden="true">3</span><span id="a2hs-s3"></span></li>
-    </ol>
-    <p class="a2hs-note" data-i18n="a2hsNote">추가하면 홈 화면의 카메라 아이콘을 눌러 앱처럼 열려요!</p>
-    <p id="a2hs-safe" class="a2hs-safe" data-i18n="a2hsSafe" hidden>※ 처음 설치할 때 '앱 검사 권장됨' 창이 뜨면 [앱 검사]를 눌러도 안전해요!</p>
-    <button id="a2hs-ok" class="a2hs-ok" type="button" data-i18n="a2hsClose">확인</button>
-  </div>
-</div>
-
-<!-- 🌐 20261230au: Android 카톡 인앱 — [🎬 영상 저장] 대신 원탭 [🌐 크롬으로 열어 저장] 안내 시트 (카톡 인앱에서만 뜸 · 일반 브라우저·홈 화면 앱은 0px) -->
-<div id="kakaosave-sheet" class="a2hs-sheet kakaosave-sheet" role="dialog" aria-modal="true" aria-labelledby="kakaosave-title" hidden>
-  <div class="a2hs-card kakaosave-card">
-    <button id="kakaosave-x" class="a2hs-x" type="button" aria-label="안내 닫기" data-i18n-aria="kakaosaveCloseAria">✕</button>
-    <strong id="kakaosave-title" class="kakaosave-title" data-i18n="kakaosaveTitle">🎬 카톡 안에선 동영상 저장이 막혀 있어요</strong>
-    <p class="kakaosave-sub" data-i18n="kakaosaveSub">크롬으로 열면 영상이 바로 저장돼요!</p>
-    <button id="kakaosave-go" class="kakaosave-go" type="button" data-i18n="kakaosaveGo">🌐 크롬으로 열어 저장</button>
-    <p class="kakaosave-note" data-i18n="kakaosaveNote">※ 크롬에서 사진을 한 번 더 올려 주세요</p>
-    <p id="kakaosave-status" class="kakaosave-status" hidden></p>
-    <button id="kakaosave-close" class="a2hs-ok" type="button" data-i18n="kakaosaveClose">닫기</button>
-  </div>
-</div>
-
-<!-- 🦊 20261231bk: Firefox(Gecko) — [🎬 영상 저장] 대신 초깔끔 안내 시트 (제목 1줄 · 본문 1줄 · 버튼 2개 · ✕) -->
-<div id="ffsave-sheet" class="a2hs-sheet ffsave-sheet" role="dialog" aria-modal="true" aria-labelledby="ffsave-title" hidden>
-  <div class="a2hs-card ffsave-card">
-    <button id="ffsave-x" class="a2hs-x" type="button" aria-label="닫기" data-i18n-aria="ffCloseAria">✕</button>
-    <strong id="ffsave-title" class="ffsave-title" data-i18n="ffTitle">크롬·사파리에서 저장해 주세요</strong>
-    <p class="ffsave-sub" data-i18n="ffSub">파이어폭스 영상은 카톡에서 안 열려요.</p>
-    <button id="ffsave-photo" class="ffsave-photo" type="button" data-i18n="ffPhoto">📸 사진으로 저장</button>
-    <button id="ffsave-alt" class="ffsave-alt" type="button" data-i18n="ffChrome">🌐 크롬으로 열기</button>
-  </div>
-</div>
-
-<script src="vendor/mp4-muxer.js"></script>
-<script src="app.js?v=20261231cd"></script>
+<script src="vendor/mp4-muxer.js?v=20270102b"></script>
+<script src="playdata.js?v=20270102b"></script>
+<script src="play.js?v=20270102b"></script>
+<script src="play-save.js?v=20270102b"></script>
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
