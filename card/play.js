@@ -6,6 +6,7 @@
    — 톡 누르거나 끄는 아이템은 맨 앞(z-order)으로 올라오고, 그 말풍선도 가장 위에 그려진다
    — 저장(사진 PNG 1280×960 · 동영상 7초 MP4/WebM)은 play-save.js 가 담당
    — 20270102i: 🎞️ 4컷 장면 저장 슬롯(1~4번 · localStorage 'oddling_play_slots_v1') — 아래 8-B
+   — 20270102o: 🎞️ 4컷 슬롯 UX 초간단 — 모서리 ✕ 제거 · 빈 칸 1탭=저장 · 저장된 칸 1탭=불러오기 · 초록(불러온) 칸 다시 탭=캔버스 위 큰 2버튼 바 「🔄 덮어쓰기 · 🗑️ 비우기」(바깥 탭/6초 자동 닫힘)
    — 20270102n: 📖 하단 2줄 설명란(동화책 나레이션) — 말풍선=캐릭터 대사 / 캔버스 맨 아래 2줄=엄마가 읽어 주는 상황 설명
        · 비워 두면 아무것도 안 그린다(기본 화면·캔버스 0px 변화 · 플레이스홀더 렌더 금지) · 적을 때만 캔버스 맨 아래 자막
        · 입력칸은 [저장] 시트 안에만(기본 화면 UI 변화 0px) · 사진·영상 저장·4컷 슬롯 썸네일/복원에 그대로 포함
@@ -210,7 +211,7 @@
   function loop(now) {
     renderAt(stageCtx, stageCv.width, stageCv.height, now - S.t0, { preview: true });
     syncAutoHighlight(now - S.t0);
-    syncActiveSlot();            // 20270102i — 무대가 바뀌면 4컷 슬롯 활성 테두리 자동 해제
+    /* 20270102o — 4컷 슬롯 초록 테두리는 「지금 불러온(작업 중인) 칸」 표시로 고정 (무대가 바뀌어도 안 풀린다 → 다시 탭 = 덮어쓰기/비우기) */
     requestAnimationFrame(loop);
   }
 
@@ -1138,12 +1139,14 @@
     if (window.PBSave && window.PBSave.restoreStatus) window.PBSave.restoreStatus();
   }
 
-  // ---------- 8-B. 20270102i · 🎞️ 4컷 장면 저장 슬롯(1~4번) ----------
+  // ---------- 8-B. 20270102i · 🎞️ 4컷 장면 저장 슬롯(1~4번) — 20270102o UX 초간단 ----------
   //   · 위 4버튼 바로 아래 4칸 — 빈 칸 = ＋ 아이콘 + 번호(1~4) · 저장된 칸 = 실제 장면 썸네일(240×180 JPEG q=0.72) + 번호 배지
-  //   · 빈 칸 탭 = 지금 무대 장면 전체(배경·모든 아이템·말풍선 대사·폰트·크기·꼬리까지 100%)를 그 칸에 보관
-  //   · 저장된 칸 탭 = 그 장면을 무대로 즉시 복원 (지금 무대와 똑같은 칸 = 활성 칸 → 초록 테두리)
-  //   · 활성 칸을 다시 탭하거나 모서리 ✕ → 「덮어쓰기 / 지우기」 미니 토스트 1줄 (실수 방지)
-  //   · [저장] 시트 안 「📌 장면 1~4번에 보관」 버튼으로도 보관 · 새로고침해도 localStorage 에서 그대로 복원
+  //   · 모서리 ✕ 버튼 없음 (20270102o 제거 — 손가락 미스·혼란 주범)
+  //   · 빈 칸 1탭 = 지금 무대 장면 전체(배경·모든 아이템·말풍선 대사·폰트·크기·하단 2줄 설명까지 100%)를 그 칸에 즉시 저장 · 토스트 「N번 칸에 저장했어요!」
+  //   · 다른 저장된 칸 1탭 = 그 장면을 무대로 즉시 불러오기 (초록 테두리 + 토스트 「N번 장면 불러왔어요!」)
+  //   · 지금 불러온(초록 테두리) 칸을 다시 탭 = 캔버스 맨 위(하단 2줄 자막 안 가림)에 큰 2버튼 바 「🔄 덮어쓰기 · 🗑️ 비우기」
+  //       - 🔄 덮어쓰기 = 지금 화면으로 이 칸을 갱신 · 🗑️ 비우기 = 이 칸을 다시 ＋ 빈 칸으로 · 바깥 탭 또는 6초 뒤 자동 닫힘
+  //   · [저장] 시트 안 「📌 장면 1~4번에 보관」 버튼은 기존 그대로 동작 · 새로고침해도 localStorage 에서 그대로 복원
   //   · QuotaExceededError 방어: 썸네일·사진·내 배경을 더 작은 JPEG 로 조용히 다시 시도 → 그래도 안 되면 깔끔한 안내 1줄
   var SLOT_KEY = 'oddling_play_slots_v1';
   var SLOT_N = 4;
@@ -1153,13 +1156,13 @@
     { w: 128, h: 96, q: 0.50, photoW: 160, photoQ: 0.45, alphaW: 128, bgW: 420, bgQ: 0.45 }
   ];
   var slots = [null, null, null, null];
-  var slotActive = null;          // 지금 무대가 그 칸과 똑같을 때만 그 번호(0~3)
-  var slotBarIdx = null;          // 「덮어쓰기 / 지우기」 미니 토스트가 가리키는 칸
+  var slotActive = null;          // 지금 불러온(작업 중인) 칸(0~3) — 초록 테두리 · 다시 탭하면 「덮어쓰기 / 비우기」 바
+  var slotBarIdx = null;          // 「🔄 덮어쓰기 / 🗑️ 비우기」 큰 2버튼 바가 가리키는 칸
   var slotBarTimer = 0;
   var slotBusy = false;
-  var slotTickAt = 0;
   var elSlots = $('pb-slots');
   var elSlotBar = $('pb-slotbar');
+  var elApp = document.querySelector('.pb-app');
 
   function n1(v) { return Math.round((Number(v) || 0) * 10) / 10; }
   function n3(v) { return Math.round((Number(v) || 0) * 1000) / 1000; }
@@ -1176,20 +1179,8 @@
     ].join('|');
   }
   function sigOfScene(scene) {
-    /* 20270102n — 하단 2줄 설명도 장면의 일부: 설명이 바뀌면 활성 칸 테두리도 풀린다 */
     var parts = [(scene && scene.customBg) ? '~bg' : ((scene && scene.bgKey) || D.defaultBg), 'cap:' + ((scene && scene.caption) || '')];
     ((scene && scene.items) || []).forEach(function (o) { parts.push(sigLine(o)); });
-    return parts.join('\n');
-  }
-  function liveSig() {
-    var parts = [S.customBg ? '~bg' : S.bgKey, 'cap:' + (S.caption || '')];
-    S.items.forEach(function (it) {
-      parts.push(sigLine({
-        kind: it.kind, key: it.key, hasAlpha: it.hasAlpha, ratio: it.ratio, x: it.x, y: it.y, scale: it.scale,
-        auto: it.auto, poseIdx: it.poseIdx, bubble: it.bubble, bubbleFont: itemFontKey(it), bubbleSize: itemSizeIdx(it),
-        rot: it.rot, zFront: it.zFront
-      }));
-    });
     return parts.join('\n');
   }
 
@@ -1293,8 +1284,7 @@
   }
 
   function onSlotStored(idx) {
-    slotActive = idx;              // 방금 보관한 칸 = 지금 무대와 똑같다 → 활성
-    slotTickAt = 0;
+    slotActive = idx;              // 방금 저장한 칸 = 지금 작업 중인 칸 → 활성(초록 테두리)
     hideSlotBar();
     renderSlots();
   }
@@ -1387,7 +1377,6 @@
     elEdit.hidden = true; elBtns.hidden = false; elHint.hidden = false;
     if (elSlots) elSlots.hidden = false;
     slotActive = idx;
-    slotTickAt = 0;
     renderSlots();
     renderAt(stageCtx, stageCv.width, stageCv.height, performance.now() - S.t0, { preview: true });
     toast((idx + 1) + '번 장면 불러왔어요!');
@@ -1402,7 +1391,7 @@
     if (slotActive === idx) slotActive = null;
     hideSlotBar();
     renderSlots();
-    toast((idx + 1) + '번 장면을 지웠어요');
+    toast((idx + 1) + '번 칸을 비웠어요!');
     return true;
   }
 
@@ -1427,66 +1416,54 @@
       if (!box) continue;
       var hit = box.querySelector('.pb-slot-hit');
       var thumb = box.querySelector('.pb-slot-thumb');
-      var xb = box.querySelector('.pb-slot-x');
       var s = slots[i], n = i + 1;
       box.classList.toggle('is-filled', !!s);
       box.classList.toggle('is-empty', !s);
       if (s) {
         if (thumb.getAttribute('src') !== s.thumb) thumb.src = s.thumb;
         thumb.hidden = false;
-        if (xb) xb.hidden = false;
-        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 누르면 이 장면을 무대로 불러와요');
+        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 누르면 불러오고, 지금 불러온 칸이면 덮어쓰기·비우기');
       } else {
         thumb.hidden = true;
         thumb.removeAttribute('src');
-        if (xb) xb.hidden = true;
-        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 빈 칸, 누르면 지금 장면을 보관해요');
+        if (hit) hit.setAttribute('aria-label', n + '번 장면 — 빈 칸, 누르면 지금 장면을 저장해요');
       }
     }
     paintActive();
   }
 
-  // 무대가 바뀌면(아이템 추가·이동·크기·말풍선·배경…) 활성 칸 테두리는 자동으로 풀린다 — 0.4초마다 지문 비교
-  function syncActiveSlot(force) {
-    var now = performance.now();
-    if (!force && now - slotTickAt < 400) return;
-    slotTickAt = now;
-    var sig = liveSig();
-    var a = slotActive;
-    if (a == null || !slots[a] || slots[a]._sig !== sig) {
-      a = null;
-      for (var i = 0; i < SLOT_N; i++) if (slots[i] && slots[i]._sig === sig) { a = i; break; }
-    }
-    if (a !== slotActive) { slotActive = a; paintActive(); }
-  }
-
+  // ---------- 20270102o · 캔버스 맨 위 큰 2버튼 바 「🔄 덮어쓰기 · 🗑️ 비우기」 ----------
   function openSlotBar(i) {
     if (!elSlotBar) return;
     slotBarIdx = i;
     var t = $('pb-slotbar-t');
-    if (t) t.textContent = (i + 1) + '번 장면 — 바꿀까요?';
+    if (t) t.textContent = (i + 1) + '번 장면';
     elSlotBar.hidden = false;
+    if (elApp) elApp.classList.add('slotbar-open');
     if (slotBarTimer) clearTimeout(slotBarTimer);
-    slotBarTimer = setTimeout(hideSlotBar, 5200);
+    slotBarTimer = setTimeout(hideSlotBar, 6000);   // 6초 뒤 자동 닫힘
   }
   function hideSlotBar() {
     slotBarIdx = null;
     if (elSlotBar) elSlotBar.hidden = true;
+    if (elApp) elApp.classList.remove('slotbar-open');
     if (slotBarTimer) { clearTimeout(slotBarTimer); slotBarTimer = 0; }
   }
 
   function onSlotTap(i) {
     if (slotBusy) { toast('잠깐만요 — 담고 있어요'); return; }
-    hideSlotBar();
     var s = slots[i];
-    if (!s) {                                   // 빈 칸(＋) → 지금 장면을 이 칸에 보관
-      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 장면을 보관했어요! 🎞️'); });
+    if (!s) {                                   // 빈 칸(＋) → 지금 장면을 이 칸에 즉시 저장
+      hideSlotBar();
+      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 저장했어요!'); });
       return;
     }
-    if (s._sig === liveSig()) {                 // 지금 무대와 똑같은 활성 칸 → 다시 탭 = 바꾸기/지우기
-      slotActive = i; paintActive(); openSlotBar(i); return;
+    if (slotActive === i) {                     // 지금 불러온(초록 테두리) 칸 → 다시 탭 = 덮어쓰기/비우기 바 (다시 탭하면 닫기)
+      if (slotBarIdx === i && elSlotBar && !elSlotBar.hidden) hideSlotBar();
+      else openSlotBar(i);
+      return;
     }
-    restoreSlot(i);                             // 저장된 칸 → 그 장면을 무대로 즉시 복원
+    restoreSlot(i);                             // 다른 저장된 칸 → 그 장면을 무대로 즉시 불러오기
   }
 
   // [저장] 시트 안 「📌 장면 1~4번에 보관」 — 빈 칸이 있으면 그 칸에, 꽉 찼으면 바꿀 번호(1~4)를 고르게
@@ -1545,14 +1522,7 @@
 
   if (elSlots) {
     elSlots.addEventListener('click', function (e) {
-      var t = e.target;
-      var xb = t && t.closest ? t.closest('.pb-slot-x') : null;
-      if (xb) {
-        var xi = parseInt(xb.getAttribute('data-slot'), 10);
-        if (xi >= 0 && slots[xi]) { hideSlotBar(); openSlotBar(xi); }
-        return;
-      }
-      var hit = t && t.closest ? t.closest('.pb-slot-hit') : null;
+      var hit = e.target && e.target.closest ? e.target.closest('.pb-slot-hit') : null;
       if (hit) {
         var hi = parseInt(hit.getAttribute('data-slot'), 10);
         if (hi >= 0 && hi < SLOT_N) onSlotTap(hi);
@@ -1563,11 +1533,18 @@
     $('pb-slotbar-ov').addEventListener('click', function () {
       var i = slotBarIdx; hideSlotBar();
       if (i == null) return;
-      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 장면을 바꿨어요!'); });
+      storeSlot(i).then(function (ok) { if (ok) toast((i + 1) + '번 칸에 덮어썼어요!'); });
     });
     $('pb-slotbar-del').addEventListener('click', function () { if (slotBarIdx != null) deleteSlot(slotBarIdx); });
-    $('pb-slotbar-x').addEventListener('click', hideSlotBar);
   }
+  // 20270102o — 바깥 탭 = 닫기 (바·지금 초록 칸 바깥을 누르면 바로 닫힌다)
+  document.addEventListener('pointerdown', function (e) {
+    if (!elSlotBar || elSlotBar.hidden) return;
+    var t = e.target;
+    if (elSlotBar.contains(t)) return;
+    if (slotBarIdx != null) { var ab = slotBoxEl(slotBarIdx); if (ab && ab.contains(t)) return; }
+    hideSlotBar();
+  }, true);
 
   // ---------- 9. 토스트 ----------
   var toastTimer = null;
