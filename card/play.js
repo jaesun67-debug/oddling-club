@@ -24,6 +24,10 @@
    — 20270102r: 🔄 자동 임시저장 — 화면 지문이 바뀌면 0.5초 뒤 localStorage 'oddling_play_autosave_v1' 에 저장 → 다음 방문·새로고침 때 그대로 복원 (QuotaExceededError 방어 포함)
    — 20270102q: 📌 4컷 슬롯 바로 아래 1줄 컴팩트 알약 버튼 「📌 장면에 저장 / 📌 N번 칸에 저장」 — 1탭 즉시 저장·덮어쓰기(시트 열리면 슬롯과 함께 숨김)
    — 20270102q: 🖱️ PC 마우스 휠로 크기 조절 — 캔버스 위 휠: 선택된 아이템 → 없으면 커서 아래 아이템 · 위=확대(×1.08) · 아래=축소(÷1.08) · 대상 없으면 페이지 스크롤 그대로
+   — 20270102s: ✨ [친구]·[스티커] 카드 → 캔버스 드래그 앤 드롭 (PC 마우스 · 모바일 터치 · 0원) — 아래 8-B
+       · PC: 카드를 누른 채 6px 이상 끌면 반투명 고스트 썸네일이 따라온다 → 캔버스 위에서 놓으면 그 자리(논리 좌표 · clamp)에 등장
+       · 모바일: 카드를 ~200ms 꾹 누르면(진동 15 · 고스트 살짝 커짐) 드래그 모드 → 손가락으로 캔버스에 놓으면 그 자리(논리 좌표 · clamp)에 등장
+       · 짧게 탭 = 기존 그대로 가운데 등장 · 바로 밀면 = 기존처럼 시트 스크롤 · 캔버스 밖에서 놓으면 조용히 취소(추가 0 · 에러 0)
    ============================================================ */
 (function () {
   'use strict';
@@ -1311,27 +1315,60 @@
     }
     return [200 + Math.random() * 560, 560 + Math.random() * 120];
   }
-  function addFriend(key) {
-    if (S.items.length >= MAX_ITEMS) { toast(T('toastFriendMax')); return; }
+  // 20270102s — ✨ 드래그 앤 드롭으로 놓았을 때(pos = 논리 무대 960×720 좌표)의 자리 계산
+  //   · 친구: 놓은 점이 캐릭터의 「한가운데(가로 중앙 · 세로 중앙)」에 오게 — x = 놓은 x · y(발밑) = 놓은 y + halfH
+  //     (bbox 로 실제 키를 구해서) 무대 밖으로 잘리지 않게 clamp
+  //   · pos 가 없으면(그냥 톡! 탭) 기존 그대로 — freeSlot()/가운데 등장 (기존 동작 100% 유지)
+  function charDropSpot(f, pos) {
+    var sc = 0.95, halfW = 110, halfH = 135;
+    try {
+      var bb = f && f.poses && f.poses[0] && f.poses[0].bbox;
+      if (bb) {
+        var k = CHAR_SIZE0 * sc / 440;
+        halfW = (bb[2] - bb[0]) * k / 2;
+        halfH = (bb[3] - bb[1]) * k / 2;
+      }
+    } catch (e) { /* noop */ }
+    var loX = Math.min(halfW + 4, SW / 2), hiX = Math.max(SW - halfW - 4, SW / 2);
+    var loY = Math.min(halfH * 2, SH - 16);
+    return { x: clamp(pos.x, loX, hiX), y: clamp(pos.y + halfH, loY, SH - 16), halfW: halfW, halfH: halfH };
+  }
+  function addFriend(key, pos) {
+    if (S.items.length >= MAX_ITEMS) { toast(T('toastFriendMax')); return null; }
     var f = FRIEND_BY_KEY[key];
-    if (!f) return;
-    var slot = freeSlot();
-    var it = makeChar(key, slot[0], slot[1], 0.95, 0);
+    if (!f) return null;
+    var x, y;
+    if (pos && isFinite(pos.x) && isFinite(pos.y)) {
+      var sp = charDropSpot(f, pos); x = sp.x; y = sp.y;
+    } else {
+      var slot = freeSlot(); x = slot[0]; y = slot[1];
+    }
+    var it = makeChar(key, x, y, 0.95, 0);
+    if (!it) return null;
     S.items.push(it);
     f.poses.forEach(function (p) { getImg(p.src); });
     selectItem(it.id);
     toast(T('toastFriendCame', { name: frNameOf(f) }));
+    return it;
   }
-  function addSticker(def) {
-    if (S.items.length >= MAX_ITEMS) { toast(T('toastItemMax')); return; }
-    var n = S.items.length;
-    var x = clamp(480 + ((n % 3) - 1) * 70 + (Math.random() - 0.5) * 30, 120, SW - 120);
-    var y = clamp(360 + (n % 2 ? 40 : -30) + (Math.random() - 0.5) * 30, 150, SH - 120);
+  function addSticker(def, pos) {
+    if (S.items.length >= MAX_ITEMS) { toast(T('toastItemMax')); return null; }
+    var x, y;
+    if (pos && isFinite(pos.x) && isFinite(pos.y)) {
+      var halfW = STICKER_SIZE0 / 2, halfH = STICKER_SIZE0 * (def.ratio || 1) / 2;
+      x = clamp(pos.x, Math.min(halfW + 4, SW / 2), Math.max(SW - halfW - 4, SW / 2));
+      y = clamp(pos.y, Math.min(halfH + 4, SH / 2), Math.max(SH - halfH - 4, SH / 2));
+    } else {
+      var n = S.items.length;
+      x = clamp(480 + ((n % 3) - 1) * 70 + (Math.random() - 0.5) * 30, 120, SW - 120);
+      y = clamp(360 + (n % 2 ? 40 : -30) + (Math.random() - 0.5) * 30, 150, SH - 120);
+    }
     var it = makeSticker(def, x, y);
     S.items.push(it);
     getImg(it.img);
     selectItem(it.id);
     toast(T('toastStickerAdded'));
+    return it;
   }
 
   // 📷 친구를 골라요 시트의 「📷 사진 넣기」 — 기기 사진 한 장을 무대 위 사진 아이템으로
@@ -1511,6 +1548,179 @@
       });
     });
   }
+
+  // ---------- 8-B. 20270102s · ✨ [친구]·[스티커] 카드 → 캔버스 드래그 앤 드롭 (PC 마우스 · 모바일 터치 · 0원) ----------
+  //   · PC(마우스): 카드를 누른 채 6px 이상 끌면 반투명 고스트 썸네일이 마우스를 따라온다 → 캔버스 위에서 놓으면 그 자리에 등장
+  //   · 모바일(터치): 카드를 ~200ms 살짝 꾹 누르면(진동 15 · 고스트가 살짝 커짐) 드래그 모드 → 손가락으로 캔버스에 놓으면 그 자리에 등장
+  //       - 그냥 짧게 탭 = 기존 그대로 가운데 등장 (click 핸들러 그대로 · 손대지 않음)
+  //       - 그냥 밀면 = 기존처럼 시트 스크롤 (pending 중 10px 넘게 움직이면 드래그 취소 → 네이티브 스크롤에 양보)
+  //       - 드래그가 시작된 뒤에는 touchmove preventDefault 로 스크롤을 잠근다 (스크롤 충돌 0)
+  //   · 캔버스 밖에서 놓으면 조용히 취소 (추가 0 · 에러 0 · 토스트 0)
+  var DRAG_SLOP_MOUSE = 6;      // PC: 이만큼 끌면 드래그 시작
+  var DRAG_SLOP_TOUCH = 10;     // 터치: 이보다 많이 움직이면 스크롤로 보고 취소
+  var DRAG_LONGPRESS_MS = 200;  // 터치: 살짝 꾹 누르는 시간
+  var sheetDrag = null;         // { phase:'pending'|'active', pointerId, pointerType, info, srcEl, x0, y0, x, y, timer, ghost, over }
+  var dragSuppressClick = false;
+  var dragSuppressTimer = null;
+  var lastDragInfo = null;      // QA용 — 마지막 드래그 결과
+
+  function sheetCardInfo(card) {
+    if (!card || !card.classList) return null;
+    if (card.classList.contains('pb-fchip')) {
+      var key = card.getAttribute('data-fkey');
+      var f = FRIEND_BY_KEY[key];
+      if (!f) return null;
+      var im = card.querySelector('.face img');
+      return { kind: 'friend', key: key, name: frNameOf(f), ghost: (im && (im.currentSrc || im.src)) || f.face };
+    }
+    if (card.classList.contains('pb-stcell')) {
+      var idx = parseInt(card.getAttribute('data-stidx'), 10);
+      var def = (D.stickers[S.stickerTab] || [])[idx];
+      if (!def) return null;
+      var im2 = card.querySelector('img');
+      return { kind: 'sticker', key: def.id, def: Object.assign({ cat: S.stickerTab }, def), ghost: (im2 && (im2.currentSrc || im2.src)) || def.img };
+    }
+    return null;
+  }
+  // 화면(clientX/Y) → 캔버스 논리 좌표. 캔버스 밖이면 null
+  function sheetDragPointInStage(x, y) {
+    var r = stageCv.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return null;
+    return { x: (x - r.left) * SW / r.width, y: (y - r.top) * SH / r.height };
+  }
+  function suppressSheetClick() {
+    dragSuppressClick = true;
+    if (dragSuppressTimer) clearTimeout(dragSuppressTimer);
+    // 다음 pointerdown 이 오면 바로 해제되므로, 이 타이머는 click 이 아예 안 올 때의 안전장치 (넉넉히)
+    dragSuppressTimer = setTimeout(function () { dragSuppressClick = false; dragSuppressTimer = null; }, 1500);
+  }
+  function sheetDragBegin(isTouch) {
+    var d = sheetDrag;
+    if (!d || d.phase === 'active') return;
+    if (d.timer) { clearTimeout(d.timer); d.timer = null; }
+    d.phase = 'active';
+    d.isTouch = !!isTouch;
+    suppressSheetClick();                            // 드래그 뒤에 따라오는 click(가운데 등장)을 삼킨다
+    if (isTouch) { try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* noop */ } }
+    var gh = document.createElement('div');
+    gh.className = 'pb-drag-ghost ' + (d.info.kind === 'friend' ? 'is-friend' : 'is-sticker') + (isTouch ? ' is-touch' : '');
+    gh.setAttribute('aria-hidden', 'true');
+    var im = document.createElement('img');
+    im.alt = ''; im.draggable = false; im.src = d.info.ghost;
+    gh.appendChild(im);
+    document.body.appendChild(gh);
+    d.ghost = gh;
+    if (d.srcEl) { try { d.srcEl.classList.add('is-dragging'); } catch (e1) { /* noop */ } }
+    document.body.classList.add('pb-dragging');
+    try { if (d.srcEl && d.srcEl.setPointerCapture) d.srcEl.setPointerCapture(d.pointerId); } catch (e2) { /* noop */ }
+    d.over = null;
+    sheetDragMoveGhost(d.x, d.y);
+  }
+  function sheetDragMoveGhost(x, y) {
+    var d = sheetDrag;
+    if (!d || !d.ghost) return;
+    d.ghost.style.left = x + 'px';
+    d.ghost.style.top = y + 'px';
+    var over = !!sheetDragPointInStage(x, y);
+    if (over !== !!d.over) {
+      d.over = over;
+      d.ghost.classList.toggle('is-over', over);
+      stageCv.classList.toggle('pb-drop-over', over);
+    }
+  }
+  function sheetDragEnd(drop) {
+    var d = sheetDrag;
+    if (!d) return;
+    if (d.timer) { clearTimeout(d.timer); d.timer = null; }
+    sheetDrag = null;
+    if (d.srcEl) { try { d.srcEl.classList.remove('is-dragging'); } catch (e1) { /* noop */ } }
+    if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+    document.body.classList.remove('pb-dragging');
+    stageCv.classList.remove('pb-drop-over');
+    try { if (d.srcEl && d.srcEl.releasePointerCapture && d.srcEl.hasPointerCapture && d.srcEl.hasPointerCapture(d.pointerId)) d.srcEl.releasePointerCapture(d.pointerId); } catch (e2) { /* noop */ }
+    if (d.phase !== 'active') { dragSuppressClick = false; return; }
+    if (!drop) { return; }                           // pointercancel — click 없음
+    var pos = sheetDragPointInStage(d.x, d.y);
+    lastDragInfo = { kind: d.info.kind, key: d.info.key, touch: !!d.isTouch, dropped: !!pos,
+      clientX: Math.round(d.x), clientY: Math.round(d.y), pos: pos ? { x: Math.round(pos.x), y: Math.round(pos.y) } : null, at: Date.now() };
+    if (!pos) return;                                // 캔버스 밖 → 조용히 취소
+    var it = (d.info.kind === 'friend') ? addFriend(d.info.key, pos) : addSticker(d.info.def, pos);
+    if (it) lastDragInfo.itemId = it.id;
+  }
+  // 시트 카드(친구 칩 · 스티커 칸)에서 pointerdown — 시트는 innerHTML 로 다시 그려지므로 위임으로 한 번만 연결
+  elSheetBody.addEventListener('pointerdown', function (e) {
+    if (sheetDrag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var card = (e.target && e.target.closest) ? e.target.closest('.pb-fchip, .pb-stcell') : null;
+    if (!card || !elSheetBody.contains(card)) return;
+    var info = sheetCardInfo(card);
+    if (!info) return;
+    dragSuppressClick = false;
+    var d = { phase: 'pending', pointerId: e.pointerId, pointerType: e.pointerType || 'mouse', info: info, srcEl: card,
+      x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, timer: null, ghost: null, over: null };
+    sheetDrag = d;
+    if (d.pointerType === 'touch' || d.pointerType === 'pen') {
+      var pid = e.pointerId;
+      d.timer = setTimeout(function () {
+        if (sheetDrag && sheetDrag.phase === 'pending' && sheetDrag.pointerId === pid) sheetDragBegin(true);
+      }, DRAG_LONGPRESS_MS);
+    }
+  });
+  window.addEventListener('pointermove', function (e) {
+    var d = sheetDrag;
+    if (!d || e.pointerId !== d.pointerId) return;
+    d.x = e.clientX; d.y = e.clientY;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (d.phase === 'pending') {
+      if (d.pointerType === 'mouse' || d.pointerType === 'pen') {
+        if (dist >= DRAG_SLOP_MOUSE) sheetDragBegin(d.pointerType === 'pen');
+      } else if (dist > DRAG_SLOP_TOUCH) {
+        // 터치: 꾹 누르기 전에 손가락이 움직였다 → 시트 스크롤에 양보 (드래그 취소)
+        if (d.timer) { clearTimeout(d.timer); d.timer = null; }
+        sheetDrag = null;
+      }
+      return;
+    }
+    if (d.phase === 'active') sheetDragMoveGhost(d.x, d.y);
+  }, { passive: true });
+  window.addEventListener('pointerup', function (e) {
+    var d = sheetDrag;
+    if (!d || e.pointerId !== d.pointerId) return;
+    if (d.phase === 'pending') {
+      if (d.timer) { clearTimeout(d.timer); d.timer = null; }
+      sheetDrag = null;                              // 그냥 탭 → 기존 click 핸들러가 가운데 등장
+      return;
+    }
+    d.x = e.clientX; d.y = e.clientY;
+    sheetDragEnd(true);
+  });
+  window.addEventListener('pointercancel', function (e) {
+    var d = sheetDrag;
+    if (d && e.pointerId === d.pointerId) sheetDragEnd(false);
+  });
+  // 드래그 중에는 시트·페이지가 절대 스크롤되지 않게 touchmove 를 잠근다 (드래그 중일 때만 · 평소 스크롤 그대로)
+  document.addEventListener('touchmove', function (e) {
+    if (sheetDrag && sheetDrag.phase === 'active' && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('contextmenu', function (e) {
+    var d = sheetDrag;
+    if (d && d.srcEl && d.srcEl.contains(e.target)) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#pb-sheet-body .pb-fchip, #pb-sheet-body .pb-stcell')) e.preventDefault();
+  });
+  // 드래그 뒤 따라오는 click(같은 카드에 가운데 등장)을 capture 단계에서 삼킨다
+  document.addEventListener('click', function (e) {
+    if (!dragSuppressClick) return;
+    var t = e.target;
+    var inSheet = t && t.closest && t.closest('#pb-sheet-body');
+    dragSuppressClick = false;
+    if (dragSuppressTimer) { clearTimeout(dragSuppressTimer); dragSuppressTimer = null; }
+    if (inSheet) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   // ---------- 20270102n · 📖 [저장] 시트 안 「아래 설명 — 동화책 나레이션 2줄」 ----------
   //   · 입력칸은 [저장] 시트 안에만 있다 → 기본 화면(4버튼 · 4컷 슬롯 · 캔버스) 변화 0px
@@ -2236,6 +2446,10 @@
           stored: (function () { try { var r = localStorage.getItem(AUTOSAVE_KEY); return r ? r.length : 0; } catch (e) { return -1; } })(),
           hasQueue: !!autoTimer },
         pointers: pointerCount(), pinching: !!pinch, pinchTarget: pinch ? pinch.target.id : null, pinchD0: pinch ? Math.round(pinch.d0) : null,
+        // 20270102s — ✨ 드래그 앤 드롭 상태 (QA용)
+        sheetDrag: sheetDrag ? { phase: sheetDrag.phase, kind: sheetDrag.info.kind, key: sheetDrag.info.key, pointerType: sheetDrag.pointerType,
+          ghost: !!sheetDrag.ghost, over: !!sheetDrag.over, x: Math.round(sheetDrag.x), y: Math.round(sheetDrag.y) } : null,
+        lastDrag: lastDragInfo,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
     }

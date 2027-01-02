@@ -497,3 +497,31 @@ html[lang="en"] .pb-btn, html[lang="es"] .pb-btn { font-size: 14.5px; letter-spa
 .pb-btn > span:last-child { white-space: nowrap; }
 /* 일본어·중국어 글씨가 자연스럽게 나오도록 놀이판 기본 글꼴 스택에 CJK 글꼴을 덧붙인다 */
 :root { --pb-font: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "PingFang SC", "Noto Sans SC", "Malgun Gothic", "Nanum Gothic", system-ui, -apple-system, sans-serif; }
+
+/* ============================================================
+   ✨ 20270102s — [친구]·[스티커] 카드 → 캔버스 드래그 앤 드롭
+   · 고스트 썸네일(.pb-drag-ghost) = 마우스·손가락을 따라오는 반투명 썸네일 (pointer-events:none · z-index:9999)
+   · 카드 그림은 네이티브 이미지 드래그·길게 누르기 메뉴를 막는다 (시트 스크롤은 그대로)
+   · 캔버스 위에 들어오면 초록 테두리(#pb-stage.pb-drop-over)로 「여기에 놓으면 돼요」 표시
+   ============================================================ */
+.pb-fchip, .pb-stcell { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.pb-fchip img, .pb-stcell img { -webkit-user-drag: none; user-drag: none; }
+.pb-fchip img { pointer-events: none; }
+.pb-fchip.is-dragging, .pb-stcell.is-dragging { opacity: .35; }
+body.pb-dragging, body.pb-dragging * { cursor: grabbing !important; -webkit-user-select: none !important; user-select: none !important; }
+.pb-drag-ghost {
+  position: fixed; left: 0; top: 0; z-index: 9999; margin: 0; padding: 0;
+  width: 76px; height: 76px; pointer-events: none !important;
+  opacity: .72; transform: translate(-50%, -50%) scale(1); transform-origin: 50% 50%;
+  transition: opacity .12s ease, filter .12s ease, transform .12s ease;
+  filter: drop-shadow(0 8px 14px rgba(20, 12, 6, 0.38));
+  will-change: left, top;
+}
+.pb-drag-ghost img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; }
+.pb-drag-ghost.is-friend img { border-radius: 50%; background: #FFEFD8; box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(90, 60, 30, 0.28); object-fit: cover; }
+.pb-drag-ghost.is-sticker { width: 88px; height: 88px; }
+.pb-drag-ghost.is-touch { opacity: .86; transform: translate(-50%, -50%) scale(1.16); }
+.pb-drag-ghost.is-over { opacity: .96; }
+.pb-drag-ghost.is-over.is-friend img { box-shadow: 0 0 0 3px #2FA455, 0 0 0 6px rgba(47, 164, 85, 0.35), 0 6px 14px rgba(90, 60, 30, 0.3); }
+.pb-drag-ghost.is-over.is-sticker { filter: drop-shadow(0 0 3px rgba(47, 164, 85, 0.95)) drop-shadow(0 8px 14px rgba(20, 12, 6, 0.35)); }
+#pb-stage.pb-drop-over { box-shadow: 0 0 0 4px #2FA455, 0 0 0 7px rgba(47, 164, 85, 0.28), 0 8px 22px rgba(60, 40, 20, 0.22); }
