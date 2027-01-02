@@ -347,6 +347,17 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
 .pb-stcell:active { background: #FFEFD8; }
 .pb-stcell img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 
+/* 20270102n — 📖 [저장] 시트 안 「아래 설명 (동화책 나레이션 2줄)」 — 입력칸은 여기에만 있고 기본 화면은 그대로(변화 0px)
+   · 두 칸 = 캔버스 맨 아래 두 줄 자막 그대로 · 비워 두면 캔버스에 아무것도 안 나온다 */
+.pb-cap { margin: 6px 0 0; padding: 6px 8px 7px; border-radius: 14px; background: #FFF8EC; box-shadow: inset 0 0 0 1.5px #F3E2CC; display: flex; flex-direction: column; gap: 3px; }
+.pb-cap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.pb-cap-lbl { font-size: 12px; font-weight: 800; color: #6B4E33; letter-spacing: -0.3px; white-space: nowrap; }
+.pb-cap-sub { font-weight: 700; font-size: 10.5px; color: #A08A74; margin-left: 2px; }
+.pb-cap-count { font-size: 10.5px; font-weight: 800; color: #B09A84; font-variant-numeric: tabular-nums; }
+.pb-cap-in { width: 100%; height: 33px; border-radius: 10px; border: 1.5px solid #E8D5BC; background: #FFFFFF; padding: 0 9px; font-size: 14.5px; font-weight: 700; color: var(--pb-ink); font-family: inherit; letter-spacing: -0.2px; }
+.pb-cap-in::placeholder { color: #C0AF9D; font-weight: 600; }
+.pb-cap-in:focus { outline: none; border-color: #3AA85B; background: #fff; }
+
 /* 저장 시트 — 20270102i: 4컷 슬롯 줄이 생겨도 390×844 에서 안내까지 다 보이게 위아래 여백을 살짝 줄임 */
 .pb-save-big {
   width: 100%; border: 0; border-radius: 18px; padding: 15px 14px; color: #fff;
@@ -374,6 +385,8 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
 .pb-progress { margin-top: 10px; height: 10px; border-radius: 999px; background: #F1E6D8; overflow: hidden; }
 .pb-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #F9B043, #E88A1A); transition: width .12s linear; }
 .pb-progress-txt { font-size: 12px; color: var(--pb-sub); margin-top: 3px; text-align: center; min-height: 12px; }
+/* 20270102n — 빈 진행 문구는 자리를 차지하지 않게(저장 시트에 설명칸이 들어와도 안내까지 한 화면에) */
+.pb-progress-txt:empty { display: none; }
 .pb-save-status { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #2E7D4F; text-align: center; min-height: 18px; word-break: break-all; }
 .pb-save-status.err { color: #C0392B; }
 .pb-save-note { margin: 6px 0 0; font-size: 11.5px; color: var(--pb-sub); text-align: center; line-height: 1.5; }

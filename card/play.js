@@ -6,6 +6,9 @@
    — 톡 누르거나 끄는 아이템은 맨 앞(z-order)으로 올라오고, 그 말풍선도 가장 위에 그려진다
    — 저장(사진 PNG 1280×960 · 동영상 7초 MP4/WebM)은 play-save.js 가 담당
    — 20270102i: 🎞️ 4컷 장면 저장 슬롯(1~4번 · localStorage 'oddling_play_slots_v1') — 아래 8-B
+   — 20270102n: 📖 하단 2줄 설명란(동화책 나레이션) — 말풍선=캐릭터 대사 / 캔버스 맨 아래 2줄=엄마가 읽어 주는 상황 설명
+       · 비워 두면 아무것도 안 그린다(기본 화면·캔버스 0px 변화 · 플레이스홀더 렌더 금지) · 적을 때만 캔버스 맨 아래 자막
+       · 입력칸은 [저장] 시트 안에만(기본 화면 UI 변화 0px) · 사진·영상 저장·4컷 슬롯 썸네일/복원에 그대로 포함
    ============================================================ */
 (function () {
   'use strict';
@@ -35,6 +38,15 @@
     { key: 'hand', label: '손글씨', fam: 'Poor Story', weight: 400, vs: 1.10, stack: '"Poor Story","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif' },
     { key: 'serif', label: '깔끔명조', fam: 'Gowun Batang', weight: 700, vs: 1.00, stack: '"Gowun Batang","Noto Serif KR","Apple SD Gothic Neo",serif' }
   ];
+
+  // 20270102n — 📖 하단 2줄 설명란(동화책 나레이션) 상수
+  //   · 말풍선 = 캐릭터 대사 / 캔버스 맨 아래 = 엄마가 아이에게 읽어 주는 상황 설명 (2줄)
+  //   · 비어 있으면 layoutCaption 이 null → 캔버스에 아무것도 안 그린다 (기존과 100% 동일)
+  var CAP_MAX_LINE = 28;      // 한 줄 최대 글자 수 (입력칸 maxlength · 두 줄 합쳐 56자)
+  var CAP_MAXW = 840;         // 자막 한 줄 최대 폭 (논리 무대 960 기준)
+  var CAP_BOTTOM = 18;        // 무대 맨 아래 여백
+  var CAP_SIZES = [34, 31, 28, 25, 22];   // 글씨 크기 자동 맞춤(큰 글씨부터 · 두 줄이 한 줄 폭 안에 들어오는 첫 크기)
+  var CAP_FONT_STACK = '"Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
 
   // ---------- helpers ----------
   function $(id) { return document.getElementById(id); }
@@ -74,6 +86,13 @@
     } catch (e) { return Promise.resolve(); }
   }
   function loadAllItemFonts() { return S.items.map(function (it) { return loadItemFont(it); }); }
+  // 20270102n — 하단 설명란 글씨(Jua)도 저장 전에 미리 불러온다
+  function loadCaptionFont() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    try {
+      return document.fonts.load('400 34px "Jua"', ((S.caption || '') + ' 가나다 0123').trim()).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(); }
+  }
 
   var FRIEND_BY_KEY = {};
   D.friends.forEach(function (f) { FRIEND_BY_KEY[f.key] = f; });
@@ -115,7 +134,7 @@
   }
   function whenSceneReady() {
     // 사진·영상 저장 전에는 말풍선마다 제 폰트가 다 불러와질 때까지 기다린다 (다른 글꼴로 저장되는 일 0)
-    return Promise.all(sceneSrcs().map(whenImg).concat(loadAllItemFonts()));
+    return Promise.all(sceneSrcs().map(whenImg).concat(loadAllItemFonts()).concat([loadCaptionFont()]));
   }
 
   // ---------- 2. 상태 ----------
@@ -127,6 +146,7 @@
     nextId: 1,
     zSeq: 0,           // 톡 누른 순서 — 클수록 앞 레이어
     sheet: null,       // 'bg' | 'friend' | 'sticker' | 'save' | null
+    caption: '',       // 20270102n — 📖 하단 2줄 설명 ('' = 안 그림 · 두 줄은 '\n' 으로 연결) — 4컷 슬롯에도 함께 보관
     stickerTab: 'deco',
     t0: performance.now()
   };
@@ -465,6 +485,74 @@
     ctx.textBaseline = 'alphabetic';
   }
 
+  // ---------- 20270102n · 📖 하단 2줄 설명란(동화책 나레이션) ----------
+  // 설명 글 → 실제로 그릴 줄 (빈 줄 제거 · 최대 2줄 · 줄당 28자)
+  function captionLinesOf(text) {
+    var out = [];
+    String(text == null ? '' : text).replace(/\r/g, '').split('\n').forEach(function (l) {
+      l = l.replace(/\s+/g, ' ').trim();
+      if (l) out.push(l.slice(0, CAP_MAX_LINE));
+    });
+    return out.slice(0, 2);
+  }
+  // 두 입력칸 → 저장용 설명 글 (앞뒤 빈 줄은 자연히 붙는다 · 둘째 줄이 비면 한 줄만)
+  function captionTextOf(a, b) {
+    var l1 = String(a == null ? '' : a).replace(/\s+/g, ' ').trim().slice(0, CAP_MAX_LINE);
+    var l2 = String(b == null ? '' : b).replace(/\s+/g, ' ').trim().slice(0, CAP_MAX_LINE);
+    return [l1, l2].filter(function (s) { return !!s; }).join('\n');
+  }
+  // 설명 글 → 무대 맨 아래 중앙 자막 상자 (비어 있으면 null → 아무것도 안 그림)
+  function layoutCaption(text) {
+    var lines = captionLinesOf(text);
+    if (!lines.length) return null;
+    var fs = CAP_SIZES[CAP_SIZES.length - 1], maxw = 0;
+    for (var k = 0; k < CAP_SIZES.length; k++) {
+      fs = CAP_SIZES[k];
+      mctx.font = '400 ' + fs + 'px ' + CAP_FONT_STACK;
+      maxw = 0;
+      for (var i = 0; i < lines.length; i++) maxw = Math.max(maxw, mctx.measureText(lines[i]).width);
+      if (maxw <= CAP_MAXW) break;
+    }
+    var lineh = Math.round(fs * 1.24);
+    var padx = Math.round(fs * 0.82);
+    var pady = Math.round(fs * 0.42);
+    var w = Math.min(SW - 20, Math.ceil(maxw) + padx * 2);
+    var h = lines.length * lineh + pady * 2;
+    return {
+      lines: lines, fs: fs, font: '400 ' + fs + 'px ' + CAP_FONT_STACK, lineh: lineh, padx: padx, pady: pady,
+      w: w, h: h, x: Math.round((SW - w) / 2), y: Math.round(SH - CAP_BOTTOM - h)
+    };
+  }
+  // 진짜 동화책 아래쪽처럼 — 반투명 크림 알약 · 부드러운 그림자 · Jua 글씨 가운데 정렬 (말풍선과 달리 꼬리 없음)
+  function drawCaption(ctx) {
+    var c = layoutCaption(S.caption);
+    if (!c) return null;
+    var rad = Math.min(28, c.h / 2);
+    ctx.save();
+    ctx.shadowColor = 'rgba(20,14,8,0.26)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    rr(ctx, c.x, c.y, c.w, c.h, rad);
+    ctx.fillStyle = 'rgba(255,249,238,0.92)';
+    ctx.fill();
+    ctx.restore();
+    rr(ctx, c.x, c.y, c.w, c.h, rad);
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(96,72,54,0.82)';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.font = c.font;
+    ctx.fillStyle = '#3D2C22';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (var i = 0; i < c.lines.length; i++) {
+      ctx.fillText(c.lines[i], c.x + c.w / 2, c.y + c.pady + c.lineh * (i + 0.5) + 1);
+    }
+    ctx.textAlign = 'start';
+    ctx.textBaseline = 'alphabetic';
+    return { x: c.x, y: c.y, w: c.w, h: c.h, fs: c.fs, lines: c.lines.slice() };
+  }
+
   function drawSelection(ctx, g) {
     if (!g) return;
     var pad = 10;
@@ -502,9 +590,10 @@
     // 말풍선도 같은 순서로 그린다 — 마지막에 그린(맨 앞으로 올라온) 아이템의 말풍선이 가장 위
     var bubbles = layoutBubbles(order);
     bubbles.forEach(function (b) { drawBubble(ctx, b); });
+    var cap = drawCaption(ctx);          // 20270102n — 📖 하단 2줄 설명(비면 null → 아무것도 안 그림)
     ctx.restore();
-    if (opts.preview) lastScene = { geom: geom, bubbles: bubbles };
-    return { geom: geom, bubbles: bubbles };
+    if (opts.preview) lastScene = { geom: geom, bubbles: bubbles, caption: cap };
+    return { geom: geom, bubbles: bubbles, caption: cap };
   }
 
   // ---------- 5. 터치 · 끌기 ----------
@@ -970,6 +1059,50 @@
     });
   }
 
+  // ---------- 20270102n · 📖 [저장] 시트 안 「아래 설명 — 동화책 나레이션 2줄」 ----------
+  //   · 입력칸은 [저장] 시트 안에만 있다 → 기본 화면(4버튼 · 4컷 슬롯 · 캔버스) 변화 0px
+  //   · 두 칸 = 캔버스 맨 아래 두 줄 그대로 · 비워 두면 S.caption = '' → 캔버스에 아무것도 안 그림
+  var capIn1 = null, capIn2 = null;
+  function refreshCaptionCount() {
+    var el = $('pb-cap-count');
+    if (!el) return;
+    var n = (capIn1 ? capIn1.value.length : 0) + (capIn2 ? capIn2.value.length : 0);
+    el.textContent = n ? (n + '/56') : '';
+  }
+  function syncCaptionInputs() {
+    var lines = captionLinesOf(S.caption);
+    if (capIn1) capIn1.value = lines[0] || '';
+    if (capIn2) capIn2.value = lines[1] || '';
+    refreshCaptionCount();
+  }
+  function applyCaptionInputs() {
+    var next = captionTextOf(capIn1 ? capIn1.value : '', capIn2 ? capIn2.value : '');
+    if (next !== S.caption) { S.caption = next; loadCaptionFont(); }
+    refreshCaptionCount();
+  }
+  // 붙여넣기 — 두 줄이면 두 칸에 나눠 담고 · 한 줄이 28자를 넘으면 둘째 줄로 넘긴다
+  function capPaste(e, which) {
+    var cd = e.clipboardData || window.clipboardData;
+    if (!cd || !capIn1 || !capIn2) return;
+    var txt = cd.getData('text/plain') || cd.getData('text') || '';
+    if (!txt) return;
+    e.preventDefault();
+    var lines = txt.replace(/\r/g, '').split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (!lines.length) return;
+    if (lines.length >= 2) {
+      capIn1.value = lines[0].slice(0, CAP_MAX_LINE);
+      capIn2.value = lines.slice(1).join(' ').slice(0, CAP_MAX_LINE);
+    } else if (which === 2) {
+      capIn2.value = lines[0].slice(0, CAP_MAX_LINE);
+    } else if (lines[0].length > CAP_MAX_LINE && !capIn2.value) {
+      capIn1.value = lines[0].slice(0, CAP_MAX_LINE);
+      capIn2.value = lines[0].slice(CAP_MAX_LINE, CAP_MAX_LINE * 2).trim();
+    } else {
+      capIn1.value = lines[0].slice(0, CAP_MAX_LINE);
+    }
+    applyCaptionInputs();
+  }
+
   function buildSaveSheet() {
     elSheetTitle.textContent = '저장하기';
     elSheetBody.innerHTML =
@@ -978,6 +1111,12 @@
       /* 20270102i — 4컷 장면 저장 슬롯에 보관 (빈 칸 있으면 바로 그 칸 · 꽉 찼으면 번호 고르기 1~4) */
       '<button type="button" class="pb-save-sm pb-save-slot" id="pb-save-slot"><span aria-hidden="true">📌</span><span>장면 1~4번에 보관</span></button>' +
       '<div class="pb-save-slotpick" id="pb-save-slotpick" hidden></div>' +
+      /* 20270102n — 📖 아래 설명(동화책 나레이션 2줄): 비워 두면 캔버스 0px · 적은 만큼만 캔버스 맨 아래 자막 */
+      '<div class="pb-cap" id="pb-cap">' +
+        '<div class="pb-cap-head"><span class="pb-cap-lbl"><span aria-hidden="true">📖</span> 아래 설명 <span class="pb-cap-sub">동화책 2줄</span></span><span class="pb-cap-count" id="pb-cap-count"></span></div>' +
+        '<input class="pb-cap-in" id="pb-cap-1" type="text" maxlength="28" placeholder="예: 별빛 기차역에서 친구를 기다려요!" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="아래 설명 첫째 줄">' +
+        '<input class="pb-cap-in" id="pb-cap-2" type="text" maxlength="28" placeholder="둘째 줄 (비워도 돼요)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="아래 설명 둘째 줄">' +
+      '</div>' +
       '<div class="pb-progress" id="pb-progress" hidden><i id="pb-progress-fill"></i></div>' +
       '<div class="pb-progress-txt" id="pb-progress-txt"></div>' +
       '<div class="pb-save-status" id="pb-save-status" role="status" aria-live="polite"></div>' +
@@ -986,6 +1125,16 @@
     $('pb-save-video').addEventListener('click', function () { if (window.PBSave) window.PBSave.video(); });
     var bslot = $('pb-save-slot');
     if (bslot) bslot.addEventListener('click', onSaveSheetStore);
+    capIn1 = $('pb-cap-1'); capIn2 = $('pb-cap-2');
+    if (capIn1 && capIn2) {
+      capIn1.addEventListener('input', applyCaptionInputs);
+      capIn2.addEventListener('input', applyCaptionInputs);
+      capIn1.addEventListener('paste', function (e) { capPaste(e, 1); });
+      capIn2.addEventListener('paste', function (e) { capPaste(e, 2); });
+      capIn1.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); capIn2.focus(); } });
+      capIn2.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); capIn2.blur(); } });
+      syncCaptionInputs();
+    }
     if (window.PBSave && window.PBSave.restoreStatus) window.PBSave.restoreStatus();
   }
 
@@ -1027,12 +1176,13 @@
     ].join('|');
   }
   function sigOfScene(scene) {
-    var parts = [(scene && scene.customBg) ? '~bg' : ((scene && scene.bgKey) || D.defaultBg)];
+    /* 20270102n — 하단 2줄 설명도 장면의 일부: 설명이 바뀌면 활성 칸 테두리도 풀린다 */
+    var parts = [(scene && scene.customBg) ? '~bg' : ((scene && scene.bgKey) || D.defaultBg), 'cap:' + ((scene && scene.caption) || '')];
     ((scene && scene.items) || []).forEach(function (o) { parts.push(sigLine(o)); });
     return parts.join('\n');
   }
   function liveSig() {
-    var parts = [S.customBg ? '~bg' : S.bgKey];
+    var parts = [S.customBg ? '~bg' : S.bgKey, 'cap:' + (S.caption || '')];
     S.items.forEach(function (it) {
       parts.push(sigLine({
         kind: it.kind, key: it.key, hasAlpha: it.hasAlpha, ratio: it.ratio, x: it.x, y: it.y, scale: it.scale,
@@ -1068,7 +1218,7 @@
 
   // 지금 무대 장면 전체를 저장용 객체로 (배경 ID 또는 내 사진 dataURL · 모든 아이템 속성 그대로 · 내 사진/스티커 이미지도 dataURL 로)
   function captureScene(lv) {
-    var scene = { v: 1, bgKey: S.customBg ? null : S.bgKey, customBg: null, items: [] };
+    var scene = { v: 1, bgKey: S.customBg ? null : S.bgKey, customBg: null, caption: (S.caption || ''), items: [] };
     var jobs = [];
     if (S.customBg && S.customBg.src) {
       jobs.push(imgToData(S.customBg.src, { maxW: lv.bgW, q: lv.bgQ }).then(function (d) { scene.customBg = d || null; }));
@@ -1126,7 +1276,7 @@
   function shrinkEntry(entry, o) {
     if (!entry || !entry.scene) return Promise.resolve(entry);
     var sc = entry.scene;
-    var out = { scene: { v: 1, bgKey: sc.bgKey, customBg: sc.customBg || null, items: sc.items.map(function (x) { return Object.assign({}, x); }) }, thumb: entry.thumb || '', ts: entry.ts || Date.now() };
+    var out = { scene: { v: 1, bgKey: sc.bgKey, customBg: sc.customBg || null, caption: (sc.caption || ''), items: sc.items.map(function (x) { return Object.assign({}, x); }) }, thumb: entry.thumb || '', ts: entry.ts || Date.now() };
     var jobs = [];
     if (sc.customBg) jobs.push(imgToData(sc.customBg, { maxW: o.bgW, q: o.bgQ }).then(function (d) { if (d) out.scene.customBg = d; }));
     out.scene.items.forEach(function (it, i) {
@@ -1220,6 +1370,9 @@
     S.nextId = items.length + 1;
     S.zSeq = zmax;
     S.selId = null;
+    // 20270102n — 📖 이 칸의 2줄 설명도 그대로 복원 (칸마다 자기 설명을 가진다)
+    S.caption = (sc.caption || '');
+    syncCaptionInputs();
     // 배경 — 기본 배경 ID 또는 내 사진(dataURL)
     S.customBg = null;
     S.bgKey = (sc.bgKey && BG_BY_KEY[sc.bgKey]) ? sc.bgKey : D.defaultBg;
@@ -1503,11 +1656,14 @@
             fontLoaded: (document.fonts && document.fonts.check) ? (function () { try { return document.fonts.check(fd.weight + ' 30px "' + fd.fam + '"'); } catch (e) { return null; } })() : null };
         })(),
         lastDownload: window.PB.lastDownload || null,
+        caption: S.caption || '',
+        captionBox: lastScene.caption ? { x: lastScene.caption.x, y: lastScene.caption.y, w: lastScene.caption.w, h: lastScene.caption.h, fs: lastScene.caption.fs, lines: lastScene.caption.lines } : null,
         slots: slots.map(function (s, i) {
           return {
             i: i, n: i + 1, filled: !!s, active: !!s && slotActive === i, ts: s ? s.ts : 0,
             thumb: s ? String(s.thumb).slice(0, 30) : null, thumbChars: s ? String(s.thumb).length : 0,
             bgKey: s ? s.scene.bgKey : null, customBg: !!(s && s.scene.customBg),
+            caption: s ? (s.scene.caption || '') : '',
             items: s ? s.scene.items.map(function (o) {
               return { kind: o.kind, key: o.key, x: Math.round(o.x), y: Math.round(o.y), scale: o.scale, poseIdx: o.poseIdx, auto: o.auto,
                 bubble: o.bubble, bubbleFont: o.bubbleFont, bubbleSize: o.bubbleSize, zFront: o.zFront, hasImg: !!o.img };
