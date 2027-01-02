@@ -28,10 +28,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oddling">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102p">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102p">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20270102q">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270102q">
 <link rel="manifest" href="manifest.json?v=20261230av">
-<link rel="stylesheet" href="play.css?v=20270102p">
+<link rel="stylesheet" href="play.css?v=20270102q">
 <!-- 20270102g — 💬 말풍선 글씨 폰트 4종 (무료 Google Fonts · OFL · 0원): 둥근고딕 Jua · 통통동글 Gaegu · 손글씨 Poor Story · 깔끔명조 Gowun Batang -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,7 @@
 <div class="pb-app">
   <main class="pb-main">
     <div class="pb-stagewrap">
-      <canvas id="pb-stage" aria-label="놀이판 — 친구나 스티커를 손가락으로 끌어 옮기고, 톡 누르면 크기·동작·말풍선을 바꿀 수 있어요. 두 손가락으로 벌리거나 오므리면 커지고 작아져요."></canvas>
+      <canvas id="pb-stage" aria-label="놀이판 — 친구나 스티커를 손가락으로 끌어 옮기고, 톡 누르면 크기·동작·말풍선을 바꿀 수 있어요. 말풍선을 톡 누르면 그 자리에서 바로 글씨를 고칠 수 있어요. 두 손가락으로 벌리거나 오므리면 커지고 작아져요."></canvas>
       <div class="pb-toast" id="pb-toast" role="status" aria-live="polite"></div>
       <!-- 20270102o — 🎞️ 4컷 슬롯 UX 초간단: 불러와진 칸(초록 테두리)을 다시 탭하면 캔버스 맨 위(하단 2줄 자막 안 가림)에 뜨는 큰 2버튼 바 「🔄 덮어쓰기 · 🗑️ 비우기」 · 바깥 탭 또는 6초 뒤 자동 닫힘 -->
       <div class="pb-slotbar" id="pb-slotbar" role="dialog" aria-label="장면 칸 덮어쓰기·비우기" hidden>
@@ -84,6 +84,8 @@
         <button type="button" class="pb-slotbar-btn ov" id="pb-slotbar-ov"><span aria-hidden="true">🔄</span> 덮어쓰기</button>
         <button type="button" class="pb-slotbar-btn del" id="pb-slotbar-del"><span aria-hidden="true">🗑️</span> 비우기</button>
       </div>
+      <!-- 20270102q — 💬 말풍선을 직접 탭하면 그 자리(말풍선 위치)에 딱 뜨는 인라인 입력칸 · 캔버스 말풍선과 같은 배경·테두리·폰트·크기 · 편집 띠 #pb-bubble-in 과 실시간 양방향 동기화 · Enter/바깥 탭/blur 확정 · Esc 닫힘 -->
+      <input class="pb-bubble-float" id="pb-bubble-float" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="말풍선에 쓸 말 (20자)" hidden>
     </div>
 
     <div class="pb-side">
@@ -113,7 +115,9 @@
             <button type="button" class="pb-slot-hit" data-slot="3" aria-label="4번 장면 — 빈 칸, 누르면 지금 장면을 저장해요"><span class="pb-slot-num" aria-hidden="true">4</span><span class="pb-slot-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><img class="pb-slot-thumb" alt="" hidden></button>
           </div>
         </div>
-        <p class="pb-hint" id="pb-hint">딱 4개! 누르면 아래에서 띠가 쏙 올라와요</p>
+        <!-- 20270102q — 📌 4컷 슬롯 바로 아래 1줄 컴팩트 저장 알약 버튼 (옛 안내 문구 자리 그대로 · 시트 열리면 슬롯과 함께 숨김)
+             열린 칸 있음 = 「📌 N번 칸에 저장」 1탭 덮어쓰기 · 없음 = 「📌 장면에 저장」 1탭 다음 빈 칸 저장 · 4칸 꽉 참 = 토스트 안내 -->
+        <p class="pb-hint" id="pb-hint"><button class="pb-quicksave" id="pb-quicksave" type="button" aria-label="지금 장면을 4컷 칸에 저장">📌 장면에 저장</button></p>
 
         <!-- 아이템을 톡 눌렀을 때 — 초간단 편집 띠 -->
         <div class="pb-edit" id="pb-edit" hidden>
@@ -200,10 +204,10 @@
 })();
 </script>
 
-<script src="vendor/mp4-muxer.js?v=20270102p"></script>
-<script src="playdata.js?v=20270102p"></script>
-<script src="play.js?v=20270102p"></script>
-<script src="play-save.js?v=20270102p"></script>
+<script src="vendor/mp4-muxer.js?v=20270102q"></script>
+<script src="playdata.js?v=20270102q"></script>
+<script src="play.js?v=20270102q"></script>
+<script src="play-save.js?v=20270102q"></script>
 <script data-goatcounter="https://oddlingclub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

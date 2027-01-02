@@ -176,6 +176,37 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
 /* 20270102d — 4버튼과 시트 사이 간격 확 줄임: 안내는 얇은 한 줄만 살짝(높이 16→12px), 시트는 바짝 붙게 */
 .pb-hint { text-align: center; font-size: 11px; line-height: 1.1; color: var(--pb-sub); margin: 4px 0 0; }
 
+/* 20270102q — 📌 4컷 슬롯 바로 아래 1줄 컴팩트 저장 알약 버튼 (옛 안내 문구 자리 그대로 · 높이 28px)
+   · 열린 칸 있음 = 「📌 N번 칸에 저장」 → 1탭 즉시 덮어쓰기 · 없음 = 「📌 장면에 저장」 → 1탭 다음 빈 칸 저장
+   · 시트가 열리면(.pb-app.sheet-open) 슬롯과 함께 자연스럽게 숨김 → 고르는 칸이 그만큼 넓어진다 */
+.pb-quicksave {
+  display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 auto;
+  height: 28px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: #E6F4F0; color: #1E6A5D; font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1;
+  box-shadow: inset 0 0 0 1.5px #B9DED6, 0 2px 0 rgba(0, 0, 0, 0.05);
+  white-space: nowrap; -webkit-tap-highlight-color: transparent;
+}
+.pb-quicksave.is-over { background: #2FA455; color: #fff; box-shadow: inset 0 0 0 1.5px #2FA455, 0 2px 0 rgba(0, 0, 0, 0.08); }
+.pb-quicksave:active { transform: translateY(1px) scale(0.98); filter: brightness(0.96); }
+.pb-quicksave:focus-visible { outline: 3px solid #2FA455; outline-offset: 2px; }
+.pb-app.sheet-open .pb-hint { display: none; }
+
+/* 20270102q — 💬 말풍선 직접 탭 → 그 자리 인라인 입력칸 (#pb-bubble-float)
+   · 배경색·테두리·둥근 모서리·폰트·글자색을 캔버스 말풍선(#FFFDF6 / #4A382C / #3A2A20)과 똑같이
+   · 자리·크기·글씨 크기·테두리 두께는 play.js 가 말풍선과 같은 규칙으로 매 프레임 계산해 넣는다 (여기는 기본값만) */
+.pb-bubble-float {
+  position: absolute; z-index: 7; box-sizing: border-box; margin: 0; padding: 0 4px;
+  background: #FFFDF6; color: #3A2A20; text-align: center;
+  border: 3px solid #4A382C; border-radius: 20px;
+  outline: none; -webkit-appearance: none; appearance: none;
+  box-shadow: 0 4px 9px rgba(20, 14, 8, 0.28);
+  font-family: "Jua", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: 0;
+  caret-color: #3A2A20; min-width: 0; text-overflow: clip;
+}
+.pb-bubble-float[hidden] { display: none; }
+.pb-bubble-float::selection { background: #FFD98A; color: #3A2A20; }
+
 /* 20270102k — ✨ 시트가 열렸을 때(.pb-app.sheet-open) 고르는 칸을 최대한 넓게:
    · 4컷 저장 슬롯 줄(.pb-slots) 자동 숨김 → +82px (74px + margin-top 8px)
    · 위 4버튼(.pb-btn) 컴팩트 74px → 56px (아이콘 28→20px · 글씨 17→14px · 둥근 모서리 16→14px) → +18px
@@ -411,7 +442,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
   /* 시트는 내용만큼만! (짧은 시트가 화면 끝까지 늘어나 빈 흰 상자가 되던 문제) —
      길면 좌측 무대 바닥과 같은 높이(무대 높이 - 버튼·슬롯·안내 178px)에서 내부 스크롤
      20270102i: 4컷 슬롯 줄(74+8px)이 도크에 생겨서 그만큼(92→178px) 빼 준다 */
-  .pb-side .pb-sheet { flex: 0 0 auto; margin: 4px 0 0; max-height: calc(var(--pb-stage-h) - 178px); }
+  .pb-side .pb-sheet { flex: 0 0 auto; margin: 4px 0 0; max-height: calc(var(--pb-stage-h) - 194px); }   /* 20270102q: 178 → 194 (4컷 아래 1줄 저장 버튼 28px 포함) */
   /* 20270102k — 시트가 열리면 슬롯 줄(82px) 숨김 + 버튼 컴팩트(18px) → 그만큼 시트 상한을 무대 바닥까지 다시 올린다 (178-82-18=78) */
   .pb-app.sheet-open .pb-side .pb-sheet { max-height: calc(var(--pb-stage-h) - 78px); }
   .pb-side .pb-foot { margin: 8px 0 0; }

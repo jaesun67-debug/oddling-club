@@ -13,6 +13,13 @@
    — 20270102p: ⌨️ PC 키보드 단축키 — Delete/Backspace = 선택된 친구·스티커 삭제(입력칸 안에서는 절대 안 함) · Esc = 시트/편집 띠/슬롯 2버튼 바 닫기
    — 20270102p: 📱 두 손가락 핀치 크기 조절 — 캔버스에 손가락 2개가 닿으면 선택된(없으면 첫 손가락이 잡은) 아이템의 scale 을
        두 손가락 거리 비율에 맞춰 실시간 조절(슬라이더와 같은 최소~최대 범위 clamp) · 핀치 중 드래그 0 · 손가락 하나 떼면 drag 재동기화(튐 0)
+   — 20270102q: 💬 말풍선 직접 탭 → 그 자리 인라인 입력 — 캔버스에 그려진 말풍선 박스(꼬리 포함)를 짧게 탭(moved === false)하면
+       주인 친구·스티커를 선택 + 말풍선 바로 그 자리에 같은 배경·테두리·폰트·크기의 인라인 <input> 이 떠서 즉시 포커스(커서 끝)
+       · 타이핑마다 it.bubble 실시간 반영(캔버스 말풍선이 그대로 따라온다) · 편집 띠 #pb-bubble-in 과 양방향 동기화
+       · Enter · 바깥 탭 · blur = 확정 닫힘 · Esc = 기존 6-B 로직으로 blur→닫힘 · 입력칸 안 Delete/Backspace 는 글자만 지운다(6-B 보호 유지)
+       · 말풍선을 끌면(>6px) 주인 친구가 그대로 옮겨진다 · 모바일 키보드가 떠도 입력칸이 가려지지 않게 보정
+   — 20270102q: 📌 4컷 슬롯 바로 아래 1줄 컴팩트 알약 버튼 「📌 장면에 저장 / 📌 N번 칸에 저장」 — 1탭 즉시 저장·덮어쓰기(시트 열리면 슬롯과 함께 숨김)
+   — 20270102q: 🖱️ PC 마우스 휠로 크기 조절 — 캔버스 위 휠: 선택된 아이템 → 없으면 커서 아래 아이템 · 위=확대(×1.08) · 아래=축소(÷1.08) · 대상 없으면 페이지 스크롤 그대로
    ============================================================ */
 (function () {
   'use strict';
@@ -199,6 +206,7 @@
 
   // ---------- 3. 캔버스 · 루프 ----------
   var stageCv = $('pb-stage');
+  var stageWrap = document.querySelector('.pb-stagewrap');
   var stageCtx = stageCv.getContext('2d');
   var lastScene = { geom: {}, bubbles: [] };
   var dpr = 1;
@@ -214,6 +222,7 @@
   function loop(now) {
     renderAt(stageCtx, stageCv.width, stageCv.height, now - S.t0, { preview: true });
     syncAutoHighlight(now - S.t0);
+    syncInlineBubblePos();          // 20270102q — 💬 인라인 말풍선 입력칸이 말풍선 자리를 실시간 따라간다
     /* 20270102o — 4컷 슬롯 초록 테두리는 「지금 불러온(작업 중인) 칸」 표시로 고정 (무대가 바뀌어도 안 풀린다 → 다시 탭 = 덮어쓰기/비우기) */
     requestAnimationFrame(loop);
   }
@@ -593,7 +602,11 @@
     if (opts.preview && S.selId && geom[S.selId]) drawSelection(ctx, geom[S.selId]);
     // 말풍선도 같은 순서로 그린다 — 마지막에 그린(맨 앞으로 올라온) 아이템의 말풍선이 가장 위
     var bubbles = layoutBubbles(order);
-    bubbles.forEach(function (b) { drawBubble(ctx, b); });
+    bubbles.forEach(function (b) {
+      // 20270102q — 💬 인라인으로 글씨를 치는 중인 말풍선은 입력칸이 그 자리를 대신 그린다 (저장 렌더는 그대로)
+      if (opts.preview && inlineEdit && b.id === inlineEdit.itemId) return;
+      drawBubble(ctx, b);
+    });
     var cap = drawCaption(ctx);          // 20270102n — 📖 하단 2줄 설명(비면 null → 아무것도 안 그림)
     ctx.restore();
     if (opts.preview) lastScene = { geom: geom, bubbles: bubbles, caption: cap };
@@ -665,6 +678,17 @@
       return;
     }
     if (pinch || ids.length > 1) return;      // 핀치 중 · 세 번째 손가락은 무시
+    // 20270102q — 💬 이미 그려진 말풍선 박스(꼬리 포함)를 짧게 탭 → 그 자리에서 바로 글씨 편집 (끌면 주인 친구가 옮겨진다)
+    var bb = hitBubbleAt(p);
+    if (bb) {
+      var owner = itemById(bb.id);
+      if (owner) {
+        closeInlineBubble();
+        selectItem(owner.id);
+        drag = { kind: 'bubble', item: owner, pointerId: e.pointerId, dx: owner.x - p.x, dy: owner.y - p.y, x0: p.x, y0: p.y, moved: false };
+        return;
+      }
+    }
     var it = hitTest(p);
     if (!it) { drag = { kind: 'empty', pointerId: e.pointerId, x0: p.x, y0: p.y, moved: false }; return; }
     selectItem(it.id);
@@ -690,7 +714,7 @@
     var p = stagePos(e);
     if (!drag.moved && Math.sqrt((p.x - drag.x0) * (p.x - drag.x0) + (p.y - drag.y0) * (p.y - drag.y0)) < 6) return;
     drag.moved = true;
-    if (drag.kind === 'item') {
+    if (drag.kind === 'item' || drag.kind === 'bubble') {
       var it = drag.item;
       it.x = clamp(p.x + drag.dx, 50, SW - 50);
       it.y = clamp(p.y + drag.dy, 120, SH - 16);
@@ -700,6 +724,8 @@
     if (!drag) return;
     var d = drag; drag = null;
     if (d.kind === 'empty' && !d.moved && pointerCount() === 0) deselect();
+    // 20270102q — 💬 말풍선을 짧게 탭했으면(moved === false) 그 자리에서 바로 글씨 입력
+    if (d.kind === 'bubble' && !d.moved && pointerCount() === 0 && S.items.indexOf(d.item) >= 0) openInlineBubble(d.item);
   }
   function endPointer(e) {
     var had = !!pointers[e.pointerId];
@@ -733,6 +759,26 @@
     delete pointers[e.pointerId];
     if (pinch && pointerCount() < 2) { pinch = null; drag = null; }
   });
+  // ---------- 5-C. 20270102q · 🖱️ PC 마우스 휠 크기 조절 (0원) ----------
+  //   · 대상 = 지금 선택된 아이템 → 없으면 마우스 커서 아래 잡힌 아이템 (그 아이템을 선택해 준다)
+  //   · 위로(deltaY < 0) = 확대 ×1.08 · 아래로(deltaY > 0) = 축소 ÷1.08 · 핀치·슬라이더와 같은 scaleLimitsOf() 로 clamp
+  //   · 대상이 있으면 e.preventDefault() (페이지 스크롤 0) · 대상이 없으면 아무것도 안 하고 기본 스크롤 그대로
+  stageCv.addEventListener('wheel', function (e) {
+    var it = selectedItem();
+    if (!it) {
+      var p = stagePos(e);
+      it = hitTest(p);
+      if (!it) return;                          // 대상 없음 → 기본 페이지 스크롤
+      selectItem(it.id);                        // 커서 아래 아이템을 선택(편집 띠·슬라이더 표시)
+    }
+    e.preventDefault();
+    var dy = e.deltaY;
+    if (!dy) return;
+    var lim = scaleLimitsOf(it);
+    var f = dy < 0 ? 1.08 : (1 / 1.08);
+    it.scale = Math.round(clamp(it.scale * f, lim[0], lim[1]) * 100) / 100;
+    syncScaleRange(it);
+  }, { passive: false });
 
   // ---------- 6. 선택 · 편집 띠 ----------
   var elBtns = $('pb-btns'), elHint = $('pb-hint'), elEdit = $('pb-edit');
@@ -860,6 +906,7 @@
       b.addEventListener('click', function () {
         it.bubble = txt;
         elBubbleIn.value = txt;
+        if (inlineEdit && inlineEdit.itemId === it.id && elInline) elInline.value = txt;
         refreshBubbleChips();
       });
       elBubbleChips.appendChild(b);
@@ -899,6 +946,7 @@
   }
 
   function selectItem(id) {
+    closeInlineBubble();          // 20270102q — 다른 아이템을 고르면 인라인 말풍선 입력은 확정 닫힘
     S.selId = id;
     // 톡 누르거나 끄는 아이템(과 그 말풍선)을 맨 앞 레이어로
     for (var i = 0; i < S.items.length; i++) {
@@ -908,6 +956,7 @@
     buildEditStrip();
   }
   function deselect() {
+    closeInlineBubble();          // 20270102q — 편집 띠가 닫히면 인라인 말풍선 입력도 함께 닫힘
     S.selId = null;
     elEdit.hidden = true; elBtns.hidden = false; elHint.hidden = false;
     if (elSlots) elSlots.hidden = false;
@@ -929,6 +978,8 @@
   elBubbleIn.addEventListener('input', function () {
     var it = selectedItem(); if (!it) return;
     it.bubble = elBubbleIn.value;
+    // 20270102q — 인라인 말풍선 입력칸과 양방향 동기화
+    if (inlineEdit && inlineEdit.itemId === it.id && elInline && elInline.value !== elBubbleIn.value) elInline.value = elBubbleIn.value;
     refreshBubbleChips();
   });
   // 🗑 지우기 — 편집 띠의 버튼과 PC 키보드 Delete/Backspace 가 같은 함수를 쓴다 (20270102p)
@@ -987,6 +1038,121 @@
       return;
     }
   }, true);                                              // capture — 헤더 언어 메뉴의 Esc 처리보다 먼저 상태를 본다
+
+  // ---------- 6-C. 20270102q · 💬 말풍선 직접 탭 → 그 자리 인라인 입력 (0원) ----------
+  //   · 캔버스에 그려진 말풍선 박스(꼬리 포함)를 짧게 탭(moved === false) → 주인 친구·스티커 선택 + 말풍선 바로 그 자리에
+  //     말풍선과 같은 배경(#FFFDF6)·테두리(#4A382C)·둥근 모서리·같은 폰트/굵기/크기의 인라인 <input> 이 딱 떠서 즉시 포커스(커서 끝)
+  //   · 타이핑할 때마다 it.bubble 이 실시간으로 바뀌어 캔버스 말풍선이 그대로 따라온다 (편집 중인 말풍선은 입력칸이 대신 그린다)
+  //   · 편집 띠의 #pb-bubble-in 과 양방향 동기화 (어느 쪽에 쳐도 서로 같은 글자)
+  //   · Enter · 바깥 탭 · blur = 확정 닫힘 · Esc = 기존 6-B 로직이 blur → 닫힘 (입력칸 안 Delete/Backspace 는 글자만 지운다 — 6-B 보호 그대로)
+  //   · 글씨를 다 지워 비어도 입력칸은 말풍선 자리에 최소 폭으로 남아 계속 칠 수 있다 (비우고 닫으면 말풍선 0 — 기존과 동일)
+  //   · 모바일 키보드: 입력칸이 보이는 화면(visualViewport) 밖으로 밀리면 살짝 스크롤 · 캔버스·드래그·핀치·편집 띠·4컷·설명란 100% 보존
+  var elInline = $('pb-bubble-float');
+  var inlineEdit = null;          // { itemId, geom } — 인라인 말풍선 입력 중일 때만
+  function itemById(id) {
+    for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i];
+    return null;
+  }
+  // 캔버스에 그려진 말풍선 박스 히트 테스트 (마지막에 그린 = 맨 위 말풍선부터 · 꼬리까지 포함)
+  function hitBubbleAt(p) {
+    var list = lastScene.bubbles || [];
+    for (var i = list.length - 1; i >= 0; i--) {
+      var b = list[i];
+      var tail = (b.ty && b.ty.tail) ? b.ty.tail : 13;
+      if (p.x >= b.l - 6 && p.x <= b.r + 6 && p.y >= b.t - 6 && p.y <= b.b + tail + 6) return b;
+    }
+    return null;
+  }
+  // 인라인 입력칸 자리 — 말풍선과 같은 규칙(머리 위 중앙 · 꼬리 · 무대 안쪽 clamp)으로 한 줄 기준 상자 계산
+  function inlineBubbleGeom(it) {
+    var ty = bubbleTypeFor(it);
+    var text = String(it.bubble || '');
+    mctx.font = ty.font;
+    var tw = text ? mctx.measureText(text).width : 0;
+    var minW = Math.round(BUBBLE_BASE * 3.2);          // 글씨를 다 지워도 칠 자리가 남게
+    var maxW = SW - 16;
+    var w = clamp(Math.ceil(tw) + ty.padx * 2, minW, maxW);
+    var h = ty.lineh + ty.pady * 2;
+    var a = bubbleAnchor(it);
+    var cx = clamp(a.cx, w / 2 + 8, SW - w / 2 - 8);
+    var top = a.top - ty.tail - 8 - h;
+    if (top < 10) top = 10;
+    return { l: cx - w / 2, t: top, w: w, h: h, ty: ty };
+  }
+  function syncInlineBubblePos() {
+    if (!inlineEdit || !elInline || elInline.hidden) return;
+    var it = itemById(inlineEdit.itemId);
+    if (!it) { closeInlineBubble(); return; }
+    var g = inlineBubbleGeom(it);
+    var cv = stageCv.getBoundingClientRect();
+    var wr = (stageWrap || stageCv).getBoundingClientRect();
+    var k = cv.width / SW;
+    if (!k) return;
+    var fd = fontDefOf(itemFontKey(it));
+    var s = elInline.style;
+    s.left = ((cv.left - wr.left) + g.l * k).toFixed(1) + 'px';
+    s.top = ((cv.top - wr.top) + g.t * k).toFixed(1) + 'px';
+    s.width = (g.w * k).toFixed(1) + 'px';
+    s.height = (g.h * k).toFixed(1) + 'px';
+    s.fontFamily = fd.stack;
+    s.fontWeight = String(fd.weight);
+    s.fontSize = Math.max(12, g.ty.fs * k).toFixed(1) + 'px';
+    s.borderRadius = (Math.min(24, g.h / 2) * k).toFixed(1) + 'px';
+    s.borderWidth = Math.max(2, 4 * k).toFixed(1) + 'px';
+    inlineEdit.geom = { l: Math.round(g.l), t: Math.round(g.t), w: Math.round(g.w), h: Math.round(g.h) };
+  }
+  // 모바일 키보드가 올라와도 입력칸이 가리지 않게 (보이는 화면 밖으로 밀렸을 때만 살짝 스크롤)
+  function ensureInlineVisible() {
+    if (!inlineEdit || !elInline || elInline.hidden) return;
+    var r = elInline.getBoundingClientRect();
+    var vv = window.visualViewport;
+    var topEdge = vv ? vv.offsetTop : 0;
+    var botEdge = vv ? (vv.offsetTop + vv.height) : window.innerHeight;
+    if (r.top < topEdge + 8) window.scrollBy(0, r.top - topEdge - 8);
+    else if (r.bottom > botEdge - 8) window.scrollBy(0, Math.min(r.bottom - botEdge + 8, r.top - topEdge - 8));
+  }
+  function openInlineBubble(item) {
+    if (!elInline || !item || S.items.indexOf(item) < 0) return;
+    closeInlineBubble();
+    if (S.selId !== item.id || elEdit.hidden) selectItem(item.id);
+    inlineEdit = { itemId: item.id, geom: null };
+    elInline.value = item.bubble || '';
+    elInline.hidden = false;
+    syncInlineBubblePos();
+    try { elInline.focus({ preventScroll: true }); } catch (e0) { try { elInline.focus(); } catch (e1) { /* noop */ } }
+    var n = elInline.value.length;
+    try { elInline.setSelectionRange(n, n); } catch (e2) { /* noop */ }
+    if (elBubbleIn) elBubbleIn.value = elInline.value;
+    setTimeout(ensureInlineVisible, 80);
+  }
+  function closeInlineBubble() {
+    if (!inlineEdit) return;
+    inlineEdit = null;
+    if (elInline) { elInline.hidden = true; elInline.value = ''; }
+  }
+  if (elInline) {
+    elInline.addEventListener('input', function () {
+      if (!inlineEdit) return;
+      var it = itemById(inlineEdit.itemId); if (!it) return;
+      it.bubble = elInline.value;
+      if (elBubbleIn && elBubbleIn.value !== elInline.value) elBubbleIn.value = elInline.value;
+      refreshBubbleChips();
+    });
+    elInline.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229) return;             // 한글 조합 중 Enter 는 조합 확정용
+      if (e.key === 'Enter') { e.preventDefault(); closeInlineBubble(); }   // Enter = 확정 닫힘 (Esc 는 6-B 글 blur→닫기)
+    });
+    elInline.addEventListener('blur', function () { closeInlineBubble(); });   // blur·바깥 탭 = 확정 닫힘
+  }
+  // 바깥 탭 = 확정 닫힘 (입력칸 자신을 누른 게 아니면 어디든 — 캔버스·편집 띠·버튼 포함)
+  document.addEventListener('pointerdown', function (e) {
+    if (!inlineEdit) return;
+    if (e.target === elInline) return;
+    closeInlineBubble();
+  }, true);
+  if (window.visualViewport) {
+    try { window.visualViewport.addEventListener('resize', ensureInlineVisible); } catch (e3) { /* noop */ }
+  }
 
   // ---------- 7. 아이템 추가 ----------
   var SLOTS = [[300, 658], [660, 662], [480, 700], [140, 700], [820, 700], [480, 545], [185, 560], [775, 560]];
@@ -1550,6 +1716,36 @@
     }
   }
 
+  // ---------- 20270102q · 📌 4컷 슬롯 바로 아래 1줄 컴팩트 저장 알약 버튼 ----------
+  //   · 지금 열린 칸(slotActive)이 있으면 → 「📌 N번 칸에 저장」 → 1탭으로 그 칸에 즉시 덮어쓰기 (토스트 「N번 칸에 덮어썼어요!」)
+  //   · 열린 칸이 없으면 → 다음 빈 칸(1~4)에 즉시 저장 → 「📌 장면에 저장」 (토스트 「N번 칸에 저장했어요!」)
+  //   · 4칸이 다 찼고 열린 칸도 없으면 → 토스트 「덮어쓸 칸(1~4)을 먼저 눌러 주세요!」
+  //   · 옛 안내 문구 자리(#pb-hint) 그대로 · 시트가 열리면 슬롯과 함께 숨김(CSS) · 편집 띠가 뜨면 elHint.hidden 으로 숨김
+  var elQuick = $('pb-quicksave');
+  function quickSaveTarget() {
+    if (slotActive != null && slots[slotActive]) return slotActive;   // 지금 열린(작업 중) 칸 → 그 칸에 덮어쓰기
+    return firstEmptySlot();                                          // 아니면 다음 빈 칸
+  }
+  function refreshQuickSave() {
+    if (!elQuick) return;
+    var activeIdx = (slotActive != null && slots[slotActive]) ? slotActive : -1;   // 지금 열린(작업 중) 칸
+    var target = quickSaveTarget();
+    elQuick.textContent = activeIdx >= 0 ? ('📌 ' + (activeIdx + 1) + '번 칸에 저장') : '📌 장면에 저장';
+    elQuick.setAttribute('aria-label', activeIdx >= 0 ? ((activeIdx + 1) + '번 칸에 지금 장면을 저장') : (target >= 0 ? '지금 장면을 4컷 칸에 저장' : '4컷 칸이 다 찼어요 — 덮어쓸 칸을 먼저 눌러 주세요'));
+    elQuick.classList.toggle('is-over', activeIdx >= 0);
+  }
+  if (elQuick) elQuick.addEventListener('click', function () {
+    if (slotBusy) { toast('잠깐만요 — 담고 있어요'); return; }
+    var idx = quickSaveTarget();
+    if (idx < 0) { toast('덮어쓸 칸(1~4)을 먼저 눌러 주세요!'); return; }
+    var overwrite = (slotActive === idx);
+    hideSlotBar();
+    storeSlot(idx).then(function (ok) {
+      if (!ok) return;
+      toast(overwrite ? ((idx + 1) + '번 칸에 덮어썼어요!') : ((idx + 1) + '번 칸에 저장했어요!'));
+    });
+  });
+
   function renderSlots() {
     if (!elSlots) return;
     for (var i = 0; i < SLOT_N; i++) {
@@ -1571,6 +1767,7 @@
       }
     }
     paintActive();
+    refreshQuickSave();          // 20270102q — 4컷 슬롯 바로 아래 1줄 저장 버튼 라벨도 함께 갱신
   }
 
   // ---------- 20270102o · 캔버스 맨 위 큰 2버튼 바 「🔄 덮어쓰기 · 🗑️ 비우기」 ----------
@@ -1789,6 +1986,26 @@
           };
         }),
         slotActive: slotActive, slotBar: slotBarIdx, slotBarHidden: elSlotBar ? !!elSlotBar.hidden : null, slotBusy: slotBusy,
+        // 20270102q — 📌 4컷 슬롯 바로 아래 1줄 저장 버튼 · 💬 인라인 말풍선 입력칸 상태 (QA용)
+        quickSave: elQuick ? {
+          label: elQuick.textContent, hidden: (elHint ? !!elHint.hidden : false) || elQuick.offsetParent === null || (elApp ? elApp.classList.contains('sheet-open') : false),
+          target: quickSaveTarget()
+        } : null,
+        inlineBubble: (function () {
+          var on = !!inlineEdit && !!elInline && !elInline.hidden;
+          var it = on ? itemById(inlineEdit.itemId) : null;
+          var r = on ? elInline.getBoundingClientRect() : null;
+          var cs = on ? getComputedStyle(elInline) : null;
+          return {
+            active: on, itemId: on ? inlineEdit.itemId : null, value: on ? elInline.value : null,
+            focused: on ? (document.activeElement === elInline) : false,
+            selStart: on ? elInline.selectionStart : null, selEnd: on ? elInline.selectionEnd : null,
+            geom: on ? inlineEdit.geom : null,
+            css: r ? { left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) } : null,
+            style: cs ? { bg: cs.backgroundColor, color: cs.color, borderColor: cs.borderTopColor, borderWidth: cs.borderTopWidth, radius: cs.borderTopLeftRadius, fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: cs.fontSize, textAlign: cs.textAlign } : null,
+            bubbleText: it ? it.bubble : null
+          };
+        })(),
         pointers: pointerCount(), pinching: !!pinch, pinchTarget: pinch ? pinch.target.id : null, pinchD0: pinch ? Math.round(pinch.d0) : null,
         video: (window.PBSave && window.PBSave.info) ? window.PBSave.info() : null
       };
