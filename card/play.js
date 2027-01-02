@@ -843,12 +843,19 @@
   var elSheetPhoto = $('pb-sheet-photo');
   var btnBySheet = { bg: $('btn-bg'), friend: $('btn-friend'), sticker: $('btn-sticker'), save: $('btn-save') };
 
+  // 20270102k — 시트가 열리면 .pb-app 에 sheet-open 클래스 → CSS 가 4컷 슬롯 줄을 숨기고 위 4버튼을 컴팩트하게(고르는 칸 +100px)
+  function syncSheetOpenClass(on) {
+    var app = document.querySelector('.pb-app');
+    if (app) app.classList.toggle('sheet-open', !!on);
+  }
+
   function openSheet(kind) {
     if (S.sheet === kind) { closeSheet(); return; }
     S.sheet = kind;
     if (S.selId) deselect();
     hideSlotBar();
     elSheet.hidden = false;
+    syncSheetOpenClass(true);
     if (elSheetPhoto) elSheetPhoto.hidden = !(kind === 'friend' || kind === 'bg');
     Object.keys(btnBySheet).forEach(function (k) { btnBySheet[k].setAttribute('aria-expanded', String(k === kind)); });
     if (kind === 'bg') buildBgSheet();
@@ -859,6 +866,7 @@
   function closeSheet() {
     S.sheet = null;
     elSheet.hidden = true;
+    syncSheetOpenClass(false);
     Object.keys(btnBySheet).forEach(function (k) { btnBySheet[k].setAttribute('aria-expanded', 'false'); });
   }
   Object.keys(btnBySheet).forEach(function (k) {

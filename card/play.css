@@ -111,7 +111,7 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font-size: 17px; font-weight: 800; letter-spacing: -0.3px;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16), 0 6px 14px rgba(60, 40, 20, 0.14);
-  transition: transform .06s ease, filter .12s ease;
+  transition: height .16s ease, border-radius .16s ease, font-size .16s ease, box-shadow .16s ease, transform .06s ease, filter .12s ease;
 }
 .pb-btn:active { transform: translateY(2px) scale(0.985); filter: brightness(0.96); }
 .pb-btn .ico { display: flex; align-items: center; justify-content: center; height: 28px; }
@@ -175,6 +175,15 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
 
 /* 20270102d — 4버튼과 시트 사이 간격 확 줄임: 안내는 얇은 한 줄만 살짝(높이 16→12px), 시트는 바짝 붙게 */
 .pb-hint { text-align: center; font-size: 11px; line-height: 1.1; color: var(--pb-sub); margin: 4px 0 0; }
+
+/* 20270102k — ✨ 시트가 열렸을 때(.pb-app.sheet-open) 고르는 칸을 최대한 넓게:
+   · 4컷 저장 슬롯 줄(.pb-slots) 자동 숨김 → +82px (74px + margin-top 8px)
+   · 위 4버튼(.pb-btn) 컴팩트 74px → 56px (아이콘 28→20px · 글씨 17→14px · 둥근 모서리 16→14px) → +18px
+   · 합계 +100px 를 고르는 칸(.pb-sheet)이 그대로 가져간다 · 시트를 닫으면 두 규칙 모두 즉시 해제(기본 74px 슬롯 그대로) */
+.pb-app.sheet-open .pb-slots { display: none; }
+.pb-app.sheet-open .pb-btn { height: 56px; border-radius: 14px; font-size: 14px; gap: 0; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16), 0 4px 10px rgba(60, 40, 20, 0.12); }
+.pb-app.sheet-open .pb-btn .ico { height: 20px; }
+.pb-app.sheet-open .pb-btn .ico svg { width: 20px; height: 20px; }
 
 /* 편집 띠 (아이템을 톡 눌렀을 때) */
 .pb-edit {
@@ -390,6 +399,8 @@ body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; ove
      길면 좌측 무대 바닥과 같은 높이(무대 높이 - 버튼·슬롯·안내 178px)에서 내부 스크롤
      20270102i: 4컷 슬롯 줄(74+8px)이 도크에 생겨서 그만큼(92→178px) 빼 준다 */
   .pb-side .pb-sheet { flex: 0 0 auto; margin: 4px 0 0; max-height: calc(var(--pb-stage-h) - 178px); }
+  /* 20270102k — 시트가 열리면 슬롯 줄(82px) 숨김 + 버튼 컴팩트(18px) → 그만큼 시트 상한을 무대 바닥까지 다시 올린다 (178-82-18=78) */
+  .pb-app.sheet-open .pb-side .pb-sheet { max-height: calc(var(--pb-stage-h) - 78px); }
   .pb-side .pb-foot { margin: 8px 0 0; }
   /* 20270102d — 「친구를 골라요」 대표 친구 줄: PC에서는 가로 스크롤 대신 4열 줄바꿈 그리드로
      → 6번째 친구가 우측 경계에 반쪽 잘려 나오지 않고 전원 온전히 보인다 */
